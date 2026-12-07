@@ -1,180 +1,171 @@
 import type { ToolCtx, ToolOut } from "./tools";
-import type { Citation, ComposedDoc, Proposal } from "./types";
+import type { Attachment, ComposedDoc, ComposedSection } from "./types";
 
-/* ════════════════════════════════════════════════════════════════════
-   Kaju at work on a document a person attached.
-
-   reconcile_register: the comparison is done here, by rules, against the
-     organisation's own register read with the person's own access. A
-     model may read a messy page into rows; it never decides what agrees.
-   compose_report: a report written for a reader (a municipal office, a
-     funder), from figures the tools returned. It is a proposal: the file
-     is built and downloaded only when the person presses Confirm.
-   ════════════════════════════════════════════════════════════════════ */
+/* Kaju at work on a document a person attached.
+   reconcile_register: rows read from the document are compared with the organisation's own register by fixed rules,
+     with the person's own access. A model may read a messy page into rows; it never decides what agrees.
+   compose_report: a written PDF report from figures the tools returned. A proposal: built only on Confirm. */
 
 export const DOC_TOOL_DEFS = [
-  { name: "reconcile_register", description: "Compare rows read from an attached document (a municipal register, a clinic sheet, a contractor's list) with this organisation's animal register and care log, by tag number. Pass every row of the document, including repeated ones, exactly as written. Returns what agrees, tags not on the register, tags repeated in the document, dates and statuses that differ, and procedures on the register in the period that the document leaves out. The comparison is by fixed rules; report its findings as returned.",
+  { name: "reconcile_register", description: "Compare rows read from an attached document (a municipal register, a clinic sheet, a contractor's list) with this organisation's animal register and care log, by tag number. Pass every row of the document, including repeated ones, exactly as written. Returns how many agree and a list of findings: tags not on the register, tags repeated in the document, dates that differ, procedures the register does not hold, statuses never updated, and procedures on the register in the period that the document leaves out. Report the findings as returned.",
     input_schema: { type: "object", properties: {
       document: { type: "string", description: "The attached file's name." },
-      procedure: { type: "string", enum: ["sterilisation", "vaccination", "both"], description: "What the document records for each animal." },
+      procedure: { type: "string", enum: ["sterilisation", "vaccination"], description: "What the document's date records. Default sterilisation." },
       period_from: { type: "string", description: "YYYY-MM-DD, if the document states a period." }, period_to: { type: "string", description: "YYYY-MM-DD" },
-      claimed_total: { type: "number", description: "A total the document or its covering letter claims, if any." },
-      rows: { type: "array", maxItems: 300, items: { type: "object", properties: { tag: { type: "string" }, name: { type: "string" }, ward: { type: "string" }, sterilised_on: { type: "string", description: "YYYY-MM-DD" }, vaccinated_on: { type: "string", description: "YYYY-MM-DD" } }, required: ["tag"] } },
+      rows: { type: "array", maxItems: 300, items: { type: "object", properties: { tag: { type: "string" }, date: { type: "string", description: "The procedure date as written." } }, required: ["tag"] } },
     }, required: ["rows"] } },
-  { name: "compose_report", description: "Prepare a written report as a downloadable file (PDF, Word or Excel) for a reader outside the team: a municipal office, a funder, a programme partner. Use for monthly ABC/ARV, vaccination, sterilisation, programme and reconciliation reports. Every figure, tag, date and name in it must come from tool results in this conversation or from the attached document, and say which. The file is built only when the person confirms.",
+  { name: "compose_report", description: "Prepare a written report as a downloadable PDF for a reader outside the team: a municipal office, a funder, a programme partner. Use for monthly ABC/ARV, vaccination, sterilisation, programme and reconciliation reports. Every figure, tag, date and name in it must come from tool results in this conversation or from the attached document, and say which. The file is built only when the person confirms.",
     input_schema: { type: "object", properties: {
-      format: { type: "string", enum: ["pdf", "docx", "xlsx"] },
-      title: { type: "string" }, kind: { type: "string", description: "The kind of document, printed above the title, e.g. 'Monthly ABC and ARV report' or 'Register reconciliation'." },
-      addressed_to: { type: "string", description: "Who it is for, e.g. the office named in the letter." }, period: { type: "string" },
+      title: { type: "string" }, kind: { type: "string", description: "Printed above the title, e.g. 'Monthly ABC and ARV report'." },
+      addressed_to: { type: "string" }, period: { type: "string" },
       sections: { type: "array", maxItems: 8, items: { type: "object", properties: {
         heading: { type: "string" },
         figures: { type: "array", maxItems: 6, items: { type: "object", properties: { label: { type: "string" }, value: { type: "string" } }, required: ["label", "value"] } },
         paragraphs: { type: "array", maxItems: 6, items: { type: "string" } },
-        table: { type: "object", properties: { caption: { type: "string" }, columns: { type: "array", maxItems: 8, items: { type: "string" } }, rows: { type: "array", maxItems: 120, items: { type: "array", items: { type: "string" } } } }, required: ["columns", "rows"] },
+        table: { type: "object", properties: { columns: { type: "array", maxItems: 8, items: { type: "string" } }, rows: { type: "array", maxItems: 120, items: { type: "array", items: { type: "string" } } } }, required: ["columns", "rows"] },
       } } },
-      notes: { type: "array", maxItems: 6, items: { type: "string" }, description: "Method and limits: where the figures came from and what they do not show." },
-    }, required: ["format", "title", "sections"] } },
+      notes: { type: "array", maxItems: 6, items: { type: "string" }, description: "Method and limits." },
+    }, required: ["title", "sections"] } },
 ] as const;
-export const isDocTool = (name: string) => DOC_TOOL_DEFS.some((t) => t.name === name);
+export type DocToolName = (typeof DOC_TOOL_DEFS)[number]["name"];
+export const isDocTool = (name: string): name is DocToolName => DOC_TOOL_DEFS.some((t) => t.name === name);
 
-const pid = () => Math.random().toString(36).slice(2, 10);
-const str = (v: unknown, n: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) : typeof v === "number" && Number.isFinite(v) ? String(v) : "");
+const str = (v: unknown, max: number) => (typeof v === "string" || typeof v === "number" ? String(v).replace(/\s+/g, " ").trim().slice(0, max) : "");
+const list = (v: unknown, max: number): unknown[] => (Array.isArray(v) ? v.slice(0, max) : []);
+const record = (v: unknown): Record<string, unknown> => (v !== null && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
+const fail = (summary: string): ToolOut => ({ data: { error: summary }, summary, citations: [], ok: false });
+
 /** A date as written on Indian paperwork (03-10-2026, 3/10/26, 2026-10-03) as YYYY-MM-DD; null when it is not a real date. */
 export function isoDate(v: unknown): string | null {
-  const s = str(v, 40); if (!s) return null;
-  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-  let y: number, mo: number, d: number;
-  if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; }
-  else if ((m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2}|\d{4})$/))) { d = +m[1]; mo = +m[2]; y = +m[3] < 100 ? 2000 + +m[3] : +m[3]; }
-  else return null;
-  const t = new Date(Date.UTC(y, mo - 1, d));
-  return t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d && y >= 2000 && y <= 2100 ? t.toISOString().slice(0, 10) : null;
+  const s = str(v, 40);
+  const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s), dmy = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2}|\d{4})$/.exec(s);
+  const [y, m, d] = iso ? [+iso[1], +iso[2], +iso[3]] : dmy ? [+dmy[3] < 100 ? 2000 + +dmy[3] : +dmy[3], +dmy[2], +dmy[1]] : [0, 0, 0];
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return y >= 2000 && y <= 2100 && t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? t.toISOString().slice(0, 10) : null;
 }
 export const normTag = (v: unknown) => str(v, 40).toUpperCase().replace(/[^A-Z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
-export type DocRow = { tag: string; name: string; ward: string; sterilised_on: string | null; vaccinated_on: string | null };
-type Animal = { id: string; code: string | null; name: string | null; zone: string | null; sterilisation_status: string | null; vaccination_status: string | null; medical_events: { kind: string; event_date: string | null }[] | null };
-export type Reconciliation = {
-  document: string | null; rows_in_document: number; distinct_tags: number; claimed_total: number | null; period: { from: string | null; to: string | null };
-  agrees: number;
-  not_on_register: { tag: string; name: string; ward: string }[];
-  repeated_in_document: { tag: string; times: number }[];
-  date_differs: { tag: string; name: string; what: "sterilisation" | "vaccination"; document: string; register: string }[];
-  not_recorded_on_register: { tag: string; name: string; what: "sterilisation" | "vaccination"; document: string; register_status: string }[];
-  status_not_updated: { tag: string; name: string; what: "sterilisation" | "vaccination"; register_status: string; register_event: string }[];
-  on_register_not_in_document: { tag: string; name: string; ward: string; what: "sterilisation"; register: string }[];
-  rows_without_tag: number;
-};
+export type DocRow = { tag: string; date: string | null };
+export type Procedure = "sterilisation" | "vaccination";
+export type Animal = { id: string; code: string | null; name: string | null; sterilisation_status: string | null; vaccination_status: string | null; medical_events: { kind: string; event_date: string | null }[] | null };
+/** One thing that does not agree. `tag` is always the animal's tag as normalised. */
+export type Finding =
+  | { kind: "not_on_register"; tag: string }
+  | { kind: "repeated_in_document"; tag: string; times: number }
+  | { kind: "date_differs"; tag: string; document: string; register: string }
+  | { kind: "not_recorded"; tag: string; document: string }
+  | { kind: "status_not_updated"; tag: string; status: string }
+  | { kind: "missing_from_document"; tag: string; register: string };
+export type Reconciliation = { document: string | null; procedure: Procedure; rows: number; tags: number; agrees: number; findings: Finding[] };
 
-/** The comparison itself, on rows already read: pure, so it is tested without a database. */
-export function compareRows(rows: DocRow[], animals: Animal[], inPeriod: Animal[], opts: { document: string | null; claimed: number | null; from: string | null; to: string | null }): Reconciliation {
-  const tagged = rows.filter((r) => r.tag);
-  const counts = new Map<string, number>(); for (const r of tagged) counts.set(r.tag, (counts.get(r.tag) ?? 0) + 1);
-  const byCode = new Map(animals.filter((a) => a.code).map((a) => [normTag(a.code), a]));
-  const label = (a: Animal | undefined, r?: DocRow) => a?.name ?? r?.name ?? "";
-  const out: Reconciliation = { document: opts.document, rows_in_document: rows.length, distinct_tags: counts.size, claimed_total: opts.claimed, period: { from: opts.from, to: opts.to }, agrees: 0,
-    not_on_register: [], repeated_in_document: [...counts].filter(([, n]) => n > 1).map(([tag, times]) => ({ tag, times })), date_differs: [], not_recorded_on_register: [], status_not_updated: [], on_register_not_in_document: [], rows_without_tag: rows.length - tagged.length };
-  const seen = new Set<string>();
-  for (const r of tagged) {
-    if (seen.has(r.tag)) continue; seen.add(r.tag);
-    const a = byCode.get(r.tag);
-    if (!a) { out.not_on_register.push({ tag: r.tag, name: r.name, ward: r.ward }); continue; }
-    let problems = 0;
-    for (const [what, doc, status] of [["sterilisation", r.sterilised_on, a.sterilisation_status], ["vaccination", r.vaccinated_on, a.vaccination_status]] as const) {
-      if (!doc) continue;
-      const events = (a.medical_events ?? []).filter((e) => e.kind === what && e.event_date).map((e) => e.event_date!.slice(0, 10)).sort();
-      const done = what === "sterilisation" ? "sterilised" : "vaccinated";
-      /* A vaccination is given again each year: the document's date is checked against the same date on the register, otherwise the nearest one. */
-      if (!events.length) { out.not_recorded_on_register.push({ tag: r.tag, name: label(a, r), what, document: doc, register_status: status ?? "unknown" }); problems++; continue; }
-      if (!events.includes(doc)) {
-        const nearest = events.reduce((best, e) => (Math.abs(Date.parse(e) - Date.parse(doc)) < Math.abs(Date.parse(best) - Date.parse(doc)) ? e : best));
-        /* A sterilisation happens once, so any other date is a difference. A vaccination on another date in the same fortnight is the same visit written differently; further apart is a dose the register does not hold. */
-        if (what === "sterilisation" || Math.abs(Date.parse(nearest) - Date.parse(doc)) <= 14 * 86_400_000) out.date_differs.push({ tag: r.tag, name: label(a, r), what, document: doc, register: nearest });
-        else out.not_recorded_on_register.push({ tag: r.tag, name: label(a, r), what, document: doc, register_status: `${status ?? "unknown"}; last recorded ${nearest}` });
-        problems++; continue;
-      }
-      if (status !== done) { out.status_not_updated.push({ tag: r.tag, name: label(a, r), what, register_status: status ?? "unknown", register_event: doc }); problems++; }
-    }
-    if (!problems) out.agrees++;
-  }
-  for (const a of inPeriod) {
-    const tag = normTag(a.code); if (!tag || counts.has(tag)) continue;
-    const e = (a.medical_events ?? []).filter((x) => x.kind === "sterilisation" && x.event_date).map((x) => x.event_date!.slice(0, 10)).filter((d) => (!opts.from || d >= opts.from) && (!opts.to || d <= opts.to)).sort()[0];
-    if (e) out.on_register_not_in_document.push({ tag, name: a.name ?? "", ward: a.zone ?? "", what: "sterilisation", register: e });
-  }
-  return out;
+const dates = (a: Animal, kind: Procedure) => (a.medical_events ?? []).flatMap((e) => (e.kind === kind && e.event_date ? [e.event_date.slice(0, 10)] : [])).sort();
+const DONE = { sterilisation: "sterilised", vaccination: "vaccinated" } as const;
+
+/** One document row against its animal: nothing when they agree. */
+function check(row: DocRow, a: Animal | undefined, procedure: Procedure): Finding | null {
+  if (!a) return { kind: "not_on_register", tag: row.tag };
+  if (!row.date) return null;
+  const on = dates(a, procedure), status = (procedure === "sterilisation" ? a.sterilisation_status : a.vaccination_status) ?? "unknown";
+  if (on.length === 0) return { kind: "not_recorded", tag: row.tag, document: row.date };
+  if (!on.includes(row.date)) return { kind: "date_differs", tag: row.tag, document: row.date, register: on[on.length - 1] };
+  return status === DONE[procedure] ? null : { kind: "status_not_updated", tag: row.tag, status };
 }
 
-const SELECT = "id,code,name,zone,sterilisation_status,vaccination_status,medical_events(kind,event_date)";
-export async function reconcileRegister(input: Record<string, unknown>, ctx: ToolCtx): Promise<ToolOut> {
-  if (!ctx.orgId) return { data: { error: "Organisation access required" }, summary: "Needs an organisation workspace", citations: [], ok: false };
-  const raw = Array.isArray(input.rows) ? input.rows.slice(0, 300) : [];
-  const rows: DocRow[] = raw.filter((r): r is Record<string, unknown> => !!r && typeof r === "object").map((r) => ({ tag: normTag(r.tag), name: str(r.name, 60), ward: str(r.ward, 60), sterilised_on: isoDate(r.sterilised_on), vaccinated_on: isoDate(r.vaccinated_on) }));
-  if (!rows.some((r) => r.tag)) return { data: { error: "No row carried a tag number, so nothing could be compared." }, summary: "No tag numbers to compare", citations: [], ok: false };
+/** The comparison itself, on rows already read: pure, so it is tested without a database. `inPeriod` are the animals
+    with the procedure on the register in the document's period. */
+export function compareRows(rows: DocRow[], animals: Animal[], inPeriod: Animal[], procedure: Procedure, document: string | null): Reconciliation {
+  const counts = new Map<string, number>();
+  for (const r of rows) if (r.tag) counts.set(r.tag, (counts.get(r.tag) ?? 0) + 1);
+  const byTag = new Map(animals.map((a) => [normTag(a.code), a]));
+  const first = [...counts.keys()].map((tag) => rows.find((r) => r.tag === tag) ?? { tag, date: null });
+  const perRow = first.flatMap((r) => check(r, byTag.get(r.tag), procedure) ?? []);
+  const repeated: Finding[] = [...counts].filter(([, n]) => n > 1).map(([tag, times]) => ({ kind: "repeated_in_document", tag, times }));
+  const missing: Finding[] = inPeriod.filter((a) => !counts.has(normTag(a.code))).map((a) => ({ kind: "missing_from_document", tag: normTag(a.code), register: dates(a, procedure).pop() ?? "" }));
+  return { document, procedure, rows: rows.length, tags: counts.size, agrees: counts.size - perRow.length, findings: [...perRow, ...repeated, ...missing] };
+}
+
+const WORDS: Record<Finding["kind"], string> = { not_on_register: "not on your register", repeated_in_document: "repeated in the document", date_differs: "with a different date", not_recorded: "not recorded on your register", status_not_updated: "recorded, but the status was never updated", missing_from_document: "on your register in the period but missing from the document" };
+function detail(f: Finding): string {
+  switch (f.kind) {
+    case "date_differs": return `${f.tag} (document ${f.document}, register ${f.register})`;
+    case "not_recorded": return `${f.tag} (${f.document})`;
+    case "not_on_register": case "repeated_in_document": case "status_not_updated": case "missing_from_document": return f.tag;
+  }
+}
+/** What a comparison found, in words: the same whether a model or the fixed rules ran it. */
+export function sayReconciliation(r: Reconciliation): string {
+  const kinds = Object.keys(WORDS) as Finding["kind"][];
+  const lines = kinds.flatMap((kind) => { const of = r.findings.filter((f) => f.kind === kind); return of.length ? [`- **${of.length} ${WORDS[kind]}**: ${of.slice(0, 8).map(detail).join(", ")}${of.length > 8 ? ` and ${of.length - 8} more` : ""}`] : []; });
+  return `I compared **${r.tags} tags** from ${r.document ? `**${r.document}**` : "the attached file"} with your register: **${r.agrees} agree**.${lines.length ? `\n${lines.join("\n")}` : " Nothing differs."}\n\nThe comparison is by tag number and ${r.procedure} date. Nothing was changed.`;
+}
+
+const SELECT = "id,code,name,sterilisation_status,vaccination_status,medical_events(kind,event_date)";
+async function reconcileRegister(input: Record<string, unknown>, ctx: ToolCtx): Promise<ToolOut> {
+  if (!ctx.orgId) return fail("Needs an organisation workspace");
+  const rows: DocRow[] = list(input.rows, 300).map((r) => ({ tag: normTag(record(r).tag), date: isoDate(record(r).date) }));
+  const tags = [...new Set(rows.flatMap((r) => (r.tag ? [r.tag] : [])))];
+  if (tags.length === 0) return fail("No row carried a tag number, so nothing could be compared");
+  const procedure: Procedure = input.procedure === "vaccination" ? "vaccination" : "sterilisation";
   const from = isoDate(input.period_from), to = isoDate(input.period_to);
-  const tags = [...new Set(rows.map((r) => r.tag).filter(Boolean))];
-  /* The register stores tags as written (KOR-101); documents may drop the hyphen or the case, so both spellings are asked for. */
-  const spellings = [...new Set(tags.flatMap((t) => [t, t.replace(/-/g, ""), t.toLowerCase()]))].slice(0, 900);
-  try {
-    const found = await ctx.db.from("dogs").select(SELECT).eq("ngo_id", ctx.orgId).in("code", spellings).limit(600);
-    if (found.error) throw found.error;
-    let inPeriod: Animal[] = [];
-    if (from && to) {
-      const p = await ctx.db.from("dogs").select("id,code,name,zone,sterilisation_status,vaccination_status,medical_events!inner(kind,event_date)").eq("ngo_id", ctx.orgId).eq("medical_events.kind", "sterilisation").gte("medical_events.event_date", from).lte("medical_events.event_date", to).limit(500);
-      if (!p.error) inPeriod = (p.data ?? []) as unknown as Animal[];
-    }
-    const animals = (found.data ?? []) as unknown as Animal[];
-    const r = compareRows(rows, animals, inPeriod, { document: str(input.document, 160) || null, claimed: typeof input.claimed_total === "number" && Number.isFinite(input.claimed_total) ? input.claimed_total : null, from, to });
-    const issues = r.not_on_register.length + r.repeated_in_document.length + r.date_differs.length + r.not_recorded_on_register.length + r.status_not_updated.length + r.on_register_not_in_document.length;
-    const flagged = new Set([...r.date_differs, ...r.not_recorded_on_register, ...r.status_not_updated].map((x) => x.tag));
-    const citations: Citation[] = animals.filter((a) => flagged.has(normTag(a.code))).slice(0, 12).map((a) => ({ id: a.id, label: `${a.code}${a.name ? ` · ${a.name}` : ""}`, href: `/ngo/animals/${a.id}`, kind: "animal" as const }));
-    return { data: r, summary: `Compared ${r.distinct_tags} tags: ${r.agrees} agree, ${issues} to look at`, citations };
-  } catch { return { data: { error: "The register could not be read. Nothing was compared." }, summary: "Register could not be read", citations: [], ok: false }; }
+  const dogs = ctx.db.from("dogs");
+  const [found, period] = await Promise.all([
+    dogs.select(SELECT).eq("ngo_id", ctx.orgId).in("code", tags).limit(600),
+    from && to ? dogs.select(SELECT.replace("medical_events(", "medical_events!inner(")).eq("ngo_id", ctx.orgId).eq("medical_events.kind", procedure).gte("medical_events.event_date", from).lte("medical_events.event_date", to).limit(500) : null,
+  ]);
+  if (found.error || period?.error) return fail("The register could not be read. Nothing was compared");
+  const animals = found.data as unknown as Animal[];
+  const result = compareRows(rows, animals, (period?.data ?? []) as unknown as Animal[], procedure, str(input.document, 160) || null);
+  const flagged = new Set(result.findings.map((f) => f.tag));
+  return { data: result, summary: `Compared ${result.tags} tags: ${result.agrees} agree, ${result.findings.length} to look at`,
+    citations: animals.filter((a) => flagged.has(normTag(a.code))).slice(0, 12).map((a) => ({ id: a.id, label: [a.code, a.name].filter(Boolean).join(" · "), href: `/ngo/animals/${a.id}`, kind: "animal" })) };
 }
 
-/** The model's report, cut to shape: bounded text, a few sections, strings only. Nothing here is trusted as a record. */
-export function cleanComposed(input: Record<string, unknown>): ComposedDoc | null {
-  const title = str(input.title, 140); if (!title) return null;
-  const sections = (Array.isArray(input.sections) ? input.sections : []).slice(0, 8).filter((s): s is Record<string, unknown> => !!s && typeof s === "object").map((s) => {
-    const t = s.table && typeof s.table === "object" ? (s.table as Record<string, unknown>) : null;
-    const columns = t && Array.isArray(t.columns) ? t.columns.slice(0, 8).map((c) => str(c, 60)).filter(Boolean) : [];
-    return {
-      heading: str(s.heading, 120) || undefined,
-      figures: (Array.isArray(s.figures) ? s.figures : []).slice(0, 6).filter((f): f is Record<string, unknown> => !!f && typeof f === "object").map((f) => ({ label: str(f.label, 60), value: str(f.value, 40) })).filter((f) => f.label && f.value),
-      paragraphs: (Array.isArray(s.paragraphs) ? s.paragraphs : []).slice(0, 6).map((p) => str(p, 1400)).filter(Boolean),
-      table: columns.length ? { columns, caption: str(t!.caption, 160) || undefined, rows: (Array.isArray(t!.rows) ? t!.rows : []).slice(0, 120).filter(Array.isArray).map((r) => columns.map((_, i) => str((r as unknown[])[i], 200))) } : undefined,
-    };
+/** A report cut to shape: bounded strings, a few sections. Null when it has no title or no content. Used on the model's
+    input and again on what the browser sends back to be built, so nothing unbounded reaches the PDF. */
+export function cleanComposed(input: unknown): ComposedDoc | null {
+  const i = record(input), title = str(i.title, 140);
+  const sections: ComposedSection[] = list(i.sections, 8).map(record).map((s) => {
+    const table = record(s.table), columns = list(table.columns, 8).map((c) => str(c, 60)).filter(Boolean);
+    return { heading: str(s.heading, 120),
+      figures: list(s.figures, 6).map(record).map((f) => ({ label: str(f.label, 60), value: str(f.value, 40) })).filter((f) => f.label && f.value),
+      paragraphs: list(s.paragraphs, 6).map((p) => str(p, 1400)).filter(Boolean),
+      table: columns.length ? { columns, rows: list(table.rows, 120).map((r) => columns.map((_, n) => str(list(r, 8)[n], 200))) } : null };
   }).filter((s) => s.heading || s.figures.length || s.paragraphs.length || s.table);
-  if (!sections.length) return null;
-  return { title, eyebrow: str(input.kind, 80) || undefined, addressedTo: str(input.addressed_to, 160) || undefined, period: str(input.period, 80) || undefined, sections, notes: (Array.isArray(input.notes) ? input.notes : []).slice(0, 6).map((n) => str(n, 400)).filter(Boolean) };
+  if (!title || sections.length === 0) return null;
+  return { title, eyebrow: str(i.kind ?? i.eyebrow, 80), addressedTo: str(i.addressed_to ?? i.addressedTo, 160), period: str(i.period, 80), sections, notes: list(i.notes, 6).map((n) => str(n, 400)).filter(Boolean) };
 }
-export function composeReport(input: Record<string, unknown>, ctx: ToolCtx): ToolOut {
-  if (!ctx.orgId) return { data: { error: "Reports need an organisation workspace." }, summary: "Needs an organisation workspace", citations: [], ok: false };
-  const doc = cleanComposed(input);
-  if (!doc) return { data: { error: "The report needs a title and at least one section with content." }, summary: "Report not prepared", citations: [], ok: false };
-  const format = input.format === "docx" || input.format === "xlsx" ? input.format : "pdf";
-  const tables = doc.sections.filter((s) => s.table).length, rows = doc.sections.reduce((n, s) => n + (s.table?.rows.length ?? 0), 0);
-  const proposal: Proposal = { id: pid(), kind: "composed_report", why: "Report prepared from this conversation", format, title: doc.title, doc };
-  return { data: { prepared: true, format, title: doc.title, sections: doc.sections.length, tables, table_rows: rows }, summary: `Prepared “${doc.title}” as ${format.toUpperCase()}`, citations: [], proposals: [proposal] };
+function composeReport(input: Record<string, unknown>, ctx: ToolCtx): ToolOut {
+  const doc = ctx.orgId ? cleanComposed(input) : null;
+  if (!doc) return fail(ctx.orgId ? "The report needs a title and at least one section with content" : "Needs an organisation workspace");
+  return { data: { prepared: true, title: doc.title, sections: doc.sections.length }, summary: `Prepared “${doc.title}” as a PDF`, citations: [],
+    proposals: [{ id: Math.random().toString(36).slice(2, 10), kind: "composed_report", why: "Report prepared from this conversation", title: doc.title, doc }] };
 }
 
-/* ── without a model ──────────────────────────────────────────────── */
-const TAG = /\b([A-Z]{2,5})-?(\d{2,5})\b/;
-const DATE = /\b(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.](?:\d{4}|\d{2}))\b/g;
-/** Rows read from a tabular attachment by fixed rules: a line with a tag (KOR-101) and its dates. Used when no model may read the file. */
-export function rowsFromText(text: string): DocRow[] {
-  const out: DocRow[] = [];
-  for (const line of text.split(/\r?\n/).slice(0, 600)) {
-    const m = line.match(TAG); if (!m) continue;
-    const dates = [...line.matchAll(DATE)].map((d) => isoDate(d[1])).filter((d): d is string => !!d);
-    if (!dates.length) continue;
-    out.push({ tag: normTag(`${m[1]}-${m[2]}`), name: "", ward: "", sterilised_on: dates[0] ?? null, vaccinated_on: dates[1] ?? null });
+export async function runDocTool(name: DocToolName, input: Record<string, unknown>, ctx: ToolCtx): Promise<ToolOut> {
+  switch (name) {
+    case "reconcile_register": return reconcileRegister(input, ctx);
+    case "compose_report": return composeReport(input, ctx);
   }
-  return out.slice(0, 300);
 }
-/** A period a document states in words ("Period: 01-10-2026 to 15-11-2026"), when it states one. */
+
+/* ── without a model ── */
+const DATE = /\b(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.](?:\d{4}|\d{2}))\b/;
+/** Rows read by fixed rules from a tabular attachment: a line with a tag (KOR-101) and a date. */
+export const rowsFromText = (text: string): DocRow[] => text.split(/\r?\n/).slice(0, 600).flatMap((line) => {
+  const tag = /\b[A-Z]{2,5}-?\d{2,5}\b/.exec(line), date = isoDate(DATE.exec(line)?.[1]);
+  return tag && date ? [{ tag: normTag(tag[0].replace(/^([A-Z]+)(\d)/, "$1-$2")), date }] : [];
+});
+/** A period a document states ("01-10-2026 to 15-11-2026"), when it states one. */
 export function periodFromText(text: string): { from: string; to: string } | null {
-  const m = text.slice(0, 4000).match(/(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4})\s*(?:to|till|until|[-–—])\s*(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4})/i);
-  const from = m ? isoDate(m[1]) : null, to = m ? isoDate(m[2]) : null;
+  const m = new RegExp(`${DATE.source}\\s*(?:to|till|until|[-–—])\\s*${DATE.source}`, "i").exec(text.slice(0, 4000));
+  const from = isoDate(m?.[1]), to = isoDate(m?.[2]);
   return from && to && from <= to ? { from, to } : null;
+}
+/** An attached register compared by fixed rules alone. Null when no attachment lists tags with dates. */
+export async function reconcileAttachment(files: Attachment[], ctx: ToolCtx): Promise<ToolOut | null> {
+  const sheet = files.find((f) => rowsFromText(f.text).length >= 2);
+  if (!sheet) return null;
+  const period = periodFromText(sheet.text);
+  const out = await reconcileRegister({ document: sheet.name, rows: rowsFromText(sheet.text), period_from: period?.from, period_to: period?.to }, ctx);
+  return out.ok === false ? out : { ...out, summary: sayReconciliation(out.data as Reconciliation) };
 }

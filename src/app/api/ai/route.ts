@@ -43,7 +43,7 @@ export async function POST(req: Request) {
   let body: AiRequest;
   try { body = await req.json(); } catch { return NextResponse.json({ error: "Invalid request" }, { status: 400 }); }
   if (!Array.isArray(body?.messages) || body.messages.length > 40 || body.messages.some((m) => !m || !["user", "assistant"].includes(m.role) || typeof m.text !== "string" || m.text.length > 12000) || (body.context != null && (typeof body.context !== "object" || Array.isArray(body.context) || (body.context.path != null && typeof body.context.path !== "string") || (body.context.workspace != null && typeof body.context.workspace !== "string") || (body.context.scope != null && typeof body.context.scope !== "string") || (body.context.title != null && (typeof body.context.title !== "string" || body.context.title.length > 300)) || (body.context.caseId != null && (typeof body.context.caseId !== "string" || body.context.caseId.length > 64)) || (body.context.dogId != null && (typeof body.context.dogId !== "string" || body.context.dogId.length > 64)) || (body.context.lang != null && (typeof body.context.lang !== "string" || !/^[a-z]{2}-IN$/.test(body.context.lang)))))
-    || (body.attachments != null && (!Array.isArray(body.attachments) || body.attachments.length > 3 || body.attachments.some((a) => !a || typeof a !== "object" || typeof a.name !== "string" || a.name.length > 200 || typeof a.kind !== "string" || a.kind.length > 20 || typeof a.text !== "string" || a.text.length > 40_000 || (a.pages != null && typeof a.pages !== "number") || (a.read != null && !["text", "sarvam_vision", "model_vision"].includes(a.read)))))) return NextResponse.json({ error: "Invalid conversation" }, { status: 400 });
+    || (body.attachments != null && (!Array.isArray(body.attachments) || body.attachments.length > 3 || body.attachments.some((a) => !a || typeof a !== "object" || typeof a.name !== "string" || a.name.length > 200 || typeof a.kind !== "string" || a.kind.length > 20 || typeof a.text !== "string" || a.text.length > 40_000 || !["text", "scan"].includes(a.read))))) return NextResponse.json({ error: "Invalid conversation" }, { status: 400 });
 
   const auth = req.headers.get("authorization");
   const token = auth?.startsWith("Bearer ") ? auth.slice(7).trim() : null;
@@ -91,9 +91,8 @@ export async function POST(req: Request) {
   const retry = body.retry === true;
   const started = Date.now();
   const question = turns[turns.length - 1]?.text ?? "";
-  /* Attached files are for signed-in people only, and never on a health page: patient paperwork is not read here. */
-  const attachments = userId && !baseCtx.pagePath?.startsWith("/health") ? body.attachments ?? [] : [];
-  const askContext = { ...body.context, attachments, signal: req.signal };
+  /* Attached files are for signed-in people only. */
+  const askContext = { ...body.context, attachments: userId ? body.attachments ?? [] : [], signal: req.signal };
   const finish = async (reply: AiReply | null): Promise<AiReply | null> => {
     const turnId = userId ? await logTurn(admin, userId, { orgId, workspace: baseCtx.workspace, surface, path: baseCtx.pagePath ?? null, question, reply, latencyMs: Date.now() - started, retry, error: !reply }) : null;
     if (!reply) return null;

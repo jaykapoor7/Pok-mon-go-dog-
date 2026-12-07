@@ -27,15 +27,18 @@ export type Proposal = ProposalBase & (
   | { kind: "chat_post"; provider: ConnProvider; providerName: string; channel: string; channelName: string; text: string }
   | { kind: "sms"; to: string[]; values: string[]; note: string }
   /* A report Kaju wrote for a reader, from figures its tools returned in this conversation. Built and downloaded only on Confirm. */
-  | { kind: "composed_report"; format: "pdf" | "docx" | "xlsx"; title: string; doc: ComposedDoc }
+  | { kind: "composed_report"; title: string; doc: ComposedDoc }
   | { kind: "report_file"; format: "pdf" | "docx" | "xlsx" | "csv" | "pptx" | "geojson" | "kml"; title: string; source: ReportSource; saveTo: ConnProvider | null; saveToName: string | null }
 );
 
-/** A written report: sections of figures, paragraphs and tables. Strings only, bounded (see cleanComposed in documents.ts). */
-export type ComposedSection = { heading?: string; figures: { label: string; value: string }[]; paragraphs: string[]; table?: { columns: string[]; rows: string[][]; caption?: string } };
-export type ComposedDoc = { title: string; eyebrow?: string; addressedTo?: string; period?: string; sections: ComposedSection[]; notes: string[] };
+/** A written report: sections of figures, paragraphs and tables. Strings only, bounded by cleanComposed (documents.ts); "" means absent. */
+export type ComposedSection = { heading: string; figures: { label: string; value: string }[]; paragraphs: string[]; table: { columns: string[]; rows: string[][] } | null };
+export type ComposedDoc = { title: string; eyebrow: string; addressedTo: string; period: string; sections: ComposedSection[]; notes: string[] };
 /** A file the person attached to the conversation, already read into text by /api/kaju/documents. Untrusted content. */
-export type Attachment = { name: string; kind: string; text: string; pages?: number; read?: "text" | "sarvam_vision" | "model_vision" };
+export type Attachment = { name: string; kind: string; text: string; read: "text" | "scan" };
+
+/** Languages Kaju hears and speaks, by the code Sarvam returns. */
+export const LANGUAGE_NAMES: Record<string, string> = { "en-IN": "English", "hi-IN": "Hindi", "kn-IN": "Kannada", "ta-IN": "Tamil", "te-IN": "Telugu", "ml-IN": "Malayalam", "mr-IN": "Marathi", "bn-IN": "Bengali", "gu-IN": "Gujarati", "pa-IN": "Punjabi", "od-IN": "Odia" };
 
 export type ConnProvider = "google" | "microsoft" | "slack" | "zoho";
 

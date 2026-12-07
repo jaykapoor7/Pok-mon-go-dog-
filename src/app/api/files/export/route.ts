@@ -3,9 +3,9 @@ import { caller } from "@/lib/connections/server";
 import { makeFile, type FileKind } from "@/lib/files/native";
 import { buildReport } from "@/lib/files/reports";
 import { allowUserRequest } from "@/lib/rate-limit";
-import { REPORT_SOURCES, type ComposedDoc, type ReportSource } from "@/sp3/ai/types";
-import { composed } from "@/sp3/ai/validation";
-import { makeComposedFile } from "@/lib/files/composed";
+import { REPORT_SOURCES, type ReportSource } from "@/sp3/ai/types";
+import { cleanComposed } from "@/sp3/ai/documents";
+import { buildBrandPdf } from "@/lib/files/brand-pdf";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -21,15 +21,16 @@ export async function POST(req: Request) {
   if (!(await allowUserRequest(c.db, "file-export"))) return NextResponse.json({ error: "Exports or files are temporarily limited. Try again shortly." }, { status: 429 });
   if (!c.ngoId) return NextResponse.json({ error: "Reports need an organisation workspace." }, { status: 403 });
   const b = await req.json().catch(() => ({}));
-  /* A report Kaju wrote in the conversation: the same template, built from the sections the person confirmed. Its content
-     came from their own conversation and returns only to them; nothing is read or written here. */
+  /* A report Kaju wrote in the conversation, as the person confirmed it: cut to shape again, then the same PDF template
+     as every other report. Nothing is read or written here. */
   if (b.document !== undefined) {
-    if (!["pdf", "docx", "xlsx"].includes(b.format) || !composed(b.document) || JSON.stringify(b.document).length > 400_000) return NextResponse.json({ error: "That report could not be made. Ask Kaju to prepare it again." }, { status: 400 });
-    try {
-      const org = await c.db.from("ngos").select("name").eq("id", c.ngoId).maybeSingle();
-      const f = await makeComposedFile(b.format, b.document as ComposedDoc, (org.data as { name?: string } | null)?.name ?? null);
-      return new NextResponse(new Uint8Array(f.bytes), { headers: { "Content-Type": f.mime, "Content-Disposition": `attachment; filename="${f.filename}"`, "Cache-Control": "no-store" } });
-    } catch { return NextResponse.json({ error: "That report could not be made. Ask Kaju to prepare it again." }, { status: 400 }); }
+    const doc = cleanComposed(b.document);
+    if (!doc) return NextResponse.json({ error: "That report could not be made. Ask Kaju to prepare it again." }, { status: 400 });
+    const org = await c.db.from("ngos").select("name").eq("id", c.ngoId).maybeSingle();
+    const bytes = buildBrandPdf({ title: doc.title, eyebrow: doc.eyebrow || undefined, organisation: typeof org.data?.name === "string" ? org.data.name : undefined, period: doc.period || undefined, facts: doc.addressedTo ? [`For: ${doc.addressedTo}`] : undefined,
+      sections: doc.sections.map((s) => ({ heading: s.heading || undefined, figures: s.figures, paragraphs: s.paragraphs, table: s.table ?? undefined })),
+      notes: [...doc.notes, "Prepared with Kaju from StrayPaw records and the documents named above. Check each figure against the records before it is signed or submitted."] });
+    return new NextResponse(new Uint8Array(bytes), { headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="StrayPaw-${doc.title.replace(/[^\w -]+/g, "").trim().replace(/\s+/g, "-").slice(0, 60) || "report"}.pdf"`, "Cache-Control": "no-store" } });
   }
   const format = FORMATS.includes(b.format) ? (b.format as FileKind) : null;
   const source = REPORT_SOURCES.includes(b.source) ? (b.source as ReportSource) : null;

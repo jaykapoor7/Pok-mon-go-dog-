@@ -41,7 +41,7 @@ export async function executeProposal(p: Proposal, actor: { id: string; name: st
       r = await act("sms", "sms", { to: p.to, values: p.values }, `SMS request accepted for ${p.to.length} recipients; delivery is unverified`);
       break;
     case "composed_report":
-      r = await download(p.format, "", p.title, p.doc);
+      r = await download("pdf", "", p.title, p.doc);
       break;
     case "report_file": {
       const dl = await download(p.format, p.source, p.title);
