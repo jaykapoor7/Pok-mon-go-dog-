@@ -12,7 +12,7 @@ import { Btn, Close, Go, Hero, Page, Sec, Stands } from "./parts";
 /* Where each layer of the foundation stands, and what of it runs now. Keyed by the names in FOUNDATION. */
 const LAYER: Record<string, { stage: Stage; today: string }> = {
   "One ontology": { stage: "building", today: "The records exist in the database. The registry that defines them once, for all four platforms and for Kaju, is being built." },
-  "Persistent identity": { stage: "live", today: "An animal keeps one identifier inside the organisation that records it. Recognising the same animal across organisations is research." },
+  "Persistent identity": { stage: "building", today: "Today an animal keeps one identifier inside the organisation that records it. Recognising the same animal across organisations is research, and is not done." },
   "Events and history": { stage: "live", today: "Status changes, notes, follow-ups and reviews are kept with who made them and when. Corrections are added, not written over." },
   "Provenance": { stage: "live", today: "Imported, community-reported and operator-created records are labelled as such, down to the file and batch." },
   "Permissions": { stage: "live", today: "Row-level security in the database decides every read and write, by organisation and role." },
@@ -72,7 +72,7 @@ export function TechnologyPage() {
 
       <Sec n={4} name="The foundation" note="Layer by layer"
         title="Six properties every record has, whichever platform made it."
-        lede="This is the architecture the platforms are built toward. Most of it runs today. Where a layer is not finished, it is marked.">
+        lede="This is the architecture the platforms are built toward. Four of the six layers run today. Where a layer is not finished, it is marked, with what does run.">
         <ul className="sy-pg-caps">
           {FOUNDATION.map(([t, x]) => (
             <li key={t}>

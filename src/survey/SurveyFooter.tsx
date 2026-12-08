@@ -22,7 +22,7 @@ export function SurveyFooter() {
         <div className="sy-foot-grid">
           <div className="sy-foot-brand">
             <Link href="/" className="sy-brand" aria-label="Junewell home"><Mark size={26} night /><span>Junewell</span></Link>
-            <p>Data and intelligence infrastructure for animal and public health.</p>
+            <p>Data, operations and artificial intelligence, working together for institutions.</p>
             <Link href="/for-community" className="sy-link" style={{ color: "var(--sy-on-night)" }}>Report an animal<ArrowRight size={14} aria-hidden /></Link>
             <div className="sy-foot-controls"><LanguageSwitcher /></div>
           </div>

@@ -70,7 +70,7 @@ const TODAY: Cap[] = [
   { name: "Register imports", stage: "live", pf: "sangam", line: "Excel and CSV registers are read in, matched to animals already on record, and labelled with their file and batch." },
   { name: "Published survey dataset", stage: "live", pf: "sangam", line: "One open CSV of aggregate survey results, with a citation line. Published only when the surveying organisation chooses." },
   { name: "Organisation embed", stage: "live", pf: "drishti", line: "A public widget of an organisation's recorded work, by rounded area, to place on its own site." },
-  { name: "Approved research extracts", stage: "live", pf: "sangam", line: "De-identified extracts of partner records, released by request once the owning organisation approves." },
+  { name: "Research access requests", stage: "live", pf: "sangam", line: "Partner records can be requested for research, with a stated purpose. Nothing is released unless the organisation that recorded them approves." },
 ];
 
 const NOT: [string, string][] = [

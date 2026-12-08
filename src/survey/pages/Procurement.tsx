@@ -51,7 +51,7 @@ function ClaimCheck() {
           <div className="sy-pn-body">
             <p className="sy-pn-h">Eight checks, before an officer opens it</p>
             <ul className="sy-pn-checks">
-              {CHECKS.map(([t, ok]) => <li key={t} className={ok ? undefined : "is-bad"}>{ok ? <Check aria-hidden /> : <TriangleAlert aria-hidden />}<span>{t}{ok ? null : ": release photograph missing"}</span></li>)}
+              {CHECKS.map(([t, ok]) => <li key={t} className={ok ? undefined : "is-bad"}>{ok ? <Check aria-hidden /> : <TriangleAlert aria-hidden />}<span>{ok ? t : "Required evidence: release photograph missing"}</span></li>)}
             </ul>
           </div>
           <div className="sy-pn-body">
