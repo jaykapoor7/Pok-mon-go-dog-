@@ -64,7 +64,7 @@ export async function POST(req: Request) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
   if (!url || !anon) {
-    return NextResponse.json({ error: "StrayPaw is not configured." }, { status: 503 });
+    return NextResponse.json({ error: "Junewell is not configured." }, { status: 503 });
   }
 
   const asCaller = createClient(url, anon, {
@@ -102,12 +102,12 @@ export async function POST(req: Request) {
 
   const emailed = await sendEmail({
     to: email,
-    subject: `Your StrayPaw code for ${orgName}`,
+    subject: `Your Junewell code for ${orgName}`,
     html: `
       <div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#141821">
         <p style="font-size:16px;line-height:1.55">Hello ${name.split(" ")[0]},</p>
         <p style="font-size:16px;line-height:1.55">
-          You have been added to <strong>${orgName}</strong> on StrayPaw as a
+          You have been added to <strong>${orgName}</strong> on Junewell as a
           ${ROLE_WORD[role]}${from ? `, by ${from}` : ""}. Your code is:
         </p>
         <p style="margin:22px 0;text-align:center">
@@ -132,11 +132,11 @@ export async function POST(req: Request) {
               : `It opens ${orgName}'s dashboard: the animals on record, sterilisation and rabies coverage, and the cases in progress.`
           }
         </p>
-        <p style="font-size:13px;color:#777">StrayPaw &middot; ${SITE}</p>
+        <p style="font-size:13px;color:#777">Junewell &middot; ${SITE}</p>
       </div>`,
     text:
       `Hello ${name.split(" ")[0]},\n\n` +
-      `You have been added to ${orgName} on StrayPaw as a ${ROLE_WORD[role]}${from ? `, by ${from}` : ""}.\n\n` +
+      `You have been added to ${orgName} on Junewell as a ${ROLE_WORD[role]}${from ? `, by ${from}` : ""}.\n\n` +
       `Your code: ${code}\n\n` +
       `Open ${SITE}/join and type it in. Keep the code: there is no password and no account to create, it is how you get in every time.\n\nStrayPaw`,
   });

@@ -1,4 +1,4 @@
 import type { Metadata } from "next";
 import { StewardRequests } from "@/nx/pages/DataRequests";
-export const metadata: Metadata = { title: "Data requests, StrayPaw" };
+export const metadata: Metadata = { title: "Data requests, Junewell" };
 export default function Page() { return <StewardRequests />; }

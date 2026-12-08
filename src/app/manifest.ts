@@ -4,8 +4,8 @@ import type { MetadataRoute } from "next";
 // serves this at /manifest.webmanifest and links it automatically.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "StrayPaw, Open-sourcing stray-animal care",
-    short_name: "StrayPaw",
+    name: "Junewell, Open-sourcing stray-animal care",
+    short_name: "Junewell",
     description:
       "An open, community-run map for India's street animals, spot, report and care.",
     /* Opens the workspace for someone signed in, and the way in for everyone else. */

@@ -69,7 +69,7 @@ export function KajuAutomations() {
     <Shell ws="kaju" crumb={["Kaju", "Automations"]}>
       <div className="nx-page">
         <KajuPlaces />
-        <div className="nx-head"><div><p className="nx-eyebrow">{org ? org.name : <>Sample library<Sample /></>}</p><h1 className="nx-h1">Automations</h1><p className="nx-sub">Rules that watch for routine work and tell the right people inside StrayPaw. They count and remind; decisions stay with people.</p></div></div>
+        <div className="nx-head"><div><p className="nx-eyebrow">{org ? org.name : <>Sample library<Sample /></>}</p><h1 className="nx-h1">Automations</h1><p className="nx-sub">Rules that watch for routine work and tell the right people inside Junewell. They count and remind; decisions stay with people.</p></div></div>
         {missing ? <p className="nx-note"><Zap size={13} /><span>Automations are not set up on this database yet.</span></p> : null}
         <Section title={org ? "Available here" : "The library"} count={library.length}>
           {autos === null && org ? <Skeleton rows={5} /> : <ul className="nx-autos">{library.map((e) => { const a = mine(e.rule); return (
@@ -118,7 +118,7 @@ export function KajuAutomations() {
         <p>{acking.summary}</p>
         <Field label={closeIt ? "Why it is closed" : "What is being done"}><textarea value={outcome} maxLength={500} onChange={(e) => setOutcome(e.target.value)} placeholder={closeIt ? "Both records were the same dog; linked by hand" : "Nisha is visiting the two addresses tomorrow"} /></Field>
         <label className="nx-check-row"><input type="checkbox" checked={closeIt} onChange={(e) => setCloseIt(e.target.checked)} /> This is done; close it</label>
-        <p className="nx-t3">Kept with your name and the time. Nothing outside StrayPaw is sent.</p>
+        <p className="nx-t3">Kept with your name and the time. Nothing outside Junewell is sent.</p>
       </Modal> : null}
       {removing ? <Confirm title={`Remove ${removing.name}?`} confirm="Remove" danger busy={!!busy} onClose={() => setRemoving(null)} onConfirm={() => void run("rm", async () => await db!.rpc("nx_automation_set", { p_id: removing.id, p_status: "removed" }), { ok: "Removed. Its runs are removed with it." }).then(() => { setRemoving(null); reload(); })}><p>It stops running. Its run history is removed with it; notifications already sent stay.</p></Confirm> : null}
     </Shell>

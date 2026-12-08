@@ -3,9 +3,9 @@ import { HeartHandshake, HandHelping, Share2, ArrowRight } from "lucide-react";
 import { DocPage } from "@/sp4/site/kit";
 
 export const metadata = {
-  title: "Donate & sponsor, StrayPaw",
+  title: "Donate & sponsor, Junewell",
   description:
-    "StrayPaw is free and open. Support street-dog care by donating, sponsoring a rescue, volunteering or spreading the word.",
+    "Junewell is free and open. Support street-dog care by donating, sponsoring a rescue, volunteering or spreading the word.",
 };
 
 // Optional: set NEXT_PUBLIC_DONATE_URL (a UPI/Razorpay/Ko-fi/etc link) to show a
@@ -14,9 +14,9 @@ const DONATE_URL = process.env.NEXT_PUBLIC_DONATE_URL?.trim();
 
 export default function DonatePage() {
   return (
-    <DocPage title="Support StrayPaw">
+    <DocPage title="Support Junewell">
       <p>
-        StrayPaw is free, open and community-run, there&apos;s no paywall and no
+        Junewell is free, open and community-run, there&apos;s no paywall and no
         ads. If it&apos;s helped you or a dog near you, here are a few ways to keep
         it going and get more dogs cared for.
       </p>
@@ -28,7 +28,7 @@ export default function DonatePage() {
           rel="noopener noreferrer"
           className="s4-btn is-primary"
         >
-          <HeartHandshake size={18} aria-hidden /> Donate to StrayPaw
+          <HeartHandshake size={18} aria-hidden /> Donate to Junewell
         </a>
       )}
 
@@ -65,7 +65,7 @@ export default function DonatePage() {
 
       <h2>Spread the word</h2>
       <p>
-        Sharing StrayPaw puts more eyes on the street, every new reporter makes
+        Sharing Junewell puts more eyes on the street, every new reporter makes
         the map more useful for the dogs and the rescues that help them.
       </p>
       <Link

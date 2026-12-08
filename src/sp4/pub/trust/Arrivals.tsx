@@ -29,7 +29,7 @@ const STATUS: Record<string, { label: string; tone: string }> = {
   resolved: { label: "Resolved", tone: "is-plain" },
 };
 const pill = (s: string) => { const x = STATUS[s] ?? { label: s.replace(/_/g, " "), tone: "is-plain" }; return <span className={`tc-pill ${x.tone}`}>{x.label}</span>; };
-const channel = (c: string | null) => (!c ? null : c === "own_line" ? "StrayPaw report form" : c === "whatsapp" ? "WhatsApp" : c.replace(/_/g, " "));
+const channel = (c: string | null) => (!c ? null : c === "own_line" ? "Junewell report form" : c === "whatsapp" ? "WhatsApp" : c.replace(/_/g, " "));
 
 export function Arrivals({ read, reload, empty, onGo }: P<ArrivalsRead> & { onGo: (id: SectionId) => void }) {
   const [sel, setSel] = useState<string | null>(null);

@@ -21,7 +21,7 @@ export async function POST(req: Request) {
 
   const name = (body.name ?? "").trim().slice(0, 120);
   const email = (body.email ?? "").trim().slice(0, 200);
-  const subject = (body.subject ?? "").trim().slice(0, 160) || "New message via StrayPaw";
+  const subject = (body.subject ?? "").trim().slice(0, 160) || "New message via Junewell";
   const message = (body.message ?? "").trim().slice(0, 5000);
 
   if (!name || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
@@ -35,7 +35,7 @@ export async function POST(req: Request) {
   const delivered = await sendEmail({
     to: CONTACT_INBOX,
     replyTo: email,
-    subject: `[StrayPaw contact] ${subject}`,
+    subject: `[Junewell contact] ${subject}`,
     html,
     text,
   });

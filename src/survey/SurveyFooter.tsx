@@ -21,7 +21,7 @@ export function SurveyFooter() {
       <div className="sy-wrap">
         <div className="sy-foot-grid">
           <div className="sy-foot-brand">
-            <Link href="/" className="sy-brand" aria-label="StrayPaw home"><Mark size={26} night /><span>StrayPaw</span></Link>
+            <Link href="/" className="sy-brand" aria-label="Junewell home"><Mark size={26} night /><span>Junewell</span></Link>
             <p>Data and intelligence infrastructure for animal and public health.</p>
             <Link href="/for-community" className="sy-link" style={{ color: "var(--sy-on-night)" }}>Report an animal<ArrowRight size={14} aria-hidden /></Link>
             <div className="sy-foot-controls"><LanguageSwitcher /></div>
@@ -34,7 +34,7 @@ export function SurveyFooter() {
           ))}
         </div>
         <div className="sy-foot-base">
-          <span>© {new Date().getFullYear()} StrayPaw. Built in India.</span>
+          <span>© {new Date().getFullYear()} Junewell Technologies Private Limited. Built in India.</span>
           <nav aria-label="Legal">
             <Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/cookies">Storage</Link>
             <Link href="/community-guidelines">Guidelines</Link><Link href="/report-content">Report content</Link>

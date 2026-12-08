@@ -115,7 +115,7 @@ function LiveRecord({ id, org }: { id: string; org: Workspace }) {
           <section aria-label="Photos and details">
             <RecordPhotos photos={photos} label={label.line} retry={() => void readPhotos()} />
             <h3 className="nx-h3">Details</h3>
-            <Props items={[["Number", numberFact(d)], ["StrayPaw ID", d.straypaw_id ? <span key="s" className="num" title={d.straypaw_id}>{shortCode(d.straypaw_id)}</span> : "Pending"], ["Species", words(d.species)], ["Sex", words(d.sex)], ["Colour", d.color ?? "Not recorded"],
+            <Props items={[["Number", numberFact(d)], ["Junewell ID", d.straypaw_id ? <span key="s" className="num" title={d.straypaw_id}>{shortCode(d.straypaw_id)}</span> : "Pending"], ["Species", words(d.species)], ["Sex", words(d.sex)], ["Colour", d.color ?? "Not recorded"],
               ["Place", `${[d.zone, d.city].filter(Boolean).join(", ") || "Not recorded"}${d.lat != null && d.lng != null ? " (exact point held privately)" : ""}`], ["Marks", d.identifiers ?? "Not recorded"],
               ["Identity", <Chip key="d" tone={d.identity_state === "confirmed" || d.identity_state === "verified" ? "ok" : d.identity_state ? "warn" : "plain"}>{words(d.identity_state)}</Chip>], ...(d.owner_name ? [["Carer", `${d.owner_name} (contact private)`] as [string, string]] : [])]} />
             {d.intake_notes ? <><h3 className="nx-h3">Intake note</h3><p className="nx-sub" style={{ whiteSpace: "pre-wrap" }}>{d.intake_notes}</p></> : null}

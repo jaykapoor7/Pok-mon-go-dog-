@@ -130,7 +130,7 @@ export function Workbench({ data }: { data: Data }) {
         <h2 id="wb-m">Method and limits</h2>
         <ul>
           <li><b>Counts are of records, not animals in a place.</b> There is no population denominator in these series, so they cannot show coverage. A coverage estimate needs a census, unique identification and a boundary.</li>
-          <li><b>Most records are imported historical registers</b> from partner organisations, kept as they were supplied. They are not live field activity, and StrayPaw has not independently verified each one.</li>
+          <li><b>Most records are imported historical registers</b> from partner organisations, kept as they were supplied. They are not live field activity, and Junewell has not independently verified each one.</li>
           <li><b>Intervention records carry no place</b> in the public view, by design. Requests carry a city where one was recorded; others appear as &ldquo;Place not recorded&rdquo;.</li>
           <li><b>A gap is a gap.</b> A month with no records means nothing was recorded, not that nothing happened. Undated records are counted above and left out of the series.</li>
           <li>Downloads are aggregates of public records. Record-level and partner data are available only under an agreed protocol: <Link href="/research/access">request access</Link>.</li>

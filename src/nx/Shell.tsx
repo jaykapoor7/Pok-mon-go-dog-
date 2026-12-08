@@ -152,8 +152,8 @@ function FrameBody({ meta, children }: { meta: Meta; children: ReactNode }) {
   return (
     <div className="nx" data-theme={theme}>
       <a className="nx-skip" href="#nx-main">Skip to content</a>
-      <nav className="nx-rail" aria-label="StrayPaw">
-        <Link href={home} className="nx-mark" aria-label="StrayPaw home">sp</Link>
+      <nav className="nx-rail" aria-label="Junewell">
+        <Link href={home} className="nx-mark" aria-label="Junewell home">sp</Link>
         <Link href={home} className={`nx-rail-b ${!inChannel && !inKaju ? "is-on" : ""}`} aria-label="Workspace" title="Workspace"><LayoutGrid size={17} /></Link>
         <Link href={CHANNEL} className={`nx-rail-b ${inChannel ? "is-on" : ""}`} aria-label="Channels" title="Channels" data-n={unread}><MessageSquare size={17} /></Link>
         <Link href="/kaju" className={`nx-rail-b ${inKaju ? "is-on" : ""}`} aria-label="Kaju" title="Kaju"><Sparkles size={17} /></Link>
@@ -201,7 +201,7 @@ function FrameBody({ meta, children }: { meta: Meta; children: ReactNode }) {
         </header>
         <WorkTabs path={path} title={crumb[1]} home={home} />
         <OfflineBar />
-        <main className={`nx-body ${flush ? "is-flush" : ""}`} id="nx-main" tabIndex={-1}>{live.failed && live.signedIn ? <div className="nx-page"><h1 className="nx-h1">Your workspace could not be read</h1><Failed error="StrayPaw could not reach your organisation's records, so nothing is shown rather than sample data. Check your connection and try again." retry={live.retry} /></div> : children}</main>
+        <main className={`nx-body ${flush ? "is-flush" : ""}`} id="nx-main" tabIndex={-1}>{live.failed && live.signedIn ? <div className="nx-page"><h1 className="nx-h1">Your workspace could not be read</h1><Failed error="Junewell could not reach your organisation's records, so nothing is shown rather than sample data. Check your connection and try again." retry={live.retry} /></div> : children}</main>
       </div>
 
       {cmdUsed ? <Command open={cmd} onClose={() => setCmd(false)} /> : null}

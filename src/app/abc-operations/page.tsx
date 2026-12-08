@@ -3,7 +3,7 @@ import { ProductPage, Status } from "@/sp4/site/ProductPage";
 import { CaptureUi, DuplicateUi, EvidenceUi, GovUi, MiniWindow, ProgrammeUi, ReportUi, ReviewUi, VetUi } from "@/sp4/home/ui";
 
 export const metadata = {
-  title: "ABC Operations & Verification, StrayPaw",
+  title: "ABC Operations & Verification, Junewell",
   description: "For funded ABC operators: capture, vet-authorised treatment, evidence checks, operator review and report packages a municipal office can verify.",
 };
 
@@ -59,7 +59,7 @@ export default function AbcOperationsPage() {
     },
     note: <><b>What is live today.</b> Field capture, cases, follow-ups, case review, duplicate checks, missing-evidence search, register imports and PDF/XLSX reports run in the product now. The per-animal evidence checklist, vet authorisation, the weekly approval step and the government reviewer role are built in our staging environment and will be switched on with the first pilot. Records shown on this page are illustrative.</>,
     faq: [
-      ["Do we have to change how our clinic works?", "No. StrayPaw records the steps you already take. The checklist is set per programme to match your contract."],
+      ["Do we have to change how our clinic works?", "No. Junewell records the steps you already take. The checklist is set per programme to match your contract."],
       ["What counts as complete evidence?", "Five items per animal: capture photo, surgery record, ear-notch photo, release photo and release place. The list is set per contract."],
       ["Who can mark a procedure as authorised?", "Only a member with the veterinarian role on that organisation, and only for themselves."],
       ["Can the municipal office change our records?", "No. Reviewers read submitted packages and can raise queries or record acceptance. They cannot edit operator records."],

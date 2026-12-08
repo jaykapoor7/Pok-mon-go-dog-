@@ -6,7 +6,7 @@ import { UNIT_COSTS, inr } from "@/lib/platform/network";
 import "@/sp4/home/home4.css";
 
 export const metadata = {
-  title: "How you can help, StrayPaw",
+  title: "How you can help, Junewell",
   description:
     "Whether you have thirty seconds, a free weekend, an organisation or a budget: the specific thing that helps, and where it goes.",
 };

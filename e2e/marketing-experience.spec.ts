@@ -58,7 +58,7 @@ test.describe("cinematic experience", () => {
       await page.keyboard.press("Shift+Tab");
       await expect(page.getByRole("button", { name: "Close menu" })).toBeFocused();
       await page.keyboard.press("Shift+Tab");
-      await expect(page.getByRole("link", { name: "StrayPaw home" })).toBeFocused();
+      await expect(page.getByRole("link", { name: "Junewell home" })).toBeFocused();
       await page.keyboard.press("Shift+Tab");
       await expect(page.locator("#cn8-sheet").getByRole("link", { name: /Sign in|Open app/ })).toBeFocused();
       await page.keyboard.press("Escape");

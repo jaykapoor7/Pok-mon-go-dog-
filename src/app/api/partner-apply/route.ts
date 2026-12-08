@@ -46,7 +46,7 @@ export async function POST(req: Request) {
   const [delivery] = await Promise.allSettled([sendEmail({
     to: CONTACT_INBOX,
     replyTo: email,
-    subject: `[StrayPaw] Partnership application - ${org_name}`,
+    subject: `[Junewell] Partnership application - ${org_name}`,
     html: `<p><strong>${esc(org_name)}</strong> applied to partner.</p>
       <p>Contact: ${esc(row.contact_name ?? "")} · ${esc(email)} · ${esc(row.phone ?? "")}</p>
       <p>City: ${esc(row.city ?? "")} · Website: ${esc(row.website ?? "")}</p>

@@ -120,7 +120,7 @@ function Visits({ ngo, tabs, action }: { ngo: Workspace | null; tabs: React.Reac
       empty={{ none: "No visits due in the next 7 days", hint: "Follow-ups scheduled on cases appear here." }}
       preview={(r) => ({ title: r.what, sub: <>{r.place} <Chip tone={DAY_TONE[r.day] ?? "plain"}>{r.day}</Chip></>, href: r.caseHref, hrefLabel: "Open the case", body: <>
         <Props items={[["When", r.when], ["Kind", r.kind], ["Place", r.place], ["Assigned to", r.who], ...(r.animal ? [["Animal", r.animalHref ? <Link key="a" className="nr-link" href={r.animalHref}>{r.animal}</Link> : r.animal] as [string, React.ReactNode]] : []), ...(r.case ? [["Case", <span key="c" className="num">{r.case}</span>] as [string, React.ReactNode]] : [])]} />
-        <p className="nx-note" style={{ marginTop: 14 }}><MapPin size={13} /><span>{r.day === "Imported" ? "This follow-up came from an imported register and was never confirmed. It is not counted as overdue work." : "Visits are grouped by place to help plan a round. StrayPaw does not have travel times, so it does not order a route for you."}</span></p>
+        <p className="nx-note" style={{ marginTop: 14 }}><MapPin size={13} /><span>{r.day === "Imported" ? "This follow-up came from an imported register and was never confirmed. It is not counted as overdue work." : "Visits are grouped by place to help plan a round. Junewell does not have travel times, so it does not order a route for you."}</span></p>
         <p className="nr-hint" style={{ marginTop: 10 }}>Mark it done or missed on the case, or from <Link className="nr-link" href="/ngo/field">field mode</Link> on the phone.</p>
       </> })} />
   );

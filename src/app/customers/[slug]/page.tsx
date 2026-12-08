@@ -9,7 +9,7 @@ import "@/sp4/home/home4.css";
 export function generateStaticParams() { return STORIES.map((s) => ({ slug: s.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const s = storyBySlug((await params).slug);
-  return s ? { title: `${s.name} customer story, StrayPaw`, description: s.summary } : {};
+  return s ? { title: `${s.name} customer story, Junewell`, description: s.summary } : {};
 }
 
 const month = (iso: string | null) => (iso ? new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" }) : "—");
@@ -41,7 +41,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
             </aside>
             <div style={{ display: "grid", gap: 48, maxWidth: 760 }}>
               <div style={{ display: "grid", gap: 14 }}><h2 className="s4-h3" style={{ fontSize: 30 }}>The problem</h2><p className="s4-lede" style={{ fontSize: 18 }}>{s.problem}</p></div>
-              <div style={{ display: "grid", gap: 14 }}><h2 className="s4-h3" style={{ fontSize: 30 }}>How StrayPaw is used</h2>
+              <div style={{ display: "grid", gap: 14 }}><h2 className="s4-h3" style={{ fontSize: 30 }}>How Junewell is used</h2>
                 <ul style={{ display: "grid", gap: 12 }}>{s.how.map((h) => <li key={h} style={{ display: "grid", gridTemplateColumns: "20px 1fr", gap: 12, fontSize: 17, lineHeight: 1.5, color: "var(--s4-ink-2)" }}><Check size={18} style={{ marginTop: 3, color: "var(--s4-blue)" }} aria-hidden />{h}</li>)}</ul></div>
               <div style={{ display: "grid", gap: 14 }}><h2 className="s4-h3" style={{ fontSize: 30 }}>Programmes on the record</h2>
                 <div style={{ overflowX: "auto", borderRadius: 12, boxShadow: "inset 0 0 0 1px var(--s4-line)" }}>

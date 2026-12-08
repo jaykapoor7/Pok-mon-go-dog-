@@ -15,7 +15,7 @@ export function RecordActions({ id, label }: { id: string; label: string }) {
   const share = async () => {
     const url = `${window.location.origin}/animal/${id}`;
     try {
-      if (navigator.share) { await navigator.share({ title: `${label} on StrayPaw`, url }); setShared("Shared"); }
+      if (navigator.share) { await navigator.share({ title: `${label} on Junewell`, url }); setShared("Shared"); }
       else { await navigator.clipboard.writeText(url); setShared("Link copied"); }
     } catch { setShared(null); }
   };

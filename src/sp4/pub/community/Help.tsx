@@ -14,7 +14,7 @@ const STEPS = [
   { t: "Keep a safe distance", b: "An animal in pain may bite. Do not pick it up, corner it or give it water by hand." },
   { t: "Note exactly where", b: "A landmark and a road, or let the report use your location. Stay if it is safe; note which way it went if it moves." },
   { t: "Take a photo if you safely can", b: "From where you stand. A photo helps a rescuer recognise the animal and bring the right kit." },
-  { t: "Report it, or call a helpline", b: "StrayPaw shows the report to organisations working nearby and tells you when one takes it. For an emergency, call a rescue line as well." },
+  { t: "Report it, or call a helpline", b: "Junewell shows the report to organisations working nearby and tells you when one takes it. For an emergency, call a rescue line as well." },
 ];
 
 export function Helplines() {
@@ -29,11 +29,11 @@ export function Help({ flagged }: { flagged: Dog[] }) {
   return (
     <>
       <Head title="If an animal needs help"
-        sum="Four steps, in order. After you report, StrayPaw shows a receipt marked “Received”. It is not accepted until an organisation takes it, and the page says so when it happens."
+        sum="Four steps, in order. After you report, Junewell shows a receipt marked “Received”. It is not accepted until an organisation takes it, and the page says so when it happens."
         actions={<><LinkBtn variant="flame" href="/community/report?help=1">Report an animal needing help</LinkBtn><LinkBtn href="#helplines">Rescue helplines</LinkBtn></>} />
       <Body>
         <Split side={<>
-          <Sec id="helplines" title="Rescue helplines" note="Established rescue organisations, not StrayPaw lines. Tap a number to call."><Helplines /></Sec>
+          <Sec id="helplines" title="Rescue helplines" note="Established rescue organisations, not Junewell lines. Tap a number to call."><Helplines /></Sec>
           <Sec title="If you were bitten or scratched" note="Not medical advice: a doctor decides the schedule."><BiteSteps /></Sec>
         </>}>
           <Sec title="What to do now">

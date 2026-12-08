@@ -47,10 +47,10 @@ export function effect(tool: string, input: Record<string, unknown>, names: (id:
       const who = ids.map((id) => names(id) ?? "a member");
       return `Sends an in-app notification to ${who.length > 3 ? `${who.slice(0, 3).join(", ")} and ${who.length - 3} more` : who.join(", ") || "members"}: ${quote(s(input.title))}`;
     }
-    case "send_external": return `Prepares ${OUTSIDE[s(input.channel)] ?? "a message"} to ${s(input.to) || "someone outside StrayPaw"}${s(input.subject) ? `, ${quote(s(input.subject), 80)}` : ""}. It leaves StrayPaw only after you approve it, through a connected account.`;
+    case "send_external": return `Prepares ${OUTSIDE[s(input.channel)] ?? "a message"} to ${s(input.to) || "someone outside Junewell"}${s(input.subject) ? `, ${quote(s(input.subject), 80)}` : ""}. It leaves Junewell only after you approve it, through a connected account.`;
     default: {
       const who = DECIDER[tool as ToolName];
-      if (who) return `Nothing changes in StrayPaw until ${who.toLowerCase()} decides and it is marked done here.${s(input.note) ? ` Note: ${s(input.note)}` : ""}`;
+      if (who) return `Nothing changes in Junewell until ${who.toLowerCase()} decides and it is marked done here.${s(input.note) ? ` Note: ${s(input.note)}` : ""}`;
       return "Runs one of Kaju's tools.";
     }
   }
@@ -61,8 +61,8 @@ export type Group = { id: string; name: string; line: string; tools: ToolName[] 
 export const GROUPS: Group[] = [
   { id: "find", name: "Finding work", line: "Reads open cases that are due, or past their date.", tools: ["find_due_followups", "find_overdue_cases"] },
   { id: "tasks", name: "Tasks and assignments", line: "Creates a task, or one follow-up task per case found.", tools: ["create_task", "create_followup_tasks"] },
-  { id: "team", name: "Team messages", line: "Posts in your channels and notifies members inside StrayPaw.", tools: ["post_message", "notify_members"] },
-  { id: "outside", name: "Messages outside StrayPaw", line: "Prepares an email or message. Nothing leaves until you approve.", tools: ["send_external"] },
+  { id: "team", name: "Team messages", line: "Posts in your channels and notifies members inside Junewell.", tools: ["post_message", "notify_members"] },
+  { id: "outside", name: "Messages outside Junewell", line: "Prepares an email or message. Nothing leaves until you approve.", tools: ["send_external"] },
   { id: "people", name: "Decisions for people", line: "Verification, laboratory, clinical and data-access decisions wait for the person with the authority.", tools: ["verify_claim", "validate_result", "clinical_decision", "grant_data_access"] },
 ];
 export const levelOf = (tool: ToolName, levels: Partial<Record<string, number>> = {}) => (levels[tool] ?? TOOLS[tool].level) as Level | 9;
@@ -110,7 +110,7 @@ export const ADDABLE: { tool: ToolName; name: string; input: Record<string, unkn
   { tool: "create_task", name: "A task for someone", input: { title: "" } },
   { tool: "post_message", name: "Tell a channel", input: { body: "" } },
   { tool: "notify_members", name: "Notify members", input: { user_ids: [], title: "" } },
-  { tool: "send_external", name: "Email someone outside StrayPaw", input: { channel: "email", to: "", subject: "", body: "" } },
+  { tool: "send_external", name: "Email someone outside Junewell", input: { channel: "email", to: "", subject: "", body: "" } },
   { tool: "verify_claim", name: "A reviewing officer decides", input: {} },
   { tool: "validate_result", name: "Laboratory staff validate", input: {} },
   { tool: "clinical_decision", name: "A clinician decides", input: {} },

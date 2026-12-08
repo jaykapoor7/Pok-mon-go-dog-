@@ -143,7 +143,7 @@ function Pin({ scope, onUnlock }: { scope: string; onUnlock: () => void }) {
     <form className="ns-pin" onSubmit={async (e) => { e.preventDefault(); if (!exists && pin !== again) { setErr("The PINs do not match."); return; } setBusy(true); setErr(null); try { await unlockOffline(scope, pin); setPin(""); setAgain(""); onUnlock(); } catch (x) { setErr(x instanceof Error && /decrypt|operation/i.test(x.message) ? "That PIN is not right." : errText(x)); } finally { setBusy(false); } }}>
       <Lock size={18} style={{ color: "var(--ink-3)" }} />
       <h2 className="nx-h3" style={{ margin: 0, fontSize: 15 }}>{exists ? "Enter your offline PIN" : "Set an offline PIN"}</h2>
-      <p className="nx-sub">{exists ? "Unlocks the observations saved on this phone." : "Observations are saved encrypted on this phone and sent when there is signal. StrayPaw cannot recover a forgotten PIN."}</p>
+      <p className="nx-sub">{exists ? "Unlocks the observations saved on this phone." : "Observations are saved encrypted on this phone and sent when there is signal. Junewell cannot recover a forgotten PIN."}</p>
       {exists === null && !err ? <p className="nx-sub" role="status">Checking this phone…</p> : <>
         <Field label={exists ? "PIN" : "New PIN"}><input type="password" inputMode="numeric" autoComplete={exists ? "current-password" : "new-password"} pattern="\d{6}" maxLength={6} value={pin} onChange={(e) => setPin(digits(e.target.value))} autoFocus required /></Field>
         {!exists ? <Field label="Repeat PIN"><input type="password" inputMode="numeric" autoComplete="new-password" pattern="\d{6}" maxLength={6} value={again} onChange={(e) => setAgain(digits(e.target.value))} required /></Field> : null}

@@ -93,7 +93,7 @@ export function SurveyNav() {
       <SurveyRail />
       <div className="sy-nav" onPointerLeave={hoverOut} onPointerEnter={(e) => { if (e.pointerType === "mouse") hold(); }}>
         <div className="sy-wrap sy-nav-in">
-          <Link href="/" className="sy-brand" aria-label="StrayPaw home"><Mark size={26} /><span>StrayPaw</span></Link>
+          <Link href="/" className="sy-brand" aria-label="Junewell home"><Mark size={26} /><span>Junewell</span></Link>
           <nav className="sy-links" aria-label="Site">
             {ORDER.map((x) => isMenu(x) ? (
               <div key={x.id} className="sy-item">

@@ -6,7 +6,7 @@ import { PubPage } from "@/sp4/pub/kit";
 import { SearchPage, type Hit } from "@/sp4/pub/search/SearchPage";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Search, StrayPaw", robots: { index: false, follow: true } };
+export const metadata = { title: "Search, Junewell", robots: { index: false, follow: true } };
 
 export default async function SearchRoute({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const q = ((await searchParams).q ?? "").trim().slice(0, 60);

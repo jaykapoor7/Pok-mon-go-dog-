@@ -35,7 +35,7 @@ export async function POST(req: Request) {
     if (error || typeof data !== "string") return error?.message?.includes("VOICE_LIMIT") ? fail("Kaju is busy right now. Try again later today.", 429) : fail("Kaju Voice is not available right now.", 503);
     return NextResponse.json({ token: mintPublicToken(data) }, { headers });
   } catch (err) {
-    if (err instanceof VoiceError) return fail(mode === "owner" && err.status === 401 ? "Sign in to StrayPaw to try Kaju Voice before it opens to everyone." : err.message, err.status);
+    if (err instanceof VoiceError) return fail(mode === "owner" && err.status === 401 ? "Sign in to Junewell to try Kaju Voice before it opens to everyone." : err.message, err.status);
     return fail("Kaju Voice is not available right now.", 503);
   }
 }

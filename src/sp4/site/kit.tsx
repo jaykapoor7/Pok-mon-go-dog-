@@ -140,7 +140,7 @@ export function Prose({ children, className = "" }: { children: ReactNode; class
 }
 
 /** A document (policies, terms, status): Back, the head, one reading column, no closing call to action. */
-export function DocPage({ eyebrow = "StrayPaw policy", title, updated, children }: { eyebrow?: ReactNode; title: ReactNode; updated?: string; children: ReactNode }) {
+export function DocPage({ eyebrow = "Junewell policy", title, updated, children }: { eyebrow?: ReactNode; title: ReactNode; updated?: string; children: ReactNode }) {
   return (
     <S4Page close={false} className="s4-docpage">
       <PageHead back eyebrow={eyebrow} title={title}>{updated && <p className="s4-meta">Last updated {updated}</p>}</PageHead>

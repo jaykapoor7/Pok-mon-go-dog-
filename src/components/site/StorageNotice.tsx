@@ -73,7 +73,7 @@ export function StorageNotice() {
   return (
     <aside className={`snotice${inApp ? " is-app" : ""}`} role="region" aria-label="How this site stores data">
       <p>
-        {inApp ? <>Private visit count. No cookies, tracking or sharing. <Link href="/cookies">Details</Link>.</> : <>StrayPaw stores a random browser ID to count repeat visits once. You can opt out. <Link href="/cookies">What is stored</Link>.</>}
+        {inApp ? <>Private visit count. No cookies, tracking or sharing. <Link href="/cookies">Details</Link>.</> : <>Junewell stores a random browser ID to count repeat visits once. You can opt out. <Link href="/cookies">What is stored</Link>.</>}
       </p>
       <div className="snotice-actions">
         <button type="button" className="snotice-ok" onClick={() => close(false)}>

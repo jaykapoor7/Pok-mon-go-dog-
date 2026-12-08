@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   The survey homepage: "The ground truth for animal and public health."
+   The Junewell homepage: "Making complex systems work together."
 
    One illustrative ward, painted once (scripts/survey-art) and read all
    the way down the page: the world, then the four platforms that work on
@@ -13,7 +13,7 @@ import { Closing } from "./Closing";
 import { DataSheet } from "./DataSheet";
 import { SV_FONTS } from "./fonts";
 import { Fragments } from "./Fragments";
-import { Hero } from "./Hero";
+import { EcoHero } from "./EcoHero";
 import { Intelligence } from "./Intelligence";
 import { KajuSheet } from "./KajuSheet";
 import { ReviewSheet } from "./ReviewSheet";
@@ -27,8 +27,8 @@ import "./survey.css";
 import "./home.css";
 
 export const metadata = {
-  title: "StrayPaw · The ground truth for animal and public health",
-  description: "Data and intelligence infrastructure for animal and public health. Four platforms on one foundation: Sangam for data, Drishti for spatial and scientific intelligence, Chakra for institutional operations, and Kaju for AI.",
+  title: "Junewell · Making complex systems work together",
+  description: "Junewell connects data, operations and artificial intelligence for institutions. Four platforms on one foundation: Sangam for data, Drishti for geospatial intelligence, Chakra for procurement and operations, and Kaju for AI.",
 };
 
 export default function SurveyHome() {
@@ -37,7 +37,7 @@ export default function SurveyHome() {
       <PageView name="landing_view" />
       <SurveyNav />
       <main id="sy-main">
-        <Hero />
+        <EcoHero />
         <Thesis />
         <Fragments />
         <Stack />

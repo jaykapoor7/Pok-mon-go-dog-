@@ -1,7 +1,7 @@
 "use client";
 
 /* ════════════════════════════════════════════════════════════════════
-   Sheet 08: solutions. Platforms are what StrayPaw builds; a solution is
+   Sheet 08: solutions. Platforms are what Junewell builds; a solution is
    an institution's problem, solved with several of them at once. Five
    lines, each a place in the ward: pointing at a line shows that place.
    Every line is a link. On a phone each line carries its own picture.
@@ -25,7 +25,7 @@ export function Solutions() {
         <div className="sy-apps-grid">
           <div>
             <h2 id="sy-apps-h" className="sy-h2">Built for the institutions that answer for a city.</h2>
-            <p className="sy-p sy-apps-lead">Animal birth control, rabies prevention and municipal operations are where StrayPaw starts. The record underneath is general, so each new programme begins with what the last one recorded.</p>
+            <p className="sy-p sy-apps-lead">Animal birth control, rabies prevention and municipal operations are where Junewell starts. The record underneath is general, so each new programme begins with what the last one recorded.</p>
             <ul className="sy-apps-list">
               {SOLUTIONS.map((a, i) => (
                 <li key={a.key} className={sel === i ? "is-on" : undefined}>

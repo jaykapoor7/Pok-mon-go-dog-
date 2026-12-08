@@ -7,7 +7,7 @@ import "@/sp4/home/home4.css";
 import "@/sp4/research/research.css";
 
 export const revalidate = 3600;
-export const metadata = { title: "Research datasets, StrayPaw", description: "Datasets with provenance, geography, time span, licence, access level and stated limitations." };
+export const metadata = { title: "Research datasets, Junewell", description: "Datasets with provenance, geography, time span, licence, access level and stated limitations." };
 
 const when = (d: string | null) => (d ? new Date(d).toLocaleDateString("en-IN", { month: "short", year: "numeric" }) : "not recorded");
 
@@ -16,7 +16,7 @@ export default async function DatasetsPage() {
   const [cards, surveys] = await Promise.all([archiveCards(ids), publishedSurveyRows()]);
   return (
     <S4Page close={undefined} className="rs-sub">
-      <PageHead eyebrow={<Link href="/research">StrayPaw Research</Link>} title={<TwoTone a="Dataset" b="catalogue" />}
+      <PageHead eyebrow={<Link href="/research">Junewell Research</Link>} title={<TwoTone a="Dataset" b="catalogue" />}
         lede="Each entry states who holds the data, where and when it comes from, how you may use it and what it cannot show. Record counts and dates are read from the archive at the time you load this page." />
       <section className="s4-sec rs-ds-sec"><div className="s4-wrap rs-ds-grid">
         {DATASETS.map((d) => {

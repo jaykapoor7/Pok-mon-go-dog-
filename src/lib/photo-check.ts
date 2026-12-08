@@ -27,7 +27,7 @@ const SCHEMA = {
   additionalProperties: false,
 } as const;
 
-const PROMPT = `This photograph was sent to StrayPaw, a public record of street animals in India, as a sighting report. Look at it and answer two questions about what is visible.
+const PROMPT = `This photograph was sent to Junewell, a public record of street animals in India, as a sighting report. Look at it and answer two questions about what is visible.
 
 animal_present: is a street animal (usually a dog, sometimes a cat or another animal) clearly visible? A blurred or tiny but recognisable animal counts; a photo of only a street, a person, a document or a screen does not.
 

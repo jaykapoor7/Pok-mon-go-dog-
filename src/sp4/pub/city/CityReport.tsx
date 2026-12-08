@@ -37,9 +37,9 @@ export function CityReport() {
         {error && <Empty alert title="Not read">{error} Nothing is shown as zero.</Empty>}
         {city && !loading && !error && (
           <article className="cr-doc">
-            <div className="print-only cr-brand" aria-hidden><b>StrayPaw</b><span>City report · {city} · printed {new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</span></div>
+            <div className="print-only cr-brand" aria-hidden><b>Junewell</b><span>City report · {city} · printed {new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</span></div>
             <section className="cr-cover">
-              <p className="cr-k">StrayPaw · city report</p>
+              <p className="cr-k">Junewell · city report</p>
               <p className="cr-title" role="heading" aria-level={2}>Street animals in {city}</p>
               <p className="cr-dek">What the shared record shows, and what it cannot yet say. {scope}, built {built}.</p>
               {ld?.capped && <Note><b>Loaded scope.</b> Built from the most recent {ld.totals.cases ? <>{ld.cases.toLocaleString("en-IN")} of {ld.totals.cases.toLocaleString("en-IN")} requests and </> : null}{ld.animals.toLocaleString("en-IN")} of {ld.totals.animals.toLocaleString("en-IN")} animal profiles in {city}. Older records are not in these figures.</Note>}
@@ -55,7 +55,7 @@ export function CityReport() {
               <p className="fd-k"><span aria-hidden>{String(list.length + 1).padStart(2, "0")}</span>Limits</p>
               <h2 id="limits-h" className="fd-claim">The limits of this record</h2>
               <ul className="cr-list">
-                <li>It is the work of the organisations that share their records with StrayPaw, not a census of animals or of all care in {city}.</li>
+                <li>It is the work of the organisations that share their records with Junewell, not a census of animals or of all care in {city}.</li>
                 <li>Animal profiles, requests, sightings and care events are different units. None of them, alone or added together, is a count of unique animals.</li>
                 <li>Places are areas of about 0.74 km² or recorded localities. They are analysis areas, not wards, and never an animal&rsquo;s exact spot.</li>
                 <li>Where something was not recorded, it is reported as not recorded, never as zero or as no.</li>

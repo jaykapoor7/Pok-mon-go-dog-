@@ -127,7 +127,7 @@ export function useAnimalPhotos(ngoId: string | null | undefined, animals: Photo
 export type GalleryPhoto = { key: string; url: string; kind: PhotoKind; at: string | null; caseId: string | null };
 /** Every photo of one animal, profile photo first, then its cases' photos newest first. A failed read is an error, never "no photos". */
 export async function readAnimalGallery(ngoId: string, dogId: string, cover: string | null | undefined): Promise<{ data?: GalleryPhoto[]; error?: string }> {
-  const s = db(); if (!s) return { error: "Could not reach StrayPaw." };
+  const s = db(); if (!s) return { error: "Could not reach Junewell." };
   const r = await s.from("evidence_items").select("id,url,kind,created_at,case_id,cases!inner(dog_id,ngo_id)").eq("cases.ngo_id", ngoId).eq("cases.dog_id", dogId)
     .in("kind", PHOTO_KINDS as unknown as string[]).not("url", "is", null).order("created_at", { ascending: false }).limit(24);
   if (r.error) return { error: r.error.message };
@@ -146,7 +146,7 @@ const MAP_PAGE = 1000, MAP_MAX = 3000;
 /** The register's animals for the map, with the list's own filters (org_animals: the database filters and scopes it to the
     member's organisation). At most 3,000, newest first; `total` says how many match. */
 export async function readMapAnimals(q: MapQuery): Promise<{ data?: { rows: MapAnimal[]; total: number }; error?: string }> {
-  const s = db(); if (!s) return { error: "Could not reach StrayPaw. Check the connection and try again." };
+  const s = db(); if (!s) return { error: "Could not reach Junewell. Check the connection and try again." };
   const rows: MapAnimal[] = [];
   let total = 0;
   for (let off = 0; off < MAP_MAX; off += MAP_PAGE) {

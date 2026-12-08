@@ -56,7 +56,7 @@ export function AnimalRecord({ r, ngoId }: { r: Living; ngoId: string | null }) 
         <div className="an-back"><BackToMap /></div>
         <div className="an-pic"><Pic src={r.photo} tag={r.straypawId ?? r.label} sensitive={r.photoSensitive} alt={`Photograph of ${r.label}`} /></div>
         <div className="an-id">
-          <p className="an-code"><span>StrayPaw ID</span> {r.straypawId ?? "pending"}{r.sourceCode ? <> · <span>Source</span> {r.sourceCode}</> : null}</p>
+          <p className="an-code"><span>Junewell ID</span> {r.straypawId ?? "pending"}{r.sourceCode ? <> · <span>Source</span> {r.sourceCode}</> : null}</p>
           <h1 className="pb-h1">{r.label}</h1>
           <p className="pb-sum">{describe || "Description not recorded"}{place ? <> · recorded in <b>{place}</b>{r.city ? `, ${r.city}` : ""}</> : r.city ? <> · {r.city}</> : null}{r.photoAttribution ? <> · photo: {r.photoAttribution}</> : null}{r.photos.length > 1 ? <> · {r.photos.length} photographs on the record</> : null}</p>
           <RecordActions id={r.id} label={r.label} />
@@ -81,7 +81,7 @@ export function AnimalRecord({ r, ngoId }: { r: Living; ngoId: string | null }) 
             </Sec>
           )}
         </>}>
-          <Sec title="What the record says" note="Not recorded is never counted as no. One StrayPaw ID across every organisation that records it; matches are made by people, reviewable and reversible, and a likeness alone never merges two animals.">
+          <Sec title="What the record says" note="Not recorded is never counted as no. One Junewell ID across every organisation that records it; matches are made by people, reviewable and reversible, and a likeness alone never merges two animals.">
             <Props items={[
               ...facts.map((f) => ({ label: f.label, value: f.tone === "care" ? <Tag tone="green">{f.value}</Tag> : f.tone === "urgent" ? <Tag tone="flame">{f.value}</Tag> : f.tone === "unknown" ? <span className="pb-unknown">{f.value}</span> : f.value })),
               { label: "On the record since", value: day(r.firstSeen) },

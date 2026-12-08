@@ -118,7 +118,7 @@ export const MISSIONS: Mission[] = [
   { id: "ms2", title: "Watch for field replies", meta: "Every day at 4:00 pm", state: "Running", tone: "ok", steps: [{ text: "Waiting on 3 replies. Next check in 45 minutes.", state: "run" }] },
 ];
 export const DECISIONS = [{ title: "Submission ready", body: "48 records, 5 corrections asked for, 1 email waiting to go." }, { title: "Two possible identity matches", body: "Review before any records are linked." }];
-export const CONNECTED: [string, string, Tone][] = [["StrayPaw records", "Allowed", "ok"], ["Channels", "Allowed", "ok"], ["Email", "Not connected", "plain"], ["WhatsApp Business", "Not set up", "plain"]];
+export const CONNECTED: [string, string, Tone][] = [["Junewell records", "Allowed", "ok"], ["Channels", "Allowed", "ok"], ["Email", "Not connected", "plain"], ["WhatsApp Business", "Not set up", "plain"]];
 /* What the composer can recognise while you type. kind → the choices a person can switch between. */
 export const VOCAB: { kind: string; words: string[] }[] = [
   { kind: "Place", words: WARDS.map((w) => w.ward) },

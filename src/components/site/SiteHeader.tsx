@@ -124,7 +124,7 @@ function LegacySiteHeader(props: { tone?: "paper" | "night"; overlay?: boolean; 
   return (
     <header ref={bar} className={`s4 s4-nav${scrolled ? " is-scrolled" : ""}`}>
       <div className="s4-wrap s4-nav-in">
-        <Link href="/" className="s4-brand" aria-label="StrayPaw home"><StrayPawMark size={28} /><span>StrayPaw</span></Link>
+        <Link href="/" className="s4-brand" aria-label="Junewell home"><StrayPawMark size={28} /><span>Junewell</span></Link>
 
         <nav className="s4-nav-links" aria-label="Site" onPointerOver={glide} onPointerLeave={(e) => { if (e.pointerType === "mouse") { hover(null); delete e.currentTarget.dataset.glide; } }}>
           <Mega id="platform" label="Platform" open={menu === "platform"} onToggle={toggle} onHover={hover} cols={MEGA.platform}

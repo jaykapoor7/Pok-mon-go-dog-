@@ -59,7 +59,7 @@ export async function POST(req: Request) {
     );
   }
   const admin = getSupabaseAdmin();
-  if (!admin) return NextResponse.json({ error: "StrayPaw is not configured yet." }, { status: 503 });
+  if (!admin) return NextResponse.json({ error: "Junewell is not configured yet." }, { status: 503 });
   /* Asking again should be reassuring, not create a second credential. The
      same email keeps the same code, and the email simply sends it again. */
   const { data: existing, error: existingError } = await admin
@@ -78,7 +78,7 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         error: missingTable
-          ? "Personal codes are not set up on this StrayPaw yet. Whoever runs it needs to apply RUN-PILOT-MIGRATIONS.sql."
+          ? "Personal codes are not set up on this Junewell yet. Whoever runs it needs to apply RUN-PILOT-MIGRATIONS.sql."
           : "Could not look up your code. Try again shortly.",
       },
       { status: missingTable ? 503 : 500 }
@@ -123,9 +123,9 @@ export async function POST(req: Request) {
      credential for an inbox the visitor may not own. */
   const emailed = await sendEmail({
     to: email,
-    subject: "Your StrayPaw access code",
-    html: `<p>Hello ${name.split(" ")[0]},</p><p>Your StrayPaw code is:</p><p style="font:700 30px ui-monospace,monospace;letter-spacing:.18em">${accessCode}</p><p><a href="${SITE}/join">Open StrayPaw</a>, then enter this email address and your code.</p><p>Keep this code. The same email and code open your personal workspace on any device.</p>`,
-    text: `Hello ${name.split(" ")[0]},\n\nYour StrayPaw code: ${accessCode}\n\nOpen ${SITE}/join and enter this email address and your code. Keep both: they open your space on any device.`,
+    subject: "Your Junewell access code",
+    html: `<p>Hello ${name.split(" ")[0]},</p><p>Your Junewell code is:</p><p style="font:700 30px ui-monospace,monospace;letter-spacing:.18em">${accessCode}</p><p><a href="${SITE}/join">Open Junewell</a>, then enter this email address and your code.</p><p>Keep this code. The same email and code open your personal workspace on any device.</p>`,
+    text: `Hello ${name.split(" ")[0]},\n\nYour Junewell code: ${accessCode}\n\nOpen ${SITE}/join and enter this email address and your code. Keep both: they open your space on any device.`,
   });
   return NextResponse.json({ ok: true, emailed });
 }

@@ -20,12 +20,12 @@ export function StructuredData({ siteUrl }: { siteUrl: string }) {
     {
       "@type": "Organization",
       "@id": `${base}/${ORG_ID}`,
-      name: "StrayPaw",
+      name: "Junewell",
       url: base,
       logo: `${base}/icon.png`,
       contactPoint: { "@type": "ContactPoint", contactType: "partnerships", url: `${base}/contact` },
       description:
-        "StrayPaw is one shared record connecting sightings, field work and outcomes for India's street animals. Residents, field teams and municipalities write to the same record, so recorded care can be traced and gaps in information remain visible.",
+        "Junewell is one shared record connecting sightings, field work and outcomes for India's street animals. Residents, field teams and municipalities write to the same record, so recorded care can be traced and gaps in information remain visible.",
       areaServed: { "@type": "Country", name: "India" },
       sameAs: ["https://x.com/jaybuildsvx"],
       knowsAbout: [
@@ -38,7 +38,7 @@ export function StructuredData({ siteUrl }: { siteUrl: string }) {
       "@type": "WebSite",
       "@id": `${base}/#website`,
       url: base,
-      name: "StrayPaw",
+      name: "Junewell",
       description:
         "One shared record connecting sightings, field work and outcomes for India's street animals.",
       inLanguage: "en-IN",

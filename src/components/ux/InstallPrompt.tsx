@@ -96,7 +96,7 @@ export function InstallPrompt() {
       <div className="flex items-center gap-3 rounded border border-black/[0.08] bg-paper/95 p-3 shadow-pop backdrop-blur-xl dark:border-white/10 dark:bg-ink/95">
         <img src="/icon-192.png" alt="" className="h-10 w-10 shrink-0 rounded" />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold">Add StrayPaw to your home screen</p>
+          <p className="text-sm font-semibold">Add Junewell to your home screen</p>
           {iosHint ? (
             <p className="mt-0.5 flex items-center gap-1 text-xs text-bark-500">
               Tap <Share className="inline h-3.5 w-3.5" /> then “Add to Home Screen”.

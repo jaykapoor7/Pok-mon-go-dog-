@@ -11,7 +11,7 @@ import "@/sp4/home/v7/landing7.css";
 import "@/sp4/home/v7/agents.css";
 
 export const metadata = {
-  title: "Kaju agents, StrayPaw",
+  title: "Kaju agents, Junewell",
   description: "Kaju agents run the recurring work of an animal-welfare programme: field intake, register checks, vet paperwork, release evidence, follow-ups and the monthly claim. They prepare; your team approves.",
 };
 
@@ -32,7 +32,7 @@ export default function KajuAgentsPage() {
         <div className="s4-wrap">
           <h1 id="ag-title" className="s7a-h1">Automate away the paperwork of animal welfare</h1>
           <p className="s7a-lede">Kaju agents chase evidence, draft vet notes and build the monthly claim: the work your team repeats every week.</p>
-          <div className="s7-row"><Link href="/demo" className="s7-btn is-blue is-lg">Book a demo <ArrowRight size={16} aria-hidden /></Link><Link href="/platform" className="s7-btn is-ghost is-lg">See StrayPaw</Link></div>
+          <div className="s7-row"><Link href="/demo" className="s7-btn is-blue is-lg">Book a demo <ArrowRight size={16} aria-hidden /></Link><Link href="/platform" className="s7-btn is-ghost is-lg">See Junewell</Link></div>
           <div className="s7a-roster" aria-hidden>{ROLES.map((r) => <span key={r.key} title={r.name}><RoleBot tint={r.tint} size={40} /></span>)}</div>
         </div>
       </section>

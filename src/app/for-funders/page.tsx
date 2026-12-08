@@ -5,7 +5,7 @@ import { ProductPage } from "@/sp4/site/ProductPage";
 import "@/sp3/home/home.css";
 
 export const metadata = {
-  title: "For funders, StrayPaw",
+  title: "For funders, Junewell",
   description: "Scoped monitoring of the animal-welfare programmes you fund: recorded interventions, evidence and reports from the operating record.",
 };
 

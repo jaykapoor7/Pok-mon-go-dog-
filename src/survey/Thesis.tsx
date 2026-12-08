@@ -8,7 +8,7 @@ import { PLATFORMS } from "./platforms";
    commercial argument: procurement first, then the data that work
    produces, then what that data makes possible. */
 const ORDER: [string, string][] = [
-  ["Government procurement is the entry point.", "Public programmes already pay for work by the unit. StrayPaw is how an office checks that work before it pays."],
+  ["Government procurement is the entry point.", "Public programmes already pay for work by the unit. Junewell is how an office checks that work before it pays."],
   ["Connected data is the foundation.", "Every programme run on the platform adds animals, places and events to one governed record."],
   ["Intelligence is the opportunity.", "With enough of a city on record, institutions can find better ways to operate, and test them."],
 ];

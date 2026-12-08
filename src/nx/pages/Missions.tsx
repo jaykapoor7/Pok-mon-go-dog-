@@ -24,7 +24,7 @@ import "../kaju/workspace.css";
 type ViewId = "missions" | "approvals" | "history";
 const TITLE: Record<ViewId, [string, string]> = {
   missions: ["Missions", "Work Kaju is doing for you. Each mission keeps going when this page is closed, and stops wherever a person decides."],
-  approvals: ["Approvals", "Steps waiting for you: changes to several records, messages outside StrayPaw, and decisions only a person can make."],
+  approvals: ["Approvals", "Steps waiting for you: changes to several records, messages outside Junewell, and decisions only a person can make."],
   history: ["History", "Finished and cancelled missions, with every step, everything they made, and every decision kept."],
 };
 const inView = (v: ViewId, m: MissionRow) => v === "approvals" ? m.state === "waiting_person" || m.state === "blocked" : v === "history" ? m.state === "completed" || m.state === "cancelled" : !["completed", "cancelled"].includes(m.state);

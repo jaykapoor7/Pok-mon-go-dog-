@@ -7,8 +7,8 @@ import "./programmes.css";
 
 export const revalidate = 300;
 export const metadata = {
-  title: "Programmes, StrayPaw",
-  description: "Sterilisation, vaccination and rescue programmes by StrayPaw's partner NGOs, The Pawsome People Project in Coimbatore and The Kind Hour Foundation in Lucknow.",
+  title: "Programmes, Junewell",
+  description: "Sterilisation, vaccination and rescue programmes by Junewell's partner NGOs, The Pawsome People Project in Coimbatore and The Kind Hour Foundation in Lucknow.",
 };
 
 /* The partner NGOs whose own programmes are on StrayPaw. Large historical
@@ -40,7 +40,7 @@ export default async function ProgrammesPage() {
   return (
     <S4Page close={<CloseInvite />}>
       <PageHead title="Programmes with our partner NGOs."
-        lede={<>Sterilisation drives, vaccination and rescue care by {ngos.map((n, i) => <span key={n.slug}>{i ? " and " : ""}{n.name}{n.city ? ` in ${n.city}` : ""}</span>)}, recorded on StrayPaw.</>} />
+        lede={<>Sterilisation drives, vaccination and rescue care by {ngos.map((n, i) => <span key={n.slug}>{i ? " and " : ""}{n.name}{n.city ? ` in ${n.city}` : ""}</span>)}, recorded on Junewell.</>} />
       <Block title="In numbers.">
         <dl className="s4-figs">
           <div><dt>Dogs sterilised</dt><dd>{fmt(sum("sterilisation"))}</dd></div>
@@ -64,12 +64,12 @@ export default async function ProgrammesPage() {
               );
             })}
           </ul>
-          {n.slug && <p><Link href={`/community/organisations/${n.slug}`}>{n.name} on StrayPaw</Link></p>}
+          {n.slug && <p><Link href={`/community/organisations/${n.slug}`}>{n.name} on Junewell</Link></p>}
         </Block>
       ))}
       <Block title="Where the figures come from.">
-        <p>Each figure is counted from the organisation’s own field records on StrayPaw: one animal is counted once per programme, and a request is counted whether or not the animal was later identified. Open any programme for its dates, method and limits.{!live.length && <> Figures as captured on {archive.captured}.</>}</p>
-        <p><Link href="/partner-apply">Bring your NGO’s programmes onto StrayPaw</Link></p>
+        <p>Each figure is counted from the organisation’s own field records on Junewell: one animal is counted once per programme, and a request is counted whether or not the animal was later identified. Open any programme for its dates, method and limits.{!live.length && <> Figures as captured on {archive.captured}.</>}</p>
+        <p><Link href="/partner-apply">Bring your NGO’s programmes onto Junewell</Link></p>
       </Block>
     </S4Page>
   );

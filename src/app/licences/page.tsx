@@ -1,7 +1,7 @@
 import { Block, PageHead, S4Page } from "@/sp4/site/kit";
 import registerPhotos from "@/data/register-photo-credits.json";
 
-export const metadata = { title: "Image licences, StrayPaw", description: "Licences for the photographs StrayPaw shows from openly licensed sources." };
+export const metadata = { title: "Image licences, Junewell", description: "Licences for the photographs Junewell shows from openly licensed sources." };
 
 /* The one place photographs shared under attribution licences are credited,
    as those licences require. Paintings on StrayPaw are public domain (CC0). */
@@ -10,7 +10,7 @@ export default function LicencesPage() {
     <S4Page close={false}>
       <PageHead title="Image licences." />
       <Block title="Photographs.">
-        <p>Some animal photographs on StrayPaw come from openly licensed sources. Each is credited here as its licence requires, and stays with its animal’s record.</p>
+        <p>Some animal photographs on Junewell come from openly licensed sources. Each is credited here as its licence requires, and stays with its animal’s record.</p>
         <ul>
           {registerPhotos.map((photo) => (
             <li key={photo.animal_id}>
@@ -21,7 +21,7 @@ export default function LicencesPage() {
         </ul>
       </Block>
       <Block title="Paintings.">
-        <p>The Indian paintings used across StrayPaw are public-domain (CC0) works from the open-access collections of The Metropolitan Museum of Art and the Cleveland Museum of Art.</p>
+        <p>The Indian paintings used across Junewell are public-domain (CC0) works from the open-access collections of The Metropolitan Museum of Art and the Cleveland Museum of Art.</p>
       </Block>
     </S4Page>
   );

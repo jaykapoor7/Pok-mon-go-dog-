@@ -154,7 +154,7 @@ export function PhoneThread({ live = true }: { live?: boolean }) {
         <div className="s3-phone-top">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <b><img src="/straypaw-mark.png" alt="" /></b>
-          <span>StrayPaw CareOS<small>Demo · WhatsApp not yet connected</small></span>
+          <span>Junewell CareOS<small>Demo · WhatsApp not yet connected</small></span>
         </div>
         <div className="s3-chat" aria-live="off">
           {THREAD.slice(0, Math.min(n, THREAD.length)).map((m, i) => <div key={i} className={`s3-msg is-${m.side}`}>{m.body}<small>{m.t}</small></div>)}

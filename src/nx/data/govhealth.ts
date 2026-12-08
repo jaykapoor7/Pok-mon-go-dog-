@@ -89,7 +89,7 @@ export type ExposureInput = {
     without the link and the person is told so. */
 export async function recordExposure(input: ExposureInput, transfer: string | null): Promise<{ data: { id: string; code: string; handoff_id: string | null } | null; error: unknown; linked: boolean }> {
   const db = getSupabase();
-  if (!db) return { data: null, error: "StrayPaw is not configured on this site.", linked: false };
+  if (!db) return { data: null, error: "Junewell is not configured on this site.", linked: false };
   if (transfer) {
     const r = await db.rpc("oh_record_exposure", { ...input, p_transfer: transfer });
     if (!r.error) return { data: r.data as { id: string; code: string; handoff_id: string | null }, error: null, linked: true };
@@ -102,13 +102,13 @@ export async function recordExposure(input: ExposureInput, transfer: string | nu
 
 /* ── Removing and restoring a record (evidence), audited, restorable for 30 days ── */
 export async function removeRecord(kind: "evidence", id: string, reason: string | null) {
-  const db = getSupabase(); if (!db) throw new Error("StrayPaw is not configured on this site.");
+  const db = getSupabase(); if (!db) throw new Error("Junewell is not configured on this site.");
   const { data, error } = await db.rpc("remove_record", { p_kind: kind, p_id: id, p_reason: reason });
   if (error) throw error;
   return String(data);
 }
 export async function restoreRecord(removedId: string) {
-  const db = getSupabase(); if (!db) throw new Error("StrayPaw is not configured on this site.");
+  const db = getSupabase(); if (!db) throw new Error("Junewell is not configured on this site.");
   const { error } = await db.rpc("restore_record", { p_removed: removedId });
   if (error) throw error;
 }
@@ -117,7 +117,7 @@ export async function restoreRecord(removedId: string) {
 export async function uploadLogo(org: string, file: File): Promise<string> {
   if (!/^image\/(png|jpeg|webp)$/.test(file.type)) throw new Error("Use a PNG, JPEG or WebP image.");
   if (file.size > 512 * 1024) throw new Error("Keep the logo under 512 KB.");
-  const db = getSupabase(); if (!db) throw new Error("StrayPaw is not configured on this site.");
+  const db = getSupabase(); if (!db) throw new Error("Junewell is not configured on this site.");
   const path = `${org}/logo-${Date.now()}.${file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg"}`;
   const up = await db.storage.from("oh-logos").upload(path, file, { contentType: file.type, upsert: false });
   if (up.error) throw new Error(/row-level security|not authori[sz]ed|403/i.test(up.error.message) ? "Only a lead of this partner or of the programme can set its logo." : up.error.message);

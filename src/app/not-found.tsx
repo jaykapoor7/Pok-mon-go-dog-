@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowUpRight, MapPin } from "lucide-react";
 
-export const metadata = { title: "Not found, StrayPaw", robots: { index: false, follow: false } };
+export const metadata = { title: "Not found, Junewell", robots: { index: false, follow: false } };
 
 /* A record that is not there, said plainly, with the three ways on: home
    as the one primary action, the map and a report beside it.

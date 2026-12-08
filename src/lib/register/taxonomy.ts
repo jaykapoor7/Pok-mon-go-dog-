@@ -145,7 +145,7 @@ export const INTAKE_META: Record<Intake, string> = {
   partner_org: "A partner organisation",
   individual: "A volunteer or individual",
   team_found: "Found by the field team",
-  resident_report: "A resident report on StrayPaw",
+  resident_report: "A resident report on Junewell",
   other: "Other",
 };
 

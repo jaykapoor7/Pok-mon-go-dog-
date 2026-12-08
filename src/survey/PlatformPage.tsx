@@ -154,7 +154,7 @@ export function TechnologyPage() {
         <section className="sy-pf-close" data-sy-sheet="4" data-sy-name="Begin" aria-labelledby="sy-pf-close-h">
           <div className="sy-wrap sy-close-in">
             <h2 id="sy-pf-close-h" className="sy-h1">Start with one programme.</h2>
-            <div><p className="sy-lede">Institutions own their records. What StrayPaw may do with them is set by contract and enforced by permission, not assumed.</p><div className="sy-acts"><Link className="sy-btn is-ink" href="/demo">Book a demo<ArrowRight size={16} aria-hidden /></Link></div></div>
+            <div><p className="sy-lede">Institutions own their records. What Junewell may do with them is set by contract and enforced by permission, not assumed.</p><div className="sy-acts"><Link className="sy-btn is-ink" href="/demo">Book a demo<ArrowRight size={16} aria-hidden /></Link></div></div>
           </div>
         </section>
       </main>

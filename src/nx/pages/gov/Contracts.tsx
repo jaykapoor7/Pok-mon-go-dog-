@@ -102,7 +102,7 @@ function NewContract({ offices, operators, onClose, onSaved }: { offices: Office
           <Field label="Source reference" wide hint="The work order, letter of award or agreement number."><input value={f.reference} maxLength={1000} onChange={(e) => setF({ ...f, reference: e.target.value })} /></Field>
           <Field label="Reviewing office"><select value={f.office} onChange={(e) => setF({ ...f, office: e.target.value })}>{offices.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</select></Field>
           {operators.length ? <Field label="Operator these terms cover"><select value={f.operator} onChange={(e) => setF({ ...f, operator: e.target.value })}><option value="">Choose the operator</option>{operators.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</select></Field>
-            : <Field label="Operator organisation ID" hint="No operator has sent this office a package yet. The operator gives you their StrayPaw ID."><input value={f.operator} onChange={(e) => setF({ ...f, operator: e.target.value })} pattern="[0-9a-fA-F-]{36}" /></Field>}
+            : <Field label="Operator organisation ID" hint="No operator has sent this office a package yet. The operator gives you their Junewell ID."><input value={f.operator} onChange={(e) => setF({ ...f, operator: e.target.value })} pattern="[0-9a-fA-F-]{36}" /></Field>}
           <Field label="In force from"><input type="date" value={f.start} onChange={(e) => setF({ ...f, start: e.target.value })} /></Field>
           <Field label="In force until"><input type="date" min={f.start || undefined} value={f.end} onChange={(e) => setF({ ...f, end: e.target.value })} /></Field>
         </div>

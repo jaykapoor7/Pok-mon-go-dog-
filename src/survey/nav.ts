@@ -60,7 +60,7 @@ export const MENUS: NavMenu[] = [
   {
     id: "company", label: "Company",
     cols: [
-      { title: "StrayPaw", links: [
+      { title: "Junewell", links: [
         { href: "/our-story", label: "Our story", hint: "Why we are building this" },
         { href: "/customers", label: "Field partners", hint: "Who works with us, and in what capacity" },
         { href: "/pricing", label: "Pricing", hint: "How programmes are priced" },

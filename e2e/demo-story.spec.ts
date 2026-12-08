@@ -21,7 +21,7 @@ test("one bite, six stages: Next alone walks the whole response, and every step 
   test.skip(isMobile, "the recording is made on a desktop");
   await page.addInitScript(() => { for (const k of ["straypaw.notice.storage.v1", "straypaw.analytics.optout"]) localStorage.setItem(k, "1"); });
   await page.goto("/try");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Follow one dog bite through StrayPaw.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Follow one dog bite through Junewell.");
   await expect(page.getByRole("list", { name: "The six stops" }).getByRole("listitem")).toHaveCount(6);
   await page.getByRole("button", { name: /Start the demo/ }).click();
   const next = async (title: string) => { await act(page, title); await card(page).locator(".dt-btn.is-go:not([disabled])").click(); };

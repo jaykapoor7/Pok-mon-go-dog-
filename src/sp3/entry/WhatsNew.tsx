@@ -25,8 +25,8 @@ export function WhatsNew() {
   }, [i, still]);
   const n = NEWS[i];
   return (
-    <aside className="s4l-right" aria-label="What's new in StrayPaw">
-      <span className="s4l-pill">What&apos;s new in StrayPaw</span>
+    <aside className="s4l-right" aria-label="What's new in Junewell">
+      <span className="s4l-pill">What&apos;s new in Junewell</span>
       <div key={`c${i}`} className="s4l-news">
         <h2>{n.t}</h2>
         <p>{n.d}</p>

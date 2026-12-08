@@ -185,7 +185,7 @@ function BiteForm({ sample, q, orgId, orgName, clinician }: { sample: boolean; q
                 <div className="gh-kaju-q" data-tour="record-category">
                   <span className="gh-kaju-l" aria-hidden>Exposure category</span>
                   <Seg name="category" label="Exposure category" value={f.category} onChange={(v) => set("category", v)} options={CATEGORY} />
-                  <small>The category you assessed. StrayPaw records it; it does not assess.</small>
+                  <small>The category you assessed. Junewell records it; it does not assess.</small>
                 </div>
               ) : <p className="nx-note"><Lock size={13} /><span>A clinician records the category and any course. This presentation waits for them on Today.</span></p>}
               <div className="gh-kaju-a gh-savebar">
@@ -211,7 +211,7 @@ function BiteForm({ sample, q, orgId, orgName, clinician }: { sample: boolean; q
           <form onSubmit={submit} noValidate>
             {details}
             <Block title="Clinical assessment">
-              {clinician ? <div className="nx-field"><span>Exposure category <small>The category you assessed. StrayPaw records it; it does not assess.</small></span><Seg name="category" label="Exposure category" value={f.category} onChange={(v) => set("category", v)} options={CATEGORY} /></div>
+              {clinician ? <div className="nx-field"><span>Exposure category <small>The category you assessed. Junewell records it; it does not assess.</small></span><Seg name="category" label="Exposure category" value={f.category} onChange={(v) => set("category", v)} options={CATEGORY} /></div>
                 : <p className="nx-note"><Lock size={13} /><span>A clinician records the category and any course. This presentation waits for them on Today.</span></p>}
             </Block>
             <div className="gh-acts gh-savebar" style={{ marginTop: 22 }}>{sample ? <TryLink>Save presentation</TryLink> : <button type="submit" className="nx-btn" disabled={!!busy || !ready}>Save presentation</button>}<Link href="/health/bites" className="nx-btn is-quiet">Cancel</Link>{!ready ? <span className="gh-hint">Check the date{f.consent ? " and phone number" : ""}.</span> : null}</div>

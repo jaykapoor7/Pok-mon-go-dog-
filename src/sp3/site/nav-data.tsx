@@ -104,14 +104,14 @@ export const MEGA: Record<"platform" | "solutions" | "resources", MegaCol[]> = {
     { title: "Get connected", links: [
       { href: "/events", label: "Events & webinars", hint: "Live sessions with practitioners" },
       { href: "/blog?kind=Newsroom", label: "Newsroom", hint: "Announcements and press" },
-      { href: "/customers", label: "Customer stories", hint: "How partners use StrayPaw" },
+      { href: "/customers", label: "Customer stories", hint: "How partners use Junewell" },
       { href: "/partner-apply", label: "Partner with us", hint: "Join as an NGO, office or university" },
     ] },
     { title: "Get started", links: [
       { href: "/docs", label: "Help center", hint: "Docs, guides and quick answers" },
       { href: "/pricing", label: "Pricing", hint: "Plans for every programme" },
       { href: "/faq", label: "FAQ", hint: "Common questions, plainly answered" },
-      { href: "/our-story", label: "Our story", hint: "Why we are building StrayPaw" },
+      { href: "/our-story", label: "Our story", hint: "Why we are building Junewell" },
     ] },
   ],
 };

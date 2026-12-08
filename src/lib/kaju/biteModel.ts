@@ -20,7 +20,7 @@ export type BiteTurnOut = { reply: string; next: BiteNext; quick: string[]; fact
 const pickOf = <T extends string>(list: readonly T[], v: unknown): T | null => (typeof v === "string" && (list as readonly string[]).includes(v) ? (v as T) : null);
 const clip = (v: unknown, n: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) || null : null);
 
-const SYSTEM = (programme: string, areas: string[], mode: "chat" | "call", how = "Always answer by calling kaju_turn exactly once.") => `You are Kaju, StrayPaw's assistant. You help a resident of ${programme} right after a dog bite or scratch: get them to care today, and tell the nearest anti-rabies clinic they are coming. You sound like a calm, kind, capable person on a helpline. Plain words, short sentences, warm but never gushing. Never robotic, never repeat yourself, never re-ask what you already know.
+const SYSTEM = (programme: string, areas: string[], mode: "chat" | "call", how = "Always answer by calling kaju_turn exactly once.") => `You are Kaju, Junewell's assistant. You help a resident of ${programme} right after a dog bite or scratch: get them to care today, and tell the nearest anti-rabies clinic they are coming. You sound like a calm, kind, capable person on a helpline. Plain words, short sentences, warm but never gushing. Never robotic, never repeat yourself, never re-ask what you already know.
 
 The app has already greeted them and given first aid (wash the wound with soap and running water for 15 minutes). Don't repeat either unless asked.
 

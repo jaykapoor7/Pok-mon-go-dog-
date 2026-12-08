@@ -1,12 +1,12 @@
 import { DocPage } from "@/sp4/site/kit";
 
-export const metadata = { title: "Community Guidelines, StrayPaw", description: "What to report, how to describe an animal and its location, and what StrayPaw removes from the public record." };
+export const metadata = { title: "Community Guidelines, Junewell", description: "What to report, how to describe an animal and its location, and what Junewell removes from the public record." };
 
 export default function GuidelinesPage() {
   return (
     <DocPage title="Community Guidelines">
       <p>
-        StrayPaw works because of kind, careful contributors. A few simple
+        Junewell works because of kind, careful contributors. A few simple
         guidelines keep the map useful and humane.
       </p>
       <h2>Do</h2>

@@ -1,17 +1,17 @@
 import Link from "next/link";
 import { DocPage } from "@/sp4/site/kit";
 
-export const metadata = { title: "Security summary, StrayPaw", description: "A plain security summary of StrayPaw for procurement and IT review: architecture, access control, data handling, and what is not in place yet." };
+export const metadata = { title: "Security summary, Junewell", description: "A plain security summary of Junewell for procurement and IT review: architecture, access control, data handling, and what is not in place yet." };
 
 /* One printable page for an IT or procurement reviewer. Every statement is something the product does today;
    the last section lists what it does not. Update both together. */
 export default function SecuritySummaryPage() {
   return (
     <DocPage title="Security summary" eyebrow="For procurement and IT review" updated="November 2026">
-      <p>This page answers the questions a municipal IT cell, a funder or an NGO board usually asks before records are placed in StrayPaw. It can be printed or saved as a PDF from your browser.</p>
+      <p>This page answers the questions a municipal IT cell, a funder or an NGO board usually asks before records are placed in Junewell. It can be printed or saved as a PDF from your browser.</p>
 
       <h2>Architecture</h2>
-      <p>StrayPaw is a web application. The application runs on Vercel; data, files and sign-in are held in a managed Postgres database on Supabase. All connections use TLS. There is no software to install: it runs in a browser and can be added to a phone&apos;s home screen.</p>
+      <p>Junewell is a web application. The application runs on Vercel; data, files and sign-in are held in a managed Postgres database on Supabase. All connections use TLS. There is no software to install: it runs in a browser and can be added to a phone&apos;s home screen.</p>
 
       <h2>Access control</h2>
       <ul>
@@ -19,7 +19,7 @@ export default function SecuritySummaryPage() {
         <li><b>Organisation isolation.</b> An organisation&apos;s records are readable only by its own members. A reviewing office sees only packages submitted to it.</li>
         <li><b>Roles.</b> Admin, coordinator, veterinarian and field member. Only a veterinarian&apos;s own account can authorise a procedure; only an admin or lead can add or remove people.</li>
         <li><b>Sign-in.</b> An email address and a six-character code sent to that address. No passwords are stored. The sign-in screen does not reveal whether an address has an account, and attempts are rate limited per address and per connection.</li>
-        <li><b>New organisations.</b> An organisation that registers itself is unverified, unlisted and absent from every public page until StrayPaw has checked it.</li>
+        <li><b>New organisations.</b> An organisation that registers itself is unverified, unlisted and absent from every public page until Junewell has checked it.</li>
       </ul>
 
       <h2>Integrity and audit</h2>

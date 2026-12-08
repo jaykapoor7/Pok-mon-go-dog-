@@ -92,7 +92,7 @@ export function PartnerApplyForm() {
         <CheckCircle2 className="mx-auto mb-3 h-12 w-12 text-status-vaccinated" />
         <h3 className="font-display text-xl">Application received</h3>
         <p className="mx-auto mt-1.5 max-w-md text-sm text-bark-500">
-          Thanks for applying to partner with StrayPaw. We&apos;ll review your details and get in touch at{" "}
+          Thanks for applying to partner with Junewell. We&apos;ll review your details and get in touch at{" "}
           <span className="font-medium text-bark-700 dark:text-bark-200">{f.email}</span> shortly.
         </p>
         <Link href="/" className="btn-ghost mt-5 px-6 py-3">Back home</Link>
@@ -112,7 +112,7 @@ export function PartnerApplyForm() {
       </div>
       <div className="mt-4">
         <label className={label}>Tell us about your work *</label>
-        <textarea value={f.about} onChange={set("about")} rows={5} placeholder="What does your organisation do, how many animals do you handle, and how would you use StrayPaw?" className={`${field} resize-none`} />
+        <textarea value={f.about} onChange={set("about")} rows={5} placeholder="What does your organisation do, how many animals do you handle, and how would you use Junewell?" className={`${field} resize-none`} />
       </div>
 
       <div className="mt-4">

@@ -39,7 +39,7 @@ export function Organisations({ orgs, impacts }: { orgs: DirectoryOrg[]; impacts
   return (
     <>
       <Head title="Organisations"
-        sum={!orgs.length ? "The directory could not be read just now." : <><b>{orgs.length}</b> organisations whose work is on StrayPaw. Being listed is not an endorsement or a rating.</>} />
+        sum={!orgs.length ? "The directory could not be read just now." : <><b>{orgs.length}</b> organisations whose work is on Junewell. Being listed is not an endorsement or a rating.</>} />
       <Body>
         <Tools end={<SearchBox value={q} onChange={setQ} placeholder="Name, city or work" label="Search organisations" />}>
           {kinds.length > 1 ? <Lanes<Kind> label="Kind of organisation" value={kind} onChange={setKind} lanes={[{ id: "all", label: "All", count: found.length }, ...kinds.map((k) => ({ id: k as Kind, label: `${k}s`, count: found.filter((o) => o.kind === k).length }))]} /> : null}

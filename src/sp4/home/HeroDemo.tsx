@@ -83,7 +83,7 @@ export function HeroDemo() {
   const chat = still ? 99999 : t;
 
   return (
-    <div ref={box} className="s4d" role="group" aria-label="Product demo: a coordinator's day in StrayPaw, with the field team's chat">
+    <div ref={box} className="s4d" role="group" aria-label="Product demo: a coordinator's day in Junewell, with the field team's chat">
       <div className="s4d-win">
         <aside className="s4d-side" aria-hidden>
           <div className="s4d-org"><span className="s4d-orgmark">W</span><b>Ward 14 ABC Unit</b></div>
@@ -272,7 +272,7 @@ function Phone({ t }: { t: number }) {
   return (
     <div className="s4d-phone" aria-hidden>
       <div className="s4d-ph-status"><span>9:41</span><span className="s4d-notch" /><span>●●●</span></div>
-      <div className="s4d-ph-top"><ChevronLeft size={14} /><span className="s4d-av">W</span><span><b>Ward 14 field team</b><small>5 members · StrayPaw field mode</small></span><MoreHorizontal size={14} /></div>
+      <div className="s4d-ph-top"><ChevronLeft size={14} /><span className="s4d-av">W</span><span><b>Ward 14 field team</b><small>5 members · Junewell field mode</small></span><MoreHorizontal size={14} /></div>
       <div className="s4d-ph-tabs"><span className="is-on">Chat</span><span>Cases</span><span>Map</span></div>
       <div ref={list} className="s4d-thread">
         {shown.map((m, i) => (

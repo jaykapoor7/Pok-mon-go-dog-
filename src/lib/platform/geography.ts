@@ -81,7 +81,7 @@ export const METRICS: MetricDef[] = [
   { id: "human_rabies_deaths", label: "Human rabies deaths", short: "Rabies deaths", unit: "deaths/yr", direction: "lower-better", description: "Reported/estimated annual human rabies deaths." },
   { id: "dog_bites", label: "Dog bite cases reported", short: "Dog bites", unit: "cases", direction: "lower-better", description: "Dog bite cases the state reported on the health ministry IDSP-IHIP portal." },
   { id: "ngo_presence", label: "Registered welfare organisations", short: "Welfare orgs", unit: "count", direction: "higher-better", description: "Animal-welfare organisations known to operate in the area." },
-  { id: "community_reports", label: "Community observations", short: "Reports", unit: "count", direction: "neutral", description: "Sightings and reports contributed through StrayPaw." },
+  { id: "community_reports", label: "Community observations", short: "Reports", unit: "count", direction: "neutral", description: "Sightings and reports contributed through Junewell." },
 ];
 
 export const METRIC_BY_ID = new Map(METRICS.map((m) => [m.id, m]));

@@ -155,7 +155,7 @@ function ExposureView({ sample, e, place, transfers, reload }: { sample: boolean
         {nextDue && canDose ? (sample ? <TryLink>Record dose {nextDue.dose_no}</TryLink> : <button type="button" className="nx-btn" onClick={() => setDose(nextDue)}>Record dose {nextDue.dose_no}</button>) : null}
       </ActBar>
       {cat ? <SignedConfirm title={`Record category ${cat}`} who={live.userName} where={place?.name} busy={busy === "cat"} confirm={`Record category ${cat}`} onClose={() => setCat(null)} onConfirm={() => void setCategory(cat)} tick="This is my clinical assessment of this exposure.">
-        <p>The record shows category {cat}, assessed by you. StrayPaw records it; it does not assess.</p></SignedConfirm> : null}
+        <p>The record shows category {cat}, assessed by you. Junewell records it; it does not assess.</p></SignedConfirm> : null}
       {dose ? <DoseModal dose={{ dose_id: dose.id, dose_no: dose.dose_no, due_on: dose.due_on, label: e.patient_ref ?? e.code }} onClose={() => setDose(null)} onDone={() => { setDose(null); reload(); }} /> : null}
       {adding && e.course ? <AddDose courseId={e.course.id} onClose={() => setAdding(false)} onDone={() => { setAdding(false); reload(); }} /> : null}
       {closing && e.course ? <CloseCourse courseId={e.course.id} onClose={() => setClosing(false)} onDone={() => { setClosing(false); reload(); }} /> : null}
@@ -261,7 +261,7 @@ function AddDose({ courseId, onClose, onDone }: { courseId: string; onClose: () 
   const { busy, run } = useAct();
   const save = async () => { const r = await run("add", () => call("oh_add_dose", { p_course: courseId, p_due_on: on }), { ok: `Dose date added for ${fmtDate(on)}.` }); if (r.ok) onDone(); };
   return <Modal title="Add a dose date" onClose={onClose} foot={<><button type="button" className="nx-btn is-quiet" onClick={onClose}>Cancel</button><button type="button" className="nx-btn" disabled={!!busy || !on} onClick={() => void save()}>Add date</button></>}>
-    <p className="nx-sub" style={{ marginTop: 0 }}>For example after a missed dose. The date is yours; StrayPaw does not calculate one.</p>
+    <p className="nx-sub" style={{ marginTop: 0 }}>For example after a missed dose. The date is yours; Junewell does not calculate one.</p>
     <Field label="Date" hint="Today or later. A course has at most 12 doses."><input type="date" value={on} min={indiaToday()} onChange={(ev) => setOn(ev.target.value)} autoFocus /></Field>
   </Modal>;
 }

@@ -9,10 +9,10 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const f = await getFundraiserById(id).catch(() => null);
-  if (!f || (f.status !== "active" && f.status !== "closed")) return { title: "Fundraiser not found, StrayPaw" };
+  if (!f || (f.status !== "active" && f.status !== "closed")) return { title: "Fundraiser not found, Junewell" };
   return {
-    title: `${f.title}, StrayPaw`,
-    description: f.story?.slice(0, 150) ?? `Support ${f.created_by_name ?? "a rescue"} on StrayPaw.`,
+    title: `${f.title}, Junewell`,
+    description: f.story?.slice(0, 150) ?? `Support ${f.created_by_name ?? "a rescue"} on Junewell.`,
     ...(f.cover_photo ? { openGraph: { images: [f.cover_photo] } } : {}),
   };
 }

@@ -6,7 +6,7 @@ import { Programme } from "@/sp4/pub/city/Programme";
 export const revalidate = 300;
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const p = await getPublicProgramme((await params).id).catch(() => null);
-  return p ? { title: `${p.name}, ${p.ngo_name}, StrayPaw`, description: p.public_summary?.slice(0, 150) ?? `A programme by ${p.ngo_name}.` } : { title: "Programme not found, StrayPaw" };
+  return p ? { title: `${p.name}, ${p.ngo_name}, Junewell`, description: p.public_summary?.slice(0, 150) ?? `A programme by ${p.ngo_name}.` } : { title: "Programme not found, Junewell" };
 }
 
 export default async function CityProgrammePage({ params }: { params: Promise<{ id: string }> }) {

@@ -142,7 +142,7 @@ function ReviewView({ sample, data, office, actor, who, reload }: { sample: bool
   };
   const doPayment = async () => {
     if (!doc) return;
-    const r = await run("payment", () => recordPayment(actor!, pkg.id, pay, doc), { ok: "Payment reference recorded with its document. StrayPaw did not make a payment." });
+    const r = await run("payment", () => recordPayment(actor!, pkg.id, pay, doc), { ok: "Payment reference recorded with its document. Junewell did not make a payment." });
     if (r.ok) { setPay({ amount: "", paidOn: "", reference: "", note: "" }); setDoc(null); await afterWrite(); }
   };
   const download = async (f: "pdf" | "xlsx") => { await run(`dl:${f}`, () => downloadPackage(pkg.id, f), { ok: `${f === "pdf" ? "PDF" : "Spreadsheet"} prepared.` }); };
@@ -278,7 +278,7 @@ function ReviewView({ sample, data, office, actor, who, reload }: { sample: bool
 
   const paid = isDecided(pkg.status);
   const paymentBox = paid ? (
-    <Block title="Payment reference" note="Record the official reference of a payment made outside StrayPaw, with its document. StrayPaw does not make or approve payments.">
+    <Block title="Payment reference" note="Record the official reference of a payment made outside Junewell, with its document. Junewell does not make or approve payments.">
       {sample ? <div className="gh-acts"><TryLink quiet sm>Record a payment reference</TryLink></div> : (
         <form className="gh-form" onSubmit={(e) => { e.preventDefault(); if (doc) setDlg({ k: "payment" }); }}>
           <div className="nx-fields gh-fields">
@@ -326,7 +326,7 @@ function ReviewView({ sample, data, office, actor, who, reload }: { sample: bool
       <p>{items.filter((i) => i.decision === "accepted").length} accepted, {items.filter((i) => i.decision === "returned" || i.decision === "rejected").length} returned or rejected. The package becomes {items.every((i) => i.decision === "accepted") ? "accepted" : "partly accepted"}. Decisions can no longer change here.</p>
     </SignedConfirm>;
     return <SignedConfirm title="Record a payment reference" who={who} where={office} busy={busy === "payment"} onClose={close} onConfirm={() => void doPayment()} confirm="Record the reference" tick="This reference and document are from the official payment record.">
-      <p>{money(pay.amount || "0")} paid on {pay.paidOn || "—"}, reference {pay.reference || "—"}, with {doc?.name ?? "no document"}. StrayPaw stores the reference; it does not make, approve or check a payment.</p>
+      <p>{money(pay.amount || "0")} paid on {pay.paidOn || "—"}, reference {pay.reference || "—"}, with {doc?.name ?? "no document"}. Junewell stores the reference; it does not make, approve or check a payment.</p>
     </SignedConfirm>;
   })();
 

@@ -46,18 +46,18 @@ export function NotificationSettings() {
   };
 
   if (!live.ready) return <Shell crumb={["Settings", "Notifications"]}><div className="nx-page"><Skeleton /></div></Shell>;
-  if (!live.signedIn) return <Shell crumb={["Settings", "Notifications"]}><div className="nx-page"><h1 className="nx-h1">Notifications</h1><p className="nx-sub">Sign in to choose how StrayPaw tells you about mentions, approvals and work for you. <Link href="/sign-in?next=/settings/notifications">Sign in</Link></p></div></Shell>;
+  if (!live.signedIn) return <Shell crumb={["Settings", "Notifications"]}><div className="nx-page"><h1 className="nx-h1">Notifications</h1><p className="nx-sub">Sign in to choose how Junewell tells you about mentions, approvals and work for you. <Link href="/sign-in?next=/settings/notifications">Sign in</Link></p></div></Shell>;
   return (
     <Shell crumb={["Settings", "Notifications"]}>
       <div className="nx-page" style={{ maxWidth: 820 }}>
-        <div className="nx-head"><div><p className="nx-eyebrow">Your settings</p><h1 className="nx-h1">Notifications</h1><p className="nx-sub">Inside StrayPaw you always see them under the bell. Outside it, only what you turn on here, with a title and a link and never the message itself.</p></div></div>
+        <div className="nx-head"><div><p className="nx-eyebrow">Your settings</p><h1 className="nx-h1">Notifications</h1><p className="nx-sub">Inside Junewell you always see them under the bell. Outside it, only what you turn on here, with a title and a link and never the message itself.</p></div></div>
         {!s ? <Skeleton rows={5} /> : <>
-          <Section title="Outside StrayPaw">
+          <Section title="Outside Junewell">
             <div className="nx-checks">
               <label className="nx-chk"><div className="nx-chk-h"><input type="checkbox" checked={s.email} disabled={!!busy} onChange={(e) => void save({ ...s, email: e.target.checked }, e.target.checked ? "Email is on." : "Email is off.")} /><span>Email</span>{cap && !cap.email ? <Chip tone="warn">Not connected on this site</Chip> : null}</div><p className="nx-chk-m">{cap && !cap.email ? "This site has no email provider set up yet, so nothing is emailed even when this is on. Attempts are listed below as not connected." : "To the address you sign in with."}</p></label>
-              <div className="nx-chk"><div className="nx-chk-h"><span>Browser push</span>{cap && !cap.push ? <Chip tone="warn">Not connected on this site</Chip> : s.push ? <Chip tone="ok">On</Chip> : null}</div><p className="nx-chk-m">{cap && !cap.push ? "Push needs keys this site does not have yet." : "On this browser, even when StrayPaw is closed."}</p>
+              <div className="nx-chk"><div className="nx-chk-h"><span>Browser push</span>{cap && !cap.push ? <Chip tone="warn">Not connected on this site</Chip> : s.push ? <Chip tone="ok">On</Chip> : null}</div><p className="nx-chk-m">{cap && !cap.push ? "Push needs keys this site does not have yet." : "On this browser, even when Junewell is closed."}</p>
                 {cap?.push ? <div className="nx-chk-a">{s.push ? <button type="button" className="nx-btn is-quiet is-sm" disabled={!!busy} onClick={() => void save({ ...s, push: false }, "Push is off.")}>Turn off</button> : <button type="button" className="nx-btn is-sm" disabled={!!busy} onClick={() => void run("push", pushOn, { ok: "Push is on for this browser." }).then(() => setTick((n) => n + 1))}>Turn on in this browser</button>}</div> : null}</div>
-              <div className="nx-chk"><div className="nx-chk-h"><span>SMS and WhatsApp</span><Chip tone="warn">Not connected</Chip></div><p className="nx-chk-m">Team notifications stay inside StrayPaw. Messages to people outside it need an approved provider account.</p></div>
+              <div className="nx-chk"><div className="nx-chk-h"><span>SMS and WhatsApp</span><Chip tone="warn">Not connected</Chip></div><p className="nx-chk-m">Team notifications stay inside Junewell. Messages to people outside it need an approved provider account.</p></div>
             </div>
           </Section>
           <Section title="Quiet hours">
@@ -69,12 +69,12 @@ export function NotificationSettings() {
             <p style={{ marginTop: 8 }}><button type="button" className="nx-btn is-sm" disabled={!!busy} onClick={() => void save(s, s.quiet_from && s.quiet_to ? `Quiet from ${s.quiet_from} to ${s.quiet_to}. Approvals still come through.` : "No quiet hours.")}>Save quiet hours</button></p>
             <p className="nx-foot">Approvals are never held back: something waiting for your decision reaches you.</p>
           </Section>
-          <Section title="What to send outside StrayPaw">
-            <div className="nx-checks">{KINDS.map(([k, label]) => <label key={k} className="nx-chk"><div className="nx-chk-h"><input type="checkbox" checked={!s.muted_kinds.includes(k)} disabled={!!busy} onChange={(e) => void save({ ...s, muted_kinds: e.target.checked ? s.muted_kinds.filter((x) => x !== k) : [...s.muted_kinds, k] }, e.target.checked ? `${label} will be sent.` : `${label} stay inside StrayPaw.`)} /><span>{label}</span></div></label>)}</div>
+          <Section title="What to send outside Junewell">
+            <div className="nx-checks">{KINDS.map(([k, label]) => <label key={k} className="nx-chk"><div className="nx-chk-h"><input type="checkbox" checked={!s.muted_kinds.includes(k)} disabled={!!busy} onChange={(e) => void save({ ...s, muted_kinds: e.target.checked ? s.muted_kinds.filter((x) => x !== k) : [...s.muted_kinds, k] }, e.target.checked ? `${label} will be sent.` : `${label} stay inside Junewell.`)} /><span>{label}</span></div></label>)}</div>
           </Section>
         </>}
         <Section title="Recent deliveries" count={log?.length}>
-          {log === null ? <Skeleton rows={3} /> : !log.length ? <Empty title="Nothing sent outside StrayPaw yet" /> : <table className="nx-rtable"><thead><tr><th>When</th><th>What</th><th>How</th><th>Result</th></tr></thead><tbody>{log.map((d) => { const [t, w] = STATUS[d.status] ?? ["plain", d.status]; return <tr key={d.id}><td>{dayTime(d.updated_at)}</td><td>{d.nx_notifications?.title ?? "Notification"}</td><td>{d.channel === "push" ? "Push" : d.channel === "email" ? "Email" : d.channel}</td><td><Chip tone={t}>{w}</Chip>{d.last_error ? <small className="nx-t3"> {d.last_error}</small> : null}</td></tr>; })}</tbody></table>}
+          {log === null ? <Skeleton rows={3} /> : !log.length ? <Empty title="Nothing sent outside Junewell yet" /> : <table className="nx-rtable"><thead><tr><th>When</th><th>What</th><th>How</th><th>Result</th></tr></thead><tbody>{log.map((d) => { const [t, w] = STATUS[d.status] ?? ["plain", d.status]; return <tr key={d.id}><td>{dayTime(d.updated_at)}</td><td>{d.nx_notifications?.title ?? "Notification"}</td><td>{d.channel === "push" ? "Push" : d.channel === "email" ? "Email" : d.channel}</td><td><Chip tone={t}>{w}</Chip>{d.last_error ? <small className="nx-t3"> {d.last_error}</small> : null}</td></tr>; })}</tbody></table>}
         </Section>
       </div>
     </Shell>

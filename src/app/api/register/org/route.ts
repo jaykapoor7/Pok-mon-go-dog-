@@ -50,7 +50,7 @@ export async function POST(req: Request) {
   if (city.length < 2) return NextResponse.json({ error: "Add the city you work in." }, { status: 400 });
 
   const admin = getSupabaseAdmin();
-  if (!admin) return NextResponse.json({ error: "StrayPaw is not fully configured yet." }, { status: 503 });
+  if (!admin) return NextResponse.json({ error: "Junewell is not fully configured yet." }, { status: 503 });
   const [ipOk, addressOk] = await Promise.all([allowRequest(clientIp(req), "register-org-ip", 4, 3600), allowRequest(`email:${email}`, "register-org", 3, 86400)]);
   if (!ipOk || !addressOk) return NextResponse.json({ error: "Too many registrations from here. Try again later, or write to us and we will set you up." }, { status: 429 });
 
@@ -66,7 +66,7 @@ export async function POST(req: Request) {
   ]);
   if (bySlug.error || byName.error) return NextResponse.json({ error: "Could not check that name just now. Try again shortly." }, { status: 500 });
   const taken = [...(bySlug.data ?? []), ...(byName.data ?? [])];
-  if (taken?.length) return NextResponse.json({ error: "An organisation with this name is already on StrayPaw. Ask its admin to add you, or write to us if that is wrong.", code: "name_taken" }, { status: 409 });
+  if (taken?.length) return NextResponse.json({ error: "An organisation with this name is already on Junewell. Ask its admin to add you, or write to us if that is wrong.", code: "name_taken" }, { status: 409 });
 
   const { data: org, error: orgError } = await admin.from("ngos").insert({ name: orgName, slug, city, verified: false, partner_status: "self_registered" }).select("id").single();
   if (orgError || !org) return NextResponse.json({ error: "Could not create the organisation. Nothing was saved; try again shortly." }, { status: 500 });
@@ -83,13 +83,13 @@ export async function POST(req: Request) {
   const [emailed] = await Promise.all([
     sendEmail({
       to: email,
-      subject: `${code} is your StrayPaw code for ${orgName}`,
-      html: `<p>Hello ${first},</p><p><strong>${esc(orgName)}</strong> now has a StrayPaw workspace, and you are its admin. Your code is:</p><p style="font:700 30px ui-monospace,monospace;letter-spacing:.18em">${esc(code)}</p><p>Enter it on the sign-in screen, or <a href="${SITE_URL}/sign-in">open StrayPaw</a> and enter this email address and the code. The same email and code work every time.</p><p>You can start now: import a register, add your team and record animals. We will check your organisation's details before it is listed as verified; until then claiming public cases and fundraising stay off.</p>`,
-      text: `Hello ${name.split(" ")[0]},\n\n${orgName} now has a StrayPaw workspace, and you are its admin.\n\nYour code: ${code}\n\nEnter it on the sign-in screen, or open ${SITE_URL}/sign-in and enter this email address and the code. The same email and code work every time.\n\nYou can start now: import a register, add your team and record animals. We will check your organisation's details before it is listed as verified; until then claiming public cases and fundraising stay off.`,
+      subject: `${code} is your Junewell code for ${orgName}`,
+      html: `<p>Hello ${first},</p><p><strong>${esc(orgName)}</strong> now has a Junewell workspace, and you are its admin. Your code is:</p><p style="font:700 30px ui-monospace,monospace;letter-spacing:.18em">${esc(code)}</p><p>Enter it on the sign-in screen, or <a href="${SITE_URL}/sign-in">open Junewell</a> and enter this email address and the code. The same email and code work every time.</p><p>You can start now: import a register, add your team and record animals. We will check your organisation's details before it is listed as verified; until then claiming public cases and fundraising stay off.</p>`,
+      text: `Hello ${name.split(" ")[0]},\n\n${orgName} now has a Junewell workspace, and you are its admin.\n\nYour code: ${code}\n\nEnter it on the sign-in screen, or open ${SITE_URL}/sign-in and enter this email address and the code. The same email and code work every time.\n\nYou can start now: import a register, add your team and record animals. We will check your organisation's details before it is listed as verified; until then claiming public cases and fundraising stay off.`,
     }),
     sendEmail({
       to: CONTACT_INBOX, replyTo: email,
-      subject: `[StrayPaw] New organisation registered - ${orgName}`,
+      subject: `[Junewell] New organisation registered - ${orgName}`,
       html: `<p><strong>${esc(orgName)}</strong> (${esc(city)}) registered itself.</p><p>Admin: ${esc(name)} · ${esc(email)}</p><p>It is unverified. Verify it from the moderation page once checked.</p>`,
       text: `${orgName} (${city}) registered itself.\nAdmin: ${name} <${email}>\nIt is unverified. Verify it from the moderation page once checked.`,
     }).catch(() => false),

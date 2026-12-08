@@ -128,7 +128,7 @@ const careCols: Col<CareRow>[] = [
   { label: "Kind", width: "90px", hideOnPhone: true, render: (r) => <span className="nx-t3">{r.category}</span> },
   { label: "Severity", width: "100px", render: (r) => <Chip tone={SEV[r.severity] ?? "plain"}>{r.severity.replace(/^./, (x) => x.toUpperCase())}</Chip> },
 ];
-const careNote = <p className="nx-note" style={{ marginTop: 14 }}><Stethoscope size={13} /><span>Examination findings, treatment and sign-off are recorded on the case by the veterinarian. StrayPaw does not suggest diagnoses or treatments.</span></p>;
+const careNote = <p className="nx-note" style={{ marginTop: 14 }}><Stethoscope size={13} /><span>Examination findings, treatment and sign-off are recorded on the case by the veterinarian. Junewell does not suggest diagnoses or treatments.</span></p>;
 export function ClinicalCare() {
   const v = useVet(); const c = useCare(v);
   return <Gate crumb="Clinical care" v={v}>{() => <ListPage ws="health" crumb={["Healthcare", "Clinical care"]} title="Clinical care" sample={v.sample} eyebrow={v.sample ? "Kind Hour · Veterinary" : v.vet!.name}
@@ -184,7 +184,7 @@ export function Procedures() {
     sub={!v.sample && q === null ? "Reading procedures…" : <><b className="num">{waiting}</b> {waiting === 1 ? "procedure waits" : "procedures wait"} for a veterinarian&apos;s sign-off. <About>Only a veterinarian can sign, and the signature names them.</About><GhMark /></>}
     views={[{ id: "vet", label: "Waiting for you", test: (r: ProcRow) => r.stage === "Waiting for vet" }, { id: "ev", label: "Needs evidence", test: (r: ProcRow) => r.stage === "Needs evidence" }, { id: "signed", label: "Signed", test: (r: ProcRow) => r.stage === "Signed" }, { id: "all", label: "All", test: () => true }]}
     columns={cols} rows={rows} rowKey={(r) => r.id} rowLabel={(r) => r.code} search={(r) => `${r.code} ${r.animal}`}
-    preview={(r) => ({ title: r.animal, sub: <><Chip tone={PROC_TONE[r.stage] ?? "plain"}>{r.stage}</Chip> <span className="num nx-t3">{r.code}</span></>, body: <><dl className="nx-props"><div><dt>Missing</dt><dd>{r.missing.length ? r.missing.join(", ") : "Nothing"}</dd></div><div><dt>Signed by</dt><dd>{r.vet ?? "Not signed"}</dd></div><div><dt>Recorded</dt><dd>{r.when}</dd></div></dl><p className="nx-note" style={{ marginTop: 14 }}><Lock size={13} /><span>Signing confirms the surgery record as the veterinarian&apos;s own. It is never done for you, and StrayPaw keeps who signed and when.</span></p></>, href: r.href, hrefLabel: "Review and sign", hrefNote: "The sign-off is on the procedure's page." })}
+    preview={(r) => ({ title: r.animal, sub: <><Chip tone={PROC_TONE[r.stage] ?? "plain"}>{r.stage}</Chip> <span className="num nx-t3">{r.code}</span></>, body: <><dl className="nx-props"><div><dt>Missing</dt><dd>{r.missing.length ? r.missing.join(", ") : "Nothing"}</dd></div><div><dt>Signed by</dt><dd>{r.vet ?? "Not signed"}</dd></div><div><dt>Recorded</dt><dd>{r.when}</dd></div></dl><p className="nx-note" style={{ marginTop: 14 }}><Lock size={13} /><span>Signing confirms the surgery record as the veterinarian&apos;s own. It is never done for you, and Junewell keeps who signed and when.</span></p></>, href: r.href, hrefLabel: "Review and sign", hrefNote: "The sign-off is on the procedure's page." })}
     loading={!v.sample && q === null} error={err} empty={{ none: "No procedures recorded", hint: "Sterilisation records appear here as they are filed." }} />}</Gate>;
 }
 
@@ -258,7 +258,7 @@ export function VetToday() {
           </Panel>
           {v.orgId ? <TasksPanel orgId={v.orgId} userId={v.live.userId} tasks={tasks} /> : null}
         </Grid>
-        <p className="hm-note" style={{ marginTop: 16 }}>This view reads {v.sample ? "the NGO" : v.vet!.name}&apos;s own animals and cases. StrayPaw does not suggest diagnoses or treatments; only a veterinarian signs a procedure.</p>
+        <p className="hm-note" style={{ marginTop: 16 }}>This view reads {v.sample ? "the NGO" : v.vet!.name}&apos;s own animals and cases. Junewell does not suggest diagnoses or treatments; only a veterinarian signs a procedure.</p>
       </div>
     </Shell>
   )}</Gate>;

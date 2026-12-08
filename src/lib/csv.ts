@@ -11,7 +11,7 @@ export function downloadCsv(filename: string, rows: Record<string, unknown>[], m
   const headers = Object.keys(rows[0]);
   const when = new Date().toLocaleString("en-IN", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
   const title = meta?.title ?? filename.replace(/\.csv$/i, "").replace(/^straypaw-/i, "").replace(/[-_]+/g, " ");
-  const head = [escape(`StrayPaw | ${title}${meta?.organisation ? ` | ${meta.organisation}` : ""}`), escape(`Generated ${when} from StrayPaw records`), ""];
+  const head = [escape(`Junewell | ${title}${meta?.organisation ? ` | ${meta.organisation}` : ""}`), escape(`Generated ${when} from Junewell records`), ""];
   const lines = [...head, headers.join(",")].concat(
     rows.map((r) => headers.map((h) => escape(r[h])).join(","))
   );

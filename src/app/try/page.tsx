@@ -3,8 +3,8 @@ import { TryDemo } from "@/sp/demo/TryDemo";
 import { DEMO_SITE } from "@/lib/demo-site";
 
 export const metadata = {
-  title: "One Health demo, StrayPaw",
-  description: "One fictional dog bite followed through StrayPaw's real workspaces: the citizen, the hospital, the animal-health team, Kaju, the municipality and the One Health programme.",
+  title: "One Health demo, Junewell",
+  description: "One fictional dog bite followed through Junewell's real workspaces: the citizen, the hospital, the animal-health team, Kaju, the municipality and the One Health programme.",
   robots: { index: false, follow: false },
 };
 

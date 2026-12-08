@@ -17,8 +17,8 @@ export function KindHourLibrary({ ids, title }: { ids?: string[]; title?: string
   const compact = !!ids;
   return (
     <Sec id={compact ? undefined : "kind-hour"} title={compact ? (title ?? "Classroom material to pair with it") : "Classroom library, by The Kind Hour Foundation"} count={docs.length}
-      note={compact ? "Original documents by The Kind Hour Foundation, chosen by StrayPaw for this session." : undefined}>
-      {!compact && <p className="pb-fine lrn-fine">These documents are created by and belong to The Kind Hour Foundation and open from their shared Google Drive. Preview them here or open the originals. Notes marked “StrayPaw” are ours, not the Foundation’s.</p>}
+      note={compact ? "Original documents by The Kind Hour Foundation, chosen by Junewell for this session." : undefined}>
+      {!compact && <p className="pb-fine lrn-fine">These documents are created by and belong to The Kind Hour Foundation and open from their shared Google Drive. Preview them here or open the originals. Notes marked “Junewell” are ours, not the Foundation’s.</p>}
       <ul className="pb-list" aria-label="Classroom documents">
         {docs.map((m) => {
           const sensitive = m.id === "hello";
@@ -32,7 +32,7 @@ export function KindHourLibrary({ ids, title }: { ids?: string[]; title?: string
                   <a className="pb-btn is-quiet is-s" href={m.driveUrl} target="_blank" rel="noreferrer">Open original <ArrowUpRight size={16} aria-hidden /><span className="pb-sr"> {m.title} (opens Google Drive in a new tab)</span></a>
                 </span>
               </div>
-              {sensitive ? <p className="lx-warn lrn-warn"><AlertTriangle size={16} aria-hidden /><span><b>Content note from StrayPaw.</b> {m.facilitatorNote}</span></p> : null}
+              {sensitive ? <p className="lx-warn lrn-warn"><AlertTriangle size={16} aria-hidden /><span><b>Content note from Junewell.</b> {m.facilitatorNote}</span></p> : null}
             </li>
           );
         })}
@@ -53,7 +53,7 @@ function Preview({ doc, onClose }: { doc: KindHourMaterial | null; onClose: () =
           <a className="pb-btn is-line is-s" href={doc.driveUrl} target="_blank" rel="noreferrer">Open original <ArrowUpRight size={16} aria-hidden /></a>
           <Btn small variant="quiet" onClick={onClose} aria-label="Close the preview"><X size={16} aria-hidden /></Btn>
         </header>
-        <Note tone={doc.id === "hello" ? "flame" : "plain"}><b>{doc.id === "hello" ? "Content note from StrayPaw." : "StrayPaw’s note."}</b> {doc.facilitatorNote}</Note>
+        <Note tone={doc.id === "hello" ? "flame" : "plain"}><b>{doc.id === "hello" ? "Content note from Junewell." : "Junewell’s note."}</b> {doc.facilitatorNote}</Note>
         <iframe key={doc.id} src={doc.driveUrl.replace(/\/view$/, "/preview")} title={`${doc.title}, by The Kind Hour Foundation`} allowFullScreen />
         <p className="pb-fine">If the preview stays blank, Google Drive may be blocked on this network. Use “Open original”.</p>
       </div>}

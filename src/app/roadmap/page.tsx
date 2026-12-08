@@ -5,12 +5,12 @@ import { ROADMAP } from "@/sp4/site/res/content";
 import { DemoBand, ResHero } from "@/sp4/site/res/ResKit";
 import "@/sp4/site/res/res.css";
 
-export const metadata = { title: "Roadmap, StrayPaw", description: "What StrayPaw has shipped and what comes next: Kaju, ABC operations, government, a national register, research and education." };
+export const metadata = { title: "Roadmap, Junewell", description: "What Junewell has shipped and what comes next: Kaju, ABC operations, government, a national register, research and education." };
 
 export default function RoadmapPage() {
   return (
     <S4Page className="r7" close={false}>
-      <ResHero title={<>StrayPaw roadmap<br />& releases</>} lede="What has shipped and what comes next, up to one national record of India's street animals." art={false} />
+      <ResHero title={<>Junewell roadmap<br />& releases</>} lede="What has shipped and what comes next, up to one national record of India's street animals." art={false} />
       <div className="s4-wrap r7-road">
         {ROADMAP.map((a) => (
           <section key={a.key} className="r7-area" aria-labelledby={`rm-${a.key}`}>

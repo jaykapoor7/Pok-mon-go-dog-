@@ -57,7 +57,7 @@ export default function GlobalError({
               letterSpacing: "-0.03em",
             }}
           >
-            StrayPaw failed to start.
+            Junewell failed to start.
           </h1>
           <p style={{ margin: "16px 0 0", fontSize: 15, lineHeight: 1.6, color: "#b3bccb" }}>
             Something went wrong before the app could load. Reloading usually

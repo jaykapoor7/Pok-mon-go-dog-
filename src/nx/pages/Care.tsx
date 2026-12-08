@@ -47,7 +47,7 @@ export function Facilities() {
   if (!live.ready || loading) return <Opening crumb="Facilities" />;
   const sample = !live.org;
   if (!sample && !org) return <NotHealth crumb="Facilities" />;
-  if (!sample && !prog) return <Only crumb="Facilities">{org!.name} is not part of a programme on StrayPaw yet, so there is no shared facility directory.</Only>;
+  if (!sample && !prog) return <Only crumb="Facilities">{org!.name} is not part of a programme on Junewell yet, so there is no shared facility directory.</Only>;
   const data = sample ? FACILITIES : rows;
   const vacc = data.filter((r) => r.services.some((s) => s.service === "Vaccine" && s.status === "Available")).length;
   const canConfirm = !!place?.capabilities.includes("confirm_service");
@@ -73,7 +73,7 @@ export function HealthSurveillance() {
   if (!live.ready || loading) return <Opening crumb="Surveillance" />;
   const sample = !live.org;
   if (!sample && !org) return <NotHealth crumb="Surveillance" />;
-  if (!sample && !prog) return <Only crumb="Surveillance">{org!.name} is not part of a programme on StrayPaw yet, so there are no shared signals to show.</Only>;
+  if (!sample && !prog) return <Only crumb="Surveillance">{org!.name} is not part of a programme on Junewell yet, so there are no shared signals to show.</Only>;
   const x = o.data;
   const weeks = sample ? SURV_WEEKS : x?.exposures?.by_week ?? [];
   const areas = sample ? SURV_AREAS : x?.exposures?.by_area ?? [];
@@ -148,7 +148,7 @@ function LabGate({ crumb, l, children }: { crumb: string; l: ReturnType<typeof u
   return <>{children()}</>;
 }
 const custody = (r: LabRow) => <><h3 className="nx-h3" style={{ marginTop: 18 }}>Chain of custody</h3><ol className="nx-tl">{r.custody.map((c, i) => <li key={i}><span className={`nx-tl-d ${i === r.custody.length - 1 ? "t-accent" : "t-ok"}`} /><div><b>{c.what}</b><small>{c.who} · {c.when}</small>{c.note ? <p>{c.note}</p> : null}</div></li>)}</ol></>;
-const labNote = <p className="nx-note" style={{ marginTop: 14 }}><Lock size={13} /><span>Each step is taken by named laboratory staff and recorded with their name. StrayPaw does not choose protocols or interpret results, and Kaju never does.</span></p>;
+const labNote = <p className="nx-note" style={{ marginTop: 14 }}><Lock size={13} /><span>Each step is taken by named laboratory staff and recorded with their name. Junewell does not choose protocols or interpret results, and Kaju never does.</span></p>;
 /* The next laboratory step, from the row's preview; the sample page has the full chain of custody. */
 const steps = (r: LabRow, l: { sample: boolean; reload: () => void }) => (l.sample ? <LabSteps compact sample s={{ id: r.id, code: r.code, status: r.status.toLowerCase(), species: r.species.toLowerCase(), sample_type: r.type.toLowerCase().replace(/ /g, "_") }} onDone={() => {}} /> : r.raw ? <LabSteps compact s={r.raw} onDone={l.reload} /> : null);
 
@@ -217,7 +217,7 @@ export function Quality() {
           {rejected.length ? <ul className="nx-feed">{rejected.map((r) => <li key={r.id}><span className="nx-feed-i"><ShieldAlert size={12} /></span><div><b className="num">{r.code}</b><p>{r.rejectedNote ?? "No reason recorded"}</p><small>{r.from} · collected {r.collected}</small></div></li>)}</ul> : <p className="nx-sub">No sample has been rejected.</p>}
         </section>
         {waiting.length ? <section className="nx-sec" aria-labelledby="q-w"><div className="nx-sec-h"><h2 id="q-w">Waiting over 5 days</h2><Link href="/health/testing">Testing</Link></div><ul className="nx-feed">{waiting.map((r) => <li key={r.id}><span className="nx-feed-i"><ShieldAlert size={12} /></span><div><b className="num">{r.code}</b><p>{r.species} · {r.type} · {bench(r)} days since it was received</p></div></li>)}</ul></section> : null}
-        <p className="nx-note" style={{ marginTop: 26, maxWidth: 680 }}><Lock size={13} /><span>StrayPaw does not hold standard operating procedures, competency records or instrument logs. A laboratory that runs its own information system keeps those there.</span></p>
+        <p className="nx-note" style={{ marginTop: 26, maxWidth: 680 }}><Lock size={13} /><span>Junewell does not hold standard operating procedures, competency records or instrument logs. A laboratory that runs its own information system keeps those there.</span></p>
       </div>
     </Shell>
   }</LabGate>;

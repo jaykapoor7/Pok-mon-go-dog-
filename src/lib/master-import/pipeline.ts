@@ -101,7 +101,7 @@ function normalize(sheet: string, sourceRowNumber: number, raw: Record<string, s
   const dogOnly = species === "dog";
   const record = {
     source_sheet: sheet, source_row: sourceRowNumber,
-    ...(dogOnly ? kind : { classification: "skip" as const, classification_reason: "StrayPaw currently accepts dog records only" }), event_date: sourceDate(date, fallbackYear), locality, city: null,
+    ...(dogOnly ? kind : { classification: "skip" as const, classification_reason: "Junewell currently accepts dog records only" }), event_date: sourceDate(date, fallbackYear), locality, city: null,
     animal_name: animalName,
     animal_code: value(raw, /(animal|dog|cat|horse|cattle).{0,8}(id|code)|^animal id$/i),
     species: dogOnly ? "dog" : species,

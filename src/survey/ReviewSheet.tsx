@@ -7,7 +7,7 @@ import { StageMark } from "./PlatformBits";
 import { Review } from "./Review";
 
 /* Sheet 06: Chakra, institutional operations. Government procurement is
-   where StrayPaw is bought: an office that pays by the unit checks each
+   where Junewell is bought: an office that pays by the unit checks each
    unit before it pays. The six stations are the whole cycle; the screen
    under them is the fifth, working, on illustrative records. The painted
    office stands over it, joined by one line. Review of packages runs on

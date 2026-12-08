@@ -4,7 +4,7 @@ import { Block, CloseInvite, PageHead, S4Page } from "@/sp4/site/kit";
 import { getDogsTreated, getRegisterTotals } from "@/lib/register/totals";
 
 export const revalidate = 300;
-export const metadata = { title: "Product, StrayPaw", description: "Report animals, manage cases, track care, and see what’s happening across your city." };
+export const metadata = { title: "Product, Junewell", description: "Report animals, manage cases, track care, and see what’s happening across your city." };
 const fmt = (n: number) => n.toLocaleString("en-IN");
 const CAPS = [
   { title: "Reporting.", description: "Add a photo, an area and what you saw. Follow recorded updates after review.", href: "/community/report", cta: "Report an animal" },
@@ -22,7 +22,7 @@ export default async function ProductPage() {
       actions={<><Link href="/app?choose=1" className="s4-btn is-primary">Open App <ArrowRight size={17} aria-hidden /></Link><Link href="/community/report" className="s4-btn is-line">Report an animal</Link></>} />
     <Block title="Report · Coordinate · Understand">
       <p>Report what you see. Coordinate care when an organisation accepts a request. See what’s recorded and what’s still unknown.</p>
-      <p>StrayPaw provides coordination and recordkeeping tools. It does not guarantee rescue, organisational acceptance or veterinary services.</p>
+      <p>Junewell provides coordination and recordkeeping tools. It does not guarantee rescue, organisational acceptance or veterinary services.</p>
     </Block>
     <Block title="What you can do.">
       <ul className="s4-items">{CAPS.map(c => <li key={c.title}><h3>{c.title}</h3><p>{c.description}</p><Link href={c.href} className="s4-link is-sm">{c.cta} <ArrowRight size={14} aria-hidden /></Link></li>)}</ul>

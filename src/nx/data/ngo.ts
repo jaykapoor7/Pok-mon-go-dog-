@@ -18,7 +18,7 @@ import type { AiReply, Proposal } from "@/sp3/ai/types";
 export type Actor = { id: string; name: string };
 export type Res<T = unknown> = { data?: T; error?: string };
 
-const NO_DB = "Could not reach StrayPaw. Nothing was changed. Check the connection and try again.";
+const NO_DB = "Could not reach Junewell. Nothing was changed. Check the connection and try again.";
 const db = () => { const s = getSupabase(); if (!s) throw new Error(NO_DB); return s; };
 const msg = (e: unknown) => (e instanceof Error ? e.message : typeof e === "string" ? e : NO_DB);
 
@@ -248,7 +248,7 @@ const normId = (v: string) => v.replace(/\s+/g, "").toUpperCase();
 export function identifierProblem(kind: IdKind, raw: string): string | null {
   const v = normId(raw);
   if (v.length < 3) return "Enter at least 3 characters.";
-  if (v.length > 64) return "That is longer than any identifier StrayPaw stores.";
+  if (v.length > 64) return "That is longer than any identifier Junewell stores.";
   if (!/^[A-Z0-9._:/-]+$/.test(v)) return "Use letters, numbers and . _ : / - only.";
   if (kind === "microchip" && !/^([0-9]{15}|[0-9A-F]{9,10})$/.test(v)) return "A microchip number is 15 digits (ISO), or 9 or 10 characters on older chips.";
   return null;

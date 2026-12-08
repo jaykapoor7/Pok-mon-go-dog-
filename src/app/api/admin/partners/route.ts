@@ -124,7 +124,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 
-  const noAccount = "No StrayPaw account with that email. Ask them to create an account (sign up) once, then try again.";
+  const noAccount = "No Junewell account with that email. Ask them to create an account (sign up) once, then try again.";
 
   // Create a new organisation and make an existing account its TEAM LEAD (admin).
   if (body.action === "grant") {

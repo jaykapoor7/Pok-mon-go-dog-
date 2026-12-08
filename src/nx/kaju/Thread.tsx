@@ -110,7 +110,7 @@ function Rate({ t }: { t: Turn }) {
             <input id={`kr-${t.id}`} value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} placeholder="What should Kaju have done? (optional)" aria-describedby={`kr-${t.id}-who`} />
             <button type="submit" className="nx-btn is-sm is-quiet">Send</button>
           </form>
-          <span id={`kr-${t.id}-who`} className="nx-t3" style={{ flexBasis: "100%" }}>Your organisation&apos;s leads and StrayPaw can read these words, without your name.</span>
+          <span id={`kr-${t.id}-who`} className="nx-t3" style={{ flexBasis: "100%" }}>Your organisation&apos;s leads and Junewell can read these words, without your name.</span>
         </span> : null}
       </>}
     </div>

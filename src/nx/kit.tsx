@@ -15,10 +15,10 @@ import { AlertTriangle, Check as Tick, Loader2, LocateFixed, Lock, Paperclip, Wi
 export function errText(e: unknown): string {
   const m = typeof e === "string" ? e : (e as { message?: string })?.message ?? "";
   const code = (e as { code?: string })?.code;
-  if (/fetch|network|Failed to fetch|Load failed/i.test(m)) return "Could not reach StrayPaw. Nothing was changed. Check the connection and try again.";
+  if (/fetch|network|Failed to fetch|Load failed/i.test(m)) return "Could not reach Junewell. Nothing was changed. Check the connection and try again.";
   if (code === "42501" || /permission denied|row-level security/i.test(m)) return /^[A-Z]/.test(m) && !/permission denied|row-level/i.test(m) ? m : "You do not have permission to do that here.";
   if (/JWT|not authenticated|session/i.test(m)) return "Your session has ended. Sign in again; nothing was changed.";
-  if (/function .* does not exist|Could not find the function|schema cache/i.test(m)) return "This part of StrayPaw is not set up on this database yet.";
+  if (/function .* does not exist|Could not find the function|schema cache/i.test(m)) return "This part of Junewell is not set up on this database yet.";
   if (/violates (check|foreign key|not-null) constraint|invalid input syntax/i.test(m)) return "Some details are not valid. Check them and try again.";
   if (/duplicate key|unique constraint/i.test(m)) return "That already exists.";
   return m ? m.replace(/^ERROR:\s*/i, "").replace(/^./, (c) => c.toUpperCase()) : "Something went wrong. Nothing was changed. Try again.";

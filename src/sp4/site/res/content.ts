@@ -25,7 +25,7 @@ export const POSTS: Post[] = [
       { p: "A monthly claim is a list of procedures, one line per animal, priced at the rate in the contract that was in force on the procedure date. The office pays for what it can check. A claim that is easy to check is decided quickly; a claim with gaps comes back as a query." },
       { h: "What makes a record claimable", list: ["Five evidence items: capture photo, surgery record, ear-notch photo, release photo and release location", "A veterinarian's authorisation that names the procedure", "A coordinator's evidence review", "Not already claimed in another package"] },
       { h: "Where records get stuck", list: ["Waiting for a vet: the procedure is recorded but not authorised", "Missing evidence: most often the release photo or release place", "Returned: the coordinator or the office sent it back with a note"] },
-      { h: "In StrayPaw", p: "Monthly claim shows what is ready at the contract rate and lists every blocked record with its reason. Ask Kaju to draft this month's claim and it returns the same list in plain words, oldest blocker first. Kaju never submits; the coordinator prepares the package and submits it." },
+      { h: "In Junewell", p: "Monthly claim shows what is ready at the contract rate and lists every blocked record with its reason. Ask Kaju to draft this month's claim and it returns the same list in plain words, oldest blocker first. Kaju never submits; the coordinator prepares the package and submits it." },
       { h: "After submission", p: "The reviewing office accepts, queries or returns each line. A query arrives on the package with the reviewer's note; answer it on the record and resubmit. Accepted means the office agreed the claim; it does not mean the payment has been made." },
     ] },
   { slug: "recording-a-vaccination", kind: "Field guides", date: "2026-11-08", minutes: 5,
@@ -34,7 +34,7 @@ export const POSTS: Post[] = [
     cover: { tone: "tint", label: "Field guide", word: "ARV" },
     body: [
       { p: "A vaccination record is only as useful as the questions it can answer a year later: which animal, which vaccine batch, given by whom and when the next dose is due. This guide is about the record, not the clinical procedure, which stays with the veterinary team." },
-      { h: "Record these every time", list: ["The animal: its StrayPaw ID, or a new record with photos if it has none", "The date the dose was given", "The vaccine product and batch number from the vial", "Who gave it", "The place, from the phone's location or chosen on the map"] },
+      { h: "Record these every time", list: ["The animal: its Junewell ID, or a new record with photos if it has none", "The date the dose was given", "The vaccine product and batch number from the vial", "Who gave it", "The place, from the phone's location or chosen on the map"] },
       { h: "Leave blank what you do not know", p: "A field left empty reads as not recorded. It is never filled in with a guess and never counted as a no. A dose with an unknown batch is still a dose; the reviewer simply sees that the batch was not recorded." },
       { h: "Without signal", p: "Field mode has an Offline tab. Records are saved on the phone, encrypted behind a six-digit PIN, and sent when the network returns. Each synced record carries an audit receipt, so a reviewer can see when it was captured and when it reached the record." },
     ] },
@@ -60,16 +60,16 @@ export const POSTS: Post[] = [
     ] },
   { slug: "unknown-is-not-zero", kind: "Research notes", date: "2026-11-05", minutes: 5,
     title: "Unknown is not zero",
-    dek: "Why StrayPaw shows a missing value as unknown, and how that changes the numbers a programme reports.",
+    dek: "Why Junewell shows a missing value as unknown, and how that changes the numbers a programme reports.",
     cover: { tone: "navy", label: "Research note", word: "Unknown" },
     body: [
       { p: "Most registers have gaps. A sterilisation column left blank might mean the animal is not sterilised, or that nobody checked. Treating every blank as no makes coverage look worse than it is; treating it as yes makes it look better. Both are guesses." },
-      { h: "How StrayPaw handles it", list: ["A blank stays not recorded and is counted separately", "Shares are given against animals with a recorded status, with the unknown count beside them", "A failed read is reported as unknown, never as zero", "Imported history stays labelled as imported until a person checks it"] },
+      { h: "How Junewell handles it", list: ["A blank stays not recorded and is counted separately", "Shares are given against animals with a recorded status, with the unknown count beside them", "A failed read is reported as unknown, never as zero", "Imported history stays labelled as imported until a person checks it"] },
       { h: "What this means for a report", p: "A ward with 40 recorded animals, 22 recorded as sterilised and 11 not recorded reads as 22 of 29 with a known status, and 11 unknown, not as 55 per cent." },
     ] },
   { slug: "recorded-animals-not-population", kind: "Research notes", date: "2026-11-09", minutes: 6,
     title: "Recorded animals are not a population",
-    dek: "How ward coverage and sudden changes are worked out in StrayPaw, and what they cannot tell you.",
+    dek: "How ward coverage and sudden changes are worked out in Junewell, and what they cannot tell you.",
     cover: { tone: "split", label: "Research note", word: "Wards" },
     body: [
       { p: "Ward watch, on the Kaju home for NGO leads and municipal offices, shows each ward's recorded animals and how many have a sterilisation or vaccination recorded. The denominator is the animals on the record, not the dogs that live in the ward." },
@@ -84,7 +84,7 @@ export const POSTS: Post[] = [
       { p: "Most ABC claims that come back from a municipal office come back for the same reason: the release cannot be shown. The surgery happened and the vet signed, but the release photo is missing, was taken on the wrong day, or shows a place that does not match the capture ward." },
       { h: "What the office checks", list: ["A release photo of the same animal, with its ear notch visible", "A release place inside the ward it was captured from", "A release date after the post-operative stay, not before", "A vet authorisation that names the procedure and the animal"] },
       { h: "The three common gaps", list: ["Photos taken in a batch at the end of the day, without the animal's ID", "Release recorded at the shelter address instead of the street", "Animals held longer for a wound check without a note saying why"] },
-      { h: "How to close them the same day", p: "Ask for the photo while the field worker is still on the street. In StrayPaw, the Release Photo Chaser agent lists every release from the day without a photo or a place, and asks the person who recorded it, by name, before the evening ends. Gaps fixed on the day never reach the claim." },
+      { h: "How to close them the same day", p: "Ask for the photo while the field worker is still on the street. In Junewell, the Release Photo Chaser agent lists every release from the day without a photo or a place, and asks the person who recorded it, by name, before the evening ends. Gaps fixed on the day never reach the claim." },
     ] },
   { slug: "bring-your-old-registers", kind: "Field guides", date: "2026-10-28", minutes: 5,
     title: "Bringing years of Excel registers onto one record",
@@ -92,8 +92,8 @@ export const POSTS: Post[] = [
     cover: { tone: "tint", label: "Field guide", word: "Import" },
     body: [
       { p: "Most organisations already have years of work in spreadsheets: drive sheets, rescue logs, vaccination lists. That history is valuable, and it is also the least checked data you have." },
-      { h: "Keep the source", p: "Import every row as it is, with the file and row it came from. Do not clean it on the way in. StrayPaw labels imported rows as historical until a person checks them, so a figure from an old sheet is never presented as verified work." },
-      { h: "Map columns, not values", list: ["Dog number becomes the StrayPaw ID", "Area or locality becomes the ward", "Operation date becomes the sterilisation date", "Free text stays as a note"] },
+      { h: "Keep the source", p: "Import every row as it is, with the file and row it came from. Do not clean it on the way in. Junewell labels imported rows as historical until a person checks them, so a figure from an old sheet is never presented as verified work." },
+      { h: "Map columns, not values", list: ["Dog number becomes the Junewell ID", "Area or locality becomes the ward", "Operation date becomes the sterilisation date", "Free text stays as a note"] },
       { h: "Then let Kaju find the duplicates", p: "The same dog often appears in two sheets under two spellings. Kaju compares coat, sex, notch and place, and lists likely duplicates for a person to merge." },
     ] },
   { slug: "pawsome-one-record", kind: "Case studies", date: "2026-10-20", minutes: 4,
@@ -112,7 +112,7 @@ export const POSTS: Post[] = [
     body: [
       { p: "Programmes are often asked for one number: what share of a ward's dogs are sterilised. A street survey that counts ear-notched dogs gives a proportion of the dogs seen, not of the dogs that live there." },
       { h: "What a coverage figure needs", list: ["A defined boundary, walked completely", "A count method that is repeated the same way each time", "Unique identification, so an animal is not counted twice", "A stated date and time window"] },
-      { h: "How StrayPaw reports it", p: "StrayPaw reports a marked proportion of recorded observations, with its method and limits written next to it, and only calls it coverage when a complete census has been documented." },
+      { h: "How Junewell reports it", p: "Junewell reports a marked proportion of recorded observations, with its method and limits written next to it, and only calls it coverage when a complete census has been documented." },
     ] },
   { slug: "kaju-agents-launch", kind: "Newsroom", date: "2026-11-04", minutes: 3,
     title: "Introducing Kaju agents for animal-welfare programmes",
@@ -123,10 +123,10 @@ export const POSTS: Post[] = [
       { h: "The first roles", list: ["Field Intake Agent", "Register Keeper", "Vet Sign-off Assistant", "Release Photo Chaser", "Follow-up Reminder", "Monthly Claim Builder", "Municipal Review Prep", "Data Quality Watch"] },
     ] },
   { slug: "new-identity", kind: "Newsroom", date: "2026-11-04", minutes: 2,
-    title: "A new StrayPaw identity, and Kaju with a face",
+    title: "A new Junewell identity, and Kaju with a face",
     dek: "A refreshed logo, and Kaju now greets, thinks and celebrates with expressive faces across the product.",
     cover: { tone: "blue", label: "Newsroom", word: "Identity" },
-    body: [{ p: "StrayPaw has a new logo, and Kaju, the agent inside every workspace, now has an expressive companion form. The change is visual only: nothing about how records, permissions or approvals work has changed." }] },
+    body: [{ p: "Junewell has a new logo, and Kaju, the agent inside every workspace, now has an expressive companion form. The change is visual only: nothing about how records, permissions or approvals work has changed." }] },
 ];
 
 export type Update = { date: string; area: string; title: string; body: string };
@@ -138,7 +138,7 @@ export const UPDATES: Update[] = [
   { date: "2026-11-12", area: "Programmes", title: "Referral of one person between facilities", body: "For hospitals and health centres in a One Health programme: refer a person for vaccine, immunoglobulin or wound washing, see whether they arrived, never sharing who they are." },
   { date: "2026-11-12", area: "Field", title: "Dogs due for revaccination", body: "When your programme sets an interval, Animals lists the dogs overdue or due within 14 days, from the last vaccination recorded on each." },
   { date: "2026-11-12", area: "Kaju", title: "Case questions and a case summary", body: "Ask how many open cases by locality, narrow it with a follow-up, or have Kaju summarise the case you are on, from your own records." },
-  { date: "2026-11-12", area: "Platform", title: "Invitations by link", body: "Programme setup gives a link as well as a code; it opens StrayPaw with the code filled in." },
+  { date: "2026-11-12", area: "Platform", title: "Invitations by link", body: "Programme setup gives a link as well as a code; it opens Junewell with the code filled in." },
   { date: "2026-11-12", area: "Government", title: "Review submissions, simpler", body: "One sentence says what waits and whether any of it is late; the lists are the lanes, with what Kaju found on each package." },
   { date: "2026-11-12", area: "Programmes", title: "Notifications and the Where to act map", body: "For people in a One Health programme: one bell for what needs them across their places, and a map of bites, confirmed cases and vaccination by area, with reasons." },
   { date: "2026-11-12", area: "Kaju", title: "Every role's Today as a daily brief", body: "What needs you first, then your working lists; Quick actions open on what you do most." },
@@ -148,7 +148,7 @@ export const UPDATES: Update[] = [
   { date: "2026-11-09", area: "Kaju", title: "Weekly digest and follow-up nudges", body: "What changed in seven days and who acts next; overdue follow-ups grouped by case holder, with reschedules prepared to confirm." },
   { date: "2026-11-09", area: "Kaju", title: "Claim draft", body: "This month's claimable amount from the billing preview, and every blocked record with its reason." },
   { date: "2026-11-09", area: "Government", title: "Office brief, ward watch and monthly note", body: "A Kaju home for reviewing offices: waiting packages pre-checked for exceptions, ward coverage and sudden changes, and a draft programme note." },
-  { date: "2026-11-09", area: "Platform", title: "Branded reports", body: "Every PDF, Excel and CSV download carries the StrayPaw template: title, organisation, period, method notes and page numbers." },
+  { date: "2026-11-09", area: "Platform", title: "Branded reports", body: "Every PDF, Excel and CSV download carries the Junewell template: title, organisation, period, method notes and page numbers." },
   { date: "2026-11-09", area: "Platform", title: "Connections at a glance", body: "Every integration on one screen with its status, what Kaju may do with it and the organisation's settings." },
   { date: "2026-11-04", area: "Kaju", title: "Kaju agents", body: "Recurring jobs on a schedule or when something happens: release photos, vet paperwork, follow-ups and the monthly claim." },
   { date: "2026-11-04", area: "Workflow", title: "Undo for sign-offs and assignments", body: "A vet sign-off or an evidence approval can be withdrawn straight away, with the reason recorded on the case." },
@@ -190,7 +190,7 @@ export type Session = { title: string; who: string; kind: "Live session" | "Work
 /** No dated event is listed until it is scheduled; these run on request. */
 export const SESSIONS: Session[] = [
   { title: "Build your first Kaju workflow", who: "Programme leads and coordinators", kind: "Live session", length: "30 minutes, online", body: "Bring one weekly job, such as chasing release photos. We set Kaju to run it on your records, and you leave with it working.", cta: { href: "/demo", label: "Book a session" } },
-  { title: "Your first monthly claim on StrayPaw", who: "Coordinators and finance", kind: "Live session", length: "45 minutes, online", body: "From vet-authorised records to a package the municipal office can check, line by line.", cta: { href: "/demo", label: "Book a session" } },
+  { title: "Your first monthly claim on Junewell", who: "Coordinators and finance", kind: "Live session", length: "45 minutes, online", body: "From vet-authorised records to a package the municipal office can check, line by line.", cta: { href: "/demo", label: "Book a session" } },
   { title: "Reviewing an ABC claim", who: "Municipal reviewers", kind: "Workshop", length: "60 minutes, online or at your office", body: "What to check on each animal, how exceptions are explained, and how to query a line.", cta: { href: "/contact", label: "Request a workshop" } },
   { title: "Street animals in the classroom", who: "Schools and teachers", kind: "On request", length: "A school period", body: "An Academy session with The Kind Hour Foundation's classroom documents: safety, care and reporting well.", cta: { href: "/learn/workshops", label: "See the workshop" } },
 ];
@@ -212,7 +212,7 @@ export const TEAMS: Team[] = [
     points: [{ h: "Works offline", p: "Records are encrypted on the phone and sent when the network returns." }, { h: "Photo, place, done", p: "The camera and GPS fill the record; you add what you saw." }, { h: "Ask @kaju", p: "Which dogs are due a second dose, where the next release is, what is missing." }],
     day: [
       { t: "Before you leave", h: "Open field mode", p: "Your cases and today's follow-ups load onto the phone. From here it works with or without signal." },
-      { t: "At capture", h: "Photo, place, save", p: "Take the photo, confirm the place the phone suggests and add what you saw. The animal gets its StrayPaw tag there and then." },
+      { t: "At capture", h: "Photo, place, save", p: "Take the photo, confirm the place the phone suggests and add what you saw. The animal gets its Junewell tag there and then." },
       { t: "At release", h: "Prove where it went back", p: "A release photo and the release place, checked against the capture point, complete the record." },
       { t: "Back in range", h: "It syncs itself", p: "Records saved offline were kept encrypted on the phone and are sent when the network returns. Nothing is typed twice." },
     ],

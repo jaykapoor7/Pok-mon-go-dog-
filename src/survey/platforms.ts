@@ -30,7 +30,7 @@ export type Platform = {
 
 export const PLATFORMS: Platform[] = [
   {
-    id: "sangam", name: "Sangam", means: "Confluence", role: "Data infrastructure", verb: "Sangam connects.", href: "/platforms/sangam", art: "tank",
+    id: "sangam", name: "Sangam", means: "Confluence", role: "Data infrastructure, integration and records", verb: "Sangam connects.", href: "/platforms/sangam", art: "tank",
     line: "Collects, connects and governs what institutions each record, as one record with the source of every line.",
     lede: "Sangam is where fragmented information comes together. It collects records from the field and from the registers institutions already keep, resolves them to the same animals, places and institutions, and delivers them under each institution's own permissions.",
     with: { takes: "Chakra and field work write into Sangam as work is done.", gives: "Sangam supplies governed records to Drishti.", kaju: "In Sangam, Kaju investigates records, finds inconsistencies and prepares corrections for a person to confirm." },
@@ -50,7 +50,7 @@ export const PLATFORMS: Platform[] = [
     ],
   },
   {
-    id: "drishti", name: "Drishti", means: "Vision", role: "Spatial and scientific intelligence", verb: "Drishti discovers.", href: "/platforms/drishti", art: "banyan",
+    id: "drishti", name: "Drishti", means: "Vision", role: "Geospatial intelligence, analytics and research", verb: "Drishti discovers.", href: "/platforms/drishti", art: "banyan",
     line: "Turns connected records into maps, analysis, models and plans, with the unknown drawn as unknown.",
     lede: "Drishti is where an institution sees what its records add up to: by place, by programme and over time. It is built for analysis that can be checked, and for science that states its method and its uncertainty.",
     with: { takes: "Drishti reads governed records from Sangam.", gives: "What Drishti finds informs the decisions Chakra carries out.", kaju: "In Drishti, Kaju builds map layers and charts, runs analytical tools and reports what it did." },
@@ -70,7 +70,7 @@ export const PLATFORMS: Platform[] = [
     ],
   },
   {
-    id: "chakra", name: "Chakra", means: "Wheel", role: "Institutional operations", verb: "Chakra executes.", href: "/platforms/chakra", art: "office",
+    id: "chakra", name: "Chakra", means: "Wheel", role: "Procurement, verification and operational intelligence", verb: "Chakra executes.", href: "/platforms/chakra", art: "office",
     line: "Where governments and institutions plan, procure, carry out and verify work, with a name on every decision.",
     lede: "Chakra is the operating environment for public programmes. An office sets what it pays for and on what evidence. Operators and field teams do the work on the same record. Each unit arrives checked, and an officer decides it by name.",
     with: { takes: "Chakra acts on what Drishti shows.", gives: "Work done in Chakra is recorded into Sangam as it happens.", kaju: "In Chakra, Kaju checks claims against contracts, prepares packages and drafts documents for an officer." },
@@ -90,7 +90,7 @@ export const PLATFORMS: Platform[] = [
     ],
   },
   {
-    id: "kaju", name: "Kaju", means: "Our AI", role: "Artificial intelligence platform", verb: "Kaju brings intelligence across everything.", href: "/platforms/kaju", art: "centre",
+    id: "kaju", name: "Kaju", means: "Our AI", role: "Artificial intelligence, agents and automation", verb: "Kaju brings intelligence across everything.", href: "/platforms/kaju", art: "centre",
     line: "Connects AI to governed data, tools and authorised actions, inside the other three platforms and on its own.",
     lede: "Kaju works on the connected record with the permissions of the person asking. It finds, checks, drafts and prepares. It shows each step, cites each record, and stops before anything is saved, approved or sent.",
     with: { takes: "Kaju reads what the person asking may read, and nothing else.", gives: "What Kaju prepares becomes a change only when a person confirms it.", kaju: "Kaju is a platform of its own and the intelligence layer inside Sangam, Drishti and Chakra." },

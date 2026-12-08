@@ -81,7 +81,7 @@ export function Offices({ secret, read, reload, empty }: P<Office[]>) {
         <label className="tc-field"><span className="tc-label">Add a reviewer by email</span><input className="tc-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="off" placeholder="name@municipality.gov.in" /></label>
         <button type="submit" className="tc-btn is-s is-ink" disabled={busy || !email.trim()}>Add reviewer</button>
       </form>
-      <p className="tc-small">They need a StrayPaw account first: ask them to sign in once at straypaw.org/sign-in.</p>
+      <p className="tc-small">They need a Junewell account first: ask them to sign in once at straypaw.org/sign-in.</p>
 
       <h4 className="cn-h">Correct the name</h4>
       <form className="cn-edit" onSubmit={(e) => { e.preventDefault(); const v = name.trim(); if (v.length >= 3) void post(`office:rename:${cur.id}`, { action: "rename", officeId: cur.id, name: v, city: city.trim() || cur.city || "" }, `Renamed to ${v}`).then((a) => { if (a.ok) { setName(""); setCity(""); } }); }}>

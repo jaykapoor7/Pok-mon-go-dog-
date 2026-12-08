@@ -74,7 +74,7 @@ export function SurveyRail() {
       <div className="sy-wrap sy-rail-in">
         <p className="sy-rail-where" style={{ margin: 0 }}>
           <span className="sy-rail-dot" aria-hidden />
-          {where ? <><b>Sheet {two(where.n)}/{two(where.of)}</b><span>{where.name}</span></> : <><b>StrayPaw Survey</b><span>{page}</span></>}
+          {where ? <><b>Sheet {two(where.n)}/{two(where.of)}</b><span>{where.name}</span></> : <><b>Junewell</b><span>{page}</span></>}
         </p>
         {scale ? (
           <>

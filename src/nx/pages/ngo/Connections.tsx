@@ -20,7 +20,7 @@ const NAME: Record<string, string> = { google: "Google Workspace", microsoft: "M
 const SAMPLE: Connections = {
   me: { org: true, admin: true },
   providers: (["google", "microsoft", "slack", "zoho"] as const).map((id, i) => ({ id, name: NAME[id], apps: PROVIDERS[id].apps, line: PROVIDERS[id].line, capabilities: PROVIDERS[id].capabilities, view: { status: i === 0 ? "connected" : i === 3 ? "unavailable" : "available", account_email: i === 0 ? "priya@example.org" : null, capabilities: i === 0 ? PROVIDERS[id].capabilities.slice(0, 3) : [] }, policy: { allowed: i !== 3, allow_org_sharing: i === 0 } })),
-  native: { name: "StrayPaw records", line: "Cases, animals, care and packages your organisation keeps here.", read: [], create: [] },
+  native: { name: "Junewell records", line: "Cases, animals, care and packages your organisation keeps here.", read: [], create: [] },
   services: { maps: { name: "Maps", line: "Places and routes for field work.", status: "configured" }, sms: { name: "SMS", line: "Text messages to residents and volunteers, sent only when a lead allows it.", status: "configured", policy: { allowed: false } } },
   planned: [{ name: "Municipal case systems", line: "Hand over cases to a city's own system." }],
 };

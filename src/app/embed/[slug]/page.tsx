@@ -201,7 +201,7 @@ export default async function EmbedPage({ params }: { params: Promise<{ slug: st
   return (
     <main className={styles.embed} aria-label={`${org.name} live animal welfare records`}>
       <meta httpEquiv="refresh" content="300" />
-      <a className={styles.card} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${org.name}'s live records on StrayPaw (opens in a new tab)`}>
+      <a className={styles.card} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${org.name}'s live records on Junewell (opens in a new tab)`}>
         <header className={styles.identity}>
           {org.logo_url ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -235,7 +235,7 @@ export default async function EmbedPage({ params }: { params: Promise<{ slug: st
         )}
 
         <span className={styles.cta}><span>See live records</span><ArrowUpRight aria-hidden="true" size={16} strokeWidth={2.2} /></span>
-        <span className={styles.attribution}>Updated {updated} · Records kept on <b>StrayPaw</b></span>
+        <span className={styles.attribution}>Updated {updated} · Records kept on <b>Junewell</b></span>
       </a>
     </main>
   );

@@ -64,7 +64,7 @@ export function KajuRules() {
           {policies.rows === null ? <Skeleton rows={6} /> : <table className="nx-rtable">
             <thead><tr><th>Tool</th><th>Default</th><th>In {org.short_name ?? org.name}</th></tr></thead>
             <tbody>{(Object.keys(TOOLS) as ToolName[]).map((t) => { const base = TOOLS[t].level as Level; const p = pol(t); const cur = p ? (p.enabled ? Math.max(p.level, base) : 9) : base; return (
-              <tr key={t}><td><b>{TOOLS[t].label}</b>{TOOLS[t].external ? <small className="nx-t3"> · reaches outside StrayPaw</small> : null}</td><td><Chip tone={base >= 3 ? "warn" : "plain"}>{LEVEL_WORD[base]}</Chip></td>
+              <tr key={t}><td><b>{TOOLS[t].label}</b>{TOOLS[t].external ? <small className="nx-t3"> · reaches outside Junewell</small> : null}</td><td><Chip tone={base >= 3 ? "warn" : "plain"}>{LEVEL_WORD[base]}</Chip></td>
                 <td>{base === 4 ? <span className="nx-t3">Always a person</span> : lead ? <select aria-label={`${TOOLS[t].label} in this organisation`} value={cur} disabled={!!busy} onChange={(e) => { const v = Number(e.target.value); void setPolicy(t, v === 9 ? base : v, v !== 9); }}>
                   {[0, 1, 2, 3].filter((l) => l >= base).map((l) => <option key={l} value={l}>{LEVEL_WORD[l as Level]}</option>)}<option value={9}>Switched off</option></select> : <Chip tone={cur >= 3 ? "warn" : "plain"}>{LEVEL_WORD[cur as Level | 9]}</Chip>}</td></tr>); })}</tbody>
           </table>}

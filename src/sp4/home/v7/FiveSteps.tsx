@@ -41,7 +41,7 @@ const STEPS: Step[] = [
    passes between a clinic, a field team, a laboratory and the programme cell. */
 const CITY: Step[] = [
   { key: "record", n: "01", tab: "Record", title: "A bite is recorded once.",
-    lede: "At the clinic desk, in a minute. The clinician decides; StrayPaw keeps the record.", kaju: [],
+    lede: "At the clinic desk, in a minute. The clinician decides; Junewell keeps the record.", kaju: [],
     link: { href: "/for-hospitals", label: "How bite care works" }, screen: <BiteScreen /> },
   { key: "followup", n: "02", tab: "Follow up", title: "The field team finds the animal.",
     lede: "The request carries the place and the animal, never the patient.", kaju: [],

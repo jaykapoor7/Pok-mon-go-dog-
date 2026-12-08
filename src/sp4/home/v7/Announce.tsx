@@ -25,7 +25,7 @@ export function Announce() {
 export function DemoAnnounce() {
   return (
     <div className="s7-ann">
-      <Link href="/try?go=1"><b>Live demo</b><span>See StrayPaw from the field to the municipal office.</span><span className="s7-ann-go">Start <ArrowRight size={14} aria-hidden /></span></Link>
+      <Link href="/try?go=1"><b>Live demo</b><span>See Junewell from the field to the municipal office.</span><span className="s7-ann-go">Start <ArrowRight size={14} aria-hidden /></span></Link>
     </div>
   );
 }

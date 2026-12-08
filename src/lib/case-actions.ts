@@ -56,7 +56,7 @@ export async function createCase(
   input: CreateCaseInput,
   actor: Actor
 ): Promise<string | null> {
-  if (input.species && input.species !== "dog") throw new Error("StrayPaw currently records dogs only.");
+  if (input.species && input.species !== "dog") throw new Error("Junewell currently records dogs only.");
   const supa = getSupabase();
   if (!supa) return "demo-case";
   await ensureVolunteer(actor);

@@ -8,7 +8,7 @@ import "@/components/site/site.css";
 import "@/components/production/production.css";
 
 export const metadata = {
-  title: "City evidence map, StrayPaw",
+  title: "City evidence map, Junewell",
   description: "Municipal evidence layers for street-animal programmes: ABC, ARV, requests and follow-ups by area, with method, source, precision and gaps shown before any figure.",
 };
 export const revalidate = 300;

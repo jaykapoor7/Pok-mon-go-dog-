@@ -38,11 +38,11 @@ export function StageSheet() {
           ))}
         </div>
         <div className="sy-partners">
-          <h3 className="sy-m"><b>{partners.length}</b> field partners in <b>{cities}</b> cities work with StrayPaw today</h3>
+          <h3 className="sy-m"><b>{partners.length}</b> field partners in <b>{cities}</b> cities work with Junewell today</h3>
           <ul>{partners.map((p) => <li key={p.name}>{p.name}<small>{p.city}</small></li>)}</ul>
           <Link className="sy-link" href="/customers">In what capacity<ArrowRight size={14} aria-hidden /></Link>
         </div>
-        <p className="sy-s sy-stage-note">StrayPaw holds no ISO 27001, SOC 2 or government empanelment, and no municipal office has accepted a package on it yet. Records imported from partners are labelled as imported, and are not presented as independently verified.</p>
+        <p className="sy-s sy-stage-note">Junewell holds no ISO 27001, SOC 2 or government empanelment, and no municipal office has accepted a package on it yet. Records imported from partners are labelled as imported, and are not presented as independently verified.</p>
       </div>
     </section>
   );

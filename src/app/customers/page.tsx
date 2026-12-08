@@ -6,13 +6,13 @@ import { Grain } from "@/sp4/site/Grain";
 import { Rise } from "@/sp4/site/Rise";
 import "@/sp4/home/home4.css";
 
-export const metadata = { title: "Customers, StrayPaw", description: "The animal-welfare organisations working with StrayPaw, and what they use it for." };
+export const metadata = { title: "Customers, Junewell", description: "The animal-welfare organisations working with Junewell, and what they use it for." };
 
 export default function CustomersPage() {
   const all = fieldPartnerStrip();
   return (
     <S4Page close={undefined}>
-      <PageHead title={<TwoTone a="Built with the teams" b="doing the work" />} lede="Our partners brought years of records onto StrayPaw. Here is what they use it for." />
+      <PageHead title={<TwoTone a="Built with the teams" b="doing the work" />} lede="Our partners brought years of records onto Junewell. Here is what they use it for." />
 
       <section className="s4-sec" aria-labelledby="cs-stories">
         <div className="s4-wrap">
@@ -39,7 +39,7 @@ export default function CustomersPage() {
 
       <section className="s4-sec" aria-labelledby="cs-all">
         <div className="s4-wrap">
-          <SecHead id="cs-all" title={<TwoTone a="Animal-welfare teams" b="on StrayPaw" />} lede="NGOs and rescue groups across India keep their records on StrayPaw." />
+          <SecHead id="cs-all" title={<TwoTone a="Animal-welfare teams" b="on Junewell" />} lede="NGOs and rescue groups across India keep their records on Junewell." />
           <div className="s4-wall">
             {all.map((p) => {
               const s = STORIES.find((x) => x.name === p.name);

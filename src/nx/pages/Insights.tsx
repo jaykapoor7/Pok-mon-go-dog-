@@ -143,7 +143,7 @@ function OfficeOverview() {
   return (
     <Shell ws="gov" crumb={["Government", "Overview"]}>
       <div className="nx-page hm-page">
-        <div className="nx-head"><div><p className="nx-eyebrow">{office.name}<GhMark /></p><h1 className="nx-h1">Overview</h1><p className="nx-sub">{err ? "Packages could not be read, so nothing is counted." : ps === null ? "Reading packages…" : <About>Accepted means accepted by this office; StrayPaw does not process payments.</About>}</p></div></div>
+        <div className="nx-head"><div><p className="nx-eyebrow">{office.name}<GhMark /></p><h1 className="nx-h1">Overview</h1><p className="nx-sub">{err ? "Packages could not be read, so nothing is counted." : ps === null ? "Reading packages…" : <About>Accepted means accepted by this office; Junewell does not process payments.</About>}</p></div></div>
         <AtKaju role="office" />
         <Tiles>
           <Tile label="Waiting for your decision" n={n(waiting.length)} tone={waiting.length ? "warn" : "plain"} href="/gov/verification" note={oldest !== null ? `The oldest was sent ${oldest === 0 ? "today" : `${oldest} ${oldest === 1 ? "day" : "days"} ago`}` : undefined} />

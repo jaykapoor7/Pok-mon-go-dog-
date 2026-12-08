@@ -38,7 +38,7 @@ const contains = (value: unknown, q: string | null) => !q || String(value ?? "")
 function casesSheet(rows: any[]) {
   return rows.map((r) => ({
     "Case ID": r.case_code ?? r.id,
-    "StrayPaw ID": r.dogs?.straypaw_id ?? "",
+    "Junewell ID": r.dogs?.straypaw_id ?? "",
     "Source / organisation ID": r.dogs?.code ?? "",
     Animal: r.dogs?.name ?? "",
     Species: r.species ?? r.dogs?.species ?? "animal",
@@ -58,7 +58,7 @@ function casesSheet(rows: any[]) {
 }
 function animalsSheet(rows: any[]) {
   return rows.map((r) => ({
-    "StrayPaw ID": r.straypaw_id ?? r.id,
+    "Junewell ID": r.straypaw_id ?? r.id,
     "Source / organisation ID": r.code ?? "",
     Name: r.name ?? "",
     Species: r.species ?? "animal",
@@ -76,7 +76,7 @@ function animalsSheet(rows: any[]) {
 }
 function careSheet(rows: any[]) {
   return rows.map((r) => ({
-    "StrayPaw ID": r.dogs?.straypaw_id ?? r.dog_id,
+    "Junewell ID": r.dogs?.straypaw_id ?? r.dog_id,
     "Source / organisation ID": r.dogs?.code ?? "",
     Animal: r.dogs?.name ?? "",
     "Case ID": r.case_id ?? "",
@@ -97,7 +97,7 @@ function storySheet(animals: any[], cases: any[], care: any[]) {
     const outcome = cs.find((c) => c.outcome_note || c.resolution)?.outcome_note ?? cs.find((c) => c.resolution)?.resolution ?? "";
     const label = a.name || a.straypaw_id || "Animal";
     return {
-      "StrayPaw ID": a.straypaw_id ?? a.id,
+      "Junewell ID": a.straypaw_id ?? a.id,
       "Source / organisation ID": a.code ?? "",
       Name: a.name ?? "",
       Species: a.species ?? "animal",
@@ -138,7 +138,7 @@ function reportHtml(input: {
   const metricsHtml = metrics.map(([v, label]) => `<div><b>${esc(v)}</b><span>${esc(label)}</span></div>`).join("");
   const detail = survey ? `<section><h2>Project coverage</h2><table><thead><tr><th>Area</th><th>Status</th><th>Target</th><th>Responses</th><th>Animals / observations</th></tr></thead><tbody>${areas.map((a) => `<tr><td>${esc(a.name)}</td><td>${esc(a.status)}</td><td>${esc(a.target_count ?? "—")}</td><td>${esc(a.response_count ?? 0)}</td><td>${esc(a.animal_count ?? 0)}</td></tr>`).join("")}</tbody></table></section>` : `<section class="split"><div><h2>Care delivered</h2><div class="rows"><p><span>Treatment / medical</span><b>${treatment.toLocaleString()}</b></p><p><span>Rabies / vaccination</span><b>${vaccination.toLocaleString()}</b></p><p><span>ABC / sterilisation</span><b>${sterilisation.toLocaleString()}</b></p></div></div><div><h2>Where work concentrated</h2><div class="rows">${topPlaces.map(([p, n]) => `<p><span>${esc(p)}</span><b>${n.toLocaleString()}</b></p>`).join("") || "<p>No locality data in this scope.</p>"}</div></div></section><section><h2>Case register summary</h2><table><thead><tr><th>Date</th><th>Case</th><th>Animal</th><th>Locality</th><th>Status</th><th>Outcome</th></tr></thead><tbody>${cases.slice(0, 60).map((r) => `<tr><td>${esc(String(r.source_event_at ?? r.created_at ?? "").slice(0, 10))}</td><td>${esc(r.case_code ?? r.id)}</td><td>${esc(r.dogs?.straypaw_id ?? r.dogs?.name ?? "")}</td><td>${esc(r.zone ?? r.dogs?.zone ?? "")}</td><td>${esc(r.status)}</td><td>${esc(r.outcome_note ?? r.resolution ?? "")}</td></tr>`).join("")}</tbody></table>${cases.length > 60 ? `<p class="note">Showing 60 of ${cases.length.toLocaleString()} cases. The filtered workbook contains the complete evidence.</p>` : ""}</section>`;
 
-  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(ngo?.name ?? "Organisation")} · ${esc(scope)} · StrayPaw</title><style>@page{size:A4;margin:15mm;@bottom-left{content:"StrayPaw";font:8pt Arial,sans-serif;color:#667085}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt Arial,sans-serif;color:#667085}}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#0b1e3d;margin:0}.page{max-width:900px;margin:auto;padding:32px}.brand{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #2457ce;padding-bottom:18px}.brand-left{display:flex;align-items:center;gap:14px}.ngo-logo{width:52px;height:52px;object-fit:contain;border-radius:10px}.straypaw{font-weight:800}.straypaw i{color:#f05b40;font-style:normal}.muted{color:#667085;font-size:12px}.title{margin:34px 0 8px;font-size:32px}.filters{font-size:12px;color:#667085}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metrics div{border:1px solid #e4e7ec;border-radius:10px;padding:14px}.metrics b{display:block;font-size:26px}.metrics span{display:block;margin-top:4px;font-size:11px;color:#667085}section{margin-top:32px}h2{font-size:17px;margin:0 0 12px}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}.rows p{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:8px 0;margin:0;font-size:12px}table{width:100%;border-collapse:collapse;font-size:10px}th,td{text-align:left;padding:7px 5px;border-bottom:1px solid #e9ebef;vertical-align:top}th{font-size:9px;text-transform:uppercase;color:#667085}.note,.footer{font-size:10px;color:#667085}.footer{margin-top:36px;border-top:1px solid #ddd;padding-top:12px}.print{position:fixed;right:18px;top:18px;background:#0b1e3d;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}@media print{.print{display:none}.page{padding:0}}@media(max-width:700px){.metrics{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}</style></head><body><button class="print" onclick="window.print()">Print / Save PDF</button><main class="page"><div class="brand"><div class="brand-left">${ngoLogo}<div><strong>${esc(ngo?.name ?? "Organisation")}</strong><div class="muted">${esc([ngo?.city, ngo?.state].filter(Boolean).join(", "))}</div></div></div><div class="straypaw">StrayPaw<i>.</i></div></div><h1 class="title">${esc(scope)}</h1><p>Operational evidence report</p><p class="filters">${esc(periodLabel)}${filterLabel ? ` · ${esc(filterLabel)}` : ""} · Generated ${esc(date)}</p><section><h2>Headline record</h2><div class="metrics">${metricsHtml}</div></section>${detail}<div class="footer">Prepared from ${esc(ngo?.name ?? "the organisation")}'s StrayPaw records. Aggregate programme totals and individually traceable animal records remain distinct. Private reporter contact fields are excluded by default.</div></main></body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(ngo?.name ?? "Organisation")} · ${esc(scope)} · Junewell</title><style>@page{size:A4;margin:15mm;@bottom-left{content:"Junewell";font:8pt Arial,sans-serif;color:#667085}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt Arial,sans-serif;color:#667085}}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#0b1e3d;margin:0}.page{max-width:900px;margin:auto;padding:32px}.brand{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #2457ce;padding-bottom:18px}.brand-left{display:flex;align-items:center;gap:14px}.ngo-logo{width:52px;height:52px;object-fit:contain;border-radius:10px}.straypaw{font-weight:800}.straypaw i{color:#f05b40;font-style:normal}.muted{color:#667085;font-size:12px}.title{margin:34px 0 8px;font-size:32px}.filters{font-size:12px;color:#667085}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metrics div{border:1px solid #e4e7ec;border-radius:10px;padding:14px}.metrics b{display:block;font-size:26px}.metrics span{display:block;margin-top:4px;font-size:11px;color:#667085}section{margin-top:32px}h2{font-size:17px;margin:0 0 12px}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}.rows p{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:8px 0;margin:0;font-size:12px}table{width:100%;border-collapse:collapse;font-size:10px}th,td{text-align:left;padding:7px 5px;border-bottom:1px solid #e9ebef;vertical-align:top}th{font-size:9px;text-transform:uppercase;color:#667085}.note,.footer{font-size:10px;color:#667085}.footer{margin-top:36px;border-top:1px solid #ddd;padding-top:12px}.print{position:fixed;right:18px;top:18px;background:#0b1e3d;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}@media print{.print{display:none}.page{padding:0}}@media(max-width:700px){.metrics{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}</style></head><body><button class="print" onclick="window.print()">Print / Save PDF</button><main class="page"><div class="brand"><div class="brand-left">${ngoLogo}<div><strong>${esc(ngo?.name ?? "Organisation")}</strong><div class="muted">${esc([ngo?.city, ngo?.state].filter(Boolean).join(", "))}</div></div></div><div class="straypaw">Junewell<i>.</i></div></div><h1 class="title">${esc(scope)}</h1><p>Operational evidence report</p><p class="filters">${esc(periodLabel)}${filterLabel ? ` · ${esc(filterLabel)}` : ""} · Generated ${esc(date)}</p><section><h2>Headline record</h2><div class="metrics">${metricsHtml}</div></section>${detail}<div class="footer">Prepared from ${esc(ngo?.name ?? "the organisation")}'s Junewell records. Aggregate programme totals and individually traceable animal records remain distinct. Private reporter contact fields are excluded by default.</div></main></body></html>`;
 }
 
 export async function GET(request: Request) {
@@ -256,7 +256,7 @@ export async function GET(request: Request) {
     const [name, rows] = (wanted && Object.entries(chosen).find(([n]) => n.toLowerCase() === wanted.toLowerCase()))
       || Object.entries(chosen).find(([n]) => n !== "Summary") || Object.entries(chosen)[0];
     const generated = new Date().toLocaleString("en-IN", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
-    const head = [cell(`StrayPaw | ${name} | ${ngo?.name ?? "Organisation"}`), cell(`Generated ${generated} from StrayPaw records | ${periodLabel}`), ""].join("\n");
+    const head = [cell(`Junewell | ${name} | ${ngo?.name ?? "Organisation"}`), cell(`Generated ${generated} from Junewell records | ${periodLabel}`), ""].join("\n");
     return new Response(`\ufeff${head}\n${csv(rows)}`, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="straypaw-${name.toLowerCase().replace(/\s+/g, "-")}-${date}.csv"`, "Cache-Control": "no-store" } });
   }
 

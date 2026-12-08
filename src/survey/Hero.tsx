@@ -198,7 +198,7 @@ export function Hero() {
       <div className="sy-wrap sy-hero-top">
         <div className="sy-hero-copy">
           <h1 id="sy-hero-h" className="sy-h1">The ground truth for animal and public health.</h1>
-          <p className="sy-lede">StrayPaw builds data and intelligence infrastructure for animal and public health. It connects what governments, hospitals, laboratories and field teams each record, so the institutions that answer for a city can see it whole, decide, and act.</p>
+          <p className="sy-lede">Junewell builds data and intelligence infrastructure for animal and public health. It connects what governments, hospitals, laboratories and field teams each record, so the institutions that answer for a city can see it whole, decide, and act.</p>
           <div className="sy-acts">
             <Link href="/demo" className="sy-btn is-ink">Book a demo<ArrowRight size={16} aria-hidden /></Link>
             {LIVE_DEMO_PUBLIC

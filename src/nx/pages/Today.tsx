@@ -108,7 +108,7 @@ const imported = (src: string | null | undefined) => src === "historical_import"
 /** The field visits Operations lists (loadVisits there): follow-ups due within a week and open cases whose own date has
     come. Imported registers are left out here; Operations shows them apart and never counts them as overdue. */
 async function readVisits(ngoId: string): Promise<Visit[]> {
-  const db = getSupabase(); if (!db) throw new Error("StrayPaw could not be reached.");
+  const db = getSupabase(); if (!db) throw new Error("Junewell could not be reached.");
   const week = new Date(Date.now() + 7 * 864e5).toISOString();
   const [fs, cs] = await Promise.all([
     dueFollowups(),
@@ -133,7 +133,7 @@ async function readVisits(ngoId: string): Promise<Visit[]> {
     "Open" is current work that has not gone quiet; "Critical and high" is a critical condition or a critical or high
     severity, quiet or not. The rules module loads with the read, not with the page. */
 async function readCases(ngoId: string): Promise<CaseRead> {
-  const db = getSupabase(); if (!db) throw new Error("StrayPaw could not be reached.");
+  const db = getSupabase(); if (!db) throw new Error("Junewell could not be reached.");
   const rules = await import("../data/ngo");
   const r = await db.from("org_case_facts").select("id,case_code,title,condition_class,severity,zone,city,assignee_name,occurred_at,last_activity_at,provenance,reviewed_at,status_class")
     .eq("ngo_id", ngoId).in("status_class", ["open", "in_progress"]).order("occurred_at", { ascending: false }).limit(rules.OPEN_LIMIT);
@@ -152,7 +152,7 @@ async function readCases(ngoId: string): Promise<CaseRead> {
 
 /** The register's totals with the Animals page's own lenses (org_animals: All, Needs help, Not sterilised, Not vaccinated). */
 async function readHerd(): Promise<Herd> {
-  const db = getSupabase(); if (!db) throw new Error("StrayPaw could not be reached.");
+  const db = getSupabase(); if (!db) throw new Error("Junewell could not be reached.");
   const count = async (args: Record<string, unknown>) => {
     const r = await db.rpc("org_animals", { p_search: null, p_ster: null, p_vacc: null, p_zone: null, p_from: null, p_to: null, p_needs: null, p_limit: 1, p_offset: 0, ...args });
     if (r.error) throw new Error(r.error.message);
@@ -163,7 +163,7 @@ async function readHerd(): Promise<Herd> {
   return { total, notSter, notVacc, help };
 }
 async function readWaiting(orgId: string): Promise<MissionWait[]> {
-  const db = getSupabase(); if (!db) throw new Error("StrayPaw could not be reached.");
+  const db = getSupabase(); if (!db) throw new Error("Junewell could not be reached.");
   const r = await db.from("nx_missions").select("id,title,state,updated_at,nx_mission_steps(position,label,state)").eq("org_id", orgId).in("state", ["waiting_person", "blocked"]).order("updated_at", { ascending: false }).limit(20);
   if (r.error) throw new Error(r.error.message);
   type M = { id: string; title: string; state: string; updated_at: string; nx_mission_steps: { position: number; label: string; state: string }[] };

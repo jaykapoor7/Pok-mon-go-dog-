@@ -79,7 +79,7 @@ export async function GET(request:Request){
     sections.push({heading:"Case register excerpt",table:{columns:["Date","Case","Animal","Locality","Status","Outcome"],rows:cases.slice(0,120).map((r:any)=>[String(r.source_event_at??r.created_at??"").slice(0,10),clean(r.case_code??r.id),clean(r.dogs?.straypaw_id??r.dogs?.name),clean(r.zone??r.dogs?.zone),clean(r.status),clean(r.outcome_note??r.resolution)]),caption:cases.length>120?`First 120 of ${cases.length.toLocaleString("en-IN")} filtered cases. The evidence workbook holds the complete register.`:undefined}});
   }
   const pdf=buildBrandPdf({title:scope,eyebrow:"Operational evidence report",organisation:[clean(ngo?.name??"Organisation"),[ngo?.city,ngo?.state].filter(Boolean).join(", ")].filter(Boolean).join(", "),period:periodLabel,facts:[`Filters: ${filters}`],sections,
-    notes:["Prepared from the organisation's StrayPaw records. Aggregate programme totals and individually traceable animal records remain distinct.","Private reporter contact fields are excluded by default.","Source records remain available in the evidence workbook and provenance trail."]});
+    notes:["Prepared from the organisation's Junewell records. Aggregate programme totals and individually traceable animal records remain distinct.","Private reporter contact fields are excluded by default.","Source records remain available in the evidence workbook and provenance trail."]});
   const body=Uint8Array.from(pdf);
   const date=new Date().toISOString().slice(0,10);
   return new Response(body,{headers:{"Content-Type":"application/pdf","Content-Disposition":`attachment; filename="straypaw-government-report-${date}.pdf"`,"Cache-Control":"no-store"}});

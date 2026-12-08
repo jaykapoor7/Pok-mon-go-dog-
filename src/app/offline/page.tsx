@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Offline, StrayPaw",
+  title: "Offline, Junewell",
   description: "You are offline. Pages you have already opened are still available.",
   robots: { index: false, follow: false },
 };
@@ -33,12 +33,12 @@ export default function OfflinePage() {
     <main className="off" id="main">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="off-in">
-        <Link className="off-brand" href="/">StrayPaw</Link>
+        <Link className="off-brand" href="/">Junewell</Link>
         <p className="off-k">No connection</p>
         <h1>You are offline.</h1>
         <p>This page has not been opened on this device yet, so there is no copy of it here. Pages you have already visited still work, and anything you were writing has not been lost.</p>
         <dl>
-          <div><dt>A report</dt><dd>Your answers stay on this device as a draft. Send it once you are back on a signal; it is not sent until StrayPaw answers.</dd></div>
+          <div><dt>A report</dt><dd>Your answers stay on this device as a draft. Send it once you are back on a signal; it is not sent until Junewell answers.</dd></div>
           <div><dt>The map</dt><dd>Shows the area you last loaded. New tiles need a connection.</dd></div>
         </dl>
         <div className="off-a">

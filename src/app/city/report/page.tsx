@@ -3,7 +3,7 @@ import { PubPage } from "@/sp4/pub/kit";
 import { CityReport } from "@/sp4/pub/city/CityReport";
 
 export const metadata = {
-  title: "City report, StrayPaw",
+  title: "City report, Junewell",
   description: "A printable report of what a city's shared street-animal record shows, and the limits of that record.",
 };
 

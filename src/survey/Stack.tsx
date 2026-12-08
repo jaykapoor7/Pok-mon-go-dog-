@@ -50,8 +50,8 @@ const HOUSES = ["office", "hospital", "abc"].map((id) => by(M.places, id)).filte
 const LAYERS = [
   { name: "The world", line: "A city as it is. Animals, people, clinics, vans and offices, most of it on no register, or in pieces that never meet.", st: null },
   { name: "Sangam", line: "Data infrastructure. Every animal, place and event as one record: where it came from, who touched it, and what is still unknown.", st: "/platforms/sangam" },
-  { name: "Drishti", line: "Spatial and scientific intelligence. Records read by place, by programme and over time. An area nobody has surveyed is drawn as unsurveyed, never as zero.", st: "/platforms/drishti" },
-  { name: "Chakra", line: "Institutional operations. A claim checked before it is paid, a team sent where the record says it is due. Each decision carries a name and opens all the way down to the street.", st: "/platforms/chakra" },
+  { name: "Drishti", line: "Geospatial intelligence, analytics and research. Records read by place, by programme and over time. An area nobody has surveyed is drawn as unsurveyed, never as zero.", st: "/platforms/drishti" },
+  { name: "Chakra", line: "Procurement, verification and operational intelligence. A claim checked before an office accepts it, a team sent where the record says it is due. Each decision carries a name and opens all the way down to the street.", st: "/platforms/chakra" },
 ] as const;
 
 export function Stack() {

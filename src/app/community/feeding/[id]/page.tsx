@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const z = await getFeedingZoneById((await params).id).catch(() => null);
-  return { title: z ? `${z.name}, StrayPaw` : "Feeding spot, StrayPaw", description: "A regular feeding spot for street animals, shown by area: who feeds here and on which days." };
+  return { title: z ? `${z.name}, Junewell` : "Feeding spot, Junewell", description: "A regular feeding spot for street animals, shown by area: who feeds here and on which days." };
 }
 
 export default async function FeedingSpotPage({ params }: { params: Promise<{ id: string }> }) {

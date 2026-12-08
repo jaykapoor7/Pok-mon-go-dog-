@@ -117,7 +117,7 @@ export function Maps() {
             {!areas.length ? <p className="nx-sub" style={{ padding: "18px 0" }}>Reading areas…</p> : null}
           </div>
         </div>
-        <p className="nx-note" style={{ marginTop: 18, maxWidth: 760 }}><Info size={13} /><span>{layer === "exposures" ? `${suppressed} ${suppressed === 1 ? "area has" : "areas have"} fewer than 5 exposures in the period; those are hatched and never shaded as if known. ` : layer === "coverage" ? "Coverage is vaccinated dogs recorded on StrayPaw divided by the area's dated estimate; dogs vaccinated elsewhere are not counted. " : "Positive means at least one laboratory-confirmed result from that area in the period. "}These are descriptive counts. They do not show cause, and a difference between areas can come from how much is reported.</span></p>
+        <p className="nx-note" style={{ marginTop: 18, maxWidth: 760 }}><Info size={13} /><span>{layer === "exposures" ? `${suppressed} ${suppressed === 1 ? "area has" : "areas have"} fewer than 5 exposures in the period; those are hatched and never shaded as if known. ` : layer === "coverage" ? "Coverage is vaccinated dogs recorded on Junewell divided by the area's dated estimate; dogs vaccinated elsewhere are not counted. " : "Positive means at least one laboratory-confirmed result from that area in the period. "}These are descriptive counts. They do not show cause, and a difference between areas can come from how much is reported.</span></p>
         {!sample && prog?.illustrative ? <p className="nx-foot"><Chip tone="warn">Illustrative</Chip> This programme&apos;s figures and outlines are invented for demonstration.</p> : null}
       </div>
     </Shell>

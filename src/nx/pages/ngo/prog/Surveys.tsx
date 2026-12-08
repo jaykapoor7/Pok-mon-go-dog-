@@ -58,7 +58,7 @@ function NewSurvey({ onClose, onDone }: { onClose: () => void; onDone: () => voi
     <Modal title="New survey" onClose={onClose} foot={<><button type="button" className="nx-btn is-quiet" onClick={onClose}>Cancel</button><button type="button" className="nx-btn" disabled={!title.trim() || !!busy} onClick={save}>{busy ? "Creating…" : "Create the survey"}</button></>}>
       <Field label="Title"><input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Bengaluru stray dog census 2026" autoFocus /></Field>
       <Field label="What is counted, and how (optional)"><textarea value={desc} onChange={(e) => setDesc(e.target.value)} rows={2} /></Field>
-      <p className="nx-sub">StrayPaw records dogs only. After creating it, add the wards or villages your team will cover.</p>
+      <p className="nx-sub">Junewell records dogs only. After creating it, add the wards or villages your team will cover.</p>
     </Modal>
   );
 }

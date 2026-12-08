@@ -3,7 +3,7 @@ import { ProductPage, Status } from "@/sp4/site/ProductPage";
 import { GovUi, ListUi, MiniWindow, PackageListUi, ReportUi } from "@/sp4/home/ui";
 
 export const metadata = {
-  title: "Government oversight, StrayPaw",
+  title: "Government oversight, Junewell",
   description: "For municipal offices that fund ABC and anti-rabies programmes: review operator report packages on the same record, query exceptions and record acceptance.",
 };
 
@@ -36,18 +36,18 @@ export default function GovernmentPage() {
       items: [
         { icon: <Eye size={20} />, title: "Read submitted packages", body: "Only the packages an operator has submitted to your office, and the records inside them." },
         { icon: <MessageSquareWarning size={20} />, title: "Raise a query", body: "Ask about any exception. The operator answers on the record." },
-        { icon: <FileCheck2 size={20} />, title: "Decide each claim", body: "Accept, query, return or reject individual animal claims with your name and note, then close the package with partial totals. Nothing is accepted automatically, and StrayPaw does not process payments." },
+        { icon: <FileCheck2 size={20} />, title: "Decide each claim", body: "Accept, query, return or reject individual animal claims with your name and note, then close the package with partial totals. Nothing is accepted automatically, and Junewell does not process payments." },
         { icon: <ClipboardCheck size={20} />, title: "Cannot edit records", body: "Operator records stay the operator's. Reviewers cannot change them." },
         { icon: <History size={20} />, title: "Full history", body: "Every submission, query, answer and acceptance is kept in order." },
         { icon: <Landmark size={20} />, title: "Your procurement", body: "We work within how your department buys. We do not claim compliance with a tender we have not read." },
       ],
     },
-    note: <><b>Where this is today.</b> The operator side is live. The reviewer role, package submission, queries and acceptance are built and tested in our staging environment and are offered as part of a pilot with an operator you already fund. No municipality has accepted a package on StrayPaw yet.</>,
+    note: <><b>Where this is today.</b> The operator side is live. The reviewer role, package submission, queries and acceptance are built and tested in our staging environment and are offered as part of a pilot with an operator you already fund. No municipality has accepted a package on Junewell yet.</>,
     faq: [
       ["Do we need to buy anything to review?", "A pilot is scoped with you and the operator you fund before any work begins. Pricing is agreed per programme."],
       ["Can we compare operators?", "Once more than one operator submits packages to your office, yes: by ward, period and evidence completeness."],
       ["Can a state see its cities?", "Yes. Programmes nest: a state cell sees the counts each city programme shares, never patient records."],
-      ["Does StrayPaw replace our existing systems?", "No. It holds the programme record. We integrate with a department's system only when it asks."],
+      ["Does Junewell replace our existing systems?", "No. It holds the programme record. We integrate with a department's system only when it asks."],
     ],
     close: { a: "Ask your operator for", b: "a package you can check.", primary: { href: "/demo?type=pilot", label: "Request a government demo" }, secondary: { href: "/abc-operations", label: "See the operator workflow" } },
   }} />;

@@ -190,7 +190,7 @@ export async function POST(req: Request) {
       error.code === "23502" && /photo_url/i.test(`${error.message} ${error.details ?? ""}`);
     if (notNullPhoto && !photoUrl) {
       return NextResponse.json(
-        { error: "This StrayPaw still needs a photo with each sighting. Please add one and try again." },
+        { error: "This Junewell still needs a photo with each sighting. Please add one and try again." },
         { status: 400 }
       );
     }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { DocPage } from "@/sp4/site/kit";
 
-export const metadata = { title: "Terms, StrayPaw", description: "The terms for using StrayPaw: reporting animals, personal accounts, organisation workspaces, reviewing offices and Kaju." };
+export const metadata = { title: "Terms, Junewell", description: "The terms for using Junewell: reporting animals, personal accounts, organisation workspaces, reviewing offices and Kaju." };
 
 /* NOTE FOR THE OWNER: these terms describe how the product actually behaves and were written without a
    lawyer. Before they are relied on in a contract or a tender (governing law, liability caps, indemnities,
@@ -9,10 +9,10 @@ export const metadata = { title: "Terms, StrayPaw", description: "The terms for 
 export default function TermsPage() {
   return (
     <DocPage title="Terms of Use" updated="November 2026">
-      <p>These terms cover everyone who uses StrayPaw: people who report or follow street animals, people with a personal account, organisations with a workspace, and reviewing offices. By using StrayPaw you agree to them. Organisations running a funded programme also sign a written agreement with us; where that agreement says something different, it applies.</p>
+      <p>These terms cover everyone who uses Junewell: people who report or follow street animals, people with a personal account, organisations with a workspace, and reviewing offices. By using Junewell you agree to them. Organisations running a funded programme also sign a written agreement with us; where that agreement says something different, it applies.</p>
 
-      <h2>1. What StrayPaw is</h2>
-      <p>StrayPaw is software for recording and coordinating street-animal care: reports, animal records, cases, sterilisation and vaccination records, evidence, monthly report packages and their review. It is a record and coordination tool. It is not a rescue, veterinary or emergency service, and it does not guarantee that any report will be acted on. In an emergency, contact a local veterinary or rescue service directly.</p>
+      <h2>1. What Junewell is</h2>
+      <p>Junewell is software for recording and coordinating street-animal care: reports, animal records, cases, sterilisation and vaccination records, evidence, monthly report packages and their review. It is a record and coordination tool. It is not a rescue, veterinary or emergency service, and it does not guarantee that any report will be acted on. In an emergency, contact a local veterinary or rescue service directly.</p>
 
       <h2>2. Accounts and sign-in</h2>
       <p>Reporting an animal needs no account. An account is an email address and a six-character code that we send to it; there is no password. Keep the code private: anyone with your email and code can sign in as you. Tell us at once if you think someone else has used it, and ask your organisation&apos;s admin or us to turn it off.</p>
@@ -33,22 +33,22 @@ export default function TermsPage() {
       <p>Kaju reads the records you are allowed to see and prepares work: summaries, drafts, checks and documents. Kaju does not approve procedures, certify fieldwork, accept claims or authorise payments, and nothing Kaju prepares is saved until a person confirms it. You remain responsible for what you confirm. Kaju can be wrong; check its output against the records it cites.</p>
 
       <h2>7. Sign-offs, claims and review</h2>
-      <p>A veterinary sign-off is the veterinarian&apos;s own professional statement, made in their name. A report package is the organisation&apos;s statement to its reviewing office. An office&apos;s acceptance is that office&apos;s decision on the evidence; it is not payment and StrayPaw is not a party to it. StrayPaw records these statements; it does not make or guarantee them.</p>
+      <p>A veterinary sign-off is the veterinarian&apos;s own professional statement, made in their name. A report package is the organisation&apos;s statement to its reviewing office. An office&apos;s acceptance is that office&apos;s decision on the evidence; it is not payment and Junewell is not a party to it. Junewell records these statements; it does not make or guarantee them.</p>
 
       <h2>8. Figures</h2>
-      <p>Figures in StrayPaw are counts of what has been recorded. They are not estimates of a street-animal population, and an unknown status is not a negative result. Imported historical registers are labelled as imported until someone confirms them.</p>
+      <p>Figures in Junewell are counts of what has been recorded. They are not estimates of a street-animal population, and an unknown status is not a negative result. Imported historical registers are labelled as imported until someone confirms them.</p>
 
       <h2>9. Availability and changes</h2>
-      <p>We work to keep StrayPaw available and your records safe, but the service is provided as it is, without a guarantee of uninterrupted availability unless a written agreement says otherwise. We may change or withdraw features; we will give reasonable notice before removing something an organisation relies on, and your records remain exportable.</p>
+      <p>We work to keep Junewell available and your records safe, but the service is provided as it is, without a guarantee of uninterrupted availability unless a written agreement says otherwise. We may change or withdraw features; we will give reasonable notice before removing something an organisation relies on, and your records remain exportable.</p>
 
       <h2>10. Fees</h2>
       <p>Reporting, personal accounts and an organisation&apos;s own workspace are free to start. Funded programmes are priced per programme and agreed in writing before any work begins. Nothing is charged without that agreement.</p>
 
       <h2>11. Liability</h2>
-      <p>To the extent the law allows, StrayPaw is not liable for actions taken on the basis of information recorded by others, for decisions made by veterinarians, organisations or offices, or for indirect losses. Nothing in these terms limits liability that cannot lawfully be limited.</p>
+      <p>To the extent the law allows, Junewell is not liable for actions taken on the basis of information recorded by others, for decisions made by veterinarians, organisations or offices, or for indirect losses. Nothing in these terms limits liability that cannot lawfully be limited.</p>
 
       <h2>12. Ending use</h2>
-      <p>You can stop using StrayPaw at any time and ask us to delete your account or workspace. We may suspend or end access for a serious or repeated breach of these terms. Records that others rely on, such as a submitted package and its decision, are kept as part of the audit trail for as long as the law or the programme agreement requires.</p>
+      <p>You can stop using Junewell at any time and ask us to delete your account or workspace. We may suspend or end access for a serious or repeated breach of these terms. Records that others rely on, such as a submitted package and its decision, are kept as part of the audit trail for as long as the law or the programme agreement requires.</p>
 
       <h2>13. Changes to these terms and contact</h2>
       <p>We will post changes here and change the date above; for significant changes we will tell organisation admins by email. Questions go to us through the <Link href="/contact">Contact page</Link>.</p>

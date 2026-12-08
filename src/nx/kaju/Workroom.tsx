@@ -108,8 +108,8 @@ function Room({ m, events, embedded, reload }: { m: MissionRow; events: EventRow
           <Activity events={events} />
         </aside>
       </div>
-      {cancel ? <Confirm title="Cancel this mission?" confirm="Cancel mission" danger busy={!!busy} onClose={() => setCancel(false)} onConfirm={() => void run("can", () => cancelMission(m.id), { ok: "Cancelled. Anything queued for someone outside StrayPaw was cancelled too." }).then(() => { setCancel(false); reload(); })}>
-        <p>Steps not yet done stop now, including any message queued for someone outside StrayPaw. What is already done stays: {done ? `${done} ${done === 1 ? "step" : "steps"} and what they made` : "nothing has been made yet"}.</p>
+      {cancel ? <Confirm title="Cancel this mission?" confirm="Cancel mission" danger busy={!!busy} onClose={() => setCancel(false)} onConfirm={() => void run("can", () => cancelMission(m.id), { ok: "Cancelled. Anything queued for someone outside Junewell was cancelled too." }).then(() => { setCancel(false); reload(); })}>
+        <p>Steps not yet done stop now, including any message queued for someone outside Junewell. What is already done stays: {done ? `${done} ${done === 1 ? "step" : "steps"} and what they made` : "nothing has been made yet"}.</p>
       </Confirm> : null}
     </article>
   );
@@ -175,7 +175,7 @@ function Approval({ s, steps, vocab, names, emailLive, reload }: { s: StepRow; s
   return (
     <div className="kj-ask is-you" role="group" aria-label={`Approval: ${s.label}`}>
       <p className="kj-ask-h"><Hand size={14} />Waiting for your approval</p>
-      <p className="kj-ask-why">{s.why ?? "It changes several records or reaches outside StrayPaw."}</p>
+      <p className="kj-ask-why">{s.why ?? "It changes several records or reaches outside Junewell."}</p>
       <div className="kj-change"><p className="kj-change-h">What will change</p><Change s={s} steps={steps} input={input} names={names} emailLive={emailLive} /></div>
       {edit ? <StepFields tool={s.tool ?? ""} value={edit} vocab={vocab} idBase={`ke-${s.id}`} onChange={setEdit} /> : null}
       <div className="kj-ask-a">

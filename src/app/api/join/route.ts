@@ -78,7 +78,7 @@ export async function POST(req: Request) {
   const supa = getSupabaseAdmin();
   if (!supa) {
     return NextResponse.json(
-      { error: "StrayPaw is not fully configured yet. Tell whoever sent you the code." },
+      { error: "Junewell is not fully configured yet. Tell whoever sent you the code." },
       { status: 503 }
     );
   }
@@ -218,8 +218,8 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         error: missing
-          ? "StrayPaw cannot look up codes yet: its database is missing a piece. This is not your code. Tell whoever sent it to you."
-          : "StrayPaw could not check your code just now. Try again in a moment.",
+          ? "Junewell cannot look up codes yet: its database is missing a piece. This is not your code. Tell whoever sent it to you."
+          : "Junewell could not check your code just now. Try again in a moment.",
         ref: missing ? "codes-table-missing" : "codes-lookup-failed",
       },
       { status: 503 }

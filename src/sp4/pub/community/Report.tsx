@@ -229,7 +229,7 @@ export function Report() {
                 <button type="button" className="rp-door" onClick={() => choose("spotted")}><Eye size={24} aria-hidden /><b>I spotted an animal</b><span>Add an observation to the record. About a minute.</span></button>
                 <button type="button" className="rp-door is-help" onClick={() => choose("help")}><LifeBuoy size={24} aria-hidden /><b>An animal needs help</b><span>Hurt, trapped, very weak, or puppies in danger.</span></button>
               </div>
-              <p className="rp-truth">StrayPaw keeps the record and passes needs-help reports to organisations for review. It is not an emergency service and cannot promise anyone will come. If an animal is in immediate danger, <Link href="/community/help">call a local animal ambulance or vet</Link>.</p>
+              <p className="rp-truth">Junewell keeps the record and passes needs-help reports to organisations for review. It is not an emergency service and cannot promise anyone will come. If an animal is in immediate danger, <Link href="/community/help">call a local animal ambulance or vet</Link>.</p>
             </>
           )}
 
@@ -329,11 +329,11 @@ export function Report() {
                 <button type="button" className={`pb-btn ${help ? "is-flame" : "is-primary"} rp-wide`} onClick={send} disabled={state === "pending"} aria-describedby={problems.length ? "rp-err" : undefined}>{state === "pending" ? "Sending…" : "Send the report"}</button>
               </div>
               <div aria-live="polite">
-                {state === "pending" && <Ack state="pending">Sending to StrayPaw. It is not sent until the record answers.</Ack>}
+                {state === "pending" && <Ack state="pending">Sending to Junewell. It is not sent until the record answers.</Ack>}
                 {state === "offline" && <Ack state="offline">You are offline. The report is kept here as a draft and has not been sent. Send again when you are connected.</Ack>}
                 {state === "failed" && <Ack state="failed">Not sent: {error} Your answers are kept; try again.</Ack>}
               </div>
-              <p className="pb-fine">Sending shares the place, your answers and the photo with StrayPaw&rsquo;s reviewers and the organisations working nearby. Read how reports are handled in the <Link href="/privacy">privacy notice</Link>.</p>
+              <p className="pb-fine">Sending shares the place, your answers and the photo with Junewell&rsquo;s reviewers and the organisations working nearby. Read how reports are handled in the <Link href="/privacy">privacy notice</Link>.</p>
             </>
           )}
         </section>
@@ -363,11 +363,11 @@ function Receipt({ receipt, help, restart, heading }: { receipt: { ref: string |
         <section className="rp-screen" aria-labelledby="rp-h">
           <p className="pb-eyebrow">Receipt</p>
           <h1 id="rp-h" ref={heading} tabIndex={-1} className="rp-h">Received.</h1>
-          <p className="rp-lede">{help ? "Your report reached StrayPaw. It now waits for review. No organisation has accepted it yet, and nobody has been sent." : "Your sighting reached StrayPaw and waits for a quick review before it joins the record."}</p>
+          <p className="rp-lede">{help ? "Your report reached Junewell. It now waits for review. No organisation has accepted it yet, and nobody has been sent." : "Your sighting reached Junewell and waits for a quick review before it joins the record."}</p>
           <dl className="rp-review">
             <div><dt>Reference</dt><dd className="rp-mono">{ref ?? "Recorded, reference pending"}</dd></div>
             <div><dt>Sent</dt><dd>{new Date(receipt.at).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</dd></div>
-            <div><dt>Status</dt><dd><span className="pb-tag is-green">Received by StrayPaw</span></dd></div>
+            <div><dt>Status</dt><dd><span className="pb-tag is-green">Received by Junewell</span></dd></div>
           </dl>
           <ol className="rp-track" aria-label="How a report moves">{steps.map((s, i) => <li key={s} className={i === 0 ? "is-on" : ""}><i aria-hidden />{s}{i === 0 && <small>now</small>}</li>)}</ol>
           <p className="pb-fine">Each step is shown only when it really happens. Delivered to an organisation is not the same as accepted; accepted is not the same as treated.</p>

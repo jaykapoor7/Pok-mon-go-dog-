@@ -3,9 +3,9 @@ import { Band, NextLinks, PageHead, S4Page, Steps, TwoTone } from "@/sp4/site/ki
 import "@/sp4/home/home4.css";
 
 export const metadata = {
-  title: "Data governance, StrayPaw",
+  title: "Data governance, Junewell",
   description:
-    "What StrayPaw collects, what stays private, how long it is kept, and how to have something removed. Written in plain language against the DPDP Act, 2023.",
+    "What Junewell collects, what stays private, how long it is kept, and how to have something removed. Written in plain language against the DPDP Act, 2023.",
 };
 
 /* Institutional buyers ask for this before they ask about features, and a
@@ -16,7 +16,7 @@ export default function DataGovernancePage() {
     <S4Page close={false}>
       <PageHead back
         title={<TwoTone a="What we hold," b="and what we don't." />}
-        lede="StrayPaw is a public record of animals, not of people. This page says plainly what is collected, what is never published, how long it is kept and how to have something taken down. It is written against the Digital Personal Data Protection Act, 2023."
+        lede="Junewell is a public record of animals, not of people. This page says plainly what is collected, what is never published, how long it is kept and how to have something taken down. It is written against the Digital Personal Data Protection Act, 2023."
       />
 
       <Band title={<TwoTone a="The animal is public." b="The person is not." />}>
@@ -48,7 +48,7 @@ export default function DataGovernancePage() {
           items={[
             { t: "Animal records persist", d: "The register's value is continuity: an animal's history has to outlast the people who recorded it, and corrections are appended rather than overwritten so the history stays auditable." },
             { t: "Your own report", d: "The device that filed a sighting holds a token that lets it withdraw that sighting." },
-            { t: "Removal requests", d: "Anyone can ask for a photograph or a record to be reviewed and taken down, including a person who appears in a photograph they did not consent to. Requests go through the report-content route and are reviewed by the StrayPaw team." },
+            { t: "Removal requests", d: "Anyone can ask for a photograph or a record to be reviewed and taken down, including a person who appears in a photograph they did not consent to. Requests go through the report-content route and are reviewed by the Junewell team." },
             { t: "Accounts", d: "An account can be closed on request; the animal records it contributed remain, because they describe animals rather than the person who filed them." },
           ]}
         />

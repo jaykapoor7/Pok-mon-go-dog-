@@ -235,7 +235,7 @@ export function Fundraisers({ secret, read, reload, empty }: P<Fundraiser[]>) {
         <Line k="Added">{day(cur.created_at)}</Line>
         {cur.status !== "pending" && <Line k="Public page"><Link className="tc-link" href={`/fundraisers/${cur.id}`} target="_blank">Open it</Link></Line>}
       </dl>
-      {cur.status === "pending" && <p className="tc-small">Discovered on the web. Check it is a legitimate rescue before publishing; approving badges it as a StrayPaw pick.</p>}
+      {cur.status === "pending" && <p className="tc-small">Discovered on the web. Check it is a legitimate rescue before publishing; approving badges it as a Junewell pick.</p>}
       <div className="cn-do">
         {cur.status === "pending" && <button type="button" className="tc-btn is-s is-ink" disabled={r === "pending"} onClick={() => go(`fund:${cur.id}`, { action: "approve", id: cur.id }, `“${cur.title}” approved and published`)}>Approve &amp; publish</button>}
         {cur.status !== "pending" && <button type="button" className="tc-btn is-s" disabled={r === "pending"} onClick={() => go(`fund:${cur.id}`, { action: "feature", id: cur.id, featured: !cur.featured }, cur.featured ? `“${cur.title}” unfeatured` : `“${cur.title}” featured`)}>{cur.featured ? "Unfeature" : "Feature"}</button>}

@@ -43,7 +43,7 @@ const GROUPS: { label: string; items: Def[] }[] = [
     { id: "sightings", label: "New reports", note: "Approve, link to an animal, or reject", path: "/api/admin/sightings", pick: (b) => b.pending ?? [] },
     { id: "partners", label: "Partner requests", note: "Organisations asking for a workspace", path: "/api/admin/partners", pick: (b) => ({ requests: b.requests ?? [], grants: b.grants ?? [] }) },
     { id: "reports", label: "Content reports", note: "Something reported as wrong or unsafe", path: "/api/admin/reports", pick: (b) => b.reports ?? [] },
-    { id: "feedback", label: "Feedback", note: "Notes from people using StrayPaw", path: "/api/admin/feedback", pick: (b) => b.feedback ?? [] },
+    { id: "feedback", label: "Feedback", note: "Notes from people using Junewell", path: "/api/admin/feedback", pick: (b) => b.feedback ?? [] },
     { id: "verify", label: "Outcomes to verify", note: "Closed cases with before and after proof", path: "/api/admin/cases", pick: (b) => b.pending ?? [] },
   ] },
   { label: "Partners", items: [
@@ -127,7 +127,7 @@ export function Console() {
       <Bar />
       <main id="main" className="tc-gate-wrap">
         <form className="tc-gate" onSubmit={(e) => { e.preventDefault(); if (typed.trim()) void open(typed.trim()); else setGateErr("Enter the moderation password."); }} noValidate>
-          <p className="tc-k">StrayPaw operators only</p>
+          <p className="tc-k">Junewell operators only</p>
           <h1>Moderation</h1>
           <p className="tc-body">Reports, requests, records, organisations and the health of the data, in one place. The server checks the password on every read and every action; nothing opens without it.</p>
           <label className="tc-field"><span className="tc-label">Moderation password</span>
@@ -214,7 +214,7 @@ function needs(reads: Partial<Record<SectionId, Read<unknown>>>): Need[] {
   const c = data<ContentReport[]>("reports")?.filter((x) => x.status === "open");
   if (c) out.push({ id: "reports", label: "Content reports", n: c.length, oldest: oldest(c.map((x) => x.created_at)), what: "Something reported as wrong or unsafe" });
   const f = data<Feedback[]>("feedback")?.filter((x) => x.status === "open");
-  if (f) out.push({ id: "feedback", label: "Feedback", n: f.length, oldest: oldest(f.map((x) => x.created_at)), what: "Notes from people using StrayPaw" });
+  if (f) out.push({ id: "feedback", label: "Feedback", n: f.length, oldest: oldest(f.map((x) => x.created_at)), what: "Notes from people using Junewell" });
   const v = data<PendingCase[]>("verify");
   if (v) out.push({ id: "verify", label: "Outcomes to verify", n: v.length, oldest: oldest(v.map((x) => x.resolved_at)), what: "Before and after photos to compare" });
   const h = data<HelpersRead>("volunteers");
@@ -236,7 +236,7 @@ function mapHelpers(r: Read<HelpersRead>, k: "volunteers" | "ngos"): Read<Helper
 function Bar({ children }: { children?: ReactNode }) {
   return (
     <header className="tc-bar">
-      <Link className="tc-brand" href="/">StrayPaw</Link>
+      <Link className="tc-brand" href="/">Junewell</Link>
       <span className="tc-bar-t">Moderation console</span>
       {children ? <div className="tc-bar-a">{children}</div> : null}
     </header>
@@ -247,7 +247,7 @@ function Bar({ children }: { children?: ReactNode }) {
 function Carried({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="cn-carried" aria-label={title}>
-      <p className="tc-small cn-carried-note">This tool is carried over from StrayPaw 1.0 without redesign. It uses the same server routes and checks.</p>
+      <p className="tc-small cn-carried-note">This tool is carried over from Junewell 1.0 without redesign. It uses the same server routes and checks.</p>
       <div className="cn-carried-body">{children}</div>
     </section>
   );

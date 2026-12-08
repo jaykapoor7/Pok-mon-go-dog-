@@ -23,7 +23,7 @@ export async function voiceAccess(req: Request, env: Env = process.env, request:
   const mode = voiceMode(env);
   const auth = req.headers.get("authorization") ?? "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
-  if (!token || token.length > 8192) throw new VoiceError("Sign in to StrayPaw to use Kaju Voice.", 401);
+  if (!token || token.length > 8192) throw new VoiceError("Sign in to Junewell to use Kaju Voice.", 401);
   const org = req.headers.get("X-StrayPaw-Voice-Organisation");
   // A public conversation: no StrayPaw identity, one ledger row, no tools.
   if (isPublicToken(token)) {
@@ -38,7 +38,7 @@ export async function voiceAccess(req: Request, env: Env = process.env, request:
     return { actorId: "local-operator", auth: "local-test", scope: { kind: "standalone", id: "local-operator" } };
   }
   const url = env.NEXT_PUBLIC_SUPABASE_URL?.trim(), anon = env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
-  if (!url || !anon) throw new VoiceError("Sign in to StrayPaw to use Kaju Voice.", 401);
+  if (!url || !anon) throw new VoiceError("Sign in to Junewell to use Kaju Voice.", 401);
   const db = createClient(url, anon, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: { headers: { Authorization: `Bearer ${token}` }, fetch: createBoundedSupabaseFetch({ request, timeoutMs: 7000 }) },

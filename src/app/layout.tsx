@@ -31,7 +31,7 @@ export const metadata: Metadata = {
      this, the same page reachable on a preview domain and on straypaw.org
      competes with itself in the index. */
   alternates: { canonical: "./" },
-  title: "StrayPaw, every street animal on the record",
+  title: "Junewell, every street animal on the record",
   description:
     "One shared record connecting sightings, field work and outcomes for India's street animals, for residents, NGOs and municipalities.",
   keywords: [
@@ -50,14 +50,14 @@ export const metadata: Metadata = {
     /* No title, description or url here: a page that sets none falls back to its
        own <title>, description and canonical, so a shared /map link says "Map". */
     type: "website",
-    siteName: "StrayPaw",
+    siteName: "Junewell",
     locale: "en_IN",
     images: [
       {
         url: `${siteUrl}/og.png`,
         width: 1200,
         height: 630,
-        alt: "StrayPaw",
+        alt: "Junewell",
       },
     ],
   },
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "StrayPaw",
+    title: "Junewell",
   },
   icons: {
     icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/straypaw-symbol.svg", type: "image/svg+xml" }],

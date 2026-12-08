@@ -1,4 +1,4 @@
 import type { Metadata } from "next";
 import { Inbox } from "@/nx/pages/Inbox";
-export const metadata: Metadata = { title: "Inbox, StrayPaw" };
+export const metadata: Metadata = { title: "Inbox, Junewell" };
 export default function Page() { return <Inbox />; }

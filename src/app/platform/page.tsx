@@ -3,7 +3,7 @@ import { ProductPage, Status } from "@/sp4/site/ProductPage";
 import { AskUi, AuditUi, HeroWindow, ListUi, QueueUi, MiniWindow, ReportUi } from "@/sp4/home/ui";
 import { fieldPartnerStrip } from "@/sp3/customers";
 
-export const metadata = { title: "Platform, StrayPaw", description: "One operating record for street-animal programmes: operations, Kaju and field intake, on the same data." };
+export const metadata = { title: "Platform, Junewell", description: "One operating record for street-animal programmes: operations, Kaju and field intake, on the same data." };
 
 /* The survey site has its own page here: the four platforms and their shared foundation (bundled only in that build, see next.config.mjs). */
 const Technology: typeof import("@/survey/PlatformPage").TechnologyPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/PlatformPage").TechnologyPage : null;
@@ -19,7 +19,7 @@ export default function PlatformPage() {
     secondary: { href: "#modules", label: "Take a tour" },
     hero: <div style={{ width: "min(1100px, 100%)" }}><HeroWindow /></div>,
     heroV: 2,
-    strip: <><b>Field partners on StrayPaw</b>{fieldPartnerStrip().slice(0, 5).map((p) => <span key={p.name}>{p.name}</span>)}</>,
+    strip: <><b>Field partners on Junewell</b>{fieldPartnerStrip().slice(0, 5).map((p) => <span key={p.name}>{p.name}</span>)}</>,
     pillars: {
       title: ["Built for programmes", "paid with public money"],
       items: [
@@ -63,7 +63,7 @@ export default function PlatformPage() {
       ],
     },
     faq: [
-      ["Is Kaju a separate system?", "No. Kaju uses the same database and permissions as the rest of StrayPaw. There is no separate copy of your data."],
+      ["Is Kaju a separate system?", "No. Kaju uses the same database and permissions as the rest of Junewell. There is no separate copy of your data."],
       ["Where is our data hosted?", "On Supabase (managed Postgres) and Vercel. Database row-level security isolates each organisation's records."],
       ["Does it work on a phone?", "Yes. Field staff capture on a phone browser, into the same record the office sees."],
     ],

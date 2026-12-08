@@ -22,11 +22,11 @@ export async function GET(req: Request) {
   const due = await db.from("nx_deliveries").select("id,channel,attempts,user_id,notification_id,nx_notifications(title,kind,href)").in("status", ["queued", "held_quiet"]).lte("next_attempt_at", now.toISOString()).order("next_attempt_at").limit(100);
   if (due.error) { console.info("notifications delivery", JSON.stringify({ state: /does not exist|schema cache|PGRST/i.test(due.error.message) ? "awaiting the collaboration database change" : "read failed" })); return NextResponse.json({ ran: 0 }, { status: 200 }); }
 
-  const key = process.env.RESEND_API_KEY?.trim(), from = process.env.EMAIL_FROM?.trim() || "StrayPaw <hello@straypaw.org>";
+  const key = process.env.RESEND_API_KEY?.trim(), from = process.env.EMAIL_FROM?.trim() || "Junewell <hello@straypaw.org>";
   const vapidPublic = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY?.trim(), vapidPrivate = process.env.VAPID_PRIVATE_KEY?.trim(), vapidSubject = process.env.VAPID_SUBJECT?.trim();
   const send: Senders = {};
   if (key) send.email = async (to, subject, link) => {
-    const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to, subject: `StrayPaw: ${subject}`, text: `${subject}\n\nOpen it in StrayPaw: ${link}\n\nYou get these emails because you turned them on in StrayPaw's notification settings.`, html: `<p>${subject.replace(/[<>&]/g, "")}</p><p><a href="${link}">Open it in StrayPaw</a></p><p style="color:#667085;font-size:12px">You get these emails because you turned them on in StrayPaw&rsquo;s notification settings.</p>` }) });
+    const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to, subject: `Junewell: ${subject}`, text: `${subject}\n\nOpen it in Junewell: ${link}\n\nYou get these emails because you turned them on in Junewell's notification settings.`, html: `<p>${subject.replace(/[<>&]/g, "")}</p><p><a href="${link}">Open it in Junewell</a></p><p style="color:#667085;font-size:12px">You get these emails because you turned them on in Junewell&rsquo;s notification settings.</p>` }) });
     const j = await r.json().catch(() => ({})) as { id?: string; message?: string };
     return r.ok ? { ok: true, ref: j.id ?? null } : { ok: false, error: j.message ?? `Email provider answered ${r.status}` };
   };
@@ -73,7 +73,7 @@ export async function GET(req: Request) {
     ext.due++;
     const mark = (status: string, error: string | null, ref: string | null = null) => db.from("nx_outbox").update({ status, attempts: m.attempts + (status === "not_connected" ? 0 : 1), last_error: error, provider_ref: ref, next_attempt_at: status === "queued" ? new Date(now.getTime() + Math.min(60, 2 ** (m.attempts + 1)) * 60000).toISOString() : now.toISOString(), updated_at: now.toISOString() }).eq("id", m.id);
     if (m.channel !== "email") { await mark("not_connected", `${m.channel === "sms" ? "SMS" : "WhatsApp"} from missions is not connected.`); ext.not_connected++; continue; }
-    const r = await sendEmailAs(db, m.approved_by ?? m.created_by, m.org_id, { to: m.recipient, subject: m.subject ?? "From StrayPaw", body: m.body });
+    const r = await sendEmailAs(db, m.approved_by ?? m.created_by, m.org_id, { to: m.recipient, subject: m.subject ?? "From Junewell", body: m.body });
     if (r.ok) { await mark("sent", null, r.ref); ext.sent++; }
     else if (!r.connected) { await mark("not_connected", r.error); ext.not_connected++; }
     else { await mark(m.attempts + 1 >= 5 ? "failed" : "queued", r.error); ext.failed++; }

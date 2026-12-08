@@ -73,7 +73,7 @@ function View({ sample, place, org, reloadOrg }: { sample: boolean; place: Place
                 {open === svc ? <ConfirmPane org={org.id} service={svc} onClose={() => setOpen(null)} onDone={() => { setOpen(null); rows.reload(); }} /> : (
                   <span className="gh-row-a"><Chip tone={tone(st)}>{st ? SERVICE_STATUS[st]?.label ?? st : "Not confirmed"}</Chip>{sample ? <TryLink sm>Confirm today</TryLink> : <button type="button" className="nx-btn is-sm" onClick={() => setOpen(svc)}>Confirm today</button>}</span>)}
               </li>); })}</ul>
-            <p className="nx-note" style={{ marginTop: 12 }}><Info size={13} /><span>A confirmation is what a person here says is available. StrayPaw is not connected to any stock or supply system, and it does not say the facility is open at this moment.</span></p>
+            <p className="nx-note" style={{ marginTop: 12 }}><Info size={13} /><span>A confirmation is what a person here says is available. Junewell is not connected to any stock or supply system, and it does not say the facility is open at this moment.</span></p>
           </Block>)}
         {details ? <Details sample={sample} org={org} onSaved={() => reloadOrg?.()} /> : null}
       </div>

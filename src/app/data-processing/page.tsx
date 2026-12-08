@@ -1,17 +1,17 @@
 import Link from "next/link";
 import { DocPage } from "@/sp4/site/kit";
 
-export const metadata = { title: "Data processing, StrayPaw", description: "How StrayPaw processes data for organisations and reviewing offices: roles, purposes, sub-processors, retention, incident notice and exit." };
+export const metadata = { title: "Data processing, Junewell", description: "How Junewell processes data for organisations and reviewing offices: roles, purposes, sub-processors, retention, incident notice and exit." };
 
 /* NOTE FOR THE OWNER: this is the operational basis for a data-processing agreement, not the agreement itself.
    A signed DPA for a municipal or funded programme must be drafted or reviewed by counsel (DPDP Act, 2023). */
 export default function DataProcessingPage() {
   return (
     <DocPage title="Data processing" eyebrow="For organisations and reviewing offices" updated="November 2026">
-      <p>This page sets out how StrayPaw handles the records an organisation or a reviewing office places in it. It is the working basis for the data-processing terms in a programme agreement. It is not itself a signed agreement; a programme that needs one receives it in writing.</p>
+      <p>This page sets out how Junewell handles the records an organisation or a reviewing office places in it. It is the working basis for the data-processing terms in a programme agreement. It is not itself a signed agreement; a programme that needs one receives it in writing.</p>
 
       <h2>Who is responsible for what</h2>
-      <p>The organisation decides what is recorded and why, and is responsible for having the right to record it. StrayPaw processes those records on the organisation&apos;s behalf to provide the service. For community reports and personal accounts, StrayPaw itself decides how the data is used, as described in the <Link href="/privacy">Privacy Policy</Link>.</p>
+      <p>The organisation decides what is recorded and why, and is responsible for having the right to record it. Junewell processes those records on the organisation&apos;s behalf to provide the service. For community reports and personal accounts, Junewell itself decides how the data is used, as described in the <Link href="/privacy">Privacy Policy</Link>.</p>
 
       <h2>What is processed</h2>
       <ul>

@@ -7,7 +7,7 @@ import "@/components/site/site.css";
 import "@/components/production/production.css";
 
 export const metadata = {
-  title: "Map, StrayPaw",
+  title: "Map, Junewell",
   description: "The Map of India's street animals: where animals are recorded, where they need help, open requests and recorded sterilisation, at the precision each record supports.",
 };
 export const revalidate = 300;

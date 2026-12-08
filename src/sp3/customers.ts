@@ -59,7 +59,7 @@ export const STORIES: Story[] = [
       "Imported the organisation's historical rescue register, ABC drive register and vaccination records, keeping each row's source.",
       "Every animal now carries one history: request, treatment, sterilisation, vaccination and outcome.",
       "The team has an NGO workspace for new work: inbox, cases, follow-ups and programme registers.",
-      "Programmes are published on StrayPaw with their recorded figures and method.",
+      "Programmes are published on Junewell with their recorded figures and method.",
     ],
     workflows: [
       { label: "Register import", href: "/docs#import" },

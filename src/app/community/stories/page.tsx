@@ -4,7 +4,7 @@ import { countPublicCaseStories, getPublishedCaseStoriesPage } from "@/lib/commu
 import { getMapCities } from "@/lib/livingmap/server";
 
 export const revalidate = 120;
-export const metadata = { title: "Stories, StrayPaw", description: "Street animals whose requests for help are on the public record, from the day someone asked to where the record stops." };
+export const metadata = { title: "Stories, Junewell", description: "Street animals whose requests for help are on the public record, from the day someone asked to where the record stops." };
 
 type StoriesPage = Awaited<ReturnType<typeof getPublishedCaseStoriesPage>>;
 /* The last page that loaded, per filter, kept in this server's memory: a slow

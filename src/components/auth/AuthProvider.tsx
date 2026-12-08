@@ -197,8 +197,8 @@ export async function signInWithCode(emailIn: string, codeIn: string, onStep?: (
   const email = emailIn.trim().toLowerCase();
   const entered = cleanCode(codeIn);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { ok: false, error: "Enter the email address that received your code." };
-  if (entered.length < 4) return { ok: false, error: "A StrayPaw code is six characters." };
-  if (!supa) return { ok: false, error: "StrayPaw could not reach its account service. Try again shortly." };
+  if (entered.length < 4) return { ok: false, error: "A Junewell code is six characters." };
+  if (!supa) return { ok: false, error: "Junewell could not reach its account service. Try again shortly." };
   onStep?.("Checking your code");
   try {
     const res = await fetch("/api/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: entered, email }) });
@@ -216,6 +216,6 @@ export async function signInWithCode(emailIn: string, codeIn: string, onStep?: (
     track("login");
     return { ok: true };
   } catch {
-    return { ok: false, error: "Could not reach StrayPaw. Check your connection and try again." };
+    return { ok: false, error: "Could not reach Junewell. Check your connection and try again." };
   }
 }

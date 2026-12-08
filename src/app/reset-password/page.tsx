@@ -61,7 +61,7 @@ export default function ResetPasswordPage() {
         ) : hasSession ? (
           <>
             <h1 className="font-display text-2xl">Set a new password</h1>
-            <p className="mt-1.5 text-sm text-bark-500">Choose a new password for your StrayPaw account.</p>
+            <p className="mt-1.5 text-sm text-bark-500">Choose a new password for your Junewell account.</p>
             <form onSubmit={submit} className="mt-4 space-y-3 text-left">
               <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="New password (min 6)" className={field} autoFocus />
               {error && <p className="text-sm font-medium text-status-injured">{error}</p>}

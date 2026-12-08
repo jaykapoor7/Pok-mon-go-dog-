@@ -33,7 +33,7 @@ export function Academy() {
   const n = COURSES.reduce((a, c) => a + c.lessons.filter((l) => has(`${c.id}/${l.id}`)).length, 0);
   return (
     <>
-      <Head title="StrayPaw Academy"
+      <Head title="Junewell Academy"
         sum={<><b>{n}</b> of {lessonCount} lessons done on this device. {next ? <>Next: {next.l.title}.</> : "Every lesson is done."} Each lesson is short and has one hands-on exercise. No account needed.</>}
         actions={<>
           {next ? <LinkBtn variant="primary" href={`/learn/courses/${next.c.id}/${next.l.id}`} icon={<ArrowRight size={16} aria-hidden />}>{n ? "Continue" : "Start here"}</LinkBtn> : null}
@@ -123,7 +123,7 @@ export function Playground() {
   const [, set] = useState(0);
   return (
     <>
-      <Head back="/learn" eyebrow="StrayPaw Academy" title="Playground" sum="Two teaching models to explore freely. They use invented numbers and are never a forecast for a real street, ward or city." />
+      <Head back="/learn" eyebrow="Junewell Academy" title="Playground" sum="Two teaching models to explore freely. They use invented numbers and are never a forecast for a real street, ward or city." />
       <Body>
         <div className="lx-two">
           <Sec title="A model street"><div className="lx-do"><div className="lx-ex"><Exercise id="simulation" onDone={() => set((x) => x + 1)} /></div></div></Sec>

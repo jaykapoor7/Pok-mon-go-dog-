@@ -2,7 +2,7 @@ import { Database, Download, Eye, Fingerprint, History, KeyRound, Server, Shield
 import { ProductPage } from "@/sp4/site/ProductPage";
 import { AuditUi, MiniWindow } from "@/sp4/home/ui";
 
-export const metadata = { title: "Security, StrayPaw", description: "How StrayPaw protects programme records: database permissions, organisation isolation, provenance, audit history and an AI that cannot approve." };
+export const metadata = { title: "Security, Junewell", description: "How Junewell protects programme records: database permissions, organisation isolation, provenance, audit history and an AI that cannot approve." };
 
 export default function SecurityPage() {
   return <ProductPage s={{
@@ -32,7 +32,7 @@ export default function SecurityPage() {
       title: ["What we do not", "claim yet"],
       lede: "Security claims are only useful if they are true. These are the ones we will not make until they are.",
       items: [
-        { t: "No certifications", d: "StrayPaw holds no ISO 27001, SOC 2 or government empanelment today. We will say so in any procurement." },
+        { t: "No certifications", d: "Junewell holds no ISO 27001, SOC 2 or government empanelment today. We will say so in any procurement." },
         { t: "No India data residency guarantee", d: "Our database is not hosted in an Indian region today. Ask us if your contract requires it." },
         { t: "No external audit yet", d: "Controls are reviewed by the team that builds them. An independent review will be published when done." },
       ],

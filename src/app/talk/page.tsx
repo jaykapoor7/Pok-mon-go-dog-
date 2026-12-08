@@ -7,7 +7,7 @@ import { PublicVoice } from "@/kaju/voice/PublicVoice";
 import "@/kaju/voice/voice.css";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Talk to Kaju, StrayPaw", description: "Talk with Kaju, StrayPaw's assistant, in English, Hindi or Kannada.", robots: { index: false, follow: false } };
+export const metadata = { title: "Talk to Kaju, Junewell", description: "Talk with Kaju, Junewell's assistant, in English, Hindi or Kannada.", robots: { index: false, follow: false } };
 
 /* Talk to Kaju: StrayPaw's public voice. Two ways in, kept honestly apart:
    talking now in the browser, and calling a phone number, which shows only
@@ -22,7 +22,7 @@ export default function TalkPage() {
   const dial = phone && /^\+?[0-9 ]{8,16}$/.test(phone) ? phone : null;
   return (
     <S4Page close={false}>
-      <PageHead back eyebrow="Kaju" title="Talk to Kaju" lede="StrayPaw's assistant, in English, Hindi or Kannada." />
+      <PageHead back eyebrow="Kaju" title="Talk to Kaju" lede="Junewell's assistant, in English, Hindi or Kannada." />
       <div className="s4-wrap kvt">
         {dial ? <nav className="kvt-ways" aria-label="Ways to reach Kaju">
           <span className="kvt-way is-here">Talk now, here</span>
@@ -32,7 +32,7 @@ export default function TalkPage() {
         <section className="kvt-scope" aria-labelledby="kvt-scope-title">
           <h2 id="kvt-scope-title">What Kaju can do today</h2>
           <ul>
-            <li>Tell you what StrayPaw is and how organisations use it.</li>
+            <li>Tell you what Junewell is and how organisations use it.</li>
             <li>Answer in English, Hindi or Kannada, and switch when you do.</li>
           </ul>
           <h2>Not yet</h2>

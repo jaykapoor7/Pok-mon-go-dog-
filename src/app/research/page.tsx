@@ -6,8 +6,8 @@ import "@/sp4/home/home4.css";
 import "@/sp4/research/research.css";
 
 export const metadata = {
-  title: "Research, StrayPaw",
-  description: "StrayPaw Research: a dataset catalogue with provenance and limits, methods for animal-level programme records, research in progress and controlled access to partner data.",
+  title: "Research, Junewell",
+  description: "Junewell Research: a dataset catalogue with provenance and limits, methods for animal-level programme records, research in progress and controlled access to partner data.",
 };
 
 export default function ResearchPage() {
@@ -18,7 +18,7 @@ export default function ResearchPage() {
       <section className="rs-top">
         <div className="s4-wrap rs-top-in">
           <div className="rs-top-main">
-            <p className="rs-eyebrow">StrayPaw Research</p>
+            <p className="rs-eyebrow">Junewell Research</p>
             <h1 className="rs-h1"><TwoTone a="Records you can check," b="data you can cite" /></h1>
             <p className="rs-lede">For researchers working on dog populations and rabies in India. Every dataset states its source, licence and limits.</p>
             <div className="rs-actions"><Link href="/research/catalogue" className="s4-btn is-primary">Browse datasets</Link><Link href="/research/workbench" className="s4-btn is-line">Open the workbench</Link><Link href="/research/access" className="s4-btn is-line">Request data access</Link></div>
@@ -31,7 +31,7 @@ export default function ResearchPage() {
             </dl>
             <p className="rs-glance-h">Research by status</p>
             <ul className="rs-glance-st">{(["published", "in_progress", "proposed"] as Status[]).map((st) => <li key={st}><Link href={`/research/projects#${st}`}><span className={`rs-pill is-${st}`}>{STATUS_LABEL[st]}</span><b>{count(st)}</b></Link></li>)}</ul>
-            <p className="rs-glance-note">No StrayPaw paper is published yet. Proposed studies have no data behind them.</p>
+            <p className="rs-glance-note">No Junewell paper is published yet. Proposed studies have no data behind them.</p>
           </aside>
         </div>
       </section>
@@ -60,7 +60,7 @@ export default function ResearchPage() {
       <section className="s4-sec rs-body" aria-labelledby="rs-collab">
         <div className="s4-wrap rs-collab">
           <div>
-            <h2 id="rs-collab" className="rs-h2">Collaborate with StrayPaw</h2>
+            <h2 id="rs-collab" className="rs-h2">Collaborate with Junewell</h2>
             <p className="s4-body">Propose a study, ask about de-identified extracts, or work with us on evaluation methods. Partner data needs the owner&rsquo;s approval and, for anything involving people, ethics approval.</p>
           </div>
           <div className="rs-collab-a"><Link href="/research/access" className="s4-btn is-primary">Start a request</Link><Link href="/learn" className="s4-link">Teaching materials are in Education <ArrowRight size={16} aria-hidden /></Link></div>

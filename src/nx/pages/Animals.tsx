@@ -37,7 +37,7 @@ type Layout = "list" | "map";
 const factTone = (v: string | null) => (v === "sterilised" || v === "vaccinated" ? "ok" : v === "not_sterilised" || v === "not_vaccinated" ? "warn" : "plain") as "ok" | "warn" | "plain";
 const fact = (v: string | null, yes: string, no: string) => (v === "sterilised" || v === "vaccinated" ? yes : v === "not_sterilised" || v === "not_vaccinated" ? no : "Not recorded");
 /** "128, from the register code YEL-128": the number a team uses, and the code it came from. */
-export const numberFact = (a: AnimalRef) => { const l = animalLabel(a); return l.tag ? <span className="num">{l.tag}{l.code && l.code !== l.tag ? <span className="nx-t3"> · code {l.code}</span> : !l.fromCode ? <span className="nx-t3"> · from its StrayPaw ID</span> : null}</span> : "Not recorded"; };
+export const numberFact = (a: AnimalRef) => { const l = animalLabel(a); return l.tag ? <span className="num">{l.tag}{l.code && l.code !== l.tag ? <span className="nx-t3"> · code {l.code}</span> : !l.fromCode ? <span className="nx-t3"> · from its Junewell ID</span> : null}</span> : "Not recorded"; };
 
 /** List or map, kept in the address so a map can be shared or reopened (?view=map). */
 function useLayout(): [Layout, (l: Layout) => void] {

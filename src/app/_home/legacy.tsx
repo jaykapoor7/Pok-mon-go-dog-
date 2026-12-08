@@ -27,8 +27,8 @@ function Words({ lines, mark }: { lines: string[]; mark?: string }) {
 }
 
 export const metadata = {
-  title: "StrayPaw · Meet Kaju, the AI for animal welfare programmes",
-  description: "StrayPaw runs animal welfare programmes on one shared record: field capture, veterinary sign-off, evidence and municipal reporting. Kaju does the checking and drafting; your team approves.",
+  title: "Junewell · Meet Kaju, the AI for animal welfare programmes",
+  description: "Junewell runs animal welfare programmes on one shared record: field capture, veterinary sign-off, evidence and municipal reporting. Kaju does the checking and drafting; your team approves.",
 };
 
 /* ════════════════════════════════════════════════════════════════════
@@ -44,8 +44,8 @@ export const metadata = {
    direct WhatsApp is labelled as not connected until Meta approval. */
 
 const FAQ: [string, string][] = [
-  ["What is Kaju?", "Kaju is StrayPaw's AI agent for animal welfare programmes. It works across capture, vet sign-off, evidence, reports and municipal review, using your organisation's own records."],
-  ["How is Kaju different from ChatGPT or Claude?", "Kaju works inside StrayPaw, on your programme's records, with your permissions. Every answer names the records it used, and every change is prepared for a person to confirm."],
+  ["What is Kaju?", "Kaju is Junewell's AI agent for animal welfare programmes. It works across capture, vet sign-off, evidence, reports and municipal review, using your organisation's own records."],
+  ["How is Kaju different from ChatGPT or Claude?", "Kaju works inside Junewell, on your programme's records, with your permissions. Every answer names the records it used, and every change is prepared for a person to confirm."],
   ["Can Kaju approve a procedure or a bill?", "No. Kaju prepares; people decide. Vets authorise procedures, coordinators approve evidence and the municipal office accepts the package, each in their own name."],
   ["Does Kaju train on our data?", "No. Your records are not used to train models and are never shared with other organisations."],
   ["How do we get started?", "With a scoped pilot on one programme. We import your current registers, set up your team and agree the scope in writing first."],
@@ -89,7 +89,7 @@ export default function HomePage() {
       {/* 2 · field partners */}
       <section className="s4-wrap s4-proof" aria-labelledby="proof-title">
         <div className="s4-sechead" style={{ marginBottom: 40 }}>
-          <h2 id="proof-title" className="s4-h2">Animal-welfare teams working with StrayPaw</h2>
+          <h2 id="proof-title" className="s4-h2">Animal-welfare teams working with Junewell</h2>
           <Link href="/customers" className="s4-link is-ink">Hear from our partners <ArrowRight size={18} aria-hidden /></Link>
         </div>
         <div className="s4-wall s6-wall">
@@ -160,8 +160,8 @@ export default function HomePage() {
           return {
             slug: s?.slug, name: p.name, city: p.city, logo: p.logo, color: TINTS[i % TINTS.length],
             figure: s ? (s.results[0]?.n ?? 0).toLocaleString("en-IN") : undefined, figureLabel: s ? ` ${s.results[0]?.label}` : undefined,
-            line: s ? s.summary : `${p.name} works with StrayPaw in ${p.city}.`,
-            note: s ? "From imported historical registers, not work entered live in StrayPaw." : undefined,
+            line: s ? s.summary : `${p.name} works with Junewell in ${p.city}.`,
+            note: s ? "From imported historical registers, not work entered live in Junewell." : undefined,
           };
         })}
       />

@@ -59,12 +59,12 @@ function Directory() {
 export function Resources() {
   return (
     <>
-      <Head back="/learn" eyebrow="StrayPaw Academy" title="Resources" sum="Practise a report, find who to call, know what to do after a bite, and see who teaches this well." />
+      <Head back="/learn" eyebrow="Junewell Academy" title="Resources" sum="Practise a report, find who to call, know what to do after a bite, and see who teaches this well." />
       <Body>
         <Split side={<>
-          <Sec id="helplines" title="Rescue helplines" note="Established rescue organisations, not StrayPaw lines, for an injured, trapped or distressed animal.">
+          <Sec id="helplines" title="Rescue helplines" note="Established rescue organisations, not Junewell lines, for an injured, trapped or distressed animal.">
             <Helplines />
-            <p className="pb-fine">Or <Link href="/community/report">report the animal on StrayPaw</Link>; you will see whether an organisation takes it.</p>
+            <p className="pb-fine">Or <Link href="/community/report">report the animal on Junewell</Link>; you will see whether an organisation takes it.</p>
           </Sec>
           <Sec id="after-a-bite" title="After a bite or scratch" note="Not medical advice: a doctor decides the schedule.">
             <BiteSteps />
@@ -77,7 +77,7 @@ export function Resources() {
           </Sec>
           <div id="directory">
             <Fold title="Animal-welfare organisations across India" count={ORGS.length}>
-              <p className="pb-fine">A directory, not an endorsement. Each entry names its source. StrayPaw&rsquo;s partners are under <Link href="/community/organisations">Organisations</Link>.</p>
+              <p className="pb-fine">A directory, not an endorsement. Each entry names its source. Junewell&rsquo;s partners are under <Link href="/community/organisations">Organisations</Link>.</p>
               <Directory />
             </Fold>
           </div>

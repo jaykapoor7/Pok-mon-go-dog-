@@ -125,7 +125,7 @@ export const QUESTIONS: Question[] = [
         { id: "waiting", label: "Open over 30 days", kind: "value", color: "#a8230f" },
         { id: "open", label: "Open request", kind: "value", color: C.flame },
         { id: "flag", label: "Flagged needing help", kind: "value", color: C.flameSoft, note: "An animal marked as needing help, with no open request." },
-        { id: "unconf", label: "Open in an imported register, unconfirmed", kind: "unknown", color: "#b0702a", note: "Marked open when the register was imported and not confirmed in StrayPaw since: still open, or long resolved, is not known." },
+        { id: "unconf", label: "Open in an imported register, unconfirmed", kind: "unknown", color: "#b0702a", note: "Marked open when the register was imported and not confirmed in Junewell since: still open, or long resolved, is not known." },
         { id: "nostatus", label: "Outcome not recorded", kind: "unknown", color: C.amber, note: "Requests here carry no status: open or closed is not known." },
         { id: "clear", label: "Requests recorded, none open", kind: "zero", color: C.zeroFill },
         { id: "noreq", label: "No requests recorded", kind: "unknown", color: C.quiet, note: "No request here is not the same as no need here." },

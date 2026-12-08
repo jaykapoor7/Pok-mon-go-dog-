@@ -29,7 +29,7 @@ export function Workshops() {
   const exercise = activity && "l" in activity ? activity.l.blocks.find((b) => b.kind === "do") : null;
   return (
     <>
-      <Head back="/learn" eyebrow="StrayPaw Academy" title="Workshops" sum={<><b>{p.title}</b>: {p.who}, {p.minutes} minutes, {p.steps.length} activities. Every exercise works on a projector or a single phone.</>} />
+      <Head back="/learn" eyebrow="Junewell Academy" title="Workshops" sum={<><b>{p.title}</b>: {p.who}, {p.minutes} minutes, {p.steps.length} activities. Every exercise works on a projector or a single phone.</>} />
       <Body>
         <Lanes label="Sessions" value={p.id} onChange={choose} lanes={PLANS.map((x) => ({ id: x.id, label: x.title }))} />
         <Split side={

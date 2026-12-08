@@ -10,7 +10,7 @@ import { RESEARCH } from "@/lib/platform/research";
 import "./evidence.css";
 
 export const metadata: Metadata = {
-  title: "Why StrayPaw exists, StrayPaw",
+  title: "Why Junewell exists, Junewell",
   description: "India publishes a street-dog population for most states and almost nothing else. The published evidence, state by state, and what is missing.",
 };
 
@@ -88,7 +88,7 @@ export default function EvidencePage() {
           <h2 id="ev-memory">A dog is treated, released, and <em>becomes anonymous again.</em></h2>
           <p>
             The ear notch says a surgery happened. It cannot say when, by whom, or whether the vaccination is still in
-            date. The next team starts from nothing. StrayPaw is the record that outlives the rescue, so the numbers
+            date. The next team starts from nothing. Junewell is the record that outlives the rescue, so the numbers
             this page is missing can finally be counted, street by street.
           </p>
         </section>

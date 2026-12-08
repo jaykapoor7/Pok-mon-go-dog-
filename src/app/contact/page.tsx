@@ -3,7 +3,7 @@ import { PageHead, S4Page } from "@/sp4/site/kit";
 import { ContactForm } from "@/components/contact/ContactForm";
 import "./contact.css";
 
-export const metadata = { title: "Contact, StrayPaw", description: "Questions, partnerships, or feedback? Send us a message." };
+export const metadata = { title: "Contact, Junewell", description: "Questions, partnerships, or feedback? Send us a message." };
 export default function ContactPage() {
   return <S4Page close={false} className="s4-docpage">
     <PageHead title="Get in touch." lede="Questions, partnerships, or feedback? Send us a message." />

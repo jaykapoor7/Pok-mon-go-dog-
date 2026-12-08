@@ -49,8 +49,8 @@ function Mine({ who }: { who: Who }) {
   const today = new Date().toISOString().slice(0, 10);
   const facts = (c: Course) => { const total = s.lessons.filter((l) => l.course_id === c.id).length, done = s.progress.filter((p) => p.course_id === c.id).length, a = assigned.get(c.id); return { total, done, due: a?.due_on ?? null, late: !!a?.due_on && done < total && a.due_on < today }; };
   const cols: GCol<Course>[] = [
-    { label: "Course", width: "minmax(0, 2fr)", render: (c) => <span className="nx-cell-main"><span><b>{c.title}</b><small>{c.summary ?? (c.ngo_id ? "Your organisation" : "StrayPaw")}</small></span></span> },
-    { label: "From", width: "minmax(0, 1fr)", render: (c) => <span className="nx-t2">{c.ngo_id ? "Your organisation" : "StrayPaw"}{c.audience ? ` · ${c.audience}` : ""}</span> },
+    { label: "Course", width: "minmax(0, 2fr)", render: (c) => <span className="nx-cell-main"><span><b>{c.title}</b><small>{c.summary ?? (c.ngo_id ? "Your organisation" : "Junewell")}</small></span></span> },
+    { label: "From", width: "minmax(0, 1fr)", render: (c) => <span className="nx-t2">{c.ngo_id ? "Your organisation" : "Junewell"}{c.audience ? ` · ${c.audience}` : ""}</span> },
     { label: "Lessons", width: "140px", render: (c) => { const f = facts(c); return <span className="ns-mini"><span className="ns-meter" style={{ width: 64 }}><i style={{ width: `${f.total ? (100 * f.done) / f.total : 0}%` }} /></span><span className="num nx-t2">{f.done}/{f.total}</span></span>; } },
     { label: "Due", width: "150px", keep: true, render: (c) => { const f = facts(c); return f.done === f.total && f.total > 0 ? <Chip tone="ok">Complete</Chip> : f.due ? (f.late ? <Chip tone="bad">Overdue · {day(f.due)}</Chip> : <span className="nx-t2">Due {day(f.due)}</span>) : null; } },
   ];
@@ -118,7 +118,7 @@ function Manage({ who }: { who: Who }) {
   const courses = who.sample ? S_COURSES : r.data!;
   if (edit && !who.sample) return <Editor ngoId={ngoId!} course={edit === "new" ? null : courses.find((c) => c.id === edit) ?? null} onClose={() => { setEdit(null); r.reload(); }} />;
   const cols: GCol<Course>[] = [
-    { label: "Course", width: "minmax(0, 2fr)", render: (c) => <span className="nx-cell-main"><span><b>{c.title}</b><small>{c.ngo_id ? "Your organisation" : "StrayPaw"}{c.audience ? ` · ${c.audience}` : ""}</small></span></span> },
+    { label: "Course", width: "minmax(0, 2fr)", render: (c) => <span className="nx-cell-main"><span><b>{c.title}</b><small>{c.ngo_id ? "Your organisation" : "Junewell"}{c.audience ? ` · ${c.audience}` : ""}</small></span></span> },
     { label: "Updated", width: "120px", render: (c) => <span className="nx-t3">{day(c.updated_at)}</span> },
     { label: "Status", width: "110px", keep: true, render: (c) => <Chip tone={c.status === "published" ? "ok" : c.status === "draft" ? "accent" : "plain"}>{c.status === "published" ? "Published" : c.status === "draft" ? "Draft" : "Archived"}</Chip> },
   ];
@@ -161,7 +161,7 @@ function Editor({ ngoId, course, onClose }: { ngoId: string; course: Course | nu
   return (
     <>
       <Tools end={<button type="button" className="nx-btn is-quiet is-sm" onClick={onClose}>All courses</button>}><span className="ns-sum"><b>{courseId ? f.title || "Course" : "New course"}</b>{courseId ? <> · <Chip tone={status === "published" ? "ok" : status === "draft" ? "accent" : "plain"}>{status === "published" ? "Published" : status === "draft" ? "Draft" : "Archived"}</Chip></> : null}</span></Tools>
-      {!own ? <p className="nx-note"><span>This is a StrayPaw course. You can assign it to your team below; only StrayPaw edits it.</span></p> : <div className="nx-fields" style={{ maxWidth: 760 }}>
+      {!own ? <p className="nx-note"><span>This is a Junewell course. You can assign it to your team below; only Junewell edits it.</span></p> : <div className="nx-fields" style={{ maxWidth: 760 }}>
         <Field label="Title" wide><input value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} maxLength={120} placeholder="Recording a release with evidence" autoFocus /></Field>
         <Field label="Who it is for"><input value={f.audience} onChange={(e) => setF({ ...f, audience: e.target.value })} maxLength={80} placeholder="Field staff" /></Field>
         <Field label="Summary" wide><textarea value={f.summary} onChange={(e) => setF({ ...f, summary: e.target.value })} maxLength={600} rows={2} placeholder="What someone can do after this course." /></Field>

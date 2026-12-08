@@ -76,8 +76,8 @@ export function headline(q: Question, f: Facet, ctx: Ctx, cells: MapCell[], t: T
         return { lead: `${plural(n, "request")} for help opened${rng}, in ${plural(areas("opened"), "area")}.`, qualify: "Opened in the period, whatever became of them since." };
       }
       return {
-        lead: s.open - s.unconf > 0 ? `${plural(s.open - s.unconf, "request")} open by StrayPaw's own record, in ${plural(areas("waiting") + areas("open"), "area")}${s.open30 - s.unconf30 > 0 ? `; ${fmt(s.open30 - s.unconf30)} waiting over 30 days` : ""}.`
-          : s.unconf ? "No request is confirmed open in StrayPaw."
+        lead: s.open - s.unconf > 0 ? `${plural(s.open - s.unconf, "request")} open by Junewell's own record, in ${plural(areas("waiting") + areas("open"), "area")}${s.open30 - s.unconf30 > 0 ? `; ${fmt(s.open30 - s.unconf30)} waiting over 30 days` : ""}.`
+          : s.unconf ? "No request is confirmed open in Junewell."
           : s.statusUnknown ? `No request is recorded as open, but ${plural(s.statusUnknown, "request")} ${s.statusUnknown === 1 ? "has" : "have"} no status at all: whether ${s.statusUnknown === 1 ? "it is" : "they are"} still open is not known.`
           : s.needs ? `No open requests; ${plural(s.needs, "animal")} flagged as needing help.` : "No open request on the record here.",
         qualify: s.unconf

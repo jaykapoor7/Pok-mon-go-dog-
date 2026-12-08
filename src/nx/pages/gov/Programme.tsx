@@ -492,7 +492,7 @@ function PartnerModal({ p, onClose, onDone }: { p: Prog; onClose: () => void; on
   const save = async () => { const r = await run("partner", () => call("oh_add_partner", { p_programme: p.id, p_kind: f.kind, p_name: f.name.trim(), p_short_name: f.short.trim() || null, p_responsibilities: f.resp.trim() || null, p_area: null, p_existing: null, p_ngo: null }), { ok: `${f.name.trim()} added. Invite their people next.` }); if (r.ok) onDone(); };
   return <Modal title="Add a partner" onClose={onClose} foot={<><button type="button" className="nx-btn is-quiet" onClick={onClose}>Cancel</button><button type="button" className="nx-btn" disabled={!!busy || f.name.trim().length < 2} onClick={() => void save()}>Add partner</button></>}>
     <div className="nx-fields gh-fields">
-      <Field label="Kind" hint="An NGO joins by linking its existing StrayPaw organisation, through StrayPaw support."><select value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value as Kind })}>{(Object.keys(KIND_LABEL) as Kind[]).filter((k) => k !== "ngo").map((k) => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}</select></Field>
+      <Field label="Kind" hint="An NGO joins by linking its existing Junewell organisation, through Junewell support."><select value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value as Kind })}>{(Object.keys(KIND_LABEL) as Kind[]).filter((k) => k !== "ngo").map((k) => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}</select></Field>
       <Field label="Short name"><input value={f.short} maxLength={40} onChange={(e) => setF({ ...f, short: e.target.value })} /></Field>
       <Field label="Name" wide><input value={f.name} maxLength={160} onChange={(e) => setF({ ...f, name: e.target.value })} autoFocus /></Field>
       <Field label="Responsible for" wide><textarea value={f.resp} maxLength={400} onChange={(e) => setF({ ...f, resp: e.target.value })} /></Field>
@@ -525,7 +525,7 @@ function Invites({ sample, orgs }: { sample: boolean; orgs: { id: string; name: 
       </div>
       <div className="gh-acts" style={{ marginTop: 10 }}>{sample ? <TryLink sm>Create invite code</TryLink> : <button type="button" className="nx-btn is-sm" disabled={!!busy || !org} onClick={() => setAsking(true)}>Create invite code</button>}</div>
       {code ? <div className="gh-invite" role="status" style={{ marginTop: 12 }}>
-        <span>Send this link. It opens StrayPaw with the code filled in.</span>
+        <span>Send this link. It opens Junewell with the code filled in.</span>
         <code>{link}</code>
         <div className="gh-acts"><button type="button" className="nx-btn is-sm is-quiet" onClick={() => void copy()}><Copy size={13} />Copy link</button><span>Or read out the code <b className="gh-big">{code}</b>. It works once and expires in 14 days.</span></div>
       </div> : null}

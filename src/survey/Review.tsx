@@ -12,7 +12,7 @@
    The checks and their wording mirror src/sp3/ai/packageCheck.ts, and
    the evidence names mirror src/lib/abc.ts (see story.ts for why those
    modules are not imported). Every record is illustrative; no municipal
-   office has accepted a package on StrayPaw yet, and the sheet says so.
+   office has accepted a package on Junewell yet, and the sheet says so.
    ════════════════════════════════════════════════════════════════════ */
 
 import { useState } from "react";
@@ -113,7 +113,7 @@ export function Review() {
         <span><b>{accepted.length}</b> of {CLAIMS.length} accepted</span>
         <span><b>{rupees(accepted.reduce((s, x) => s + x.amount, 0))}</b> approved for payment</span>
         <span>{decided === CLAIMS.length ? "Every line decided. The package can be closed with these totals." : `${CLAIMS.length - decided} waiting for a decision`}</span>
-        <span className="sy-rv-fine">StrayPaw does not process payments.</span>
+        <span className="sy-rv-fine">Junewell does not process payments.</span>
       </div>
     </div>
   );

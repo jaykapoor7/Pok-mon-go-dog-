@@ -42,7 +42,7 @@ export function ReportForm() {
       <div className="ct-success" role="status">
         <CheckCircle2 aria-hidden />
         <h3>Report received</h3>
-        <p>Thank you. The StrayPaw team reviews it and acts if it breaks the <Link href="/community-guidelines">community guidelines</Link>.{email ? <> We write to <span>{email}</span> once it is reviewed.</> : null}</p>
+        <p>Thank you. The Junewell team reviews it and acts if it breaks the <Link href="/community-guidelines">community guidelines</Link>.{email ? <> We write to <span>{email}</span> once it is reviewed.</> : null}</p>
       </div>
     );
   }

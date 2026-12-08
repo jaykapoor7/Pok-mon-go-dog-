@@ -21,10 +21,10 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   /* A shared link carries the safe public projection only: no photo that may
      show an injury, no coordinates, no reporter. */
   return {
-    title: `${name}, StrayPaw`,
+    title: `${name}, Junewell`,
     description: `Recorded sightings, care, follow-ups and outcomes for ${name}${dog?.city ? ` in ${dog.city}` : ""}, with the source of every line.`,
     alternates: { canonical: `/animal/${id}` },
-    openGraph: { title: `${name}, StrayPaw`, type: "article", url: `/animal/${id}`, images: [{ url: "/og.png", width: 1200, height: 630, alt: "StrayPaw" }] },
+    openGraph: { title: `${name}, Junewell`, type: "article", url: `/animal/${id}`, images: [{ url: "/og.png", width: 1200, height: 630, alt: "Junewell" }] },
   };
 }
 
@@ -54,7 +54,7 @@ export default async function AnimalPage({ params }: { params: Promise<{ id: str
     if (e && typeof e === "object" && "digest" in e && String((e as { digest?: unknown }).digest).startsWith("NEXT_")) throw e;
     return <Unreadable title="This record could not be read" />;
   }
-  const jsonLd = { "@context": "https://schema.org", "@type": "Article", headline: living.label, ...(living.straypawId ? { identifier: living.straypawId } : {}), ...(living.lastSeen ? { dateModified: new Date(living.lastSeen).toISOString() } : {}), isPartOf: { "@type": "Dataset", name: "The StrayPaw register" } };
+  const jsonLd = { "@context": "https://schema.org", "@type": "Article", headline: living.label, ...(living.straypawId ? { identifier: living.straypawId } : {}), ...(living.lastSeen ? { dateModified: new Date(living.lastSeen).toISOString() } : {}), isPartOf: { "@type": "Dataset", name: "The Junewell register" } };
   return (
     <PubPage>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />

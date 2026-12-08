@@ -11,7 +11,7 @@ import "./get-involved.css";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Volunteer with an organisation, StrayPaw",
+  title: "Volunteer with an organisation, Junewell",
   description:
     "Real ways to help, routed to named organisations across India that do that specific work.",
 };
@@ -102,7 +102,7 @@ export default function GetInvolvedPage() {
           <>
             Every route below lists organisations that do that specific work, with
             a link to reach them directly. {ORGS.length} organisations across{" "}
-            {states.length} states and union territories. StrayPaw does not place
+            {states.length} states and union territories. Junewell does not place
             volunteers. You
             contact the organisation, they decide.
           </>

@@ -27,7 +27,7 @@ test("landing closes with one primary action, one demo link in the page, and the
 
 test("the hero demo is labelled, plays its story with the phone, and can be paused", async ({ page }) => {
   await page.goto("/");
-  const demo = page.getByRole("group", { name: /Product demo: a coordinator's day in StrayPaw/ });
+  const demo = page.getByRole("group", { name: /Product demo: a coordinator's day in Junewell/ });
   await expect(demo).toBeVisible();
   await expect(demo).toContainText("Product demo · illustrative records");
   await expect(demo).toContainText("WhatsApp not connected");

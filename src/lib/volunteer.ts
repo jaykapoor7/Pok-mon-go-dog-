@@ -75,6 +75,6 @@ export async function verifyCode(
       volunteerName: data.volunteerName ?? null,
     };
   } catch {
-    return { ok: false, error: "Could not reach StrayPaw. Check your connection." };
+    return { ok: false, error: "Could not reach Junewell. Check your connection." };
   }
 }

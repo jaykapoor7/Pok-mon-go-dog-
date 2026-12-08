@@ -18,7 +18,7 @@ export async function sendEmail(opts: {
   replyTo?: string;
 }): Promise<boolean> {
   const key = process.env.RESEND_API_KEY?.trim();
-  const from = process.env.EMAIL_FROM?.trim() || "StrayPaw <hello@straypaw.org>";
+  const from = process.env.EMAIL_FROM?.trim() || "Junewell <hello@straypaw.org>";
   if (!key) return false; // not configured, collection still works
   try {
     const res = await fetch("https://api.resend.com/emails", {
@@ -42,16 +42,16 @@ export async function sendSightingLiveEmail(
   const hi = reporterName ? `Hi ${reporterName},` : "Hi,";
   const html = `
   <div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#141821">
-    <div style="font-size:22px;font-weight:800;color:#2f4fc0">🐾 StrayPaw</div>
+    <div style="font-size:22px;font-weight:800;color:#2f4fc0">🐾 Junewell</div>
     <p style="font-size:16px;line-height:1.5;margin-top:16px">${hi}</p>
     <p style="font-size:16px;line-height:1.5">Great news, the street dog you reported is now <b>live on the map</b>. Thank you for helping keep track of the dogs in your area.</p>
     <p style="margin:24px 0">
-      <a href="${dogUrl}" style="background:#3b63e0;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:700;display:inline-block">See the dog on StrayPaw →</a>
+      <a href="${dogUrl}" style="background:#3b63e0;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:700;display:inline-block">See the dog on Junewell →</a>
     </p>
     <p style="font-size:14px;color:#54564a;line-height:1.5">Spotted another dog? <a href="${SITE}/report" style="color:#3b63e0">Report it here.</a></p>
     <hr style="border:none;border-top:1px solid #e7e6dd;margin:24px 0">
-    <p style="font-size:12px;color:#a3a292">You got this because you left your email when reporting a sighting on StrayPaw. We only email you about your reports.</p>
+    <p style="font-size:12px;color:#a3a292">You got this because you left your email when reporting a sighting on Junewell. We only email you about your reports.</p>
   </div>`;
   const text = `${hi}\n\nThe street dog you reported is now live on the map: ${dogUrl}\n\nThank you for helping. Spotted another dog? Report it: ${SITE}/report\n\nStrayPaw`;
-  return sendEmail({ to, subject: "Your StrayPaw sighting is now live 🐾", html, text });
+  return sendEmail({ to, subject: "Your Junewell sighting is now live 🐾", html, text });
 }

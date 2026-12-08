@@ -95,8 +95,8 @@ export function GovProgrammes() {
   const o = useCall<Overview>("oh_programme_overview", g.mode === "programme" && g.prog ? { p_programme: g.prog.id, p_days: 365 } : null, `cov:${g.prog?.id}`);
   if (g.mode === "loading") return <Opening crumb="Programmes" />;
   if (g.mode === "failed") return <Plain crumb="Programmes" title="Programmes"><Failed error={`Your programmes could not be read, so nothing is shown as missing. ${g.failed ?? ""}`} retry={g.retry} /></Plain>;
-  if (g.mode === "none") return <Plain crumb="Programmes" title="Programmes">{g.gov ? `${g.gov.name} does not oversee a programme on StrayPaw yet.` : NOT_IN}</Plain>;
-  if (g.mode === "office") return <Plain crumb="Programmes" title="Programmes">{g.gov!.name} reviews packages that operators send it. It is not a member of a programme on StrayPaw, so there is no programme coverage to show here. <Link href="/gov/verification" style={{ color: "var(--accent)" }}>Open verification</Link>.</Plain>;
+  if (g.mode === "none") return <Plain crumb="Programmes" title="Programmes">{g.gov ? `${g.gov.name} does not oversee a programme on Junewell yet.` : NOT_IN}</Plain>;
+  if (g.mode === "office") return <Plain crumb="Programmes" title="Programmes">{g.gov!.name} reviews packages that operators send it. It is not a member of a programme on Junewell, so there is no programme coverage to show here. <Link href="/gov/verification" style={{ color: "var(--accent)" }}>Open verification</Link>.</Plain>;
   const sample = g.mode === "sample";
   const target = sample ? TARGET : o.data?.programme.target ?? TARGET;
   const slug = g.prog?.slug;
@@ -117,7 +117,7 @@ export function GovProgrammes() {
       views={[{ id: "all", label: "All areas", test: () => true }, { id: "low", label: "Below target", test: (r: AreaRow) => covOf(r) !== null && covOf(r)! < target }, { id: "none", label: "No estimate", test: (r: AreaRow) => covOf(r) === null }]}
       columns={cols} rows={rows} rowKey={(r) => r.id} rowLabel={(r) => r.area} search={(r) => r.area}
       sort={(a, b) => (covOf(a) ?? 2) - (covOf(b) ?? 2)}
-      preview={(r) => ({ title: r.area, sub: <CovBar c={covOf(r)} target={target} />, body: <><dl className="nx-props"><div><dt>Vaccinated</dt><dd className="num">{r.vaccinated.toLocaleString("en-IN")}</dd></div><div><dt>Registered</dt><dd className="num">{r.registered.toLocaleString("en-IN")}</dd></div>{r.estimate ? <><div><dt>Estimate</dt><dd><span className="num">{r.estimate.dogs.toLocaleString("en-IN")}</span> dogs</dd></div><div><dt>Method</dt><dd>{r.estimate.method}</dd></div><div><dt>Source</dt><dd>{r.estimate.source}</dd></div><div><dt>Dated</dt><dd>{r.estimate.on}</dd></div></> : <div><dt>Estimate</dt><dd>None recorded</dd></div>}</dl><p className="nx-note" style={{ marginTop: 14 }}><span>Coverage is vaccinated dogs recorded on StrayPaw divided by the dated estimate. Dogs vaccinated outside StrayPaw are not counted, so it can understate coverage.</span></p></>, href: r.href, hrefLabel: "Open coverage", hrefNote: "Estimates are recorded with their method and source on the programme's Coverage tab." })}
+      preview={(r) => ({ title: r.area, sub: <CovBar c={covOf(r)} target={target} />, body: <><dl className="nx-props"><div><dt>Vaccinated</dt><dd className="num">{r.vaccinated.toLocaleString("en-IN")}</dd></div><div><dt>Registered</dt><dd className="num">{r.registered.toLocaleString("en-IN")}</dd></div>{r.estimate ? <><div><dt>Estimate</dt><dd><span className="num">{r.estimate.dogs.toLocaleString("en-IN")}</span> dogs</dd></div><div><dt>Method</dt><dd>{r.estimate.method}</dd></div><div><dt>Source</dt><dd>{r.estimate.source}</dd></div><div><dt>Dated</dt><dd>{r.estimate.on}</dd></div></> : <div><dt>Estimate</dt><dd>None recorded</dd></div>}</dl><p className="nx-note" style={{ marginTop: 14 }}><span>Coverage is vaccinated dogs recorded on Junewell divided by the dated estimate. Dogs vaccinated outside Junewell are not counted, so it can understate coverage.</span></p></>, href: r.href, hrefLabel: "Open coverage", hrefNote: "Estimates are recorded with their method and source on the programme's Coverage tab." })}
       loading={o.loading} error={o.err} empty={{ none: "No areas in this programme yet", hint: "Areas are added when the programme is set up." }} />
   );
 }
@@ -134,7 +134,7 @@ export function Partners() {
   const net = useCall<Network>("oh_programme_network", args ? { p_programme: g.prog!.id } : null, `net:${g.prog?.id}`);
   if (g.mode === "loading") return <Opening crumb="Partners" />;
   if (g.mode === "failed") return <Plain crumb="Partners" title="Partners"><Failed error={`Your programmes could not be read, so nothing is shown as missing. ${g.failed ?? ""}`} retry={g.retry} /></Plain>;
-  if (g.mode === "none") return <Plain crumb="Partners" title="Partners">{g.gov ? `${g.gov.name} does not oversee a programme on StrayPaw yet, so it has no partners here.` : NOT_IN}</Plain>;
+  if (g.mode === "none") return <Plain crumb="Partners" title="Partners">{g.gov ? `${g.gov.name} does not oversee a programme on Junewell yet, so it has no partners here.` : NOT_IN}</Plain>;
   if (g.mode === "office") return <Operators />;
   const sample = g.mode === "sample";
   const svc = new Map((net.data?.facilities ?? []).map((f) => [f.id, f.services.map((s) => ({ service: SERVICE_LABEL[s.service] ?? s.service, status: SERVICE_STATUS[s.status]?.label ?? s.status, on: fmtDate(s.verified_at) }))]));
@@ -227,7 +227,7 @@ export function Surveillance() {
   const alerts: AlertRow[] = useMemo(() => sample ? ALERTS : (al.data ?? []).map((a) => ({ key: a.key, severity: a.severity, kind: ALERT_KIND[a.kind] ?? a.kind, title: a.title, detail: a.detail, area: a.area, at: fmtDate(a.at), ack: a.ack ? `Acknowledged${a.ack.by ? ` by ${a.ack.by}` : ""}, ${fmtDate(a.ack.at)}` : null })), [sample, al.data]);
   if (g.mode === "loading") return <Opening crumb="Surveillance" />;
   if (g.mode === "failed") return <Plain crumb="Surveillance" title="Surveillance"><Failed error={`Your programmes could not be read, so nothing is shown as missing. ${g.failed ?? ""}`} retry={g.retry} /></Plain>;
-  if (g.mode === "none" || g.mode === "office") return <Plain crumb="Surveillance" title="Surveillance">{g.gov ? `${g.gov.name} is not part of a programme that shares surveillance on StrayPaw. Bite, laboratory and handoff signals appear here once it is.` : NOT_IN}</Plain>;
+  if (g.mode === "none" || g.mode === "office") return <Plain crumb="Surveillance" title="Surveillance">{g.gov ? `${g.gov.name} is not part of a programme that shares surveillance on Junewell. Bite, laboratory and handoff signals appear here once it is.` : NOT_IN}</Plain>;
   const x = o.data;
   const weeks = sample ? SURV_WEEKS : x?.exposures?.by_week ?? [];
   const areas = sample ? SURV_AREAS : x?.exposures?.by_area ?? [];
@@ -299,7 +299,7 @@ export function GovReports() {
   }, [officeId]);
   if (g.mode === "loading") return <Opening crumb="Reports" />;
   if (g.mode === "failed") return <Plain crumb="Reports" title="Reports"><Failed error={`Your programmes could not be read, so nothing is shown as missing. ${g.failed ?? ""}`} retry={g.retry} /></Plain>;
-  if (g.mode === "none") return <Plain crumb="Reports" title="Reports">{g.gov ? `${g.gov.name} has no programme or reviewed packages on StrayPaw yet, so there is nothing to report from.` : NOT_IN}</Plain>;
+  if (g.mode === "none") return <Plain crumb="Reports" title="Reports">{g.gov ? `${g.gov.name} has no programme or reviewed packages on Junewell yet, so there is nothing to report from.` : NOT_IN}</Plain>;
   const sample = g.mode === "sample";
   const slug = g.prog?.slug;
   const outs: OutRow[] = sample ? OUTPUTS.map((o) => ({ ...o, href: "/gov/verification/v4" })) : ps ?? [];
@@ -330,7 +330,7 @@ export function GovReports() {
             {!sample && ps === null ? <p className="nx-sub" style={{ padding: "18px 0" }}>Reading…</p> : !outs.length ? <p className="nx-sub" style={{ padding: "18px 0" }}>No package has been accepted yet.</p> : null}
           </div>
           {err ? <p className="nx-foot" role="alert">{err}</p> : null}
-          <p className="nx-foot">An accepted package is signed by the named reviewer on the date shown. Accepted is not the same as paid; StrayPaw does not process payments.</p>
+          <p className="nx-foot">An accepted package is signed by the named reviewer on the date shown. Accepted is not the same as paid; Junewell does not process payments.</p>
         </section> : null}
         </>}
       </div>
@@ -353,7 +353,7 @@ export function ProgrammeHome() {
   const al = useCall<Alert[]>("oh_alerts", on ? { p_programme: g.prog!.id } : null, `al:${g.prog?.id}`);
   if (g.mode === "loading") return <Opening crumb="Overview" />;
   if (g.mode === "failed") return <Plain crumb="Overview" title="Overview"><Failed error={`Your programmes could not be read, so nothing is shown as missing. ${g.failed ?? ""}`} retry={g.retry} /></Plain>;
-  if (g.mode !== "programme") return <Plain crumb="Overview" title="Overview">{g.gov ? `${g.gov.name} does not oversee a programme on StrayPaw yet.` : NOT_IN}</Plain>;
+  if (g.mode !== "programme") return <Plain crumb="Overview" title="Overview">{g.gov ? `${g.gov.name} does not oversee a programme on Junewell yet.` : NOT_IN}</Plain>;
   const x = o.data;
   const target = x?.programme.target ?? TARGET;
   const areas = (x?.vaccination ?? []).map((v) => ({ ...v, cov: v.estimate && v.estimate.dogs > 0 ? v.vaccinated / v.estimate.dogs : null }));
@@ -389,7 +389,7 @@ export function ProgrammeHome() {
             <Rows items={al.data ? [...urgent, ...openAlerts.filter((a) => a.severity === "attention")].map((a): Item => ({ id: a.key, title: a.title, meta: [ALERT_KIND[a.kind] ?? a.kind, a.area, fmtDate(a.at)].filter(Boolean).join(" · "), href: "/gov/surveillance", icon: <ShieldAlert size={16} />, tone: a.severity === "urgent" ? "bad" : "warn", chip: { text: a.severity === "urgent" ? "Urgent" : "Attention", tone: a.severity === "urgent" ? "bad" : "warn" }, kaju: `What should happen next about: ${a.title}?`, kajuLabel: `Ask @Kaju about ${a.title}` })) : null}
               loading={al.loading} error={al.err ? `Alerts could not be read: ${al.err}.` : null} all={{ href: "/gov/surveillance", label: "All alerts on Surveillance" }} empty="Nothing urgent or needing attention is open." />
           </Panel>
-          <Panel id="h-c" title="Coverage by area" foot={<span>Lowest first. Coverage is vaccinated dogs on StrayPaw against a dated estimate.</span>}>
+          <Panel id="h-c" title="Coverage by area" foot={<span>Lowest first. Coverage is vaccinated dogs on Junewell against a dated estimate.</span>}>
             <Rows items={x ? [...low.sort((a, b) => (a.cov ?? 0) - (b.cov ?? 0)), ...noEst, ...reach.sort((a, b) => (a.cov ?? 0) - (b.cov ?? 0))].map((a): Item => ({ id: a.area_id, title: a.area, meta: a.estimate ? `${a.vaccinated.toLocaleString("en-IN")} of ${a.estimate.dogs.toLocaleString("en-IN")} dogs vaccinated` : `${a.vaccinated.toLocaleString("en-IN")} vaccinated · no dated estimate`, href: slug ? `/gov/programmes/${slug}?tab=Coverage` : "/gov/programmes", icon: <MapPin size={16} />, tone: a.cov === null ? "plain" : a.cov < target ? "warn" : "ok", chip: { text: a.cov === null ? "No estimate" : pct0(a.cov), tone: a.cov === null ? "plain" : a.cov < target ? "warn" : "ok" } })) : null}
               loading={o.loading} error={o.err ? "Coverage could not be read." : null} all={{ href: "/gov/programmes" }} empty="No areas in this programme yet." />
           </Panel>

@@ -12,7 +12,7 @@ export function EntryFrame({ children }: { children: ReactNode }) {
   return (
     <div className="s4 s4l s4e">
       <section className="s4l-left">
-        <Link href="/" className="s4l-logo is-big" aria-label="StrayPaw home"><StrayPawMark size={44} /><span>StrayPaw</span></Link>
+        <Link href="/" className="s4l-logo is-big" aria-label="Junewell home"><StrayPawMark size={44} /><span>Junewell</span></Link>
         <div className="s4l-panel s3e-legacy">{children}</div>
         <p className="s4l-help">Already have access? <Link href="/sign-in">Sign in</Link> · Need help? <Link href="/contact">Contact support</Link></p>
         <p className="s4l-legal is-faint"><Link href="/privacy">Privacy Policy</Link> · <Link href="/terms">Terms of Service</Link></p>

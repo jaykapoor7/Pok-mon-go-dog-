@@ -41,7 +41,7 @@ export const WORK_META: Record<WorkKind, { label: string; short: string; color: 
   unassigned: { label: "Open requests nobody holds", short: "Nobody holds", color: "#7a1f10", why: "Open requests with no one assigned: until someone takes them, nobody is responsible." },
   missed: { label: "Follow-ups missed", short: "Follow-up missed", color: "#e0472b", why: "Treatment that needed a return visit, recorded as missed." },
   flagged: { label: "Flagged, no request open", short: "Flagged", color: "#f29a83", why: "Animals marked as needing help with no request open for them." },
-  confirm: { label: "Open status unconfirmed since import", short: "Confirm status", color: "#b0702a", why: "Requests marked open in an imported register and never confirmed in StrayPaw since: some may be long resolved, some may still need help." },
+  confirm: { label: "Open status unconfirmed since import", short: "Confirm status", color: "#b0702a", why: "Requests marked open in an imported register and never confirmed in Junewell since: some may be long resolved, some may still need help." },
   outcome: { label: "Outcome not recorded", short: "No outcome", color: "#c98a12", why: "Requests with no status: whether they were closed is not known." },
   survey: { label: "Sterilisation status unknown", short: "Survey", color: "#3c98a8", why: "Most animals here have no recorded sterilisation status; an ear-notch check would settle it." },
   revisit: { label: "Nothing new in over a year", short: "Revisit", color: "#8a6a3b", why: "Animals are on the record here but nobody has recorded anything for over a year." },
@@ -100,7 +100,7 @@ export function areaWork(c: MapCell, i: number, city: string, now = Date.now()):
     { label: "Open a request", href: "/ngo/cases/new", audience: "member" },
     { label: "Report the animal's condition", href: "/report", audience: "all" },
   ]);
-  if (c.open_unconfirmed) add("confirm", c.open_unconfirmed * 2, `${n(c.open_unconfirmed, "request")} marked open in an imported register and not confirmed in StrayPaw since. Whether ${c.open_unconfirmed === 1 ? "it is" : "they are"} still open is not known.`, true, [
+  if (c.open_unconfirmed) add("confirm", c.open_unconfirmed * 2, `${n(c.open_unconfirmed, "request")} marked open in an imported register and not confirmed in Junewell since. Whether ${c.open_unconfirmed === 1 ? "it is" : "they are"} still open is not known.`, true, [
     { label: "Review their status", href: "/ngo/cases?view=imported", audience: "member" },
     report,
   ]);

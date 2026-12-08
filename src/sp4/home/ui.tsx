@@ -327,7 +327,7 @@ export function AiToolsUi({ active, org = "Kaju · Ward 14 ABC Unit" }: { active
         <div className="s4u-radio">
           <div className="is-on"><span /><b>Prepared, then confirmed</b><small>A person confirms every change</small></div>
           <div><span /><b>Read only</b><small>Answers with citations</small></div>
-          <div className="is-off"><span /><b>Approve on its own</b><small>Not possible in StrayPaw</small></div>
+          <div className="is-off"><span /><b>Approve on its own</b><small>Not possible in Junewell</small></div>
         </div>
         <p className="s4u-cfg-h">What can Kaju use?</p>
         <div className="s4u-chips">{tools.map((t, i) => <span key={t} className={on.has(i) ? "is-on" : ""}>{t}</span>)}</div>

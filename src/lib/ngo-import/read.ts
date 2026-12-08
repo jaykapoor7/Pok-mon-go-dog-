@@ -287,7 +287,7 @@ export function sheetRecords(name: string, kind: SheetKind, matrix: Cell[][], he
       followUp: follows[i], sterilised: rowKind === "sterilisation" ? true : bool(at("sterilised")), vaccinated: rowKind === "vaccination" ? true : bool(at("vaccinated")),
       closed: closedOf(status, outcome), raw, notes,
     };
-    if (species !== "dog") record.notes = ["Not a dog record: StrayPaw keeps dog records only"];
+    if (species !== "dog") record.notes = ["Not a dog record: Junewell keeps dog records only"];
     else if (ownerCol >= 0 && /^(owned|pet|domestic|confined|house)/i.test(clean(cells[ownerCol]))) record.notes = ["Not a dog record: an owned pet, not a street animal"];
     // Content key: the same row in a re-uploaded register has the same key;
     // a genuinely repeated row keeps its own by its occurrence.

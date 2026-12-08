@@ -286,7 +286,7 @@ const RABIES_NATIONAL_POINTS: DataPoint[] = [
 ];
 
 // ── Registered welfare organisations ───────────────────────────
-const NGO_SOURCE = "Count of organisations verified and listed in StrayPaw's directory, not a comprehensive registry of all AWBI-recognised bodies";
+const NGO_SOURCE = "Count of organisations verified and listed in Junewell's directory, not a comprehensive registry of all AWBI-recognised bodies";
 const NGO_POINTS: DataPoint[] = [...orgCounts().entries()].map(([code, count]) =>
   pt(code, "ngo_presence", count, "count", 2026, "community", NGO_SOURCE, { confidence: "low" })
 );
@@ -365,9 +365,9 @@ export const DATASETS: Dataset[] = [
   },
   {
     id: "ngo-presence",
-    title: "Welfare organisations (StrayPaw directory)",
+    title: "Welfare organisations (Junewell directory)",
     metric: "ngo_presence",
-    description: "Real, named animal-welfare organisations verified and listed in StrayPaw's directory. Not a comprehensive census of every registered body, but a growing, sourced list covering all states.",
+    description: "Real, named animal-welfare organisations verified and listed in Junewell's directory. Not a comprehensive census of every registered body, but a growing, sourced list covering all states.",
     sourceType: "community",
     source: NGO_SOURCE,
     year: 2026,

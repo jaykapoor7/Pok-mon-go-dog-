@@ -91,7 +91,7 @@ test("Programme record: tabs for coverage, network, work, report and setup; invi
 
 test("Exposure record: the schedule is the clinician's, never computed", async ({ page }) => {
   await open(page, "/health/bites/b1");
-  await expect(page.getByText("StrayPaw does not calculate or suggest a schedule", { exact: false }).or(page.getByText("Record the category first"))).toBeVisible();
+  await expect(page.getByText("Junewell does not calculate or suggest a schedule", { exact: false }).or(page.getByText("Record the category first"))).toBeVisible();
   await open(page, "/health/bites/b2");
   await expect(page.getByRole("list", { name: "Doses" })).toBeVisible();
   await expect(page.getByText("Every dose date here was confirmed by the prescribing clinician")).toBeVisible();

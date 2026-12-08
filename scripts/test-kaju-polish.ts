@@ -29,7 +29,7 @@ async function main(){
   Object.assign(process.env,ON);setInferenceLedger({usage:async()=>({userToday:0,orgToday:0,monthInr:0,live:true,userGrant:{monthlyBudgetInr:100,dailyRequests:50},orgGrant:null,userMonthInr:0,orgMonthInr:0}),reserve:async()=>'res-1',settle:async()=>true});
   process.env.ANTHROPIC_API_KEY='isolated-test-key';delete process.env.STRAYPAW_AI_MODEL;delete process.env.STRAYPAW_AI_APPROVED_DATA_ROUTE;
   globalThis.fetch=async()=>{requests++;throw Error('should not leave StrayPaw')};
-  const reply=await answer([{role:'user',text:'Hello'}],context,{});assert.equal(reply.engine,'tools');assert.equal(requests,0);assert.match(reply.notice??'',/inside StrayPaw/);ok('private workspace text never reaches an unapproved model route');
+  const reply=await answer([{role:'user',text:'Hello'}],context,{});assert.equal(reply.engine,'tools');assert.equal(requests,0);assert.match(reply.notice??'',/inside Junewell/);ok('private workspace text never reaches an unapproved model route');
   process.env.STRAYPAW_AI_APPROVED_DATA_ROUTE='gateway:google/gemini-2.5-flash';assert.equal(await privateModelApproved({purpose:'kaju_chat',userId:'user',orgId:'private-org',verified:true}),false);ok('approval for another transport/model cannot enable this route');
   process.env.STRAYPAW_AI_APPROVED_DATA_ROUTE='direct:claude-opus-5-5';assert.equal(await privateModelApproved({purpose:'kaju_chat',userId:'user',orgId:'private-org',verified:true}),true);
   const cancelled=new AbortController();cancelled.abort();await assert.rejects(answer([{role:'user',text:'Hello'}],context,{signal:cancelled.signal}));assert.equal(requests,0);ok('cancelled model requests stop before provider access');

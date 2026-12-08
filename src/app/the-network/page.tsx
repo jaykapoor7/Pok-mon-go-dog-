@@ -3,7 +3,7 @@ import { ResolveFigure } from "@/sp4/site/figures";
 import "@/sp4/home/home4.css";
 
 export const metadata = {
-  title: "The network, StrayPaw",
+  title: "The network, Junewell",
   description:
     "How a sighting becomes an identified animal, and how that identity connects sightings, interventions, caregivers and outcomes across organisations.",
 };

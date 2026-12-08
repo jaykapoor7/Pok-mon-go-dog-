@@ -61,7 +61,7 @@ export function JoinClient({ initialCode }: { initialCode?: string }) {
       return;
     }
     if (entered.length < 4) {
-      setError("A StrayPaw code is six characters.");
+      setError("A Junewell code is six characters.");
       return;
     }
     setBusy(true);
@@ -99,7 +99,7 @@ export function JoinClient({ initialCode }: { initialCode?: string }) {
          Supabase that signs them in, not us. */
       const supa = getSupabase();
       if (!supa) {
-        setError("StrayPaw could not reach its account service. Try again shortly.");
+        setError("Junewell could not reach its account service. Try again shortly.");
         return;
       }
       setStep("Signing you in");
@@ -131,7 +131,7 @@ export function JoinClient({ initialCode }: { initialCode?: string }) {
       router.push(destination);
       router.refresh();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not reach StrayPaw. Check your connection and try again.");
+      setError(e instanceof Error ? e.message : "Could not reach Junewell. Check your connection and try again.");
     } finally {
       setBusy(false);
       setStep(null);
@@ -143,7 +143,7 @@ export function JoinClient({ initialCode }: { initialCode?: string }) {
       <div className="join-card">
         <h1>Sign in with your code</h1>
         <p className="join-lede">
-          Enter the email that received your StrayPaw code, then the six
+          Enter the email that received your Junewell code, then the six
           characters. The same pair works every time. There is no password.
         </p>
 
@@ -210,7 +210,7 @@ export function JoinClient({ initialCode }: { initialCode?: string }) {
         {welcome && <p role="status" className="join-welcome">{welcome}</p>}
 
         <p className="join-foot">
-          New here? <a href="/sign-in">Sign up</a> and we email you a code. If your organisation already uses StrayPaw, ask your team lead for one. Anyone can report a street animal without a code at{" "}
+          New here? <a href="/sign-in">Sign up</a> and we email you a code. If your organisation already uses Junewell, ask your team lead for one. Anyone can report a street animal without a code at{" "}
           <a href="/community/report">the reporting page</a>.
         </p>
       </div>

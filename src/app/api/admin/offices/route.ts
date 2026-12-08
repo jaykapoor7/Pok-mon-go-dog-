@@ -72,7 +72,7 @@ export async function POST(req: Request) {
   try { body = await req.json(); } catch { return NextResponse.json({ error: "Invalid request" }, { status: 400 }); }
   const name = String(body.name ?? "").trim().slice(0, 160), city = String(body.city ?? "").trim().slice(0, 80) || null;
   const audit = (entity_id: string | null, action: string, after: object) =>
-    supa.from("operational_audit_log").insert({ ngo_id: null, actor_id: null, entity_type: "review_office", entity_id, action, after_data: { ...after, by: "StrayPaw moderation console" } });
+    supa.from("operational_audit_log").insert({ ngo_id: null, actor_id: null, entity_type: "review_office", entity_id, action, after_data: { ...after, by: "Junewell moderation console" } });
 
   if (body.action === "create") {
     if (name.length < 3) return NextResponse.json({ error: "Give the office its full name" }, { status: 400 });
@@ -98,7 +98,7 @@ export async function POST(req: Request) {
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return NextResponse.json({ error: "Enter their email address" }, { status: 400 });
     const { data: uid, error: le } = await supa.rpc("admin_user_id_by_email", { p_email: email });
     if (le) return NextResponse.json({ error: le.message }, { status: 500 });
-    if (!uid) return NextResponse.json({ error: "No StrayPaw account uses that email yet. Ask them to sign in once at straypaw.org/sign-in, then add them." }, { status: 404 });
+    if (!uid) return NextResponse.json({ error: "No Junewell account uses that email yet. Ask them to sign in once at straypaw.org/sign-in, then add them." }, { status: 404 });
     const { error } = await supa.from("review_office_members").insert({ office_id: officeId, user_id: uid });
     if (error) return NextResponse.json({ error: /duplicate/i.test(error.message) ? "They already review for this office" : error.message }, { status: 400 });
     await audit(officeId, "reviewer_added", { email, user_id: uid });

@@ -13,7 +13,7 @@ import { operationRpc, operationsDb, verifyOperationReceipt, type OperationRecei
 
 export function db() {
   const s = getSupabase();
-  if (!s) throw new Error("StrayPaw is not connected on this site. Nothing was changed.");
+  if (!s) throw new Error("Junewell is not connected on this site. Nothing was changed.");
   return s;
 }
 export async function token(): Promise<string> {

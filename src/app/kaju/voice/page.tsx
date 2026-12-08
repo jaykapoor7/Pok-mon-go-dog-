@@ -5,7 +5,7 @@ import { WorkspaceVoice } from "@/kaju/voice/WorkspaceVoice";
 import "@/kaju/voice/voice.css";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Kaju Voice, StrayPaw", robots: { index: false, follow: false } };
+export const metadata = { title: "Kaju Voice, Junewell", robots: { index: false, follow: false } };
 
 const LABEL = { production: "Kaju Voice", preview: "Kaju Voice · Staging preview", local: "Kaju Voice · Local test" } as const;
 

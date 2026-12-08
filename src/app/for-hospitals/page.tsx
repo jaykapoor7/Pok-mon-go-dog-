@@ -3,7 +3,7 @@ import { ProductPage, Status } from "@/sp4/site/ProductPage";
 import { ListUi, MiniWindow } from "@/sp4/home/ui";
 
 export const metadata = {
-  title: "Hospitals & laboratories, StrayPaw",
+  title: "Hospitals & laboratories, Junewell",
   description: "For anti-rabies clinics, health centres and diagnostic laboratories in a city programme: a bite register, dose tracking under clinical control, service confirmations, and samples with their chain of custody.",
 };
 
@@ -21,7 +21,7 @@ export default function HospitalsPage() {
     heroV: 3,
     pillars: {
       title: ["Clinical decisions", "stay with clinicians"],
-      lede: "StrayPaw keeps the record and shows what is due. It never assesses, schedules or suggests treatment.",
+      lede: "Junewell keeps the record and shows what is due. It never assesses, schedules or suggests treatment.",
       items: [
         { t: "The clinician decides", d: "The exposure category, the regimen and every dose date are recorded exactly as the clinician set them." },
         { t: "No name is stored", d: "A patient is your own register number. Other partners see counts, and small counts are hidden." },
@@ -34,7 +34,7 @@ export default function HospitalsPage() {
       { tag: rollout, title: ["A sample arrives", "with its history"], body: "Every hand a sample passes through is recorded. The result carries its method and reaches the sender and the programme together.", ui: <MiniWindow place="lab" title="Reference laboratory · Samples" label="a laboratory’s sample list"><ListUi title="Samples" sub="3 in the laboratory" rows={[["S-2614 · brain tissue", "Handed to courier 2 hours ago", "Arriving", "amber"], ["S-2611 · brain tissue", "Fluorescent antibody test", "Testing", "blue"], ["S-2607 · result reported", "Sender and programme told", "Reported", "green"]]} /></MiniWindow>, v: 2 },
     ],
     tiles: {
-      title: ["What StrayPaw", "never does"],
+      title: ["What Junewell", "never does"],
       items: [
         { icon: <Lightbulb size={20} />, title: "Never assesses", body: "The exposure category is the one the clinician records." },
         { icon: <CalendarOff size={20} />, title: "Never schedules", body: "Dose dates are the dates the clinician sets." },
@@ -48,7 +48,7 @@ export default function HospitalsPage() {
     note: <><b>Where this is today.</b> Built and tested with illustrative records. No hospital or laboratory is connected yet, and real use needs clinical, ethics and data-protection review by the partners involved.</>,
     faq: [
       ["Who can see a patient’s record?", "Only staff at the facility that treats the person. Other partners see counts, and counts below a threshold are hidden."],
-      ["Does StrayPaw decide treatment?", "Never. A clinician records the category they assessed, writes the regimen and sets each dose date."],
+      ["Does Junewell decide treatment?", "Never. A clinician records the category they assessed, writes the regimen and sets each dose date."],
       ["Do we need new hardware?", "No. The desk form and the dose list run in a browser on the computer or phone you already use."],
     ],
     close: { a: "Clinical review", b: "comes first.", primary: { href: "/demo?type=programme", label: "Talk to us about a programme" }, secondary: { href: "/security", label: "Security" } },

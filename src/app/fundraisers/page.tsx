@@ -3,7 +3,7 @@ import { PubPage } from "@/sp4/pub/kit";
 import { FundraiserList } from "@/sp4/pub/fundraisers/Fundraisers";
 
 export const metadata = {
-  title: "Fundraisers, StrayPaw",
+  title: "Fundraisers, Junewell",
   description: "Back verified street-dog rescues in India: vet bills, sterilisation drives and emergencies. Donations go directly to each NGO.",
 };
 

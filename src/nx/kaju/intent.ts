@@ -91,7 +91,7 @@ export function toIntent(text: string, r: Reading): Intent | null {
   return {
     action: r.action, place: v("Place"), when: (v("When") as Intent["when"]) ?? null, team: r.spans.find((s) => s.kind === "Team")?.text ?? null, channel,
     assignee_id: v("Person"), assignee_name: label("Person"), due_on: v("Date"), to: v("Email"),
-    title: r.action === "create_task" ? taskTitle(text) : r.action === "email" ? "From StrayPaw" : null,
+    title: r.action === "create_task" ? taskTitle(text) : r.action === "email" ? "From Junewell" : null,
     body: r.action === "message_channel" || r.action === "email" ? afterColon(text).slice(0, 4000) : null,
   };
 }

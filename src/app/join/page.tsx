@@ -5,9 +5,9 @@ import "./join.css";
 import { EntryFrame } from "@/sp3/entry/EntryFrame";
 
 export const metadata: Metadata = {
-  title: "Enter your code, StrayPaw",
+  title: "Enter your code, Junewell",
   description:
-    "Sign in to a StrayPaw organisation with the six-character code you were given.",
+    "Sign in to a Junewell organisation with the six-character code you were given.",
   robots: { index: false, follow: false },
 };
 

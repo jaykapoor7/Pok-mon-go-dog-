@@ -8,7 +8,7 @@ export const revalidate = 300;
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const org = await getPublicOrgBySlug(slug).catch(() => null) ?? fieldPartners.organisations.find((o) => o.slug === slug);
-  return org ? { title: `${org.name}, StrayPaw`, description: org.mission ?? `${org.name} on StrayPaw.` } : { title: "Organisation not found, StrayPaw" };
+  return org ? { title: `${org.name}, Junewell`, description: org.mission ?? `${org.name} on Junewell.` } : { title: "Organisation not found, Junewell" };
 }
 
 export default async function OrganisationPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -117,7 +117,7 @@ function Volunteers({ sample, r }: { sample: boolean; r: { data: Volunteer[] | n
   ];
   return (
     <>
-      <Tools><span className="ns-sum"><b>{rows.length}</b> {rows.length === 1 ? "sign-up" : "sign-ups"}, newest first. They offered to help through StrayPaw; they are not on your team and see nothing. To have someone report for you, add them under Members.</span></Tools>
+      <Tools><span className="ns-sum"><b>{rows.length}</b> {rows.length === 1 ? "sign-up" : "sign-ups"}, newest first. They offered to help through Junewell; they are not on your team and see nothing. To have someone report for you, add them under Members.</span></Tools>
       <Grid label="Volunteer sign-ups" cols={cols} rows={rows} rowKey={(v) => v.id} empty={<><b>No sign-ups yet</b><p>People who offer to help appear here.</p></>} />
     </>
   );
@@ -137,7 +137,7 @@ function Invite({ onClose, onDone }: { onClose: () => void; onDone: () => void }
       <p className="nx-note"><span>{got.emailed ? "It was emailed to them. You can also pass it on yourself." : "The email could not be sent, so give them this code yourself."} They enter it after signing in to join.</span></p>
     </Modal>
   );
-  if (asking) return <Confirm title="Add and send their code" confirm="Add and send" busy={busy === "invite"} onClose={() => setAsking(false)} onConfirm={send}><p>{f.name.trim()} ({f.email.trim()}) is added as {ROLE[f.role]}. StrayPaw emails them a personal code to join; you will also see the code here.</p></Confirm>;
+  if (asking) return <Confirm title="Add and send their code" confirm="Add and send" busy={busy === "invite"} onClose={() => setAsking(false)} onConfirm={send}><p>{f.name.trim()} ({f.email.trim()}) is added as {ROLE[f.role]}. Junewell emails them a personal code to join; you will also see the code here.</p></Confirm>;
   return (
     <Modal title="Add someone" onClose={onClose} foot={<><button type="button" className="nx-btn is-quiet" onClick={onClose}>Cancel</button><button type="button" className="nx-btn" disabled={!ok} onClick={() => setAsking(true)}>Review</button></>}>
       <div className="nx-fields">

@@ -115,7 +115,7 @@ export async function POST(req: Request) {
 
     const minted = (data ?? {}) as { code?: string; org_name?: string };
     const code = minted.code ?? "";
-    const orgName = minted.org_name ?? "a StrayPaw organisation";
+    const orgName = minted.org_name ?? "a Junewell organisation";
     const first = person.split(" ")[0] || "there";
 
     /* The code is the whole sign-in, so the email carries it plainly and
@@ -123,12 +123,12 @@ export async function POST(req: Request) {
        domain; Supabase's auth mailer only delivers to project addresses. */
     const emailed = await sendEmail({
       to: email,
-      subject: `Your StrayPaw code for ${orgName}`,
+      subject: `Your Junewell code for ${orgName}`,
       html: `
         <div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#141821">
           <p style="font-size:16px;line-height:1.55">Hello ${first},</p>
           <p style="font-size:16px;line-height:1.55">
-            <strong>${orgName}</strong> now has a dashboard on StrayPaw, and
+            <strong>${orgName}</strong> now has a dashboard on Junewell, and
             you have access to it. Your code is:
           </p>
           <p style="margin:22px 0;text-align:center">
@@ -152,10 +152,10 @@ export async function POST(req: Request) {
             need to send in sightings from their phones. Each of them gets a
             code of their own.
           </p>
-          <p style="font-size:13px;color:#777">StrayPaw &middot; ${SITE}</p>
+          <p style="font-size:13px;color:#777">Junewell &middot; ${SITE}</p>
         </div>`,
       text:
-        `Hello ${first},\n\n${orgName} now has a dashboard on StrayPaw and you have access to it.\n\n` +
+        `Hello ${first},\n\n${orgName} now has a dashboard on Junewell and you have access to it.\n\n` +
         `Your code: ${code}\n\n` +
         `Open ${SITE}/join and type it in. Keep the code: there is no password, it is how you sign in every time.\n\n` +
         `Once you are in, you can add your own team from Team and codes.\n\nStrayPaw`,

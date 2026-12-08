@@ -25,7 +25,7 @@ export function Programme({ p, siblings }: { p: PublicProgramme; siblings: Publi
       <Head back="/city/programmes" eyebrow={<Tag>{CAT[k].label}</Tag>} title={p.name}
         sum={<>Run by {p.ngo_slug ? <Link className="pb-link" href={`/community/organisations/${p.ngo_slug}`}>{p.ngo_name}</Link> : p.ngo_name}.</>} />
       <Body>
-        {isResearchArchiveProgramme(p.id) && <Note tone="amber" action={<Link className="pb-link" href="/research">About the research archive</Link>}><b>Research archive.</b> This summarises a published research or public dataset. It is kept for reference with its source and is not counted as operational programme work on StrayPaw.</Note>}
+        {isResearchArchiveProgramme(p.id) && <Note tone="amber" action={<Link className="pb-link" href="/research">About the research archive</Link>}><b>Research archive.</b> This summarises a published research or public dataset. It is kept for reference with its source and is not counted as operational programme work on Junewell.</Note>}
         {figs.length ? <Figs label="What its record holds" items={figs.map((x) => ({ label: cap(x.l), value: f(x.v) }))} /> : <p className="pb-fine">No figure published.</p>}
         <Split side={<>
           {p.public_summary && <Sec title={`From ${p.ngo_name}`}><p className="pb-prose">{p.public_summary}</p></Sec>}
@@ -45,8 +45,8 @@ export function Programme({ p, siblings }: { p: PublicProgramme; siblings: Publi
             <Props items={[
               { label: "Unit", value: unit === "animals on record" ? "Animals the organisation recorded in the programme; no separate vaccination or sterilisation figure was published" : unit === "records" ? "Entries in the organisation's register for the programme: requests, cases or treatments, not unique animals" : unit === "observed" ? "Animals observed during the study" : `Animals recorded as ${unit} during the programme` },
               { label: "Source", value: <>{p.ngo_name}&rsquo;s own record{p.source_rows_count ? `, ${f(p.source_rows_count)} source rows` : ""}</> },
-              { label: "Traceable", value: <>{f(p.traceable_animals_recorded)} of these animals have an individual record on StrayPaw</> },
-              { label: "Not a claim of", value: <>Coverage of the area&rsquo;s animals, or verification by StrayPaw or the municipality</> },
+              { label: "Traceable", value: <>{f(p.traceable_animals_recorded)} of these animals have an individual record on Junewell</> },
+              { label: "Not a claim of", value: <>Coverage of the area&rsquo;s animals, or verification by Junewell or the municipality</> },
             ]} />
           </Sec>
         </Split>

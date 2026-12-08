@@ -17,13 +17,13 @@ export function SearchPage({ q, groups, failed = [] }: { q: string; groups: { ki
       <Head title="Search"
         sum={<>{q.length < 3 ? "Type at least three letters." : n ? <><b>{n}</b> {n === 1 ? "result" : "results"} for “{q}”.</> : `Nothing on the public record matches “${q}”.`} Organisation members search their own cases in their <Link className="pb-link" href="/sign-in?next=/home">workspace</Link>.</>}>
         <form action="/search" className="sx-form" role="search">
-          <label className="sx-q"><Search size={16} aria-hidden /><span className="pb-sr">Search the public record</span><input name="q" type="search" defaultValue={q} placeholder="A city, a neighbourhood, a StrayPaw tag, an organisation" autoFocus={!q} enterKeyHint="search" /></label>
+          <label className="sx-q"><Search size={16} aria-hidden /><span className="pb-sr">Search the public record</span><input name="q" type="search" defaultValue={q} placeholder="A city, a neighbourhood, a Junewell tag, an organisation" autoFocus={!q} enterKeyHint="search" /></label>
           <button type="submit" className="pb-btn is-primary">Search</button>
         </form>
       </Head>
       <Body narrow>
         {failed.length > 0 && <p className="pb-ack is-offline" role="status">Not read just now: {failed.join(", ").toLowerCase()}. Results from those may be missing; that is not the same as none.</p>}
-        {q.length >= 3 && !n ? <Empty title="No match on the public record">Try a city, a neighbourhood, a StrayPaw tag or an organisation&rsquo;s name. That says what has been shared, not what has happened.</Empty> : null}
+        {q.length >= 3 && !n ? <Empty title="No match on the public record">Try a city, a neighbourhood, a Junewell tag or an organisation&rsquo;s name. That says what has been shared, not what has happened.</Empty> : null}
         {shown.map((g) => (
           <Sec key={g.kind} title={g.kind} count={g.hits.length}>
             <List label={g.kind}>{g.hits.map((h) => <Row key={h.href + h.title} href={h.href} title={h.title} meta={h.detail} />)}</List>

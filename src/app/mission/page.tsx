@@ -5,7 +5,7 @@ import "@/components/site/site.css";
 
 const bungee = Bungee({ subsets: ["latin"], weight: "400", display: "swap", variable: "--mw-font" });
 
-export const metadata = { title: "Mission, StrayPaw", description: "Every stray animal on record." };
+export const metadata = { title: "Mission, Junewell", description: "Every stray animal on record." };
 
 /* The mission, as one wall: nothing else on the page. */
 export default function MissionPage() {

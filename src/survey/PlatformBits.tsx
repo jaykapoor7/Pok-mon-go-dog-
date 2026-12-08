@@ -2,7 +2,7 @@ import type { PlatformId, Stage } from "./platforms";
 import { STAGE_LABEL } from "./platforms";
 
 /* Small parts every platform surface shares: the stage mark and each
-   platform's own glyph. The glyphs are drawn here, by hand, for StrayPaw:
+   platform's own glyph. The glyphs are drawn here, by hand, for Junewell:
    a confluence, an eye made of the map's round areas, a wheel, and a
    point that reaches in four directions. */
 const CLS: Record<Stage, string> = { live: "is-live", staging: "is-demo", building: "is-ahead", research: "is-research" };

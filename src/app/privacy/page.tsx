@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { DocPage } from "@/sp4/site/kit";
 
-export const metadata = { title: "Privacy Policy, StrayPaw", description: "What StrayPaw collects, why, who processes it, how long it is kept and the choices you have." };
+export const metadata = { title: "Privacy Policy, Junewell", description: "What Junewell collects, why, who processes it, how long it is kept and the choices you have." };
 
 /* NOTE FOR THE OWNER: written to match what the product does today. Have counsel review it against the
    Digital Personal Data Protection Act, 2023 (notice, consent, grievance officer, retention) before it is
@@ -9,7 +9,7 @@ export const metadata = { title: "Privacy Policy, StrayPaw", description: "What 
 export default function PrivacyPage() {
   return (
     <DocPage title="Privacy Policy" updated="November 2026">
-      <p>This policy says what StrayPaw collects, why, who handles it and what you can do about it. It is written in plain language and covers the public site, personal accounts, organisation workspaces and reviewing offices.</p>
+      <p>This policy says what Junewell collects, why, who handles it and what you can do about it. It is written in plain language and covers the public site, personal accounts, organisation workspaces and reviewing offices.</p>
 
       <h2>What we collect</h2>
       <p><b>When you report an animal:</b> the photo you upload, the place you attach, what you describe and the display name you choose. No account is needed. You may leave an email address so we can tell you when your report is approved.</p>
@@ -31,10 +31,10 @@ export default function PrivacyPage() {
 
       <h2>Kaju</h2>
       <p>Kaju, the assistant, reads records with the same access as the person asking and currently works from those records with built-in tools; no record is sent to an AI model provider. If model-backed answers are switched on for a workspace, its admin will be told first and this policy will name the provider.</p>
-      <p>Kaju Voice: when you choose to talk to Kaju, your voice is sent to StrayPaw&apos;s voice provider (named on the Data processing page) to understand you and to speak Kaju&apos;s replies. Kaju Voice cannot see records. StrayPaw does not store the audio or the words of a conversation; it records only when the conversation started and ended and whether audio was exchanged. Talking to Kaju on the public page needs no account; your IP address is used only to limit how often one device can start a conversation. The provider handles the audio under its own data retention settings.</p>
+      <p>Kaju Voice: when you choose to talk to Kaju, your voice is sent to Junewell&apos;s voice provider (named on the Data processing page) to understand you and to speak Kaju&apos;s replies. Kaju Voice cannot see records. Junewell does not store the audio or the words of a conversation; it records only when the conversation started and ended and whether audio was exchanged. Talking to Kaju on the public page needs no account; your IP address is used only to limit how often one device can start a conversation. The provider handles the audio under its own data retention settings.</p>
 
       <h2>Who processes data for us</h2>
-      <p>We use a small number of providers to run StrayPaw: Supabase (database, file storage and sign-in), Vercel (hosting), Resend (email delivery), Mapbox and OpenStreetMap-based services (maps) and Cloudflare Turnstile (protecting forms from abuse). They process data on our instructions. An organisation that connects its own Google, Microsoft, Slack or Zoho account allows StrayPaw to use that account only for what it has allowed.</p>
+      <p>We use a small number of providers to run Junewell: Supabase (database, file storage and sign-in), Vercel (hosting), Resend (email delivery), Mapbox and OpenStreetMap-based services (maps) and Cloudflare Turnstile (protecting forms from abuse). They process data on our instructions. An organisation that connects its own Google, Microsoft, Slack or Zoho account allows Junewell to use that account only for what it has allowed.</p>
 
       <h2>How long we keep it</h2>
       <p>Records are kept for as long as the account or workspace exists. When an organisation deletes a record it is archived so an admin can restore it, and audit entries are kept so the history stays honest. When a workspace is closed we delete or return its records on request, except where a programme agreement or the law requires a record, such as a submitted package and its decision, to be kept.</p>
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
       <p>You can delete a report you created from the device that created it; ask us to correct or delete your personal data; ask your organisation&apos;s admin or us to turn off your sign-in; opt out of visit counting; and ask what we hold about you. An organisation can export everything it has recorded at any time. Requests go through the <Link href="/contact">Contact page</Link>; to report content that should be removed, use <Link href="/report-content">Report content</Link>.</p>
 
       <h2>Children</h2>
-      <p>StrayPaw is not directed at children. Classroom material in the Academy needs no account.</p>
+      <p>Junewell is not directed at children. Classroom material in the Academy needs no account.</p>
 
       <h2>Changes</h2>
       <p>We will post changes here and change the date above. Significant changes are emailed to organisation admins.</p>

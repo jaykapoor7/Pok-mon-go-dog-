@@ -33,7 +33,7 @@ function LegacySiteFooter({ className = "", cta = true }: { className?: string; 
       <div className="s4-wrap">
         <div className="s4-foot-grid">
           <div className="s4-foot-brand">
-            <Link href="/" className="s4-brand"><StrayPawMark size={28} /><span>StrayPaw</span></Link>
+            <Link href="/" className="s4-brand"><StrayPawMark size={28} /><span>Junewell</span></Link>
             <p>Operations and verification software for animal birth control programmes, and the people who deliver them.</p>
             <Link href="/for-community" className="s4-link">Report an animal <ArrowRight size={15} aria-hidden /></Link>
             <div className="s4-foot-controls"><LanguageSwitcher /></div>
@@ -46,7 +46,7 @@ function LegacySiteFooter({ className = "", cta = true }: { className?: string; 
           ))}
         </div>
         <div className="s4-foot-base">
-          <span>© {new Date().getFullYear()} StrayPaw. Built in India.</span>
+          <span>© {new Date().getFullYear()} Junewell Technologies Private Limited. Built in India.</span>
           <nav aria-label="Legal">
             <Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/cookies">Storage</Link>
             <Link href="/community-guidelines">Guidelines</Link><Link href="/report-content">Report content</Link>

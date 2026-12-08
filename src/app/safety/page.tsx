@@ -1,6 +1,6 @@
 import { DocPage } from "@/sp4/site/kit";
 
-export const metadata = { title: "Safety, StrayPaw", description: "Staying safe around street animals, and when to call a local organisation or helpline instead of approaching." };
+export const metadata = { title: "Safety, Junewell", description: "Staying safe around street animals, and when to call a local organisation or helpline instead of approaching." };
 
 export default function SafetyPage() {
   return (

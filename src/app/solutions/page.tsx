@@ -5,12 +5,12 @@ import { PageHead, S4Page, SecHead, TwoTone } from "@/sp4/site/kit";
 import { Rise } from "@/sp4/site/Rise";
 import "@/sp4/home/home4.css";
 
-export const metadata = { title: "Solutions, StrayPaw", description: "StrayPaw for ABC operators and NGOs, ABC/ARV programmes, rescue and care, government oversight and community groups." };
+export const metadata = { title: "Solutions, Junewell", description: "Junewell for ABC operators and NGOs, ABC/ARV programmes, rescue and care, government oversight and community groups." };
 
 export default function SolutionsPage() {
   return (
     <S4Page close={undefined}>
-      <PageHead title={<TwoTone a="One operating record," b="for everyone in the programme" />} lede="StrayPaw starts with the funded ABC operator. Rescue, care, community reports and government review run on the same records." />
+      <PageHead title={<TwoTone a="One operating record," b="for everyone in the programme" />} lede="Junewell starts with the funded ABC operator. Rescue, care, community reports and government review run on the same records." />
       <section className="s4-sec" aria-labelledby="sol-list">
         <div className="s4-wrap">
           <h2 id="sol-list" className="s4-h2" style={{ marginBottom: 40 }}>Solutions</h2>

@@ -3,7 +3,7 @@ import { ProductPage, Status } from "@/sp4/site/ProductPage";
 import { CaptureUi, EvidenceUi, ListUi, MiniWindow, QueueUi, ReportUi } from "@/sp4/home/ui";
 
 export const metadata = {
-  title: "ABC operators & NGOs, StrayPaw",
+  title: "ABC operators & NGOs, Junewell",
   description: "For NGOs and contractors running funded ABC and vaccination programmes: record the work once, check the evidence, and report it to the office that funds you.",
 };
 
@@ -18,7 +18,7 @@ export default function OperatorsPage() {
     hero: <MiniWindow title="Home · Today" label="the operator's daily queue"><QueueUi v={1} /></MiniWindow>,
     heroV: 1,
     steps: {
-      title: ["How a programme", "runs on StrayPaw"],
+      title: ["How a programme", "runs on Junewell"],
       items: [
         { t: "Capture", d: "Field staff record each animal with photos and place." },
         { t: "Treat", d: "Procedures recorded and authorised by the vet who did them." },
@@ -46,7 +46,7 @@ export default function OperatorsPage() {
         { icon: <Smartphone size={20} />, title: "WhatsApp intake", body: "Built, awaiting Meta approval. Field mode works meanwhile.", tag: <Status s="off" /> },
       ],
     },
-    note: <><b>Pricing.</b> StrayPaw is scoped and priced per programme before any work begins; we do not publish a price list yet. Small community and welfare groups can ask us about an accessible plan.</>,
+    note: <><b>Pricing.</b> Junewell is scoped and priced per programme before any work begins; we do not publish a price list yet. Small community and welfare groups can ask us about an accessible plan.</>,
     faq: [
       ["How long does setup take?", "It depends on your registers and team. We agree a plan with you before starting; most of the time goes into importing past registers and training field staff."],
       ["Who owns our records?", "You do. Export everything to XLSX, CSV and PDF at any time."],

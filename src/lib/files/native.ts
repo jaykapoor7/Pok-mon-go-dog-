@@ -102,7 +102,7 @@ export async function makeFile(kind: FileKind, r: Report): Promise<{ bytes: Buff
   if (kind === "csv") {
     const esc = (v: unknown) => { const raw = String(v ?? ""); const s = /^[\s]*[=+@-]/.test(raw) ? `'${raw}` : raw; return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
     /* Two lines say what the file is and when it was made; the header row follows a blank line. */
-    const meta = [[`StrayPaw | ${r.title}${r.organisation ? ` | ${r.organisation}` : ""}`], [`Generated ${generated()} from StrayPaw records${r.period ? ` | ${r.period}` : ""}`], []];
+    const meta = [[`Junewell | ${r.title}${r.organisation ? ` | ${r.organisation}` : ""}`], [`Generated ${generated()} from Junewell records${r.period ? ` | ${r.period}` : ""}`], []];
     const csv = [...meta, r.columns, ...r.rows].map((row) => row.map(esc).join(",")).join("\n");
     return { bytes: Buffer.from(`﻿${csv}`, "utf8"), mime: MIME.csv, filename };
   }
@@ -114,8 +114,8 @@ export async function makeFile(kind: FileKind, r: Report): Promise<{ bytes: Buff
     if (r.rows.length) data["!autofilter"] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: r.rows.length, c: r.columns.length - 1 } }) };
     XLSX.utils.book_append_sheet(wb, data, "Report");
     const about = XLSX.utils.aoa_to_sheet([
-      ["StrayPaw"], [r.title], ...(r.subtitle ? [[r.subtitle]] : []), [],
-      ["Organisation", r.organisation ?? ""], ["Period", r.period ?? ""], ["Generated", generated()], ["Rows", r.rows.length], ["Source", "StrayPaw records, read with the account that downloaded this file"], [],
+      ["Junewell"], [r.title], ...(r.subtitle ? [[r.subtitle]] : []), [],
+      ["Organisation", r.organisation ?? ""], ["Period", r.period ?? ""], ["Generated", generated()], ["Rows", r.rows.length], ["Source", "Junewell records, read with the account that downloaded this file"], [],
       ...((r.notes ?? []).length ? [["Method and limits"], ...(r.notes ?? []).map((n) => ["", n])] : []),
     ]);
     about["!cols"] = [{ wch: 18 }, { wch: 100 }];
@@ -125,7 +125,7 @@ export async function makeFile(kind: FileKind, r: Report): Promise<{ bytes: Buff
   if (kind === "docx") {
     const cell = (t: string, bold = false) => new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: t, bold })] })] });
     const doc = new Document({ sections: [{ children: [
-      new Paragraph({ children: [new TextRun({ text: "StrayPaw", bold: true, color: "2457CE" })] }),
+      new Paragraph({ children: [new TextRun({ text: "Junewell", bold: true, color: "2457CE" })] }),
       new Paragraph({ text: r.title, heading: HeadingLevel.HEADING_1 }),
       new Paragraph({ children: [new TextRun({ text: [r.organisation, r.period, `Generated ${generated()}`].filter(Boolean).join("  |  "), color: "6B7486", size: 18 })] }),
       ...(r.subtitle ? [new Paragraph({ text: r.subtitle })] : []),
@@ -140,7 +140,7 @@ export async function makeFile(kind: FileKind, r: Report): Promise<{ bytes: Buff
     p.layout = "LAYOUT_WIDE";
     const t = p.addSlide();
     t.addShape(p.ShapeType.rect, { x: 0, y: 0, w: 13.33, h: 0.9, fill: { color: "2457CE" } });
-    t.addText("StrayPaw", { x: 0.6, y: 0.15, w: 6, h: 0.6, fontSize: 20, bold: true, color: "FFFFFF" });
+    t.addText("Junewell", { x: 0.6, y: 0.15, w: 6, h: 0.6, fontSize: 20, bold: true, color: "FFFFFF" });
     t.addText(`Generated ${generated()}`, { x: 0.6, y: 6.6, w: 12, h: 0.4, fontSize: 12, color: "6B7486" });
     t.addText(r.title, { x: 0.6, y: 2.2, w: 12, h: 1, fontSize: 36, bold: true, color: "0B1E3D" });
     if (r.subtitle) t.addText(r.subtitle, { x: 0.6, y: 3.2, w: 12, h: 0.6, fontSize: 18, color: "5F6B7E" });

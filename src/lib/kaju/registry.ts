@@ -9,7 +9,7 @@ import { z } from "zod";
 export type Level = 0 | 1 | 2 | 3 | 4;
 export const LEVEL_WORD: Record<Level | 9, string> = { 0: "Reads only", 1: "Drafts only", 2: "Runs on its own", 3: "Asks you first", 4: "A person decides", 9: "Switched off" };
 export const WHY: Partial<Record<Level, string>> = {
-  3: "It changes several records at once or reaches someone outside StrayPaw, so you approve it first.",
+  3: "It changes several records at once or reaches someone outside Junewell, so you approve it first.",
   4: "Kaju never makes this decision. The step waits until a person with the authority does it and marks it done.",
 };
 
@@ -118,14 +118,14 @@ export function planFromIntent(i: Intent): Plan | null {
       return { title: `Post in #${i.channel}`, steps: [{ label: `Post in #${i.channel}`, tool: "post_message", input: { channel: i.channel, body: i.body } }] };
     case "email":
       if (!i.to || !i.body) return null;
-      return { title: `Write to ${i.to}`, steps: [{ label: `Email ${i.to}`, tool: "send_external", input: { channel: "email", to: i.to, subject: i.title ?? "From StrayPaw", body: i.body } }] };
+      return { title: `Write to ${i.to}`, steps: [{ label: `Email ${i.to}`, tool: "send_external", input: { channel: "email", to: i.to, subject: i.title ?? "From Junewell", body: i.body } }] };
   }
 }
 
 /** The tool schema offered to a model for proposing a plan. It can only propose; nothing runs until a person starts it. */
 export const PROPOSE_TOOL = {
   name: "propose_mission",
-  description: "Propose a mission for the person to review. It is not started: the person reads the steps and starts it. Use only the listed tools. Steps that change several records or reach outside StrayPaw will wait for approval; decisions reserved for people (verification, lab validation, clinical decisions, data access) are added as person-only steps, never done by Kaju.",
+  description: "Propose a mission for the person to review. It is not started: the person reads the steps and starts it. Use only the listed tools. Steps that change several records or reach outside Junewell will wait for approval; decisions reserved for people (verification, lab validation, clinical decisions, data access) are added as person-only steps, never done by Kaju.",
   input_schema: {
     type: "object" as const,
     properties: {

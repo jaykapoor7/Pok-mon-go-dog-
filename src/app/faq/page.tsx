@@ -3,9 +3,9 @@ import { PageHead, S4Page } from "@/sp4/site/kit";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Questions, StrayPaw",
+  title: "Questions, Junewell",
   description:
-    "Answers on how reporting, review, organisation dashboards and access codes work on StrayPaw, and what a report does and does not promise.",
+    "Answers on how reporting, review, organisation dashboards and access codes work on Junewell, and what a report does and does not promise.",
 };
 
 /* ════════════════════════════════════════════════════════════════════
@@ -145,7 +145,7 @@ const SECTIONS: { title: string; note: string; items: QA[] }[] = [
         q: "How do I add someone?",
         a: (
           <>
-            Team, then their name, email and what they do. StrayPaw emails them
+            Team, then their name, email and what they do. Junewell emails them
             a code of their own and shows it to you as well, in case the email
             does not land. Only a team lead can give somebody the dashboard;
             any member can issue a volunteer a reporting code.
@@ -226,7 +226,7 @@ const SECTIONS: { title: string; note: string; items: QA[] }[] = [
         ),
       },
       {
-        q: "Does StrayPaw identify individual dogs from photographs?",
+        q: "Does Junewell identify individual dogs from photographs?",
         a: (
           <>
             No. When a new sighting might be an animal already on record, a

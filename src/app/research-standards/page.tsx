@@ -4,9 +4,9 @@ import { barrierCounts } from "@/lib/platform/network";
 import "@/sp4/home/home4.css";
 
 export const metadata = {
-  title: "Research standards, StrayPaw",
+  title: "Research standards, Junewell",
   description:
-    "Every StrayPaw study is hypothesis-driven, uses established population-estimation methods, reports against ICAM indicators, and is published whatever the result.",
+    "Every Junewell study is hypothesis-driven, uses established population-estimation methods, reports against ICAM indicators, and is published whatever the result.",
 };
 
 /* The protocol every study follows, in the order it runs. This is the thing
@@ -82,7 +82,7 @@ export default function ResearchStandardsPage() {
     <S4Page close={false}>
       <PageHead back
         title={<TwoTone a="A defined protocol." b="Published either way." />}
-        lede="Funders avoid this field because most work in it cannot say what would prove it wrong. Every StrayPaw study is falsifiable, measured against established methods, and published either way."
+        lede="Funders avoid this field because most work in it cannot say what would prove it wrong. Every Junewell study is falsifiable, measured against established methods, and published either way."
       />
       <div className="s4-wrap"><Figure><LoopFigure /></Figure></div>
 
@@ -102,7 +102,7 @@ export default function ResearchStandardsPage() {
         <div className="s4-split2">
           <div className="s4-prose">
             <p>
-              Nothing in the StrayPaw method set is novel, and that is
+              Nothing in the Junewell method set is novel, and that is
               deliberate. Free-roaming dog population estimation has a
               literature; a reviewer should be able to check our approach
               against it rather than take our word for anything.
@@ -119,7 +119,7 @@ export default function ResearchStandardsPage() {
           items={[
             {
               t: "Institutional review",
-              d: "Studies involving animal handling run under the ethics approval of the executing partner or an academic collaborator, to the standards their institution requires. StrayPaw does not self-certify this.",
+              d: "Studies involving animal handling run under the ethics approval of the executing partner or an academic collaborator, to the standards their institution requires. Junewell does not self-certify this.",
             },
             {
               t: "Named investigator",
@@ -131,7 +131,7 @@ export default function ResearchStandardsPage() {
             },
             {
               t: "Declared interests",
-              d: "The funder, the executing partner and any commercial relationship are stated on the study record. StrayPaw's own interest in the result is part of that disclosure.",
+              d: "The funder, the executing partner and any commercial relationship are stated on the study record. Junewell's own interest in the result is part of that disclosure.",
             },
           ]}
         />

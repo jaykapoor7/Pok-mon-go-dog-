@@ -65,7 +65,7 @@ export function ReportingRules({ org, manager }: { org: Workspace; manager: bool
   return (
     <>
       <Section title="Reporting rules" count={(autos?.length ?? 0) + offer.length}>
-        <p className="nx-sub" style={{ marginBottom: 10 }}>Checks behind ABC reporting. The server runs them once a day and tells people inside StrayPaw; no record is changed.</p>
+        <p className="nx-sub" style={{ marginBottom: 10 }}>Checks behind ABC reporting. The server runs them once a day and tells people inside Junewell; no record is changed.</p>
         <ul className="nx-autos">
           {(autos ?? []).map((a) => (
             <li key={a.id} className={a.status === "active" ? "is-on" : ""}>
@@ -97,7 +97,7 @@ export function ReportingRules({ org, manager }: { org: Workspace; manager: bool
         {draft.every === "week" ? <Field label="Which day"><select value={draft.weekday} onChange={(e) => setDraft({ ...draft, weekday: Number(e.target.value) })}>{DAYS.map((d, i) => <option key={d} value={i + 1}>{d}</option>)}</select></Field> : null}
         <Field label="Who is told"><select value={draft.notify} onChange={(e) => setDraft({ ...draft, notify: e.target.value as "leads" | "everyone" })}><option value="leads">Leads and coordinators</option><option value="everyone">Everyone in the organisation</option></select></Field>
         <Field label="When at least this many are found"><input type="number" min={1} max={1000} value={draft.min} onChange={(e) => setDraft({ ...draft, min: Math.max(1, Math.min(1000, Number(e.target.value) || 1)) })} /></Field>
-        <p className="nx-t3">People are told inside StrayPaw only. No record is changed and nothing is sent outside.{manager ? "" : " Only a lead or coordinator can turn on rules."}</p>
+        <p className="nx-t3">People are told inside Junewell only. No record is changed and nothing is sent outside.{manager ? "" : " Only a lead or coordinator can turn on rules."}</p>
       </Modal> : null}
       {removing ? <Confirm title={`Remove ${removing.name}?`} confirm="Remove" danger busy={!!busy} onClose={() => setRemoving(null)} onConfirm={() => void setStatus(removing, "removed")}>Its past runs are removed with it.</Confirm> : null}
     </>

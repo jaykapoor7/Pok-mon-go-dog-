@@ -58,7 +58,7 @@ export function FeaturedAgents() {
           <div className="s7a-app-bar"><i /><i /><i /></div>
           <div className="s7a-app-in">
             <aside className="s7a-side" aria-hidden>
-              <p><b>StrayPaw</b></p>
+              <p><b>Junewell</b></p>
               <small>Workflow</small>
               {["Intake", "Animals", "Treatment", "Evidence", "Reports"].map((x) => <span key={x}>{x}</span>)}
               <small>Platform</small>

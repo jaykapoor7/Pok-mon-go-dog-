@@ -174,7 +174,7 @@ export async function readQuality(ngoId: string) {
   if (total > 0 && animals.length === 0 && records.length === 0) throw new Error("Only part of the record came back.");
   return { animals, records, total, partial: animals.length < total };
 }
-const animalItem = (a: QualityAnimal): QualityItem => ({ key: a.id, label: animalLine(a), sub: [a.straypaw_id ?? "No StrayPaw ID", a.code ?? "no source ID", a.zone || "no locality"].join(" · "), href: `/ngo/animals/${a.id}` });
+const animalItem = (a: QualityAnimal): QualityItem => ({ key: a.id, label: animalLine(a), sub: [a.straypaw_id ?? "No Junewell ID", a.code ?? "no source ID", a.zone || "no locality"].join(" · "), href: `/ngo/animals/${a.id}` });
 const recordItem = (r: PartnerRecordRow): QualityItem => ({ key: r.id, label: r.title, sub: [r.date ? (Number.isFinite(Date.parse(r.date)) ? new Date(r.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : `date "${r.date}"`) : "no date", r.animalLabel, r.locality, r.status].filter(Boolean).join(" · "), href: r.caseId ? `/ngo/cases/${r.caseId}` : r.animalId ? `/ngo/animals/${r.animalId}` : null });
 /** The classic data-quality rules, verbatim. */
 export function qualityQueues(animals: QualityAnimal[], records: PartnerRecordRow[]): QualityQueue[] {
@@ -191,7 +191,7 @@ export function qualityQueues(animals: QualityAnimal[], records: PartnerRecordRo
   }
   const closed = (r: PartnerRecordRow) => /resolved|closed/i.test(r.status || "");
   return [
-    { title: "Animals missing StrayPaw ID", detail: "No permanent StrayPaw ID yet. Search across registers and exports may miss them until they have one.", items: animals.filter((x) => !x.straypaw_id?.trim()).map(animalItem) },
+    { title: "Animals missing Junewell ID", detail: "No permanent Junewell ID yet. Search across registers and exports may miss them until they have one.", items: animals.filter((x) => !x.straypaw_id?.trim()).map(animalItem) },
     { title: "Animals missing source ID", detail: "The profile exists, but cannot be matched back to a spreadsheet, clinic register or tag.", items: animals.filter((x) => !x.code?.trim()).map(animalItem) },
     { title: "Animals missing locality", detail: "Cannot support ward or locality reporting, cluster analysis or repeat-hotspot work.", items: animals.filter((x) => !x.zone?.trim()).map(animalItem) },
     { title: "Suspicious record dates", detail: "Unreadable, future or extreme outlier dates distort yearly figures and map activity. Check the source before changing it.", items: records.filter((r) => { const t = Date.parse(r.date); return !Number.isFinite(t) || t > now + 30 * DAY || Math.abs(t - median) > 5 * 365 * DAY; }).map(recordItem) },

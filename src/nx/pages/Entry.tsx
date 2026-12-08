@@ -93,7 +93,7 @@ export function Start() {
       act: <a href="#invite" className="nx-btn is-quiet">Enter an invitation code<ArrowRight size={14} /></a> },
     { icon: Landmark, title: "Programme coordinator", body: "Start a programme for a city, district or state. You lead what you create; nobody else joins until you invite them.",
       act: <button type="button" className="nx-btn is-quiet" onClick={() => setProgOpen(true)}>Start a programme<ArrowRight size={14} /></button> },
-    { icon: Building2, title: "Municipal reviewing office", body: "A reviewing office decides on public money, so StrayPaw sets it up with the office directly. It is never self-registered.",
+    { icon: Building2, title: "Municipal reviewing office", body: "A reviewing office decides on public money, so Junewell sets it up with the office directly. It is never self-registered.",
       act: <Link href="/contact" className="nx-btn is-quiet">Ask us to set it up<ArrowRight size={14} /></Link> },
   ];
 
@@ -101,8 +101,8 @@ export function Start() {
     <Shell crumb={["Start"]}>
       <div className="nx-page" style={{ maxWidth: 980 }}>
         <div className="nx-head"><div>
-          <p className="nx-eyebrow">{signedIn ? (live.orgs.length ? `You are in ${live.orgs.length} ${live.orgs.length === 1 ? "workspace" : "workspaces"}` : "You are signed in, but not part of an organisation yet") : "Welcome to StrayPaw"}</p>
-          <h1 className="nx-h1">{live.orgs.length ? "Join another organisation" : "How will you use StrayPaw?"}</h1>
+          <p className="nx-eyebrow">{signedIn ? (live.orgs.length ? `You are in ${live.orgs.length} ${live.orgs.length === 1 ? "workspace" : "workspaces"}` : "You are signed in, but not part of an organisation yet") : "Welcome to Junewell"}</p>
+          <h1 className="nx-h1">{live.orgs.length ? "Join another organisation" : "How will you use Junewell?"}</h1>
           <p className="nx-sub">Choose what fits. Every route below is checked by the database; none of them gives access by itself.</p>
         </div>{live.orgs.length ? <Link href="/home" className="nx-btn is-keep">Open my workspace<ArrowRight size={14} /></Link> : null}</div>
 

@@ -48,9 +48,9 @@ export async function POST(req: Request) {
     const outcome = body.action === "actioned" ? "investigated and action was taken" : "reviewed";
     await sendEmail({
       to: email,
-      subject: "Your StrayPaw report has been reviewed",
-      html: `<p>Thank you for flagging content on StrayPaw.</p><p>Your report was ${outcome}.${body.note ? ` Note from our team: ${body.note}` : ""}</p><p>We appreciate you helping keep StrayPaw safe.</p>`,
-      text: `Thank you for flagging content on StrayPaw. Your report was ${outcome}.${body.note ? ` Note: ${body.note}` : ""}`,
+      subject: "Your Junewell report has been reviewed",
+      html: `<p>Thank you for flagging content on Junewell.</p><p>Your report was ${outcome}.${body.note ? ` Note from our team: ${body.note}` : ""}</p><p>We appreciate you helping keep Junewell safe.</p>`,
+      text: `Thank you for flagging content on Junewell. Your report was ${outcome}.${body.note ? ` Note: ${body.note}` : ""}`,
     }).catch(() => {});
   }
   return NextResponse.json({ ok: true });

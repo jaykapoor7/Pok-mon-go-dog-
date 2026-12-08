@@ -28,7 +28,7 @@ test("homepage introduces the general platform and a labelled demo", async ({ pa
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Meet Kaju, the AI agent for\s*animal welfare programmes/);
   await expect(page.locator(".s4-hero").getByRole("link", { name: "Book a demo" })).toHaveAttribute("href", "/demo");
-  await expect(page.getByRole("group", { name: /Product demo: a coordinator's day in StrayPaw/ })).toBeVisible();
+  await expect(page.getByRole("group", { name: /Product demo: a coordinator's day in Junewell/ })).toBeVisible();
   await expect(page.getByText("Product demo · illustrative records, not live programme data")).toBeAttached();
 });
 
@@ -98,7 +98,7 @@ test("the app frame carries workspace navigation, search and Kaju", async ({ pag
   test.skip(!!isMobile, "the sidebar and the compact Kaju panel are desktop furniture; phones use the rail");
   await page.goto("/gov/programmes");
   await expect(page.getByRole("link", { name: "Programmes", exact: true }).first()).toHaveAttribute("aria-current", "page");
-  await page.getByRole("navigation", { name: "StrayPaw" }).getByRole("button", { name: "Search" }).click();
+  await page.getByRole("navigation", { name: "Junewell" }).getByRole("button", { name: "Search" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: /^Kaju/ }).first().click();

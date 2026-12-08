@@ -3,7 +3,7 @@ import { PubPage } from "@/sp4/pub/kit";
 import { Insights } from "@/sp4/pub/city/Insights";
 
 export const metadata = {
-  title: "City insights, StrayPaw",
+  title: "City insights, Junewell",
   description: "Numbered findings about street animals and requests for help in an Indian city, each with its limit, method and gaps.",
 };
 

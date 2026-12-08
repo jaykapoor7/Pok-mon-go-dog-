@@ -61,7 +61,7 @@ export function Gateway() {
          Home, which picks the workspace. */
       if (member || reviewer || nws > 0) { setS({ phase: "routing", to: "/home", org: org?.name ?? "your workspace" }); router.replace("/home"); return; }
       /* Signed in with no organisation yet: the new Start page lists the ways in. */
-      if (nws === 0) { setS({ phase: "routing", to: "/start", org: "StrayPaw" }); router.replace("/start"); return; }
+      if (nws === 0) { setS({ phase: "routing", to: "/start", org: "Junewell" }); router.replace("/start"); return; }
       setS({ phase: "choose", signedIn: true });
     }).catch(() => { if (live) setS({ phase: "error" }); });
     return () => { live = false; };
@@ -72,7 +72,7 @@ export function Gateway() {
 
   return (
     <div className="s3 s3g s4 s4e">
-      <header className="s3g-top"><Link href="/" className="s3-brand"><StrayPawMark size={28} /><span>StrayPaw</span></Link>{user ? <span className="s3g-who">Signed in as <b>{user.name}</b></span> : <Link href="/sign-in?next=/app" className="s3-btn is-sm is-line">Sign in</Link>}</header>
+      <header className="s3g-top"><Link href="/" className="s3-brand"><StrayPawMark size={28} /><span>Junewell</span></Link>{user ? <span className="s3g-who">Signed in as <b>{user.name}</b></span> : <Link href="/sign-in?next=/app" className="s3-btn is-sm is-line">Sign in</Link>}</header>
       <main className="s3g-main">
         {s.phase === "error" ? (
           <div className="s3g-wait" role="alert"><p>Your access could not be checked just now. Nothing was opened. <Link href="/app">Try again</Link></p></div>

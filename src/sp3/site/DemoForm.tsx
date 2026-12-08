@@ -42,14 +42,14 @@ export function DemoForm() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) { setState("idle"); setError(data.error ?? "That did not send. Nothing was submitted."); return; }
       setState("sent");
-    } catch { setState("idle"); setError("Could not reach StrayPaw. Check your connection; nothing was submitted."); }
+    } catch { setState("idle"); setError("Could not reach Junewell. Check your connection; nothing was submitted."); }
   }
 
   if (state === "sent") return (
     <div className="s4-form" style={{ gap: 12 }} role="status">
       <CheckCircle2 size={28} style={{ color: "var(--s4-green)" }} />
       <h2 className="s4-h4">Request received.</h2>
-      <p className="s4-body">It reached the StrayPaw team by email. We reply within two working days with times for a call. Nothing else happens until you agree to it.</p>
+      <p className="s4-body">It reached the Junewell team by email. We reply within two working days with times for a call. Nothing else happens until you agree to it.</p>
     </div>
   );
 

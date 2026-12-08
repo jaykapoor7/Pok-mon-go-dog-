@@ -90,7 +90,7 @@ export function buildBrandPdf(doc: BrandDoc): Buffer {
       p.push(`${rgb(WHITE)} ${circle(MX + 11, PH - 35, 11)} f`);
       p.push(`${rgb(BLUE)} ${circle(MX + 11, PH - 36.5, 4.2)} f`);
       for (const [dx, dy] of [[-5, 4], [0, 6.5], [5, 4]]) p.push(`${rgb(BLUE)} ${circle(MX + 11 + dx, PH - 35 + dy, 1.9)} f`);
-      text("StrayPaw", MX + 30, PH - 40, 16, true, WHITE);
+      text("Junewell", MX + 30, PH - 40, 16, true, WHITE);
       const site = "straypaw.org";
       text(site, PW - MX - textWidth(site, 9.5), PH - 39, 9.5, false, WHITE);
       y = PH - 104;
@@ -101,7 +101,7 @@ export function buildBrandPdf(doc: BrandDoc): Buffer {
       for (const l of wrap(meta.join("  |  "), 9.5, CW)) { text(l, MX, y, 9.5, false, MUTE); y -= 13; }
       y -= 6; hline(MX, PW - MX, y, LINE, 0.8); y -= 22;
     } else {
-      const head = `StrayPaw  |  ${title}`;
+      const head = `Junewell  |  ${title}`;
       text(head.length > 110 ? `${head.slice(0, 107)}...` : head, MX, PH - 30, 8.5, false, MUTE);
       hline(MX, PW - MX, PH - 38);
       y = TOP - 8;
@@ -192,9 +192,9 @@ export function buildBrandPdf(doc: BrandDoc): Buffer {
   pages.forEach((pg, i) => {
     p = pg;
     hline(MX, PW - MX, 40, LINE, 0.6);
-    const left = `StrayPaw  |  ${title}`;
+    const left = `Junewell  |  ${title}`;
     text(left.length > 70 ? `${left.slice(0, 67)}...` : left, MX, 27, 8, false, MUTE);
-    const mid = "Prepared from StrayPaw records";
+    const mid = "Prepared from Junewell records";
     text(mid, PW / 2 - textWidth(mid, 8) / 2, 27, 8, false, MUTE);
     const num = `Page ${i + 1} of ${pages.length}`;
     text(num, PW - MX - textWidth(num, 8), 27, 8, false, MUTE);
@@ -216,7 +216,7 @@ function assemble(pages: Page[], PW: number, PH: number, title: string): Buffer 
   objects.set(2, `<< /Type /Pages /Count ${pages.length} /Kids [${pageNums.map((n) => `${n} 0 R`).join(" ")}] >>`);
   objects.set(3, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
   objects.set(4, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
-  objects.set(5, `<< /Title (${esc(title)}) /Author (StrayPaw) /Producer (StrayPaw) /Creator (StrayPaw) >>`);
+  objects.set(5, `<< /Title (${esc(title)}) /Author (Junewell) /Producer (Junewell) /Creator (Junewell) >>`);
   pages.forEach((cmds, i) => {
     const n = 6 + i * 2, stream = cmds.join("\n");
     objects.set(n, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${n + 1} 0 R >>`);

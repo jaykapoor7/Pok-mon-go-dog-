@@ -6,7 +6,7 @@ import { getMapCities, getUnplaced } from "@/lib/livingmap/server";
 import "@/components/site/site.css";
 import "@/components/production/production.css";
 export const revalidate = 300;
-export const metadata = { title: "Explore the Living Atlas, StrayPaw", description: "Explore real animal records across India, from cities to recorded areas and individual histories." };
+export const metadata = { title: "Explore the Living Atlas, Junewell", description: "Explore real animal records across India, from cities to recorded areas and individual histories." };
 export default async function ExplorePage() {
  const [cities, unplaced] = await Promise.all([
    getMapCities().then((data) => ({ ok: true as const, data })).catch(() => ({ ok: false as const, data: [] })),

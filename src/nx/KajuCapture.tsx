@@ -213,7 +213,7 @@ function Preview({ it, i, confirm, change, dismiss }: { it: Item; i: number; con
           {change ? <button type="button" className="nx-btn is-quiet" aria-describedby={tid} disabled={it.state === "saving"} onClick={change}>Change</button> : null}
           <button type="button" className="nx-btn is-quiet" aria-describedby={tid} disabled={it.state === "saving"} onClick={dismiss}><X size={14} aria-hidden />Dismiss</button>
         </div>
-        : <p className="kc-hint">This acts outside StrayPaw. Open it in <Link className="kc-link" href="/kaju">Kaju</Link> to check and send it.</p>}
+        : <p className="kc-hint">This acts outside Junewell. Open it in <Link className="kc-link" href="/kaju">Kaju</Link> to check and send it.</p>}
       {it.error ? <p className="kc-err" role="alert">{it.error}{it.errorHref ? <> <Link href={it.errorHref}>Open the existing record</Link></> : null}</p> : null}
     </li>
   );

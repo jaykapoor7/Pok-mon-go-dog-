@@ -3,7 +3,7 @@
 import { getSupabase } from "./supabase";
 
 export async function createSurvey(title: string, species: string, description?: string): Promise<string | null> {
-  if (species !== "dog") throw new Error("StrayPaw currently records dogs only.");
+  if (species !== "dog") throw new Error("Junewell currently records dogs only.");
   const supa = getSupabase();
   if (!supa) throw new Error("The record service is unavailable.");
   const { data, error } = await supa.rpc("create_survey", {
@@ -46,7 +46,7 @@ export interface SurveyResponseInput {
 }
 
 export async function submitSurveyResponse(input: SurveyResponseInput): Promise<string | null> {
-  if (input.species && input.species !== "dog") throw new Error("StrayPaw currently records dogs only.");
+  if (input.species && input.species !== "dog") throw new Error("Junewell currently records dogs only.");
   const supa = getSupabase();
   if (!supa) throw new Error("The record service is unavailable.");
   const { data, error } = await supa.rpc("submit_survey_response", {
