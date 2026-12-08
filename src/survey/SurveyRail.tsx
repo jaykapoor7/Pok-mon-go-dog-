@@ -78,7 +78,7 @@ export function SurveyRail() {
         </p>
         {scale ? (
           <>
-            <p className="sy-rail-scale" style={{ margin: 0 }} aria-label={`Scale of the picture on screen: this bar is ${scale.m} metres`}>
+            <p className="sy-rail-scale" style={{ margin: 0 }} role="img" aria-label={`Scale of the picture on screen: this bar is ${scale.m} metres`}>
               <span aria-hidden>0</span><span className="sy-rail-bar" style={{ width: scale.px }} aria-hidden /><span aria-hidden>{scale.m} m</span>
             </p>
             <span className="sy-rail-sep" aria-hidden />

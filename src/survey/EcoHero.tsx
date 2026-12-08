@@ -15,6 +15,7 @@
    sheet, so the server and the browser draw the same one.
    ════════════════════════════════════════════════════════════════════ */
 
+import { Painting } from "./Painting";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, FileSpreadsheet, Hospital, Pause, Play, Smartphone, TriangleAlert } from "lucide-react";
@@ -46,16 +47,24 @@ export function EcoHero() {
 
   return (
     <section ref={root} className="sy-eco" data-sy-sheet="1" data-sy-name="Junewell" data-auto={auto ? 1 : 0} data-held={held ? 1 : 0} aria-labelledby="sy-eco-h">
-      <div className="sy-wrap sy-eco-in">
+      <div className="sy-wrap sy-eco-top">
+        <h1 id="sy-eco-h" className="sy-h1">Making complex systems work together.</h1>
         <div className="sy-eco-copy">
-          <h1 id="sy-eco-h" className="sy-h1">Making complex systems work together.</h1>
           <p className="sy-lede">Junewell connects data, operations and artificial intelligence, so institutions can understand the world they answer for and act on it.</p>
           <div className="sy-acts">
             <Link href="/demo" className="sy-btn is-ink">Request a demo<ArrowRight size={16} aria-hidden /></Link>
             <Link href="/platform" className="sy-btn is-line">See the four platforms</Link>
           </div>
         </div>
+      </div>
 
+      {/* The world as it is, painted, and the system that reads it, laid over the same ground. */}
+      <div className="sy-eco-stage">
+        <div className="sy-eco-art" aria-hidden>
+          <Painting name="ward" sizes="(max-width: 900px) 150vw, 72vw" eager scale={false} className="sy-eco-sketch" />
+          <Painting name="ward" sizes="(max-width: 900px) 150vw, 72vw" eager hero className="sy-eco-colour" />
+        </div>
+        <div className="sy-wrap sy-eco-over">
         <div className="sy-eco-app" data-pf={P.id} role="group" aria-label="The Junewell application, demonstrated with illustrative records" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
           <div className="sy-eco-rail">
             {PLATFORMS.map((p, i) => (
@@ -119,6 +128,7 @@ export function EcoHero() {
           </div>
         </div>
       </div>
+    </div>
     </section>
   );
 }

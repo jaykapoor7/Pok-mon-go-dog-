@@ -80,3 +80,35 @@
 .sy-eco-view.is-rev li:nth-child(4) { animation-delay: 0.21s; } .sy-eco-view.is-rev li:nth-child(5) { animation-delay: 0.28s; }
 .sy-eco-src li { animation: sy-eco-rise 0.42s var(--sy-ease) both; } .sy-eco-src li:nth-child(2) { animation-delay: 0.08s; } .sy-eco-src li:nth-child(3) { animation-delay: 0.16s; }
 @media (prefers-reduced-motion: reduce) { .sy-eco-view *, .sy-eco-src li { animation: none !important; } }
+
+/* The hero in two movements: the company's line, then the painted ward with the application laid over it.
+   The painting is drawn first as a pencil sketch and then takes its colour, once; the application rises over it. */
+.sy-eco { overflow: hidden; }
+.sy-eco-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 4vw, 72px); align-items: end; padding-block: clamp(36px, 5vw, 68px) clamp(20px, 2.4vw, 32px); }
+.sy-eco-top .sy-h1 { max-width: 11em; }
+.sy-eco-top .sy-eco-copy { gap: 20px; padding-bottom: 8px; }
+.sy-eco-stage { position: relative; min-height: clamp(460px, 46vw, 640px); }
+.sy-eco-art { position: absolute; left: max(-6vw, calc((100vw - 1480px) / 2 - 80px)); top: -8%; width: min(72vw, 1100px); pointer-events: none; }
+.sy-eco-art picture { display: block; }
+.sy-eco-art img { display: block; width: 100%; height: auto; }
+.sy-eco-sketch { position: absolute; inset: 0; animation: sy-eco-sketch 2.6s var(--sy-ease) both; }
+.sy-eco-sketch img { filter: grayscale(1) brightness(1.5) contrast(2.6); mix-blend-mode: multiply; }
+.sy-eco-colour { animation: sy-eco-colour 2.4s var(--sy-ease) 0.9s both; }
+@keyframes sy-eco-sketch { 0% { opacity: 0; clip-path: inset(0 100% 0 0); } 45% { opacity: 0.75; clip-path: inset(0 0 0 0); } 100% { opacity: 0; clip-path: inset(0 0 0 0); } }
+@keyframes sy-eco-colour { from { opacity: 0; -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { opacity: 1; -webkit-mask-position: 0 0; mask-position: 0 0; } }
+.sy-eco-colour { -webkit-mask-image: linear-gradient(100deg, #000 45%, transparent 60%); mask-image: linear-gradient(100deg, #000 45%, transparent 60%); -webkit-mask-size: 260% 100%; mask-size: 260% 100%; }
+.sy-eco-over { position: relative; display: flex; justify-content: flex-end; align-items: flex-end; min-height: inherit; padding-block: clamp(28px, 5vw, 72px) clamp(36px, 5vw, 64px); }
+.sy-eco-over .sy-eco-app { width: min(100%, 700px); animation: sy-eco-lift 0.9s var(--sy-ease) 1.5s both; box-shadow: 0 1px 0 rgba(20, 26, 53, 0.04), 0 50px 70px -40px rgba(20, 26, 53, 0.6), 0 0 0 8px rgba(244, 241, 232, 0.55); }
+@keyframes sy-eco-lift { from { opacity: 0; transform: translateY(22px); } }
+@media (max-width: 900px) {
+  .sy-eco-top { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .sy-eco-stage { min-height: 0; }
+  .sy-eco-art { position: relative; left: -22vw; top: 0; width: 150vw; margin-bottom: -34vw; }
+  .sy-eco-over { min-height: 0; padding-block: 0 32px; }
+  .sy-eco-over .sy-eco-app { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .sy-eco-sketch { display: none; } .sy-eco-colour, .sy-eco-over .sy-eco-app { animation: none; -webkit-mask-image: none; mask-image: none; } }
+.sy-eco-stage { min-height: clamp(440px, 40vw, 580px); }
+.sy-eco-art { -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent 99%); mask-image: linear-gradient(90deg, #000 78%, transparent 99%); }
+.sy-eco-over { padding-block: clamp(28px, 5vw, 72px) clamp(28px, 3vw, 44px); }
+@media (max-width: 900px) { .sy-eco-stage { min-height: 0; } .sy-eco-art { -webkit-mask-image: none; mask-image: none; } .sy-eco-over { padding-block: 0 32px; } }
