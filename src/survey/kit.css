@@ -1,0 +1,27 @@
+/* ════════════════════════════════════════════════════════════════════
+   The older page kit (.s4), on Survey paper. The inner pages keep their
+   own markup and words; this re-points the kit's tokens at the Survey
+   palette and faces so they read as the same site. Loaded only in the
+   survey build (KitParts.tsx).
+   ════════════════════════════════════════════════════════════════════ */
+.s4.sy-kit {
+  --s4-bg: var(--sy-paper); --s4-ink: var(--sy-ink); --s4-ink-2: var(--sy-ink-2); --s4-grey: var(--sy-ink-3); --s4-mute: var(--sy-ink-3);
+  --s4-line: var(--sy-line); --s4-line-2: var(--sy-line-2); --s4-tile: var(--sy-paper-2); --s4-tile-2: var(--sy-paper-3);
+  --s4-blue: var(--sy-blue); --s4-flame: var(--sy-flame); --s4-teal: var(--sy-neem); --s4-green: var(--sy-neem); --s4-amber: #835a00; --s4-violet: var(--sy-blue);
+  --s4-night: var(--sy-night); --s4-night-2: var(--sy-night-2);
+  --s4-sans: var(--sy-sans);
+  font-feature-settings: normal;
+}
+.s4.sy-kit :where(h1, h2, .s4-h1, .s4-h2, .s4-display) { font-family: var(--sy-serif); font-weight: 360; letter-spacing: -0.02em; }
+.s4.sy-kit :where(h3, .s4-h3) { font-family: var(--sy-serif); font-weight: 400; letter-spacing: -0.01em; }
+.s4.sy-kit .s4-eyebrow { font-family: var(--sy-mono); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.6875rem; color: var(--sy-ink-3); }
+.s4.sy-kit .s4-pp-hero .s4-wrap { position: relative; }
+.sy-kit-art { float: right; width: min(44%, 560px); margin: -20px -4vw 12px 28px; }
+.sy-kit-art picture, .sy-kit-art img { display: block; width: 100%; height: auto; }
+.s4.sy-kit .s4-pp-hero.is-dark .sy-kit-art { display: none; }
+@media (max-width: 960px) { .sy-kit-art { float: none; width: 100%; margin: 0 0 12px; max-height: 240px; overflow: hidden; } }
+.sy-kit-close { border-top: 1px solid var(--sy-line); padding-block: clamp(64px, 8vw, 120px); background: var(--sy-paper); }
+.sy-kit-close .sy-sh { display: none; }
+.sy-kit-close-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(20px, 4vw, 72px); align-items: end; }
+.sy-kit-close-in > div { display: grid; gap: 22px; justify-items: start; }
+@media (max-width: 960px) { .sy-kit-close-in { grid-template-columns: minmax(0, 1fr); } }

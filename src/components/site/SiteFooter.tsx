@@ -8,6 +8,8 @@ import "@/sp4/sp4.css";
 
 /* The cinematic site's footer, in its build only (next.config.mjs): elsewhere this is null and the module is not bundled. */
 const CineFooter: typeof import("@/cine/CineFooter").CineFooter | null = process.env.MARKETING_EXPERIENCE === "cinematic" ? require("@/cine/CineFooter").CineFooter : null;
+/* The survey site's footer, likewise in its build only. */
+const SurveyFooter: typeof import("@/survey/SurveyFooter").SurveyFooter | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/SurveyFooter").SurveyFooter : null;
 
 /* What closes every public page (StrayPaw 4): the dark site index and the
    legal strip. The closing call to action belongs to each page, above the
@@ -21,7 +23,7 @@ const COLS: [string, [string, string][]][] = [
 
 /** The public site's footer, by the one marketing switch (next.config.mjs). */
 export function SiteFooter(props: { className?: string; cta?: boolean }) {
-  return CineFooter ? <CineFooter /> : <LegacySiteFooter {...props} />;
+  return SurveyFooter ? <SurveyFooter /> : CineFooter ? <CineFooter /> : <LegacySiteFooter {...props} />;
 }
 
 function LegacySiteFooter({ className = "", cta = true }: { className?: string; cta?: boolean }) {

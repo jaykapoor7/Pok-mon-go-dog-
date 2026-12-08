@@ -1,0 +1,53 @@
+/* ════════════════════════════════════════════════════════════════════
+   The intelligence field (Intelligence.tsx): a city's worth of round
+   areas on a night sheet. Hatched is "not surveyed"; an area on record
+   takes its shade from the question being asked; a flame ring marks the
+   areas the answer points to.
+   ════════════════════════════════════════════════════════════════════ */
+
+.sy-iq-qs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(14px, 2.2vw, 32px); }
+.sy .sy-iq-qs button { display: grid; align-content: start; gap: 9px; padding: 14px 0 20px; text-align: left; border-top: 2px solid var(--sy-on-night-line); color: var(--sy-on-night-2); transition: color 0.2s, border-color 0.2s; }
+.sy .sy-iq-qs button:hover { color: var(--sy-on-night); }
+.sy .sy-iq-qs button[aria-pressed="true"] { color: var(--sy-on-night); border-top-color: var(--sy-on-night); }
+.sy-iq-qs b { font: 500 0.6875rem/1 var(--sy-mono); color: #ff9c85; }
+.sy-iq-qs span { font: 380 clamp(1.0625rem, 0.9rem + 0.5vw, 1.3125rem) / 1.2 var(--sy-serif); letter-spacing: -0.01em; text-wrap: balance; max-width: 13em; }
+
+.sy-iq-stage { position: relative; }
+.sy-iq-field { position: relative; height: clamp(300px, 31vw, 460px); }
+.sy-iq-field svg { display: block; width: 100%; height: 100%; }
+.sy-iq-field::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--sy-night) 0%, transparent 7%, transparent 93%, var(--sy-night) 100%); }
+.sy-iq-h { stroke: rgba(241, 238, 228, 0.4); stroke-width: 1px; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.sy-iq-c { opacity: 0; stroke: rgba(185, 204, 255, 0.46); stroke-width: 1px; vector-effect: non-scaling-stroke; transition: opacity 0.5s ease var(--d, 0ms), fill 0.45s ease; }
+.sy-iq-c.is-on { opacity: 1; }
+.sy-iq-c.is-v0 { fill: #18214f; }
+.sy-iq-c.is-v1 { fill: #27397f; }
+.sy-iq-c.is-v2 { fill: #3f5dbb; }
+.sy-iq-c.is-v3 { fill: #7f9ff8; stroke: #cfdcff; }
+.sy-iq-f { fill: none; stroke: #ff8a6e; stroke-width: 2px; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: sy-iq-ring 0.45s var(--sy-ease) backwards; }
+@keyframes sy-iq-ring { from { opacity: 0; transform: scale(1.6); } }
+.sy-iq-n { font: 600 13px var(--sy-mono); fill: var(--sy-night); text-anchor: middle; }
+
+.sy-iq-over { position: absolute; left: 0; right: 0; bottom: 0; display: flex; pointer-events: none; }
+.sy-iq-card { pointer-events: auto; width: min(372px, 100%); margin-bottom: clamp(14px, 2vw, 26px); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(241, 238, 228, 0.14); border-color: transparent; }
+.sy-iq-say { margin: 0; font: 400 0.875rem/1.5 var(--sy-ui); color: var(--sy-ink-2); }
+.sy-iq-say b { font-weight: 600; color: var(--sy-ink); }
+.sy-iq-count { margin: 11px 0 0; padding-top: 10px; border-top: 1px solid var(--sy-line); font: 400 0.78125rem/1.4 var(--sy-ui); color: var(--sy-ink-3); font-variant-numeric: tabular-nums; }
+.sy-iq-count b { font-weight: 600; color: var(--sy-ink); }
+
+.sy-iq-key { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 9px 22px; font: 500 0.6875rem/1 var(--sy-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--sy-on-night-2); }
+.sy-iq-key li { display: inline-flex; align-items: center; gap: 8px; }
+.sy-iq-key i { display: block; width: 20px; height: 12px; border-radius: 50%; border: 1px solid rgba(185, 204, 255, 0.5); }
+.sy-iq-key i.is-v0 { background: #18214f; }
+.sy-iq-key i.is-v1 { background: #27397f; }
+.sy-iq-key i.is-v2 { background: #3f5dbb; }
+.sy-iq-key i.is-v3 { background: #7f9ff8; border-color: #cfdcff; }
+.sy-iq-key i.is-flag { border: 2px solid #ff8a6e; }
+.sy-iq-key i.is-none { border-style: dashed; border-color: rgba(241, 238, 228, 0.5); background: repeating-linear-gradient(128deg, transparent 0 2px, rgba(241, 238, 228, 0.4) 2px 3px); }
+
+@media (max-width: 860px) {
+  .sy-iq-qs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+  .sy .sy-iq-qs button { padding-bottom: 16px; min-height: 96px; }
+  .sy-iq-over { position: static; margin-top: 14px; }
+  .sy-iq-card { width: 100%; margin-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .sy-iq-c { transition: none; } .sy-iq-f { animation: none; } }

@@ -9,6 +9,9 @@ import { Rise } from "@/sp4/site/Rise";
 import { Live } from "@/sp4/site/Live";
 import "@/sp4/sp4.css";
 
+/* The survey site's skin for this kit (src/survey/kit.css) and the parts it redraws, in its build only (next.config.mjs): elsewhere this is null and none of it is bundled. */
+const SurveyKit: typeof import("@/survey/KitParts") | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/KitParts") : null;
+
 /* StrayPaw 4 page kit: the pieces every public page is built from.
 
    One kit for the whole public site (owner decision, 11 Nov 2026: the
@@ -20,7 +23,7 @@ import "@/sp4/sp4.css";
 
 export function S4Page({ children, close, className = "", announce }: { children: ReactNode; close?: ReactNode | false; className?: string; announce?: ReactNode }) {
   return (
-    <div className={`s4 s4-page ${className}`}>
+    <div className={SurveyKit ? `s4 s4-page ${className} ${SurveyKit.KIT_CLASS}` : `s4 s4-page ${className}`}>
       {/* News always goes here, above the navigation: one item at a time, never inside a section. */}
       {announce && <div className="s4-announce">{announce}</div>}
       <SiteHeader />
@@ -114,6 +117,7 @@ export function Faq({ items, title = "Frequently asked questions", aside }: { it
 }
 
 export function Close({ a = "Put Kaju to work", b = "on your programme.", sub = "Bring last month's register. We'll show you what Kaju does with it.", primary = { href: "/demo", label: "Book a demo" }, secondary = { href: "/platform", label: "Explore the platform" } }: { a?: ReactNode; b?: ReactNode; sub?: ReactNode; primary?: { href: string; label: string }; secondary?: { href: string; label: string } | null }) {
+  if (SurveyKit) return <SurveyKit.KitClose a={a} b={b} sub={sub} primary={primary} secondary={secondary} />;
   return (
     <section className="s4-wrap s4-close" aria-labelledby="close-title">
       <Rise style={{ display: "grid", gap: 20, justifyItems: "center" }}>

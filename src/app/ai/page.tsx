@@ -9,8 +9,11 @@ export const metadata = { title: "Kaju, StrayPaw", description: "A tool-using as
    own Kaju is at /kaju. */
 const KajuPage: typeof import("@/cine/KajuPage").KajuPage | null = process.env.MARKETING_EXPERIENCE === "cinematic" ? require("@/cine/KajuPage").KajuPage : null;
 
+const SurveyKaju: typeof import("@/survey/PlatformPage").PlatformPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/PlatformPage").PlatformPage : null;
+
 export default function AiPage() {
   if (KajuPage) return <KajuPage />;
+  if (SurveyKaju) return <SurveyKaju id="kaju" />;
   return <ProductPage s={{
     id: "ai",
     eyebrow: "Kaju",

@@ -8,6 +8,9 @@ import { PageMotion } from "@/sp4/site/PageMotion";
 import { SplitTabs } from "@/sp4/site/SplitTabs";
 import "@/sp4/home/home4.css";
 
+/* The survey site's painting beside a product page's opening words (src/survey/KitParts.tsx), in its build only (next.config.mjs): elsewhere this is null and the module is not bundled. */
+const KitHeroArt: typeof import("@/survey/KitParts").KitHeroArt | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/KitParts").KitHeroArt : null;
+
 /* ════════════════════════════════════════════════════════════════════
    One template for every StrayPaw 4 product and solution page:
    hero (optionally dark) over a textured product tile · pillars ·
@@ -48,6 +51,7 @@ export function ProductPage({ s }: { s: ProductSpec }) {
       <PageMotion />
       <section className={`s4-pp-hero${s.dark ? " is-dark" : ""}`} aria-labelledby={`${s.id}-title`}>
         <div className="s4-wrap">
+          {KitHeroArt && <KitHeroArt id={s.id} />}
           {s.eyebrow && <span className="s4-eyebrow">{s.eyebrow}</span>}
           <h1 id={`${s.id}-title`} className="s4-h1" style={{ maxWidth: 940 }}><TwoTone a={s.title[0]} b={s.title[1]} /></h1>
           <p className="s4-lede">{s.lede}</p>

@@ -29,6 +29,8 @@ import { DEMO_SITE } from "@/lib/demo-site";
 
 /* The cinematic site's navigation, in its build only (next.config.mjs): elsewhere this is null and the module is not bundled. */
 const CineNav: typeof import("@/cine/CineNav").CineNav | null = process.env.MARKETING_EXPERIENCE === "cinematic" ? require("@/cine/CineNav").CineNav : null;
+/* The survey site's navigation, likewise in its build only. */
+const SurveyNav: typeof import("@/survey/SurveyNav").SurveyNav | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/SurveyNav").SurveyNav : null;
 
 /* On the demonstration site the header's main button starts the live demo. */
 const CTA = DEMO_SITE ? { href: "/try?go=1", label: "Start the live demo" } : { href: "/demo", label: "Book a demo" };
@@ -38,9 +40,9 @@ type MenuId = "platform" | "solutions" | "resources";
 
 
 
-/** The public site's navigation: the cinematic one or the earlier one, by the one marketing switch (next.config.mjs). */
+/** The public site's navigation: the survey one, the cinematic one or the earlier one, by the one marketing switch (next.config.mjs). */
 export function SiteHeader(props: { tone?: "paper" | "night"; overlay?: boolean; float?: boolean } = {}) {
-  return CineNav ? <CineNav /> : <LegacySiteHeader {...props} />;
+  return SurveyNav ? <SurveyNav /> : CineNav ? <CineNav /> : <LegacySiteHeader {...props} />;
 }
 
 function LegacySiteHeader(props: { tone?: "paper" | "night"; overlay?: boolean; float?: boolean } = {}) {
