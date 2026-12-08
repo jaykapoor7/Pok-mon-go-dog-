@@ -8,6 +8,16 @@
 .sy-pf-verb { margin: 0; font: 380 clamp(1.5rem, 1.1rem + 1.3vw, 2.1rem)/1.15 var(--sy-serif); letter-spacing: -0.014em; color: var(--pf, var(--sy-ink)); }
 .sy-pf-art { margin: 0 -8vw 0 0; }
 .sy-pf-art picture, .sy-pf-art img { display: block; width: 100%; height: auto; }
+/* the page's one arrival: the plate comes up as a pencil drawing, then the colour runs into it */
+@media (prefers-reduced-motion: no-preference) {
+  .sy-pf-art img { animation: sy-pf-draw 2.6s cubic-bezier(0.32, 0.08, 0.24, 1) both; }
+  @keyframes sy-pf-draw {
+    0% { opacity: 0; filter: grayscale(1) brightness(1.5) contrast(2.6); transform: translateY(10px); }
+    22% { opacity: 0.85; filter: grayscale(1) brightness(1.5) contrast(2.6); transform: none; }
+    46% { opacity: 0.9; filter: grayscale(1) brightness(1.5) contrast(2.6); }
+    100% { opacity: 1; filter: grayscale(0) brightness(1) contrast(1); }
+  }
+}
 .sy-pf-demo:not(.sy-night) { background: var(--sy-paper-2); }
 .sy-pf-kaju { max-width: 760px; }
 .sy-pf-groups { border-top: 1px solid var(--sy-ink); }

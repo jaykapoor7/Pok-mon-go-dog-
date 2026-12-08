@@ -63,10 +63,11 @@ const EVENTS: { who: string; text: string; wide?: boolean }[] = [
 ];
 
 const LENSES = [
-  { title: "The world", by: "", line: "A ward as it is. Animals, people, clinics and offices, most of it on no register." },
-  { title: "The record", by: "Sangam", line: "Sangam connects. Every animal, place and event as one record, across the institutions that each hold a part." },
-  { title: "The picture", by: "Drishti", line: "Drishti discovers. What the records add up to, area by area, with the unknown drawn as unknown." },
-  { title: "The decision", by: "Chakra", line: "Chakra executes. A programme funded, a team sent, a claim paid, each with a name and its evidence." },
+  { title: "The world", by: "", line: "A city as it is. Animals, people, clinics and offices, most of it on no register." },
+  { title: "Sangam", by: "Data", line: "Every animal, place and event as one record, across the institutions that each hold a part." },
+  { title: "Drishti", by: "Geospatial", line: "What the records add up to, area by area, with the unknown drawn as unknown." },
+  { title: "Chakra", by: "Operations", line: "A programme funded, a team sent, a claim checked, each with a name and its evidence." },
+  { title: "Kaju", by: "AI", line: "Reads the record, checks the work and drafts the next step. A person confirms it." },
 ];
 
 const subject = by(W.animals, "d-banyan-3");
@@ -77,6 +78,12 @@ const FLOWS: { key: string; from: number[]; to: number[]; bow: number; flame?: b
   { key: "claims", from: [centre.at[0] + 60, centre.at[1] + 40], to: office.base, bow: 0.2 },
   { key: "follow", from: patient.base, to: [subject.base[0] + 22, subject.base[1]], bow: 0.3 },
   { key: "round", from: van.base, to: [plot.base[0] + 40, plot.base[1] + 40], bow: 0.22, flame: true },
+];
+/* Kaju: what it read to answer one question, in the order it read it, ending at the person who decides */
+const READS: { key: string; p: number[]; text: string; wide?: boolean }[] = [
+  { key: "claim", p: [centre.at[0] + 60, centre.at[1] + 40], text: "Read: claim and surgery record", wide: true },
+  { key: "animal", p: [subject.base[0], subject.base[1]], text: "Read: release photo, not on record", wide: true },
+  { key: "person", p: office.base, text: "Drafted a note. Waiting for a person." },
 ];
 const FLAG_CLAIMS = CLAIMS.filter((c) => c.issue);
 const SHORT: Record<number, string> = { 0: "Release photo missing", 5: "Amount is not 1 × rate", 7: "Claimed twice" };
@@ -107,7 +114,7 @@ export function Hero() {
   const next = () => setLens((l) => (l + 1) % LENSES.length);
 
   return (
-    <section ref={root} className="sy-hero" data-lens={lens} data-auto={auto ? 1 : 0} data-held={held || !seen ? 1 : 0} data-sy-sheet="1" data-sy-name="The ward" aria-labelledby="sy-hero-h">
+    <section ref={root} className="sy-hero" data-lens={lens} data-auto={auto ? 1 : 0} data-held={held || !seen ? 1 : 0} data-sy-sheet="1" data-sy-name="Junewell" aria-labelledby="sy-hero-h">
       <div className="sy-hero-art">
         <div className="sy-hero-window">
         <div className="sy-hero-canvas">
@@ -148,6 +155,13 @@ export function Hero() {
                 </g>
               ))}
             </g>
+
+            {/* 5 · Kaju: the records it read for one answer, and where the answer waits */}
+            <g className="sy-l sy-l4">
+              <ellipse className="sy-ring-k" cx={subject.base[0]} cy={subject.base[1]} rx={DOT.rx * 1.5} ry={DOT.ry * 1.5} />
+              {READS.slice(1).map((r, i) => <path key={r.key} className="sy-read" pathLength={1} style={{ "--i": i } as CSSProperties} d={arc(READS[i].p, r.p, i ? -0.24 : 0.26)} />)}
+              {READS.map((r, i) => <path key={r.key} className="sy-spark" style={{ "--i": i } as CSSProperties} transform={`translate(${r.p[0]} ${r.p[1] - 4})`} d="M0 -17 L3.6 -3.6 L17 0 L3.6 3.6 L0 17 L-3.6 3.6 L-17 0 L-3.6 -3.6 Z" />)}
+            </g>
           </svg>
 
           <div className="sy-hero-names" aria-hidden>
@@ -160,6 +174,7 @@ export function Hero() {
             {AREAS.filter((a) => a.n > 0).map((a) => <span key={a.key} className={`sy-count sy-l sy-l2${a.n < 2 ? " is-one" : ""}`} style={at(W, a.c)}>{a.n}</span>)}
             <span className="sy-tag sy-l sy-l3 is-flame" style={at(W, [plot.base[0] + 6, plot.base[1] - 44])}>Vaccination round due</span>
             <span className="sy-tag sy-l sy-l3 is-wide" style={{ ...at(W, [(centre.at[0] + office.base[0]) / 2 + 30, (centre.at[1] + office.base[1]) / 2 - 96]), "--i": 1 } as CSSProperties}>Claims, with evidence</span>
+            {READS.map((r, i) => <span key={r.key} className={`sy-tag sy-l sy-l4 is-kaju${r.wide ? " is-wide" : ""}`} style={{ ...at(W, [r.p[0], r.p[1] - 30]), "--i": i } as CSSProperties}>{r.text}</span>)}
             <span className="sy-tag sy-l sy-l3 is-wide" style={{ ...at(W, [(patient.base[0] + subject.base[0]) / 2 + 10, (patient.base[1] + subject.base[1]) / 2 - 78]), "--i": 2 } as CSSProperties}>Follow-up request</span>
           </div>
         </div>
@@ -192,15 +207,22 @@ export function Hero() {
             <p className="sy-card-sub">{PASSING} pass every check. {FLAGGED} returned with a reason.</p>
             <ul className="sy-reasons">{FLAG_CLAIMS.map((c) => <li key={c.ref}><span>{SHORT[c.fails ?? -1] ?? c.issue}</span><b className="sy-code">{c.ref}</b></li>)}</ul>
           </article>
+
+          <article className="sy-card sy-l sy-l4 is-kaju" aria-hidden={lens !== 4}>
+            <header><b>Asked of Kaju</b><span className="sy-st is-demo">Illustrative</span></header>
+            <h2>Which September claims are missing evidence?</h2>
+            <p className="sy-card-sub">1 of {CLAIMS.length}. {FLAG_CLAIMS[0]?.ref} has no release photo; its other four pieces of evidence are on record.</p>
+            <ul className="sy-reasons"><li><span>Note to the operator, drafted</span><b className="sy-code">Not sent</b></li><li><span>Decision</span><b className="sy-code">A coordinator</b></li></ul>
+          </article>
         </div>
       </div>
 
       <div className="sy-wrap sy-hero-top">
         <div className="sy-hero-copy">
-          <h1 id="sy-hero-h" className="sy-h1">The ground truth for animal and public health.</h1>
-          <p className="sy-lede">Junewell builds data and intelligence infrastructure for animal and public health. It connects what governments, hospitals, laboratories and field teams each record, so the institutions that answer for a city can see it whole, decide, and act.</p>
+          <h1 id="sy-hero-h" className="sy-h1">Making complex systems work together.</h1>
+          <p className="sy-lede">Junewell connects data, operations and artificial intelligence to help institutions understand the world and act on it.</p>
           <div className="sy-acts">
-            <Link href="/demo" className="sy-btn is-ink">Book a demo<ArrowRight size={16} aria-hidden /></Link>
+            <Link href="/demo" className="sy-btn is-ink">Request a demo<ArrowRight size={16} aria-hidden /></Link>
             {LIVE_DEMO_PUBLIC
               ? <a href={LIVE_DEMO_URL} className="sy-btn is-line">Open the live demo<ArrowUpRight size={16} aria-hidden /></a>
               : <Link href="/platform" className="sy-btn is-line">See the four platforms</Link>}
@@ -209,15 +231,15 @@ export function Hero() {
       </div>
 
       <div className="sy-wrap">
-        <div className="sy-lens" role="group" aria-label="Read the ward four ways" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
+        <div className="sy-lens" role="group" aria-label="The world, and the four platforms that read it" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
           {LENSES.map((l, i) => (
             <button key={l.title} type="button" className="sy-lens-b" aria-pressed={lens === i} onClick={() => choose(i)}>
               <i aria-hidden><i onAnimationEnd={lens === i ? next : undefined} /></i>
-              <span className="sy-lens-t"><b>{i + 1}</b><span><span className="sy-lens-the">The </span><span className="sy-lens-word">{l.title.slice(4)}</span></span>{l.by ? <em>{l.by}</em> : null}</span>
+              <span className="sy-lens-t"><b>{i + 1}</b><span>{i ? l.title : <><span className="sy-lens-the">The </span><span className="sy-lens-word">world</span></>}</span>{l.by ? <em>{l.by}</em> : null}</span>
               <span className="sy-lens-d">{l.line}</span>
             </button>
           ))}
-          <button type="button" className="sy-lens-play" onClick={() => setAuto((a) => !a)} aria-label={auto ? "Pause the four readings" : "Play the four readings"}>{auto ? <Pause size={14} aria-hidden /> : <Play size={14} aria-hidden />}</button>
+          <button type="button" className="sy-lens-play" onClick={() => setAuto((a) => !a)} aria-label={auto ? "Pause the platforms" : "Play the platforms"}>{auto ? <Pause size={14} aria-hidden /> : <Play size={14} aria-hidden />}</button>
         </div>
       </div>
     </section>

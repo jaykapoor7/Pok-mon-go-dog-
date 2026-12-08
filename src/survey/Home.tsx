@@ -13,7 +13,7 @@ import { Closing } from "./Closing";
 import { DataSheet } from "./DataSheet";
 import { SV_FONTS } from "./fonts";
 import { Fragments } from "./Fragments";
-import { EcoHero } from "./EcoHero";
+import { Hero } from "./Hero";
 import { Intelligence } from "./Intelligence";
 import { KajuSheet } from "./KajuSheet";
 import { ReviewSheet } from "./ReviewSheet";
@@ -37,7 +37,7 @@ export default function SurveyHome() {
       <PageView name="landing_view" />
       <SurveyNav />
       <main id="sy-main">
-        <EcoHero />
+        <Hero />
         <Thesis />
         <Fragments />
         <Stack />
