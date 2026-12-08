@@ -46,7 +46,7 @@
 
 /* the four readings: only the chosen one is drawn */
 .sy-l { opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s; }
-.sy-hero[data-lens="1"] .sy-l1, .sy-hero[data-lens="2"] .sy-l2, .sy-hero[data-lens="3"] .sy-l3, .sy-hero[data-lens="4"] .sy-l4 { opacity: 1; visibility: visible; transition: opacity 0.45s, visibility 0s; }
+.sy-hero[data-lens="0"] .sy-l0, .sy-hero[data-lens="1"] .sy-l1, .sy-hero[data-lens="2"] .sy-l2, .sy-hero[data-lens="3"] .sy-l3, .sy-hero[data-lens="4"] .sy-l4 { opacity: 1; visibility: visible; transition: opacity 0.45s, visibility 0s; }
 .sy-hero:not([data-lens="0"]) .sy-name { opacity: 0.001; transition: opacity 0.3s; animation: none; }
 .sy-hero.is-painted[data-lens="0"] .sy-name { opacity: 1; animation: none; transition: opacity 0.5s 0.2s; }
 
@@ -84,7 +84,7 @@
 
 .sy-hero-slot { position: absolute; z-index: 3; left: 6.5%; top: 60%; width: 272px; display: grid; }
 .sy-hero-slot > * { grid-area: 1 / 1; align-self: end; transform: translateY(8px); transition: opacity 0.3s, transform 0.3s, visibility 0s 0.3s; }
-.sy-hero[data-lens="1"] .sy-hero-slot .sy-l1, .sy-hero[data-lens="2"] .sy-hero-slot .sy-l2, .sy-hero[data-lens="3"] .sy-hero-slot .sy-l3, .sy-hero[data-lens="4"] .sy-hero-slot .sy-l4 { transform: none; transition: opacity 0.4s 0.25s, transform 0.6s var(--sy-ease-out) 0.25s, visibility 0s; }
+.sy-hero[data-lens="0"] .sy-hero-slot .sy-l0, .sy-hero[data-lens="1"] .sy-hero-slot .sy-l1, .sy-hero[data-lens="2"] .sy-hero-slot .sy-l2, .sy-hero[data-lens="3"] .sy-hero-slot .sy-l3, .sy-hero[data-lens="4"] .sy-hero-slot .sy-l4 { transform: none; transition: opacity 0.4s 0.25s, transform 0.6s var(--sy-ease-out) 0.25s, visibility 0s; }
 
 /* the strip under the sheet: the four readings, in order */
 .sy-lens { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) 40px; gap: 0 clamp(14px, 2.2vw, 32px); padding-bottom: clamp(22px, 3vw, 40px); }
@@ -447,3 +447,14 @@
 .sy-kaju-copy .fx-points { margin-top: 8px; gap: 18px 28px; }
 .sy-kaju-copy .fx-points dt { font-size: 0.9375rem; margin-bottom: 3px; }
 .sy-kaju-copy .fx-points dd { font-size: 0.875rem; }
+
+/* the hero at Felt's proportions: a label, a headline that leaves the painting room, one plain sentence */
+.sy-hero-copy { gap: 20px; }
+.sy-hero-copy .fx-eyebrow { margin: 0; }
+.sy-hero-copy .fx-lede { max-width: 30em; margin: 0; }
+.sy-hero-copy .sy-acts { margin-top: 8px; }
+.sy-world { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+.sy-world li { display: grid; gap: 1px; }
+.sy-world b { font: 400 1.7rem/1 var(--sy-serif); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.sy-world span { font-size: 0.8125rem; color: var(--sy-ink-3); }
+.sy-world .is-none b { color: var(--sy-flame, #b4431f); }

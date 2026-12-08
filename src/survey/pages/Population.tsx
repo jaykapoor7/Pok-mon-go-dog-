@@ -1,108 +1,110 @@
-/* /abc-operations: animal population management. Birth control and
-   vaccination, animal by animal: the journey each one takes, what a ward's
-   records add up to, and the line between a count of records and an
-   estimate of a population. */
+/* /abc-operations: animal health. One animal's life on the record, then
+   a whole population: the journey through the centre drawn on the
+   painting, the same journey as a step story with the evidence each step
+   leaves, coverage building ward by ward toward the programme's target,
+   and one record read by the three people who work on it. What is live
+   and what is research is said once, in the dark card. */
 
-import { Btn, Caps, Close, Go, Hero, Page, Panel, Sec, Stands, Uses, app, solution } from "./parts";
-import { Rise } from "./Rise";
+import { Check, TriangleAlert } from "lucide-react";
+import { FxCta, FxDark, FxFaq, FxHero, FxPage, FxPlatforms, FxPoints, FxSec, Btn, Go, Wrap } from "../fx/parts";
+import { Scene, thing } from "../fx/Scene";
+import { Spine } from "../fx/Spine";
+import { DOG } from "../story";
+import { AhCoverage } from "./ah-Coverage";
+import { AhIdentity } from "./ah-Identity";
+import { AhCatch, AhRecovery, AhRelease, AhSurgery, AhVaccine } from "./ah-Steps";
+import { bend } from "./ph-bend";
+import "./ah.css";
 
-const S = solution("animal");
+const short = (d: string) => d.replace(" 2026", "");
+const LIFE: [string, string][] = [["Caught", "1 Sep"], ["Sterilised", short(DOG.sterilised)], ["Vaccinated", short(DOG.vaccinated)], ["Released", short(DOG.released)]];
 
-const JOURNEY: [string, string][] = [
-  ["Catch", "Where and when, with a photograph, recorded on a phone."],
-  ["Identify", "An identifier for this animal, checked against those already on record."],
-  ["Operate", "The surgery, the veterinarian and the sign-off."],
-  ["Vaccinate", "The dose and its date, on the same record."],
-  ["Recover", "Post-operative checks until the animal is fit to go."],
-  ["Release", "Back where it was caught, with a photograph and a place."],
-];
-
-/* Illustrative areas. `n` animals on record; of them `s` recorded sterilised, `v` recorded vaccinated in the last twelve months. */
-const AREAS: { a: string; n: number | null; s: number; v: number }[] = [
-  { a: "Market street", n: 212, s: 161, v: 148 },
-  { a: "Tank road", n: 134, s: 71, v: 88 },
-  { a: "Hospital quarter", n: 97, s: 80, v: 43 },
-  { a: "Banyan colony", n: 58, s: 19, v: 22 },
-  { a: "East plots", n: null, s: 0, v: 0 },
-];
-
-function AreaView() {
+function IdentityCard() {
   return (
-    <Rise>
-      <Panel title="Animals on record, by area" sub="One ward, five areas" tag="Illustrative records"
-        foot={<><span><b>Recorded</b> means an animal with a record. Animals nobody has recorded are not counted.</span></>}>
-        <table className="sy-pn-tbl">
-          <caption>Animals on record by area, with how many are recorded as sterilised and as vaccinated</caption>
-          <thead><tr><th scope="col">Area</th><th scope="col" className="is-num">On record</th><th scope="col">Recorded sterilised</th><th scope="col" className="is-opt">Vaccinated, last 12 months</th></tr></thead>
-          <tbody>
-            {AREAS.map((r) => (
-              <tr key={r.a}>
-                <th scope="row">{r.a}</th>
-                {r.n === null ? <><td className="is-num"><em className="sy-v is-none">Not recorded</em></td><td className="is-meter"><span className="sy-bar" role="img" aria-label="Not recorded" /></td><td className="is-meter is-opt"><span className="sy-bar" role="img" aria-label="Not recorded" /></td></> : <>
-                  <td className="is-num">{r.n}</td>
-                  <td className="is-meter"><span className="sy-bar is-neem" role="img" aria-label={`${r.s} of ${r.n}`}><i style={{ ["--v" as string]: (r.s / r.n) * 100 }} /></span></td>
-                  <td className="is-meter is-opt"><span className="sy-bar" role="img" aria-label={`${r.v} of ${r.n}`}><i style={{ ["--v" as string]: (r.v / r.n) * 100 }} /></span></td>
-                </>}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Panel>
-    </Rise>
+    <div className="sy-card ah-card">
+      <header><b className="sy-code">{DOG.id}</b><span className="ah-card-what">{DOG.what}</span></header>
+      <ol>{LIFE.map(([t, d], i) => <li key={t} style={{ ["--i" as string]: i }}><i aria-hidden><Check size={11} strokeWidth={3} /></i><span>{t}</span><b>{d}</b></li>)}</ol>
+      <p><TriangleAlert size={13} aria-hidden />4 of 5 pieces of evidence on record</p>
+    </div>
   );
 }
 
 export function PopulationPage() {
   return (
-    <Page id="population">
-      <Hero name="Animal population management" trail={["Solutions", "/#solutions"]} art={S.art} uses={S.uses}
-        title="Know which animals a programme has reached."
-        lede="Birth control and vaccination work one animal at a time, and are judged a ward at a time. Junewell keeps both: each animal's record from catch to release, and what those records add up to, area by area.">
-        <Btn href="/demo">Book a demo</Btn><Btn href="/for-ngos" line>For operators and field teams</Btn>
-      </Hero>
+    <FxPage id="animal-health" pf="chakra">
+      <FxHero name="Animal health" eyebrow="Junewell for animal health"
+        title="Every animal on record. Every ward in view."
+        lede="Run birth control and vaccination programmes one animal at a time, and see what they add up to ward by ward. Each record is made in the field, by the person doing the work."
+        actions={<><Btn href="/demo">Request a demo</Btn><Btn href="/for-ngos" line>For field operators</Btn></>}
+        visual={
+          <Scene art="centre" eager sizes="(max-width: 960px) 110vw, 62vw" className="ah-hero" card={<IdentityCard />}
+            pins={(m) => [
+              { at: [thing(m, "d-plot-1").at[0], thing(m, "d-plot-1").at[1] - 14], text: "Caught, then released here", tone: "id" },
+              { at: [thing(m, "abc").at[0], thing(m, "abc").at[1] - 8], text: "Surgery and vaccination", i: 4 },
+              { at: [thing(m, "d-abc-1").at[0], thing(m, "d-abc-1").at[1] - 4], text: "Recovery kennels", i: 7 },
+            ]}>
+            {(m) => { const d = thing(m, "d-plot-1"), a = thing(m, "abc"), k = thing(m, "d-abc-1"); return <>
+              <ellipse className="fx-ring" cx={d.base[0]} cy={d.base[1]} rx="26" ry="16" />
+              <path className="fx-route is-blue" pathLength={1} d={bend(d.base, a.base, -0.2)} />
+              <ellipse className="fx-ring is-neem" style={{ ["--i" as string]: 22 }} cx={a.base[0]} cy={a.base[1]} rx="54" ry="33.5" />
+              <path className="fx-route is-blue" style={{ ["--i" as string]: 4 }} pathLength={1} d={bend(a.base, k.base, -0.3)} />
+              <ellipse className="fx-ring" style={{ ["--i" as string]: 44 }} cx={k.base[0]} cy={k.base[1]} rx="22" ry="13.6" />
+              <path className="fx-route is-flame" style={{ ["--i" as string]: 8 }} pathLength={1} d={bend(k.base, d.base, -0.34)} />
+              <ellipse className="fx-ring is-fill" style={{ ["--i" as string]: 70 }} cx={d.base[0]} cy={d.base[1]} rx="9" ry="5.6" />
+            </>; }}
+          </Scene>
+        } />
 
-      <Sec n={2} name="One animal" title="Six steps, each with its own evidence."
-        lede="The record is made as the work is done, by the person doing it. A step without its evidence is shown as missing, not assumed.">
-        <ol className="sy-chain" aria-label="An animal's journey through a birth control programme">
-          {JOURNEY.map(([t, d], i) => <li key={t}><span className="sy-m"><b>{i + 1}</b></span><b>{t}</b><span>{d}</span></li>)}
-        </ol>
-      </Sec>
-
-      <Sec n={3} name="One ward" note="Illustrative records" tone="tint"
-        title="What the records add up to, and what they cannot say."
-        lede="A ward's view counts records: animals someone has recorded, and what was done for each. It is not a census. Where nobody has recorded anything, the area is hatched rather than shown as zero.">
-        <div className="sy-pg-split is-flip">
-          <AreaView />
-          <dl className="sy-rules">
-            <div><dt>A count is a count</dt><dd>A number of recorded animals is never presented as the population of an area, or as coverage of it.</dd></div>
-            <div><dt>Unknown stays unknown</dt><dd>An area with no records is drawn as not recorded. It is not coloured as low.</dd></div>
-            <div><dt>Imported is labelled</dt><dd>Past registers brought in from a spreadsheet keep their source and are never counted as today&apos;s work.</dd></div>
-            <div><dt>Estimates are research</dt><dd>Estimating a population from records needs a method and its uncertainty. That work is not done, and no estimate is shown.</dd></div>
-          </dl>
-        </div>
-      </Sec>
-
-      <Sec n={4} name="What it covers" note="With the stage of each"
-        title="Running the programme is live. Planning it from models is research.">
-        <Caps items={[
-          app("sangam", "Field Capture"), app("chakra", "Programme Management"), app("chakra", "Evidence Verification"),
-          app("drishti", "Interactive Maps"), app("drishti", "Population Intelligence"),
-          app("sangam", "Data Quality and Validation"), app("drishti", "Geographic Layers"),
-          app("sangam", "Identity Studio"), app("drishti", "Intervention Planning and Scenario Comparison"), app("drishti", "Simulation and Optimization"),
+      <FxSec name="One animal" eyebrow="One animal" title="Follow one animal from catch to release."
+        lede="Five steps, each leaving its own evidence, recorded as the work is done. A step without its evidence shows as missing. It is never assumed." flush>
+        <Spine label="One animal through a birth control programme" steps={[
+          { name: "Catch", title: "Captured on a phone, where it happens", body: "The handler photographs the animal and the phone records the place and time. It works without signal and sends when it can.", visual: <AhCatch />, more: <Go href="/for-ngos">For field operators</Go> },
+          { name: "Surgery", title: "Signed off by the veterinarian", body: "The procedure goes on the surgery register against the animal's own identifier, with the veterinarian's sign-off by name.", visual: <AhSurgery /> },
+          { name: "Vaccination", title: "Vaccinated, notched and dated", body: "The rabies vaccine and its next due date sit on the same record. The ear-notch photograph shows the work was done on this animal.", visual: <AhVaccine /> },
+          { name: "Recovery", title: "Checked until it is fit to go", body: "Post-operative checks are recorded twice a day. The veterinarian marks the animal fit before it leaves the centre.", visual: <AhRecovery /> },
+          { name: "Release", title: "Returned to the place it was caught", body: "The release point is set against the catch point. Here the photograph is missing, so the record says so and the unit stays flagged.", visual: <AhRelease />, more: <Go href="/solutions/procurement">How each unit is verified</Go> },
         ]} />
-        <Stands stage="research">Recognising the same animal across two organisations, estimating a population, and comparing where to work next are research. They are named here so the direction is clear, not because they exist.</Stands>
-      </Sec>
+      </FxSec>
 
-      <Uses n={5} ids={S.uses} why={{
-        sangam: "Holds each animal's record, its identifier, and the source of every line, including imported registers.",
-        chakra: "Runs the programme step by step and checks the evidence on every unit.",
-        drishti: "Shows recorded animals and recorded work by area, and draws what is not recorded as not recorded.",
-      }} />
+      <FxSec name="Every ward" tone="tint" eyebrow="A whole population" title="Watch coverage build, ward by ward."
+        lede="Every sterilisation and vaccination adds to its ward. See which wards have reached the programme's target, which are behind, and which nobody has surveyed yet."
+        more={<Go href="/platforms/drishti">Explore Drishti</Go>}>
+        <Wrap><AhCoverage /></Wrap>
+      </FxSec>
 
-      <Close n={6} title="Bring one programme, and its old registers."
-        lede="Past registers are read in as they are and labelled as imported. New work is recorded on a phone. Both belong to the organisation that recorded them.">
-        <Btn href="/demo">Book a demo</Btn><Go href="/solutions/procurement">How the work is verified and claimed</Go>
-      </Close>
-    </Page>
+      <FxSec name="One identity" eyebrow="One identity" title="One animal. Three views of the same record."
+        lede="A handler, a veterinarian and a paying office open the same animal and each see the part their work needs. Nothing is copied between them, so nothing drifts apart."
+        more={<Go href="/platforms/sangam">Explore Sangam</Go>}
+        side={<AhIdentity />} />
+
+      <FxDark name="Where it stands" eyebrow="Where it stands" title="Live in the field today."
+        lede="Field capture, programme steps, evidence checks and maps by area run on real records with partner organisations. The rest is named for what it is."
+        more={<Btn href="/data-governance" night line>Data governance and security</Btn>}>
+        <FxPoints cols={4} items={[
+          ["Your records stay yours", "Past registers are read in as they are and labelled as imported. They are never counted as today's work, and they leave as spreadsheets whenever you ask."],
+          ["A count is not an estimate", "The charts count animals someone has recorded. Estimating a whole population needs a method and its uncertainty. That research is not done, so no estimate is shown."],
+          ["One identity across organisations", "Recognising the same animal in two organisations' registers is research. Today each organisation's records keep their own identifiers."],
+          ["Planning from models", "Comparing where to work next with population models is research. It will arrive with its method and its uncertainty stated."],
+        ]} />
+      </FxDark>
+
+      <FxSec name="Platforms" eyebrow="Built on" title="Three platforms behind every programme."
+        lede="Chakra runs the work, Sangam keeps the record and Drishti shows where it has reached.">
+        <FxPlatforms except="kaju" />
+      </FxSec>
+
+      <FxSec name="Questions" eyebrow="FAQ" title="Common questions">
+        <FxFaq items={[
+          ["Can we bring our existing registers?", "Yes. Past registers are read in as they are, labelled as imported and kept apart from new work. They belong to the organisation that recorded them."],
+          ["Does it work without mobile signal?", "Yes. Field capture records the photograph, place and time on the phone and sends them when there is signal."],
+          ["How is the work claimed?", "Each unit becomes one claim line tied to its animal and its evidence, ready for the office that pays to review. Junewell does not process payments."],
+          ["What does a first programme need?", "One programme, the team that runs it and whatever registers it already keeps. New work is recorded on phones from the first day."],
+        ]} />
+      </FxSec>
+
+      <FxCta title="Bring one programme, and its old registers." lede="New work goes on phones. Old registers come in as they are.">
+        <Btn href="/demo">Request a demo</Btn><Btn href="/solutions/procurement" line>How work is verified</Btn>
+      </FxCta>
+    </FxPage>
   );
 }

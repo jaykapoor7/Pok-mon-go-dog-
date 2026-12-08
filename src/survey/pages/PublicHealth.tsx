@@ -7,7 +7,6 @@
    card says so once. */
 
 import { Check } from "lucide-react";
-import { arc } from "../geo";
 import { FxCta, FxDark, FxFaq, FxHero, FxPage, FxSec, FxWindow, Btn, Go, Wrap } from "../fx/parts";
 import { LayerMap } from "../fx/LayerMap";
 import { Scene, thing } from "../fx/Scene";
@@ -15,6 +14,7 @@ import { DOG } from "../story";
 import { PhDoses } from "./ph-Doses";
 import { PhSignal } from "./ph-Signal";
 import { PhTrace } from "./ph-Trace";
+import { bend } from "./ph-bend";
 import "./ph.css";
 
 function ReportCard() {
@@ -59,10 +59,11 @@ export function PublicHealthPage() {
               { at: [thing(m, "abc").at[0], thing(m, "abc").at[1] - 8], text: "Vaccination record" },
             ]}>
             {(m) => { const p = thing(m, "patient"), d = thing(m, "d-banyan-3"), a = thing(m, "abc"); return <>
+              <ellipse className="ph-pulse" cx={p.base[0]} cy={p.base[1]} rx="28" ry="17.4" />
               <ellipse className="fx-ring is-flame" cx={p.base[0]} cy={p.base[1]} rx="28" ry="17.4" />
-              <path className="fx-route is-flame" pathLength={1} d={arc(p.base, d.base, 0.26)} />
+              <path className="fx-route is-flame" pathLength={1} d={bend(p.base, d.base, -0.2)} />
               <ellipse className="fx-ring" style={{ ["--i" as string]: 18 }} cx={d.base[0]} cy={d.base[1]} rx="24" ry="15" />
-              <path className="fx-route is-blue" style={{ ["--i" as string]: 4 }} pathLength={1} d={arc(d.base, a.base, -0.2)} />
+              <path className="fx-route is-blue" style={{ ["--i" as string]: 4 }} pathLength={1} d={bend(d.base, a.base, -0.22)} />
               <ellipse className="fx-ring is-neem" style={{ ["--i" as string]: 40 }} cx={a.base[0]} cy={a.base[1]} rx="62" ry="38.4" />
             </>; }}
           </Scene>

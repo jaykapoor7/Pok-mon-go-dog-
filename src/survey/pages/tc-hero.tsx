@@ -35,9 +35,10 @@ const TILT = r((Math.atan2(B[1] - L[1], B[0] - L[0]) * 180) / Math.PI);
 const PINS: { pf: PlatformId; at: string; rise: number }[] = [
   { pf: "chakra", at: "office", rise: 150 },
   { pf: "drishti", at: "banyan", rise: 235 },
-  { pf: "sangam", at: "hospital", rise: 190 },
+  { pf: "sangam", at: "hospital", rise: 104 },
   { pf: "kaju", at: "abc", rise: 60 },
 ];
+const ORDER: PlatformId[] = ["sangam", "drishti", "chakra", "kaju"];
 const ROWS: [PlatformId, string][] = [
   ["sangam", "One record, every source kept"],
   ["drishti", "Counted in the banyan area"],
@@ -51,19 +52,19 @@ export function TcHero() {
       <div className="tc-hero-box" style={{ aspectRatio: `${M.w} / ${H}` }}>
         <Painting name="plate" sizes="(max-width: 960px) 110vw, 62vw" eager />
         <svg viewBox={`0 0 ${M.w} ${H}`} aria-hidden focusable="false">
-          {SLABS.map((s, i) => { const y = START + i * (T + GAP); const mid = [(L[0] + B[0]) / 2 - 250, (L[1] + B[1]) / 2 + y + T / 2 - 96]; return (
+          {SLABS.map((s, i) => { const y = START + i * (T + GAP); const mid = [L[0] + 0.1 * (B[0] - L[0]), L[1] + 0.1 * (B[1] - L[1]) + y + T - 13]; return (
             <g key={s.name} className={`tc-slab is-${s.stage}`} style={{ "--i": i } as CSSProperties}>
               <polygon className="tc-slab-l" points={face(L, B, y)} />
               <polygon className="tc-slab-r" points={face(B, R, y)} />
-              <g transform={`translate(${r(mid[0])} ${r(mid[1])}) rotate(${TILT}) skewX(${-TILT})`}>
+              <g transform={`translate(${r(mid[0])} ${r(mid[1])}) rotate(${TILT}) skewX(${TILT})`}>
                 <circle className="tc-slab-dot" cx="-22" cy="-9" r="8" />
                 <text className="tc-slab-t" x="0" y="0">{s.name}</text>
               </g>
             </g>
           ); })}
-          {PINS.map((p, i) => { const a = place(p.at).at; return <line key={p.pf} className="tc-plumb" style={{ "--i": i } as CSSProperties} x1={a[0]} y1={a[1] - 6} x2={a[0]} y2={a[1] - p.rise} />; })}
+          {PINS.map((p) => { const a = place(p.at).at; return <line key={p.pf} className="tc-plumb" style={{ "--i": ORDER.indexOf(p.pf) } as CSSProperties} x1={a[0]} y1={a[1] - 6} x2={a[0]} y2={a[1] - p.rise} />; })}
         </svg>
-        {PINS.map((p, i) => { const a = place(p.at).at; const pf = PLATFORMS.find((x) => x.id === p.pf)!; return (
+        {PINS.map((p) => { const a = place(p.at).at; const i = ORDER.indexOf(p.pf); const pf = PLATFORMS.find((x) => x.id === p.pf)!; return (
           <Link key={p.pf} href={pf.href} className="tc-pin" data-pf={p.pf} style={{ left: `${r((a[0] / M.w) * 100)}%`, top: `${r(((a[1] - p.rise) / H) * 100)}%`, "--i": i } as CSSProperties}>
             <Glyph id={p.pf} size={20} /><b>{pf.name}</b>
           </Link>

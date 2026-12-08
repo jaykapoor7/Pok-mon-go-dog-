@@ -45,7 +45,7 @@ export function SgConfluence() {
   const [t, setT] = useState(4);
   const [run, setRun] = useState(false);
   const [sel, setSel] = useState<number | null>(null);
-  const began = useRef(false);
+  const began = useRef(false), first = useRef(true);
 
   useEffect(() => {
     if (!seen || began.current) return;
@@ -54,7 +54,7 @@ export function SgConfluence() {
   }, [seen]);
   useEffect(() => {
     if (!run) return;
-    const id = window.setTimeout(() => setT((x) => (x + 1) % BEAT.length), t === 4 && !began.current ? 1800 : BEAT[t]);
+    const id = window.setTimeout(() => { first.current = false; setT((x) => (x + 1) % BEAT.length); }, first.current ? 1700 : BEAT[t]);
     return () => window.clearTimeout(id);
   }, [run, t]);
 
@@ -78,15 +78,15 @@ export function SgConfluence() {
           <ellipse className="sg-cf-ring" cx={DOG[0]} cy={DOG[1]} rx="40" ry="24.8" />
           <ellipse className={`sg-cf-ring is-core${live >= 0 ? " is-live" : ""}`} cx={DOG[0]} cy={DOG[1]} rx="15" ry="9.3" />
         </svg>
-        <div className="sg-cf-docs" role="group" aria-label="Sources. Choose one to see what it adds to the record.">
-          {SOURCES.map((s, i) => (
-            <button key={s.id} type="button" className={`sg-doc is-${s.id}${live === i ? " is-live" : ""}`} style={at(M, s.p)} aria-pressed={sel === i} onClick={() => pick(i)}>
-              <span className="sg-doc-h">{s.name}</span>
-              {s.doc}
-            </button>
-          ))}
-        </div>
         <button type="button" className="sg-cf-play" onClick={() => { setSel(null); setRun(!run); }} aria-label={run ? "Pause the animation" : "Play the animation"}>{run ? <Pause size={13} aria-hidden /> : <Play size={13} aria-hidden />}</button>
+      </div>
+      <div className="sg-cf-docs" style={{ aspectRatio: `${M.w} / ${M.h}` }} role="group" aria-label="Sources. Choose one to see what it adds to the record.">
+        {SOURCES.map((s, i) => (
+          <button key={s.id} type="button" className={`sg-doc is-${s.id}${live === i ? " is-live" : ""}`} style={at(M, s.p)} aria-pressed={sel === i} onClick={() => pick(i)}>
+            <span className="sg-doc-h">{s.name}</span>
+            {s.doc}
+          </button>
+        ))}
       </div>
 
       <article className="sy-card sg-rec" aria-label="The record these sources make">

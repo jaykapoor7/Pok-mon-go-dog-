@@ -88,7 +88,7 @@ export function TcLoop() {
   return (
     <div ref={root} className={`tc-loop${seen ? " is-in" : ""}`} data-step={i}>
       <div className="tc-loop-track">
-        <svg className="tc-loop-back" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden focusable="false"><path d="M917 4 C 917 58, 83 58, 83 10" pathLength={1} /><path className="is-tip" d="M77 20 L83 8 L89 20" /></svg>
+        <svg className="tc-loop-back" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden focusable="false"><path d="M917 2 C 917 56, 83 56, 83 14" pathLength={1} /></svg>
         <ol aria-label="One change, followed through the platforms">
           {STOPS.map((x, k) => (
             <li key={k} data-pf={x.pf ?? undefined} className={k === i ? "is-on" : k < i ? "is-past" : undefined}>

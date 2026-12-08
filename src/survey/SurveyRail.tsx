@@ -73,7 +73,7 @@ export function SurveyRail() {
       <div className="sy-wrap sy-rail-in">
         <p className="sy-rail-where" style={{ margin: 0 }}>
           <span className="sy-rail-dot" aria-hidden />
-          <b>Junewell</b><span>{where?.name || page}</span>
+          <b>Junewell</b>{(where?.name || page) && (where?.name || page) !== "Junewell" ? <span>{where?.name || page}</span> : null}
         </p>
         {scale ? (
           <>

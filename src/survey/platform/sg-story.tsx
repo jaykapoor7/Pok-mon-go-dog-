@@ -14,7 +14,8 @@
 
 import { useState, type CSSProperties } from "react";
 import { Building2, Check, FileText, Landmark, Lock, MapPin, Minus, PawPrint, Zap } from "lucide-react";
-import { FxWindow } from "../fx/parts";
+import type { ArtName } from "../art";
+import { Crop, FxWindow } from "../fx/parts";
 import { Spine } from "../fx/Spine";
 import { CLAIMS, DOG, RATE, ROLES, rupees, type Role } from "../story";
 
@@ -34,7 +35,6 @@ function Ingest() {
         <div className="sg-in-paper" aria-hidden>
           <p>Surgery register, Sept.</p>
           {REG.map((r, n) => <div key={n} style={i(n)}><span>{r.date}</span><span>{r.hand}</span><span>{r.what}</span><span>{r.vet ?? ""}</span></div>)}
-          <i className="sg-in-scan" />
         </div>
         <ol className="sg-in-out" aria-label="The four rows of the register, as structured fields">
           {REG.map((r, n) => (
@@ -118,7 +118,7 @@ function Graph() {
   return (
     <FxWindow title="Linked records" className="sg-lk">
       <div className="sg-lk-box" style={{ aspectRatio: `${GW} / ${GH}` }}>
-        <svg viewBox={`0 0 ${GW} ${GH}`} aria-hidden focusable="false">
+        <svg viewBox={`0 0 ${GW} ${GH}`} preserveAspectRatio="none" aria-hidden focusable="false">
           {EDGES.map(([a, b, verb, n]) => { const A = NP[a], B = NP[b], mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2; return (
             <g key={a + b} style={i(n)}>
               <path pathLength={1} d={`M${A[0]} ${A[1]} L${B[0]} ${B[1]}`} />
@@ -127,7 +127,7 @@ function Graph() {
           ); })}
         </svg>
         <ul aria-label="One animal and the records linked to it">
-          {NODES.map((n, x) => <li key={n.id} className={`is-${n.k}`} style={{ left: `${Math.round((n.p[0] / GW) * 1000) / 10}%`, top: `${Math.round((n.p[1] / GH) * 1000) / 10}%`, ...i(x) }}><n.I size={14} aria-hidden /><span><b>{n.t}</b><small>{n.s}</small></span></li>)}
+          {NODES.map((n, x) => <li key={n.id} className={`is-${n.k}`} style={{ left: `${Math.round((n.p[0] / GW) * 1000) / 10}%`, "--x": `${Math.round((n.p[0] / GW) * 1000) / 10}%`, top: `${Math.round((n.p[1] / GH) * 1000) / 10}%`, ...i(x) } as CSSProperties}><n.I size={14} aria-hidden /><span><b>{n.t}</b><small>{n.s}</small></span></li>)}
         </ul>
       </div>
       <p className="sg-foot"><span><b>{NODES.length}</b> records</span><span><b>{EDGES.length}</b> links</span><span>Any one reaches any other</span></p>
@@ -145,6 +145,12 @@ const FIELDS: { k: string; v: string; see: Role[]; pub?: string }[] = [
   { k: "Bite report", v: "28 Aug 2026, market street", see: ["office", "hospital"] },
   { k: "Claim", v: `${CLAIMS[3].ref}, ${rupees(RATE)}`, see: ["office", "operator"] },
 ];
+const READER: Record<Role, { art: ArtName; focus: [number, number]; zoom: number; reads: string }> = {
+  office: { art: "office", focus: [0.52, 0.5], zoom: 2, reads: "Reads claims and their evidence. Never a patient." },
+  operator: { art: "centre", focus: [0.42, 0.42], zoom: 2, reads: "Reads its own animals and its own claims." },
+  hospital: { art: "hospital", focus: [0.56, 0.46], zoom: 1.7, reads: "Reads whether the animal is vaccinated. Never a claim." },
+  public: { art: "banyan", focus: [0.5, 0.5], zoom: 1.7, reads: "Reads areas and counts. Never an exact place." },
+};
 function Govern() {
   const [role, setRole] = useState<Role>("office");
   const who = ROLES.find((r) => r.id === role) as (typeof ROLES)[number];
@@ -154,17 +160,23 @@ function Govern() {
       <div className="sg-gv-tabs" role="group" aria-label="Viewing as">
         {ROLES.map((r) => <button key={r.id} type="button" aria-pressed={role === r.id} onClick={() => setRole(r.id)}>{r.label}</button>)}
       </div>
+      <div className="sg-gv-body">
+      <div className="sg-gv-who">
+        <div className="sg-gv-art" aria-hidden>{ROLES.map((r) => <Crop key={r.id} art={READER[r.id].art} focus={READER[r.id].focus} zoom={READER[r.id].zoom} ratio="auto" className={role === r.id ? "is-on" : ""} />)}</div>
+        <p><b>{who.label}</b>{READER[role].reads}</p>
+      </div>
       <dl className="sg-gv-rec">
         {FIELDS.map((f) => { const full = f.see.includes(role), part = !full && role === "public" && f.pub; return (
           <div key={f.k} className={full ? "is-open" : part ? "is-part" : "is-shut"}>
             <dt>{f.k}</dt>
             <dd>
-              <span className="sg-gv-v">{full ? f.v : part ? f.pub : f.v}</span>
+              {full || part ? <span className="sg-gv-v">{full ? f.v : f.pub}</span> : <span className="sg-gv-v" aria-hidden>{f.v}</span>}
               <span className="sg-gv-lock">{part ? "Area only. Never an exact place." : <><Lock size={12} aria-hidden />Not open to {who.as}</>}</span>
             </dd>
           </div>
         ); })}
       </dl>
+      </div>
       <p className="sg-foot" aria-live="polite"><span><b>{open}</b> of {FIELDS.length} fields open to {who.as}</span><span>The record itself does not change</span></p>
     </FxWindow>
   );

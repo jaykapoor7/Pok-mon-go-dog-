@@ -1,139 +1,117 @@
-/* /solutions/procurement: procurement and verification. Where Junewell
-   is bought: an office that pays by the unit checks each unit before it
-   accepts it. The contract's terms, a claim read against them, and the
-   line between an accepted claim and a payment, which Junewell does not
-   make. Review by a paying office is in staging and the page says so. */
+/* /solutions/procurement: procurement and verification. A contract
+   becomes a checklist that every claim is read against, automatically:
+   claims arriving at the office and being stamped, the contract's clauses
+   turning into checks, a month to review by hand, three things a check
+   catches, and the ledger a package leaves behind. What Junewell does
+   not do (pay), and where review by a paying office stands (staging), is
+   said once, in the dark card. */
 
 import { Check, TriangleAlert } from "lucide-react";
-import { Btn, Caps, Close, Go, Hero, Page, Panel, Sec, Stands, Uses, app, solution } from "./parts";
-import { Rise } from "./Rise";
+import { FxCta, FxDark, FxFaq, FxHero, FxPage, FxPoints, FxSec, FxWindow, Btn, Go, Wrap } from "../fx/parts";
+import { Scene, thing } from "../fx/Scene";
+import { Review } from "../Review";
+import { CLAIMS, EVIDENCE, FLAGGED, PACKAGE, PASSING, RATE, rupees } from "../story";
+import "../review.css";
+import { bend } from "./ph-bend";
+import { PrCases } from "./pr-Cases";
+import { PrContract } from "./pr-Contract";
+import { PrLedger } from "./pr-Ledger";
+import "./pr.css";
 
-const S = solution("procurement");
+const K = 0.1;
+/** A point part of the way along the same bowed line `bend` draws. */
+function along(a: number[], b: number[], t: number): number[] {
+  const dx = b[0] - a[0], dy = b[1] - a[1], cx = (a[0] + b[0]) / 2 + dy * K, cy = (a[1] + b[1]) / 2 - dx * K, u = 1 - t;
+  return [Math.round(u * u * a[0] + 2 * u * t * cx + t * t * b[0]), Math.round(u * u * a[1] + 2 * u * t * cy + t * t * b[1])];
+}
+const FROM = [1330, 1000];
 
-const NEEDS = ["Capture photograph", "Surgery photograph", "Ear-notch photograph", "Release photograph", "Release location"];
-
-function Terms() {
+function ContractCard() {
   return (
-    <Panel title="Contract terms" sub="Animal birth control, one ward, one year" tag="Illustrative"
-      foot={<><span>Agreed once. Applied to every claim.</span></>}>
-      <div className="sy-pn-body">
-        <dl className="sy-pn-kv">
-          <div><dt>Paying office</dt><dd>Ward office</dd></div>
-          <div><dt>Operator</dt><dd>Animal birth control centre</dd></div>
-          <div><dt>Unit</dt><dd>One sterilisation, one animal</dd></div>
-          <div><dt>Rate</dt><dd>₹1,650 a unit</dd></div>
-          <div><dt>Sign-off</dt><dd>Veterinarian, by name</dd></div>
-        </dl>
-        <p className="sy-pn-h">Evidence each unit must carry</p>
-        <ul className="sy-pn-checks is-2">{NEEDS.map((n) => <li key={n}><Check aria-hidden />{n}</li>)}</ul>
-      </div>
-    </Panel>
+    <div className="sy-card pr-card">
+      <header><b>Contract terms</b><span className="pr-card-ref">{PACKAGE.ref}</span></header>
+      <dl>
+        <div><dt>Rate</dt><dd>{rupees(RATE)} a unit</dd></div>
+        <div><dt>Evidence</dt><dd>{EVIDENCE.length} pieces a unit</dd></div>
+        <div><dt>Sign-off</dt><dd>Veterinarian, by name</dd></div>
+      </dl>
+      <p className="pr-card-tally">
+        <span aria-hidden>{CLAIMS.map((c, i) => <i key={c.ref} className={c.issue ? "is-bad" : undefined} style={{ ["--i" as string]: i }} />)}</span>
+        <b>{PASSING} pass</b><em>{FLAGGED} flagged</em>
+      </p>
+    </div>
   );
 }
-
-const CHECKS: [string, boolean][] = [
-  ["Veterinary authorisation is recorded", true],
-  ["A coordinator reviewed the evidence", true],
-  ["The claim is linked to an animal record", true],
-  ["The contract has a rate for the procedure", true],
-  ["The amount equals units multiplied by rate", true],
-  ["One sterilisation for each animal", true],
-  ["Not claimed twice in this package", true],
-  ["Required evidence is present", false],
-];
-
-function ClaimCheck() {
-  return (
-    <Rise>
-      <Panel title="Claim ABC-0924, read against the contract" sub="Sterilisation, 2 September, animal SP-D-4K7M2Q" tag="Illustrative records"
-        foot={<><span>Nothing is accepted automatically. Each line waits for a person.</span><span>Junewell does not process payments.</span></>}>
-        <div className="sy-pn-two">
-          <div className="sy-pn-body">
-            <p className="sy-pn-h">Eight checks, before an officer opens it</p>
-            <ul className="sy-pn-checks">
-              {CHECKS.map(([t, ok]) => <li key={t} className={ok ? undefined : "is-bad"}>{ok ? <Check aria-hidden /> : <TriangleAlert aria-hidden />}<span>{ok ? t : "Required evidence: release photograph missing"}</span></li>)}
-            </ul>
-          </div>
-          <div className="sy-pn-body">
-            <p className="sy-pn-h">Decision</p>
-            <dl className="sy-pn-kv">
-              <div><dt>Amount claimed</dt><dd>₹1,650</dd></div>
-              <div><dt>Decision</dt><dd><em className="sy-v is-warn">Returned</em></dd></div>
-              <div><dt>By</dt><dd>Reviewing officer, ward office</dd></div>
-              <div><dt>Reason</dt><dd>Release photograph not on record</dd></div>
-              <div><dt>Payment</dt><dd><em className="sy-v is-none">Not held in Junewell</em></dd></div>
-            </dl>
-            <p className="sy-pn-note is-blue"><b>Note to the operator, drafted by Kaju.</b> Release photograph is not on record for ABC-0924. Please add it and submit the claim again.</p>
-          </div>
-        </div>
-      </Panel>
-    </Rise>
-  );
-}
-
-const CHAIN: [string, string][] = [
-  ["Contract", "Rates and required evidence, agreed once."],
-  ["Work", "Done by the operator the programme funds."],
-  ["Evidence", "Photographs, sign-offs and places, recorded as the work happens."],
-  ["Claim", "One line for each unit, linked to the animal."],
-  ["Review", "Every line checked against the contract before an officer sees it."],
-  ["Decision", "Accepted, queried, returned or rejected, with a name and a reason."],
-];
 
 export function ProcurementPage() {
   return (
-    <Page id="procurement">
-      <Hero name="Procurement and verification" trail={["Solutions", "/#solutions"]} aside={<Terms />} uses={S.uses}
-        title="From contract to accepted claim, on one record."
-        lede="Public programmes pay by the unit. Junewell lets the office that pays read each unit against what was agreed: the rate, the evidence, the sign-off. An officer decides each line, by name. This is where institutions start with Junewell.">
-        <Btn href="/demo?type=pilot">Book a demo</Btn><a href="#payments" className="sy-btn is-line">What about payment</a>
-      </Hero>
+    <FxPage id="procurement" pf="chakra">
+      <FxHero name="Procurement" eyebrow="Procurement and verification"
+        title="Every claim, read against its contract."
+        lede="Turn a contract into a checklist. Each claimed unit is checked against the agreed rate, evidence and sign-off before an officer opens it, and every decision carries a name and a reason."
+        actions={<><Btn href="/demo?type=pilot">Request a demo</Btn><Btn href="/platforms/chakra" line>Explore Chakra</Btn></>}
+        visual={
+          <Scene art="office" eager sizes="(max-width: 960px) 110vw, 62vw" className="pr-hero" card={<ContractCard />}
+            pins={(m) => { const to = thing(m, "clerk").base; return [
+              { at: [thing(m, "office").at[0], thing(m, "office").at[1] - 10], text: "Ward office", tone: "name" },
+              { at: along(FROM, to, 0.16), text: <><Check size={11} strokeWidth={3} aria-hidden />ABC-0923</>, i: 5 },
+              { at: along(FROM, to, 0.5), text: <><TriangleAlert size={11} aria-hidden />ABC-0924 flagged</>, tone: "flame", i: 8 },
+              { at: along(FROM, to, 0.82), text: <><Check size={11} strokeWidth={3} aria-hidden />ABC-0925</>, i: 11 },
+            ]; }}>
+            {(m) => { const to = thing(m, "clerk").base, d = bend(FROM, to, K); return <>
+              <ellipse className="fx-ring" cx={to[0]} cy={to[1]} rx="30" ry="18.6" />
+              <path className="fx-route is-blue" pathLength={1} d={d} />
+              {[0.16, 0.82].map((t, i) => { const p = along(FROM, to, t); return <circle key={t} className="fx-ring is-neem pr-stop" style={{ ["--i" as string]: 20 + i * 12 }} cx={p[0]} cy={p[1]} r="7" />; })}
+              {[0.5].map((t) => { const p = along(FROM, to, t); return <circle key={t} className="fx-ring is-flame pr-stop" style={{ ["--i" as string]: 26 }} cx={p[0]} cy={p[1]} r="7" />; })}
+              {[0, 1, 2].map((i) => <circle key={i} className="pr-fly" r="5" style={{ offsetPath: `path("${d}")`, ["--i" as string]: i }} />)}
+            </>; }}
+          </Scene>
+        } />
 
-      <Sec n={2} name="The cycle" title="Six steps, each one leaving a record the next can check.">
-        <ol className="sy-chain" aria-label="From contract to decision">
-          {CHAIN.map(([t, d], i) => <li key={t}><span className="sy-m"><b>{i + 1}</b></span><b>{t}</b><span>{d}</span></li>)}
-        </ol>
-      </Sec>
+      <FxSec name="The contract" eyebrow="Contract to checklist" title="Agree the terms once. Apply them to every claim."
+        lede="Point at a clause to see the checks it becomes. This claim fails one of them, and says which.">
+        <Wrap><PrContract /></Wrap>
+      </FxSec>
 
-      <Sec n={3} name="One claim" note="Illustrative records" tone="tint"
-        title="A claim arrives already read against the contract."
-        lede="The officer does not hunt for what is wrong. Each line states which checks it passes and which it fails, with the evidence beside it. The decision, and the reason for it, stay on the record.">
-        <ClaimCheck />
-        <Stands stage="staging">Review by a paying office runs on the demonstration site, with sample records. The feature works end to end. No municipal office has adopted it, and none has accepted a package on it.</Stands>
-      </Sec>
+      <FxSec name="Review" tone="tint" center eyebrow="Your turn" title="Now decide a month yourself."
+        lede="Twelve claims from one centre, already checked. Open one, accept the nine that pass in one action, and send the rest back with the reason written for you.">
+        <Wrap><Review /></Wrap>
+      </FxSec>
 
-      <Sec n={4} name="Payment" note="Where Junewell stops" id="payments"
-        title="Verified and accepted is not the same as paid."
-        lede="Junewell records what was claimed, what was checked and what an officer decided. It does not hold money, issue a payment or confirm that one was made. Disbursement stays in the office's own treasury system.">
-        <Rise>
-          <ol className="sy-lg" aria-label="The states of a claim, and where Junewell's record ends">
-            <li><span className="sy-m">In Junewell</span><b>Claimed</b><span>The operator submits a unit with its evidence.</span></li>
-            <li><span className="sy-m">In Junewell</span><b>Verified</b><span>The unit passes every check against the contract, or is listed with what it fails.</span></li>
-            <li><span className="sy-m">In Junewell</span><b>Accepted</b><span>A named officer accepts it for payment. That decision is the last thing Junewell records.</span></li>
-            <li className="is-out"><span className="sy-m">Outside Junewell</span><b>Disbursed</b><span>The office pays through its own system. Junewell does not process, hold or confirm the payment.</span></li>
-          </ol>
-        </Rise>
-      </Sec>
+      <FxSec name="What a check catches" eyebrow="Three problems, caught early" title="Problems surface before the officer opens the file."
+        lede="Each check is a rule from the contract. When one fails, the claim says which, and the people involved put it right."
+        more={<Go href="/platforms/kaju">How Kaju drafts the note</Go>}>
+        <PrCases />
+      </FxSec>
 
-      <Sec n={5} name="What it covers" note="With the stage of each" tone="tint"
-        title="Evidence checks are live. Office review is in staging. Contracts and tenders are being built.">
-        <Caps items={[
-          app("chakra", "Evidence Verification"), app("chakra", "Compliance and Auditing"), app("sangam", "Evidence and Provenance"),
-          app("chakra", "Government Procurement"), app("chakra", "Approvals"),
-          app("chakra", "Contract Management"), app("chakra", "Work Orders and Contractor Management"), app("chakra", "Tenders"), app("chakra", "Resource Allocation and Budget Tracking"),
+      <FxSec name="The ledger" tone="deep" eyebrow="The record it leaves" title="Every decision keeps its name and its date."
+        lede="Submissions, queries, answers and decisions are stored in order. Step through a package and watch what was accepted, and when."
+        more={<><Go href="/platforms/sangam">How Sangam keeps the record</Go><Go href="/for-governments">For government</Go></>}>
+        <Wrap><FxWindow title={`${PACKAGE.ref}, ${PACKAGE.period}: decision ledger`}><PrLedger /></FxWindow></Wrap>
+      </FxSec>
+
+      <FxDark name="Limits" eyebrow="Where Junewell stops" title="Accepted is not the same as paid."
+        lede="Junewell records what was claimed, what was checked and what an officer decided. The payment is made in the office's own treasury system."
+        more={<Btn href="/data-governance" night line>Data governance and security</Btn>}>
+        <FxPoints cols={3} items={[
+          ["No payments", "Junewell does not hold money, issue a payment or confirm that one was made."],
+          ["No municipality yet", "No municipal office has accepted a package on Junewell. Review by a paying office runs in staging, on demonstration data."],
+          ["Live, and still to come", "Evidence checks and the audit history are live in field operations with partner organisations. Contract management, work orders and tenders are in development."],
         ]} />
-      </Sec>
+      </FxDark>
 
-      <Uses n={6} ids={S.uses} why={{
-        chakra: "Packages, checks and decisions: the working environment for the operator and for the reviewing office.",
-        sangam: "Keeps each claim tied to its animal, its procedure and its evidence, with who recorded each.",
-        kaju: "Pre-checks every waiting package and drafts the note for a returned claim. It cannot accept, return or approve.",
-      }} />
+      <FxSec name="Questions" eyebrow="FAQ" title="Common questions">
+        <FxFaq items={[
+          ["Can Kaju approve a claim?", "No. Kaju checks every waiting package and drafts the note for a returned claim. It cannot accept, query, return or reject. An officer decides each line."],
+          ["What happens to a returned claim?", "It stays on the record with the reason. The operator corrects it and submits again, and both versions are kept with who made them and when."],
+          ["Who can see a claim's evidence?", "The operator that submitted it and the office that reviews it. A hospital can learn that an animal is vaccinated, but never sees a claim."],
+          ["What does a first review look like?", "One month of one contract. The office and the operator it funds agree which units and which evidence, and the office keeps its own payment system and records."],
+        ]} />
+      </FxSec>
 
-      <Close n={7} title="Check one month of one contract."
-        lede="A first review is scoped with the office and the operator it funds: which contract, which units, which evidence. The office keeps its payment system, and its records.">
-        <Btn href="/demo?type=pilot">Book a demo</Btn><Go href="/platforms/chakra">See the review working, on Chakra</Go>
-      </Close>
-    </Page>
+      <FxCta title="Check one month of one contract." lede="Bring the contract and the operator you already fund.">
+        <Btn href="/demo?type=pilot">Request a demo</Btn><Btn href="/abc-operations" line>How the work is recorded</Btn>
+      </FxCta>
+    </FxPage>
   );
 }

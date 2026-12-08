@@ -1,119 +1,96 @@
-/* /for-ngos: NGOs and field operators. The people who do the work: the
-   phone in the field, the day's queue in the office, the registers they
-   already keep, and the plain fact that their records are theirs. Field
-   partners are named only from the list the customers page keeps. */
+/* /for-ngos. Field operators: the organisations that catch, treat,
+   sterilise, vaccinate and release. The idea is one sentence: record it
+   once, in the field, and the paperwork writes itself. The page opens on
+   a visit being captured on the vacant plot, follows a team through its
+   day, lets the visitor clear an office queue, shows a month of entries
+   assembling into the documents a funder asks for, and ends on whose
+   records these are. Field partners are named only from the list the
+   customers page keeps. */
 
-import { Camera, Check, CloudOff, MapPin } from "lucide-react";
+import Link from "next/link";
 import { fieldPartnerStrip } from "@/sp3/customers";
-import { Btn, Caps, Close, Facts, Go, Hero, Page, Panel, Sec, Uses, app, solution } from "./parts";
-import { Rise } from "./Rise";
-
-const S = solution("ngo");
-
-function Phone() {
-  return (
-    <div className="sy-ph-wrap">
-      <div className="sy-ph" role="group" aria-label="Field capture on a phone, illustrative">
-        <div className="sy-ph-in">
-          <div className="sy-ph-bar"><span>New capture</span><em className="sy-v is-warn"><CloudOff size={11} aria-hidden /> No signal</em></div>
-          <div className="sy-ph-body">
-            <ul className="sy-ph-shots">
-              <li><Camera size={16} aria-hidden />Capture</li>
-              <li><MapPin size={16} aria-hidden />Place</li>
-              <li className="is-none"><Camera size={16} aria-hidden />Ear notch</li>
-            </ul>
-            <ul className="sy-ph-list">
-              <li><span>Identifier<small>Given when saved</small></span><b className="sy-code">SP-D-9T3HXA</b></li>
-              <li><span>Programme<small>Animal birth control</small></span><em className="sy-v is-blue">Ward 12</em></li>
-              <li><span>Waiting to send<small>Sent when the phone has signal</small></span><em className="sy-v">3 records</em></li>
-            </ul>
-            <span className="sy-ph-save">Save on this phone</span>
-          </div>
-        </div>
-      </div>
-      <span className="sy-st is-demo">Illustrative</span>
-    </div>
-  );
-}
-
-const TODAY: [string, string, string, string][] = [
-  ["Post-operative check due", "SP-D-4K7M2Q, day 3", "Due today", "is-warn"],
-  ["Release photograph missing", "Claim ABC-0924", "Evidence", "is-warn"],
-  ["Draft from the field", "New capture, Ward 12", "Review", "is-blue"],
-  ["Follow-up requested", "By the hospital, two days ago", "Assign", "is-blue"],
-  ["Month's package", "9 of 12 units pass every check", "Prepared", "is-ok"],
-];
-
-function Today() {
-  return (
-    <Rise>
-      <Panel title="Today" sub="What needs a person, in one queue" tag="Illustrative records" foot={<><span>Prepared by Kaju where marked. Nothing is sent or saved until someone confirms.</span></>}>
-        <table className="sy-pn-tbl">
-          <caption>The day&apos;s queue for an operator</caption>
-          <thead><tr><th scope="col">Needs attention</th><th scope="col" className="is-opt">Record</th><th scope="col">Next</th></tr></thead>
-          <tbody>{TODAY.map(([t, r, n, c]) => <tr key={t}><th scope="row">{t}</th><td className="is-opt">{r}</td><td><em className={`sy-v ${c}`}>{c === "is-ok" ? <Check size={11} aria-hidden /> : null} {n}</em></td></tr>)}</tbody>
-        </table>
-      </Panel>
-    </Rise>
-  );
-}
+import { Btn, FxCta, FxDark, FxFaq, FxHero, FxPage, FxPoints, FxSec, Go, Wrap } from "../fx/parts";
+import { Spine } from "../fx/Spine";
+import { EvidenceBoard, HeroScene, MorningQueue, RouteScene, SyncPhone } from "./op-bits";
+import { OpDesk } from "./op-desk";
+import { OpKaju } from "./op-kaju";
+import { OpPaper } from "./op-paper";
+import "./op.css";
 
 export function OperatorsPage() {
   const partners = fieldPartnerStrip();
   const cities = new Set(partners.map((p) => p.city)).size;
   return (
-    <Page id="operators">
-      <Hero name="NGOs and field operators" trail={["Solutions", "/#solutions"]} art={S.art} uses={S.uses}
-        title="Do the day's work, and keep the record that proves it."
-        lede="For the organisations that catch, treat, sterilise, vaccinate and release. Record once, in the field, and the same record serves the vet, the coordinator, the funder's report and the claim.">
-        <Btn href="/demo?type=demo">Book a demo</Btn><Btn href="/partner-apply" line>Apply for a workspace</Btn>
-      </Hero>
+    <FxPage id="operators" pf="chakra">
+      <FxHero name="Field operators" eyebrow="Junewell for field operators"
+        title="Record it once. The paperwork writes itself."
+        lede="For the teams that catch, treat, sterilise, vaccinate and release. Capture the work on a phone as it happens, and the same record serves the vet, the coordinator, the funder's report and the claim."
+        actions={<><Btn href="/demo?type=demo">Book a demo</Btn><Btn href="/partner-apply" line>Apply for a workspace</Btn></>}
+        visual={<HeroScene />} />
 
-      <Sec n={2} name="In the field" note="Illustrative records" tone="tint"
-        title="A phone in the field. One queue in the office."
-        lede="Field staff record animals, visits and evidence on a phone browser, with or without signal. What they record arrives in the office as the day's work, alongside what is due and what is missing.">
-        <div className="sy-pg-split">
-          <Phone />
-          <div className="sy-pg-stack">
-            <Today />
-            <p className="sy-s">Kaju runs on record tools and fixed rules today, with no language model called. It finds what is missing and prepares the next step. A person confirms it.</p>
+      <section className="fx-strip op-strip" aria-label="Field partners">
+        <div className="sy-wrap fx-strip-in">
+          <p className="fx-eyebrow"><i className="op-live" aria-hidden />Live today with {partners.length} field partners in {cities} cities</p>
+          <ul>{partners.map((p) => <li key={p.name}>{p.name}<small>{p.city}</small></li>)}</ul>
+          <Go href="/customers">How each partner works with us</Go>
+        </div>
+      </section>
+
+      <FxSec name="A day in the field" eyebrow="A day in the field" title="From the morning queue to complete evidence."
+        lede="One record follows the animal through the day. Nobody copies it into a register afterwards.">
+        <Spine label="A day in the field" steps={[
+          { name: "The queue", title: "Start with what needs a person", body: "Checks that are due, evidence that is missing and drafts from yesterday arrive as one list, sorted before the team leaves.", visual: <div className="op-fig"><MorningQueue /></div> },
+          { name: "The route", title: "Walk the day on the map", body: "Each stop is an animal and a reason. The team sees where to go and what to record when it gets there.", visual: <RouteScene /> },
+          { name: "Capture", title: "Record with or without signal", body: "Photograph, place and status are saved on the phone the moment they are taken. When the phone finds signal, everything sends itself.", visual: <div className="op-fig"><SyncPhone /></div> },
+          { name: "Evidence", title: "See each unit come complete", body: "Every procedure collects its required evidence as the work is done. A unit with all of it is ready to claim. One without says exactly what is missing.", visual: <div className="op-fig"><EvidenceBoard /></div>, more: <Go href="/abc-operations">Animal population management</Go> },
+        ]} />
+      </FxSec>
+
+      <FxSec name="The desk" tone="tint" center eyebrow="Try it" title="A queue, a record, one action."
+        lede="This is the coordinator's morning. Choose an item, read the record behind it and take the action it needs.">
+        <Wrap><OpDesk /></Wrap>
+      </FxSec>
+
+      <FxSec name="Paperwork" tone="night" eyebrow="Reports and claims" title="A month of field work, already written up."
+        lede="The funder's report, the claim package and the register are the same entries read three ways. Choose a document and watch it assemble.">
+        <Wrap><OpPaper /></Wrap>
+      </FxSec>
+
+      <FxSec name="Kaju" eyebrow="Kaju for field teams" title="One line instead of a long form.">
+        <div className="sy-wrap op-split">
+          <OpKaju />
+          <div className="op-split-copy">
+            <p className="fx-p">Tell Kaju the job. It looks the record up, fills the form in and shows where every value came from.</p>
+            <p className="fx-p">Kaju works through the product&apos;s own record tools and fixed rules today. It finds what is missing and prepares the next step. A person confirms it.</p>
+            <Go href="/platforms/kaju">Explore Kaju</Go>
           </div>
         </div>
-      </Sec>
+      </FxSec>
 
-      <Sec n={3} name="What a team uses" note="With the stage of each"
-        title="What an operator works with today.">
-        <Caps items={[
-          app("sangam", "Field Capture"), app("chakra", "Field Operations"), app("chakra", "Programme Management"),
-          app("sangam", "Data Integration"), app("chakra", "Evidence Verification"), app("kaju", "Kaju Workspace"), app("kaju", "Human Approval"),
-          app("kaju", "Document Intelligence"), app("chakra", "Work Orders and Contractor Management"),
-        ]} />
-      </Sec>
-
-      <Sec n={4} name="Your records" tone="tint" title="What you record is yours."
-        lede="Junewell hosts an organisation's records. Hosting gives Junewell no ownership of them and no right to sell or share them.">
-        <Facts items={[
-          ["You own it", <>The organisation that recorded a line owns it. A funder or an office sees only what you submit to it. <Go href="/data-governance" small>Data governance</Go></>],
+      <FxDark name="Your records" eyebrow="Ownership" title="What you record is yours."
+        lede="Junewell hosts your organisation's records. Hosting gives Junewell no ownership of them and no right to sell or share them."
+        more={<><Btn href="/data-governance" night line>Data governance</Btn></>}>
+        <FxPoints cols={4} items={[
+          ["You decide who sees it", "A funder or an office sees only what you submit to it."],
           ["It leaves as it arrived", "Registers, evidence and reports export to spreadsheet, CSV and PDF at any time, with their sources attached."],
           ["Old registers stay labelled", "A spreadsheet you bring in keeps its file and batch. Imported history is never shown as today's work."],
+          ["Running on real records", "Field capture, field operations, programme steps and evidence checks are live with partner organisations today."],
         ]} />
-        <div className="sy-partners">
-          <h3 className="sy-m"><b>{partners.length}</b> field partners in <b>{cities}</b> cities work with Junewell today</h3>
-          <ul>{partners.map((p) => <li key={p.name}>{p.name}<small>{p.city}</small></li>)}</ul>
-          <Go href="/customers" small>In what capacity</Go>
-        </div>
-      </Sec>
+      </FxDark>
 
-      <Uses n={5} ids={S.uses} why={{
-        chakra: "The day's queue, programmes step by step, and the month's package prepared for the office that funds you.",
-        sangam: "Capture on a phone, imports of the registers you already keep, and the source of every line.",
-        kaju: "Finds missing evidence and overdue follow-ups, and prepares records for a person to confirm.",
-      }} />
+      <FxSec name="Questions" eyebrow="FAQ" title="Questions from the field">
+        <FxFaq items={[
+          ["Does it work without signal?", "Yes. Field capture saves animals, visits and evidence on the phone and sends them when the phone is back in range."],
+          ["Do field staff need to install anything?", "No. Capture runs in the phone's browser."],
+          ["Can we bring the registers we already keep?", "Yes. Existing spreadsheets are read in and labelled by source file and batch, so imported history stays separate from current work."],
+          ["Which parts are live, and which are coming?", <>Field capture, field operations, programme management, register imports, evidence verification and Kaju with human approval are live. Reading forms and field notes into draft records is in staging on demo data. Work orders for contracted operators are in development. Each platform page lists <Link href="/platforms/chakra">every application and its stage</Link>.</>],
+          ["Does Junewell pay us or process claims?", "No. Junewell prepares the package and the evidence behind it. The office that funds you reviews it and pays through its own system."],
+        ]} />
+      </FxSec>
 
-      <Close n={6} title="Start with the register you already keep."
-        lede="Bring a spreadsheet and one programme. We walk through your own workflow, from capture to report, before anything is agreed.">
-        <Btn href="/demo?type=demo">Book a demo</Btn><Go href="/abc-operations">Animal population management</Go>
-      </Close>
-    </Page>
+      <FxCta title="Start with the register you already keep." lede="Bring a spreadsheet and one programme. We walk through your own workflow, from capture to report, before anything is agreed.">
+        <Btn href="/demo?type=demo">Book a demo</Btn><Btn href="/platforms/chakra" line>Explore Chakra</Btn><Btn href="/platforms/sangam" line>Explore Sangam</Btn>
+      </FxCta>
+    </FxPage>
   );
 }

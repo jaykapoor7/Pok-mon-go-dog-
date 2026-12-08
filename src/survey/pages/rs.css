@@ -40,7 +40,7 @@
 .rs-an-zone { position: relative; display: grid; align-content: start; gap: 6px; padding: 16px 16px 16px 16px; border-radius: 6px; background: rgba(20, 26, 53, 0.035); outline: 1.5px solid transparent; transition: background-color 0.25s, outline-color 0.25s, opacity 0.25s; }
 .rs-an-zone > i { position: absolute; top: 12px; right: 12px; }
 .rs-an-zone.is-provenance { grid-column: 1; grid-row: 2; } .rs-an-zone.is-coverage { grid-column: 1; grid-row: 3; }
-.rs-an-zone.is-limits { grid-column: 2; grid-row: 2; } .rs-an-zone.is-access { grid-column: 2; grid-row: 3; }
+.rs-an-zone.is-access { grid-column: 2; grid-row: 2; } .rs-an-zone.is-limits { grid-column: 2; grid-row: 3; }
 .rs-an[data-part]:not([data-part=""]) .rs-an-zone:not(.is-on) { opacity: 0.42; }
 .rs-an-zone.is-on { background: var(--sy-blue-wash); outline-color: var(--sy-blue); }
 .rs-an-k { margin: 0; font: 500 0.625rem/1 var(--sy-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sy-ink-3); }
@@ -64,12 +64,15 @@
 .rs-ch-demo { font: 500 0.625rem/1 var(--sy-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sy-ink-3); }
 .rs-ch svg { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; }
 .rs-ch-tick line { stroke: var(--sy-line); stroke-width: 1; }
-.rs-ch-tick text { font: 400 11px var(--sy-mono); fill: var(--sy-ink-3); }
+.rs-ch-tick text { font: 400 11px var(--sy-mono); fill: var(--sy-ink-3); transition: opacity 0.4s; }
+.rs-ch-tick .is-e, .rs-ch[data-mode="estimate"] .rs-ch-tick .is-r { opacity: 0; } .rs-ch[data-mode="estimate"] .rs-ch-tick .is-e { opacity: 1; }
+.rs-ch-squash { transition: transform 0.8s var(--sy-ease); } .rs-ch[data-mode="estimate"] .rs-ch-squash { transform: scaleY(var(--k)); }
 .rs-ch-base { stroke: var(--sy-ink); stroke-width: 1.2; }
 .rs-ch-bars rect { fill: var(--sy-blue); opacity: 0.55; transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform 0.9s var(--sy-ease-out) calc(0.2s + var(--i) * 70ms), opacity 0.35s; }
 .rs-ch.is-in .rs-ch-bars rect { transform: none; }
 .rs-ch-bars rect.is-on { opacity: 1; }
-.rs-ch-bars text { font: 600 12px var(--sy-ui); fill: var(--sy-ink-3); opacity: 0; transition: opacity 0.3s; }
+.rs-ch-bars text { font: 600 12px var(--sy-ui); fill: var(--sy-ink-3); opacity: 0; transition: opacity 0.3s, transform 0.8s var(--sy-ease); }
+.rs-ch[data-mode="estimate"] .rs-ch-bars text { transform: translateY(var(--dy)); }
 .rs-ch.is-in .rs-ch-bars text { opacity: 1; } .rs-ch-bars text.is-on { fill: var(--sy-ink); }
 .rs-ch-est { opacity: 0; transition: opacity 0.45s; }
 .rs-ch-band { fill: url(#rs-hatch); stroke: rgba(36, 87, 206, 0.5); stroke-width: 1; stroke-dasharray: 3 3; }
@@ -132,9 +135,10 @@
 
 /* ── access, on the ward ───────────────────────────────────────────── */
 .rs-ac { display: grid; gap: clamp(18px, 2.4vw, 28px); }
-.rs-ac-rail { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 2vw, 28px); }
-.rs-ac-rail::before, .rs-ac-rail::after { content: ""; position: absolute; left: 14px; right: 12.5%; top: 13px; height: 2px; background: var(--sy-line); }
-.rs-ac-rail::after { background: var(--sy-blue); transform-origin: 0 50%; transform: scaleX(calc(var(--at) / 3 * 0.86)); transition: transform 0.9s var(--sy-ease); right: 0; }
+.rs-ac-rail { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--g); }
+.rs-ac-rail { --g: clamp(10px, 2vw, 28px); }
+.rs-ac-rail::before, .rs-ac-rail::after { content: ""; position: absolute; left: 14px; right: calc((100% - var(--g) * 3) / 4 - 14px); top: 13px; height: 2px; background: var(--sy-line); }
+.rs-ac-rail::after { background: var(--sy-blue); transform-origin: 0 50%; transform: scaleX(calc(var(--at) / 3)); transition: transform 0.9s var(--sy-ease); }
 .fx .rs-ac-rail button { position: relative; z-index: 1; display: grid; gap: 6px; justify-items: start; text-align: left; width: 100%; min-height: 44px; cursor: pointer; }
 .rs-ac-rail i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--sy-paper); border: 2px solid var(--sy-line-2); font: 600 0.75rem/1 var(--sy-mono); font-style: normal; color: var(--sy-ink-3); transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
 .rs-ac-rail b { margin-top: 6px; font: 380 1.3rem/1.15 var(--sy-serif); letter-spacing: -0.012em; color: var(--sy-ink-3); transition: color 0.3s; }
@@ -142,7 +146,8 @@
 .rs-ac-rail li.is-done i { background: var(--sy-blue); border-color: var(--sy-blue); color: #fff; }
 .rs-ac-rail li.is-on i { border-color: var(--sy-blue); color: var(--sy-blue); box-shadow: 0 0 0 5px var(--sy-blue-wash); }
 .rs-ac-rail li.is-on b, .rs-ac-rail button:hover b { color: var(--sy-ink); } .rs-ac-rail li.is-on span { color: var(--sy-ink-2); }
-.rs-ac-map { position: relative; height: clamp(420px, 44vw, 600px); border-radius: 10px; overflow: hidden; background: #efe9d8; border: 1px solid var(--sy-line); }
+.rs-ac-map { position: relative; }
+.rs-ac-view { position: relative; height: clamp(300px, 44vw, 600px); border-radius: 10px; overflow: hidden; background: #efe9d8; border: 1px solid var(--sy-line); }
 .rs-ac-canvas { position: absolute; left: 50%; top: 50%; width: max(100%, 860px); transform: translate(-50%, -62%); }
 .rs-ac-canvas picture, .rs-ac-canvas img { display: block; width: 100%; height: 100%; }
 .rs-ac-canvas > svg, .rs-ac-tags { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -193,9 +198,8 @@
   .rs-nb-res { grid-template-columns: minmax(0, 1fr); }
   .rs-nb-cell { grid-template-columns: 34px minmax(0, 1fr); padding-left: 2px; }
   .rs-nb-acts { margin-left: 0; }
-  .rs-ac-map { height: auto; overflow: visible; background: none; border: 0; display: grid; gap: 12px; }
-  .rs-ac-canvas { position: relative; left: 0; top: 0; width: 100%; transform: none; border-radius: 10px; overflow: hidden; height: 320px; }
-  .rs-ac-canvas picture, .rs-ac-canvas > svg, .rs-ac-tags { position: absolute; left: 50%; top: 50%; width: 760px; height: auto; aspect-ratio: 2400 / 1700; transform: translate(-60%, -62%); inset: auto; left: 50%; top: 50%; }
+  .rs-ac-map { display: grid; gap: 12px; }
+  .rs-ac-canvas { width: 760px; }
   .rs-ac-card { position: static; width: auto; }
   .rs-ac-rail span { font-size: 0.875rem; }
 }

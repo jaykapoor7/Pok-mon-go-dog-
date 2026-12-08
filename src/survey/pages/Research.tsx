@@ -20,7 +20,7 @@ import { RsNotebook } from "./rs-notebook";
 import "./rs.css";
 
 const HATCHED = UNSURVEYED.slice().sort((a, b) => a.c[1] - b.c[1])[Math.floor(UNSURVEYED.length / 2)];
-const DENSE = SURVEYED.filter((c) => c.level === 3).sort((a, b) => b.c[1] - a.c[1])[2] ?? SURVEYED[0];
+const DENSE = SURVEYED.filter((c) => c.level === 3 && c.c[0] > 600 && c.c[0] < 1250).sort((a, b) => b.c[1] - a.c[1])[2] ?? SURVEYED[0];
 
 function DatasetCard() {
   return (
@@ -71,7 +71,7 @@ export function ResearchPage() {
 
       <FxSec name="Honest numbers" tone="tint" eyebrow="Counts and estimates" title="A count is a count. An estimate says so."
         lede="Junewell reports records as records. A population estimate is a different claim, so it comes as a range with its method and validation, or it does not ship."
-        more={<Go href="/research-standards">Research standards</Go>} flip
+        more={<Go href="/research-standards">Research standards</Go>}
         side={<RsChart />} />
 
       <FxSec name="Reproducible analysis" tone="night" eyebrow="Research workspace, in development" title="Question, method, result. Run it again."

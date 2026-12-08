@@ -48,6 +48,7 @@ export function CkHero() {
         <Painting name="plate" sizes="(max-width: 960px) 110vw, 64vw" eager />
         <svg viewBox={`0 0 ${M.w} ${M.h}`} aria-hidden focusable="false">
           <ellipse className="ck-base" cx={van.base[0]} cy={van.base[1]} rx={RS.rx} ry={RS.ry} />
+          {LEGS.map((l, i) => <path key={`c${i}`} className={`ck-leg is-case${step > i ? " is-on" : ""}`} pathLength={1} d={line(l)} />)}
           {LEGS.map((l, i) => <path key={i} className={`ck-leg${step > i ? " is-on" : ""}`} pathLength={1} d={line(l)} />)}
           {STOPS.map((s, i) => { const [x, y] = P(...s.at); return (
             <g key={s.name} className={`ck-stop${reached > i ? " is-on" : ""}${reached === i + 1 && step < 4 ? " is-now" : ""}`}>

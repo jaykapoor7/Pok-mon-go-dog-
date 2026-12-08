@@ -63,11 +63,11 @@ const EVENTS: { who: string; text: string; wide?: boolean }[] = [
 ];
 
 const LENSES = [
-  { title: "The world", by: "", line: "A city as it is. Animals, people, clinics and offices, most of it on no register." },
-  { title: "Sangam", by: "Data", line: "Every animal, place and event as one record, across the institutions that each hold a part." },
-  { title: "Drishti", by: "Geospatial", line: "What the records add up to, area by area, with the unknown drawn as unknown." },
-  { title: "Chakra", by: "Operations", line: "A programme funded, a team sent, a claim checked, each with a name and its evidence." },
-  { title: "Kaju", by: "AI", line: "Reads the record, checks the work and drafts the next step. A person confirms it." },
+  { title: "The world", by: "", line: "One ward, as it is. Every institution in it keeps its own records." },
+  { title: "Sangam", by: "Data", line: "Every animal, place and event, connected into one governed record." },
+  { title: "Drishti", by: "Geospatial", line: "The record on the map. See coverage, change and the gaps." },
+  { title: "Chakra", by: "Operations", line: "Teams sent, work verified, claims decided on evidence." },
+  { title: "Kaju", by: "AI", line: "Ask a question. Kaju reads the records and drafts the next step." },
 ];
 
 const subject = by(W.animals, "d-banyan-3");
@@ -182,6 +182,15 @@ export function Hero() {
 
         {/* what the current reading opens: one record, the legend, one decision */}
         <div className="sy-hero-slot">
+          <article className="sy-card sy-l sy-l0 is-world" aria-hidden={lens !== 0}>
+            <header><b>One ward, today</b><span className="sy-st is-demo">Demo data</span></header>
+            <ul className="sy-world">
+              <li><b>{DOGS.length}</b><span>animals</span></li>
+              <li><b>4</b><span>institutions</span></li>
+              <li><b>5</b><span>sources</span></li>
+              <li className="is-none"><b>0</b><span>connected</span></li>
+            </ul>
+          </article>
           <article className="sy-card sy-l sy-l1" aria-hidden={lens !== 1}>
             <header><b className="sy-code">{DOG.id}</b><span className="sy-st is-demo">Demo data</span></header>
             <h2>{DOG.what}</h2>
@@ -219,8 +228,9 @@ export function Hero() {
 
       <div className="sy-wrap sy-hero-top">
         <div className="sy-hero-copy">
-          <h1 id="sy-hero-h" className="sy-h1">Making complex systems work together.</h1>
-          <p className="sy-lede">Junewell connects data, operations and artificial intelligence to help institutions understand the world and act on it.</p>
+          <p className="fx-eyebrow">Data and intelligence infrastructure</p>
+          <h1 id="sy-hero-h" className="sy-h1 fx-h1">Making complex systems work together.</h1>
+          <p className="fx-lede">Junewell connects data, operations and artificial intelligence to help institutions understand the world and act on it.</p>
           <div className="sy-acts">
             <Link href="/demo" className="sy-btn is-ink">Request a demo<ArrowRight size={16} aria-hidden /></Link>
             {LIVE_DEMO_PUBLIC

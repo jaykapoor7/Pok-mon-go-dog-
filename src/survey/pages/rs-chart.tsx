@@ -10,16 +10,18 @@ import { useInView } from "../fx/useInView";
 import { BY_MONTH, MONTHS, MONTH_NAMES, UNSURVEYED } from "./rs-data";
 
 const W = 620, H = 360, L = 44, R = 18, T = 26, B = 40;
-const TOP = Math.ceil((BY_MONTH[5] * 2.3) / 50) * 50;
+/* two scales: the count fills the frame on its own; the estimate needs more room above it */
+const TOP_R = Math.ceil(BY_MONTH[5] / 25) * 25, TOP = Math.ceil((BY_MONTH[5] * 2.3) / 60) * 60;
 const x = (i: number) => Math.round(L + ((W - L - R) * (i + 0.5)) / 6);
 const y = (v: number) => Math.round((T + (H - T - B) * (1 - v / TOP)) * 10) / 10;
+const yr = (v: number) => Math.round((T + (H - T - B) * (1 - v / TOP_R)) * 10) / 10;
 const MID = BY_MONTH.map((_, i) => Math.round(BY_MONTH[5] * (1.5 + i * 0.012)));
 const SPREAD = [0.46, 0.4, 0.33, 0.28, 0.23, 0.19];
 const LO = MID.map((m, i) => Math.max(BY_MONTH[i], Math.round(m * (1 - SPREAD[i]))));
 const HI = MID.map((m, i) => Math.round(m * (1 + SPREAD[i])));
 const BAND = `M${HI.map((v, i) => `${x(i)} ${y(v)}`).join(" L")} L${[...LO].reverse().map((v, i) => `${x(5 - i)} ${y(v)}`).join(" L")} Z`;
 const LINE = `M${MID.map((v, i) => `${x(i)} ${y(v)}`).join(" L")}`;
-const TICKS = [0, TOP / 4, TOP / 2, (TOP * 3) / 4, TOP];
+const TICKS = [0, 0.25, 0.5, 0.75, 1];
 const BW = 46;
 
 export function RsChart() {
@@ -40,7 +42,7 @@ export function RsChart() {
         <defs>
           <pattern id="rs-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="7" height="7" fill="rgba(36,87,206,0.07)" /><line x1="0" y1="0" x2="0" y2="7" stroke="rgba(36,87,206,0.42)" strokeWidth="1.4" /></pattern>
         </defs>
-        {TICKS.map((t) => <g key={t} className="rs-ch-tick"><line x1={L} x2={W - R} y1={y(t)} y2={y(t)} /><text x={L - 8} y={y(t) + 4} textAnchor="end">{t}</text></g>)}
+        {TICKS.map((t) => <g key={t} className="rs-ch-tick"><line x1={L} x2={W - R} y1={y(t * TOP)} y2={y(t * TOP)} /><text className="is-r" x={L - 8} y={y(t * TOP) + 4} textAnchor="end">{t * TOP_R}</text><text className="is-e" x={L - 8} y={y(t * TOP) + 4} textAnchor="end">{t * TOP}</text></g>)}
         <g className="rs-ch-est" aria-hidden>
           <path className="rs-ch-band" d={BAND} />
           <path className="rs-ch-mid" d={LINE} />
@@ -48,8 +50,10 @@ export function RsChart() {
           <text className="rs-ch-stamp" x={x(1) - 26} y={y(HI[0]) - 14}>Research. Not available today.</text>
         </g>
         <g className="rs-ch-bars" aria-hidden>
-          {BY_MONTH.map((v, i) => <rect key={i} className={i === m ? "is-on" : undefined} x={x(i) - BW / 2} y={y(v)} width={BW} height={Math.round((y(0) - y(v)) * 10) / 10} rx="2" style={{ ["--i" as string]: i }} />)}
-          {BY_MONTH.map((v, i) => <text key={i} className={i === m ? "is-on" : undefined} x={x(i)} y={y(v) - 8} textAnchor="middle">{v}</text>)}
+          <g className="rs-ch-squash" style={{ transformOrigin: `0 ${y(0)}px`, ["--k" as string]: Math.round((TOP_R / TOP) * 1000) / 1000 }}>
+            {BY_MONTH.map((v, i) => <rect key={i} className={i === m ? "is-on" : undefined} x={x(i) - BW / 2} y={yr(v)} width={BW} height={Math.round((yr(0) - yr(v)) * 10) / 10} style={{ ["--i" as string]: i }} />)}
+          </g>
+          {BY_MONTH.map((v, i) => <text key={i} className={i === m ? "is-on" : undefined} x={x(i)} y={yr(v) - 8} textAnchor="middle" style={{ ["--dy" as string]: `${Math.round(y(v) - yr(v))}px` }}>{v}</text>)}
         </g>
         <line className="rs-ch-base" x1={L} x2={W - R} y1={y(0)} y2={y(0)} />
       </svg>

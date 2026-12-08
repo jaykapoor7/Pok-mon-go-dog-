@@ -14,8 +14,8 @@ type Part = "provenance" | "coverage" | "limits" | "access";
 const PARTS: { id: Part; mark: string; name: string; line: string }[] = [
   { id: "provenance", mark: "A", name: "Provenance", line: "Who holds it and how it reached the catalogue. Imported rows keep their file and batch." },
   { id: "coverage", mark: "B", name: "Coverage", line: "The places and the kind of record. History is labelled as history, never as current work." },
-  { id: "limits", mark: "C", name: "Limits", line: "What the data cannot show, written by the people who know it best." },
-  { id: "access", mark: "D", name: "Access terms", line: "Open, from its publisher, or by approved request. Third-party data is credited, never redistributed." },
+  { id: "access", mark: "C", name: "Access terms", line: "Open, from its publisher, or by approved request. Third-party data is credited, never redistributed." },
+  { id: "limits", mark: "D", name: "Limits", line: "What the data cannot show, written by the people who know it best." },
 ];
 const SHORT: Record<Access, string> = { open: "Open", request: "From its publisher", restricted: "By approved request" };
 const TAB: Record<string, string> = { "published-surveys": "Published surveys", "jamshedpur-cnvr": "Jamshedpur clinic records", "ranchi-mission-rabies": "Ranchi vaccination drive", "iiser-kolkata": "West Bengal observations", "partner-operations": "Partner programme records" };
@@ -54,12 +54,12 @@ export function RsAnatomy() {
             <p className="rs-an-k">Covers</p><p className="rs-an-v">{d.geography}</p>
           </div>
           <div {...zone("limits")}>
-            <i aria-hidden>C</i>
+            <i aria-hidden>D</i>
             <p className="rs-an-k">Cannot show</p>
             <ul>{d.limitations.map((l) => <li key={l}>{l}</li>)}</ul>
           </div>
           <div {...zone("access")}>
-            <i aria-hidden>D</i>
+            <i aria-hidden>C</i>
             <p className="rs-an-k">Access</p><p className="rs-an-v"><em className={`rs-an-acc is-${d.access}`}>{SHORT[d.access]}</em><span className="rs-an-sr">{ACCESS_LABEL[d.access]}</span></p>
             <p className="rs-an-t">{d.licence}</p>
             {ext ? <a className="sy-link" href={d.obtain.href} target="_blank" rel="noreferrer">{d.obtain.label}<ArrowRight size={14} aria-hidden /></a> : <Link className="sy-link" href={d.obtain.href} prefetch={false}>{d.obtain.label}<ArrowRight size={14} aria-hidden /></Link>}

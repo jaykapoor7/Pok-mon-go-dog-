@@ -1,128 +1,97 @@
-/* /developers: the developer landing page. It says what can be taken out
-   of Junewell today (file exports, a published dataset, an embed, approved
-   extracts), shows the real shape of those files, and names what is in
-   development (governed APIs) without describing it as available.
+/* /developers. Build on the same record the platforms use. The page is
+   exact about what exists: governed file exports, register imports, an
+   open dataset, an embed and research access run today; governed APIs,
+   event delivery and the ontology registry are in development, and
+   there is no public API, key, webhook or SDK. That is said once, under
+   the opening, and summed up in the dark card. Everything drawn as an
+   API is marked as a design preview. Types and fields are read from the
+   product's ontology registry; file shapes follow src/lib/files. */
 
-   The file shapes below follow the code that writes them:
-   src/lib/files/native.ts (CSV preamble, GeoJSON features),
-   src/lib/files/reports.ts (columns), src/sp4/research/server.ts
-   (published survey columns). Values are placeholders and marked so. */
+import { ONTOLOGY } from "@/lib/ontology/registry";
+import { Crop, FxCta, FxDark, FxHero, FxPage, FxPoints, FxSec, Btn, Go, Wrap } from "../fx/parts";
+import { platform } from "../platforms";
+import { DvExplorer, type DvType } from "./dv-explorer";
+import { DvFiles } from "./dv-files";
+import { DvHero } from "./dv-hero";
+import { DvRoles } from "./dv-roles";
+import { DvStream } from "./dv-stream";
+import "./dv.css";
 
-import { Btn, Caps, Close, Facts, Go, Hero, Page, Sec, Stands, app, type Cap } from "./parts";
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+const path = (t: { plural: string }) => t.plural.toLowerCase().replace(/\s+/g, "-");
+const KIND: Record<string, string> = { text: "text", date: "date", datetime: "datetime", number: "number", status: "status", code: "code", bool: "true | false", money: "amount", list: "list" };
+const TYPES: DvType[] = ONTOLOGY.map((t) => {
+  const seen = new Set<string>();
+  const fields = t.sources.flatMap((s) => s.props).filter((p) => { const k = slug(p.label); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8).map((p) => ({ key: slug(p.label), kind: KIND[p.kind ?? "text"] }));
+  const links = t.links.filter((l, i, a) => l.to !== t.id && a.findIndex((x) => x.to === l.to) === i).map((l) => ({ path: path(ONTOLOGY.find((x) => x.id === l.to)!), label: l.label }));
+  return { id: t.id, name: t.name, path: path(t), means: t.means, fields, links, access: t.access };
+});
 
 const FORMATS = ["PDF", "DOCX", "XLSX", "CSV", "PPTX", "GeoJSON", "KML"];
-
-function Csv() {
-  return (
-    <div className="sy-cd" role="group" aria-label="The shape of a CSV export, with placeholder values">
-      <div className="sy-cd-top"><b>open-cases.csv</b><span className="sy-st is-demo">Placeholder values</span></div>
-      <pre tabIndex={0}>{[
-        <i key="1">Junewell | Open cases | Your organisation{"\n"}</i>,
-        <i key="2">Generated 8 December 2026, 10:42 am from Junewell records{"\n"}</i>,
-        "\n",
-        <b key="3">Case,Title,Place,Status,Opened,Assigned to{"\n"}</b>,
-        "C-1067,Limping near the tank,Tank road,open,2026-12-02,Unassigned\n",
-        "C-1071,Post-operative check,Ward 12,open,2026-12-05,A. Coordinator\n",
-      ]}</pre>
-      <p className="sy-cd-note">Two lines say what the file is and when it was made. The header row follows a blank line.</p>
-    </div>
-  );
-}
-
-const Q = (v: string) => `"${v}"`;
-const K = (v: string, n = 0) => <u key={`${v}${n}`}>{Q(v)}</u>;
-
-function Geo() {
-  return (
-    <div className="sy-cd" role="group" aria-label="The shape of a GeoJSON export, with placeholder values">
-      <div className="sy-cd-top"><b>animals.geojson</b><span className="sy-st is-demo">Placeholder values</span></div>
-      <pre tabIndex={0}>{[
-        "{\n ", K("type"), ": ", <b key="b">{Q("FeatureCollection")}</b>, ",\n ",
-        K("name"), `: ${Q("Animals")},\n `,
-        K("features"), ": [{\n  ",
-        K("type", 1), `: ${Q("Feature")},\n  `,
-        K("geometry"), `: { ${Q("type")}: ${Q("Point")}, ${Q("coordinates")}: [`, <i key="g">lng, lat</i>, "] },\n  ",
-        K("properties"), ": {\n",
-        `   ${Q("name")}: ${Q("SP-D-4K7M2Q")},\n`,
-        `   ${Q("sterilisation")}: ${Q("sterilised")},\n`,
-        `   ${Q("vaccination")}: `, <b key="i">{Q("unknown")}</b>, "\n  }\n }]\n}\n",
-      ]}</pre>
-      <p className="sy-cd-note">Only records with real coordinates are written. An unknown status is exported as unknown, never as a negative.</p>
-    </div>
-  );
-}
-
-function Survey() {
-  return (
-    <div className="sy-cd" role="group" aria-label="The published survey dataset, its citation line and its columns">
-      <div className="sy-cd-top"><b>published-surveys.csv</b><span className="sy-st is-live on-night">Open</span></div>
-      <pre tabIndex={0}>{[
-        <i key="1"># Junewell published survey results. Retrieved 2026-12-08. Cite as: …{"\n"}</i>,
-        <b key="2">survey_id,organisation,city,state,survey,method,area,{"\n"}starts_on,ends_on,animals,sterilised,not_sterilised,{"\n"}sterilisation_unknown,vaccinated,not_vaccinated,{"\n"}vaccination_unknown,sterilised_pct_of_checked,{"\n"}vaccinated_pct_of_checked,observations,collectors,published_at{"\n"}</b>,
-      ]}</pre>
-      <p className="sy-cd-note">Aggregate rows only, with no personal data and no exact coordinates. Proportions are of animals checked, not of the population. The file has no rows until an organisation chooses to publish a survey.</p>
-    </div>
-  );
-}
-
-const TODAY: Cap[] = [
-  { name: "File exports", stage: "live", pf: "sangam", line: "Reports and registers leave as PDF, DOCX, XLSX, CSV, PPTX, GeoJSON or KML, built from the signed-in person's own records." },
-  { name: "Register imports", stage: "live", pf: "sangam", line: "Excel and CSV registers are read in, matched to animals already on record, and labelled with their file and batch." },
-  { name: "Published survey dataset", stage: "live", pf: "sangam", line: "One open CSV of aggregate survey results, with a citation line. Published only when the surveying organisation chooses." },
-  { name: "Organisation embed", stage: "live", pf: "drishti", line: "A public widget of an organisation's recorded work, by rounded area, to place on its own site." },
-  { name: "Research access requests", stage: "live", pf: "sangam", line: "Partner records can be requested for research, with a stated purpose. Nothing is released unless the organisation that recorded them approves." },
-];
-
-const NOT: [string, string][] = [
-  ["No public API", "There is no versioned, documented API for third parties, and no API keys are issued. The application's own endpoints are internal and can change without notice."],
-  ["No webhooks or SDK", "Nothing is pushed to other systems, and there is no client library. A WhatsApp intake channel is built and not connected."],
-  ["No government integration", "No municipal or state system is connected. One would be built only at a department's request."],
-];
+const AHEAD = ["Data Exchange and Governed APIs", "Ontology Manager", "Data Pipelines", "Record Explorer"].map((n) => platform("sangam").apps.find((a) => a.name === n)!);
 
 export function DevelopersPage() {
   return (
-    <Page id="developers">
-      <Hero name="Developers" aside={<Csv />}
-        title="What you can take out today, and what is being built."
-        lede="Junewell has no public API yet. What exists is plainer and already useful: governed file exports in open formats, an open dataset, and an embed. Governed APIs are in development, and this page will say when that changes.">
-        <a href="#today" className="sy-btn is-ink">What exists today</a><a href="#ahead" className="sy-btn is-line">What is in development</a>
-      </Hero>
+    <FxPage id="developers" pf="sangam">
+      <FxHero name="Developers" eyebrow="Developers"
+        title="Build on the record the platforms use."
+        lede="Animals, places, programmes and claims as one governed record, with the source of every value and the permissions of whoever is asking. Take it out as open files today. Governed APIs are being built."
+        actions={<><a href="#today" className="sy-btn is-ink">What works today</a><a href="#explore" className="sy-btn is-line">Explore the record</a></>}
+        visual={<DvHero />} />
 
-      <Sec n={2} name="Available today" note="Runs on real records" id="today"
-        title="Five ways records come in and go out."
-        lede="Each one runs under the same permissions as the application. An export contains what the person downloading it may read, and nothing else.">
-        <Caps items={TODAY} />
-        <p className="sy-data-more"><Go href="/research/catalogue">The dataset catalogue</Go><Go href="/docs">Product guide</Go></p>
-      </Sec>
+      <div className="dv-early" role="note">
+        <div className="sy-wrap">
+          <span className="sy-st is-ahead">Early</span>
+          <p><b>There is no public API yet.</b> Requests on this page preview the governed API that is in development, and are marked as previews. Exports, imports, the open dataset and the embed run on real records today.</p>
+        </div>
+      </div>
 
-      <Sec n={3} name="Data formats" note="As the code writes them" tone="night"
-        title="Open formats, with the source attached."
-        lede="A file from Junewell says what it is. Spreadsheets open on an About sheet. A CSV begins with two lines naming the report and when it was generated. Map files carry only records that have real coordinates.">
-        <ul className="sy-pg-fmt" aria-label="Export formats" style={{ marginBottom: 22 }}>{FORMATS.map((f) => <li key={f} style={{ background: "transparent", borderColor: "var(--sy-on-night-line)" }}>{f}</li>)}</ul>
-        <div className="sy-pg-split is-even"><Geo /><Survey /></div>
-      </Sec>
+      <FxSec name="Available today" id="today" eyebrow="Works today" title="Every record leaves in an open format."
+        lede="Reports and registers export with their source attached, built from what the signed-in person may read and nothing else. Open a file to see its shape."
+        more={<><Go href="/research/catalogue">The dataset catalogue</Go><Go href="/docs">Product guide</Go></>}>
+        <Wrap>
+          <DvFiles />
+          <ul className="dv-fmt" aria-label="Export formats">{FORMATS.map((f) => <li key={f}>{f}</li>)}</ul>
+          <FxPoints cols={3} items={[
+            ["Bring registers in", "Excel and CSV registers are read in, matched to animals already on record, and labelled with their file and batch."],
+            ["Embed your own work", "A public widget of an organisation's recorded work, by rounded area, to place on its own site."],
+            ["Request data for research", <>Partner records are released for a stated purpose only when the organisation that recorded them approves. <Go href="/research/access">Request access</Go></>],
+          ]} />
+        </Wrap>
+      </FxSec>
 
-      <Sec n={4} name="Governed access" title="One set of rules for people, for exports and for AI."
-        lede="Access is decided in the database, by organisation and role, on every read. That is why an export, a research extract and an answer from Kaju can never show more than the person asking is allowed to open.">
-        <Facts items={[
-          ["By session, not by key", "Exports and tools run as the signed-in person. There are no shared service credentials to leak or over-share."],
-          ["Owner decides release", <>Partner records are released to a researcher only when the organisation that recorded them approves. <Go href="/research/access" small>Request access</Go></>],
-          ["Public means rounded", "Anything public shows an area, never an exact location, and never a reporter's identity."],
-        ]} />
-      </Sec>
+      <FxSec name="The record" id="explore" tone="tint" eyebrow="The record" title="Thirteen object types. One way to ask for each."
+        lede="The ontology that the platforms share is the contract an integration would read. Choose a type to see its fields, its links and who may read it.">
+        <Wrap><DvExplorer types={TYPES} /></Wrap>
+      </FxSec>
 
-      <Sec n={5} name="In development" note="Not available yet" tone="tint" id="ahead"
-        title="Governed APIs are being built. They do not exist yet."
-        lede="The applications below are in development in Sangam. None has a date, and none should be planned against until its stage changes here.">
-        <Caps items={[app("sangam", "Data Exchange and Governed APIs"), app("sangam", "Ontology Manager"), app("sangam", "Data Pipelines"), app("sangam", "Record Explorer")]} />
-        <Stands stage="building">The intended shape: records delivered to another system under a contract and the recording organisation&apos;s permission, described by the shared ontology, with every delivery logged. This is a direction, not a specification.</Stands>
-        <ul className="sy-pg-not" style={{ marginTop: "clamp(30px, 4vw, 52px)" }}>{NOT.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul>
-      </Sec>
+      <FxSec name="Permissions" eyebrow="Governed access" title="The reader decides the response."
+        lede="Access is checked in the database on every read, by organisation and role. An export, a research extract and an answer from Kaju can never show more than the person asking may open."
+        side={<DvRoles />}
+        more={<Go href="/data-governance">Data governance and security</Go>} />
 
-      <Close n={6} title="Tell us what you need to connect."
-        lede="If your institution needs records delivered to a system of its own, say which system and which records. It shapes what is built first.">
-        <Btn href="/contact?subject=Integration%20and%20data%20access">Write to us</Btn><Btn href="/platform" line>Technology and architecture</Btn>
-      </Close>
-    </Page>
+      <FxSec name="Events" tone="tint" eyebrow="Events" title="Every action is already an event."
+        lede="Sign-offs, evidence, claims and decisions are written in order, with who made them. Delivering that stream to a system of your own is in development: nothing is pushed anywhere today.">
+        <Wrap><DvStream source={<Crop art="centre" focus={[0.47, 0.42]} zoom={2.1} ratio="4 / 3" />} /></Wrap>
+      </FxSec>
+
+      <FxDark name="What exists" eyebrow="Where it stands" title="Exactly what you can plan against."
+        lede="Stages are stated the way the rest of the site states them. Nothing in development has a date, and none of it should be planned against until its stage changes here."
+        more={<><Btn href="/platform" night line>Technology and architecture</Btn><Btn href="/platforms/sangam" night line>Sangam</Btn></>}>
+        <div className="dv-stand">
+          <div className="is-live"><p><i aria-hidden />Live</p><ul>{["File exports in seven formats", "Register imports from Excel and CSV", "Published survey dataset, open CSV", "Organisation embed", "Research access requests"].map((x) => <li key={x}><b>{x}</b></li>)}</ul></div>
+          <div className="is-building"><p><i aria-hidden />In development</p><ul>{AHEAD.map((a) => <li key={a.name}><b>{a.name}</b><span>{a.line}</span></li>)}</ul></div>
+          <div className="is-none"><p><i aria-hidden />Not available</p><ul>
+            <li><b>Public API and API keys</b><span>The application&apos;s own endpoints are internal and can change without notice.</span></li>
+            <li><b>Webhooks and SDK</b><span>Nothing is pushed to other systems. A WhatsApp intake channel is built and not connected.</span></li>
+            <li><b>Government system integration</b><span>None is connected. One would be built only at a department&apos;s request.</span></li>
+          </ul></div>
+        </div>
+      </FxDark>
+
+      <FxCta title="Tell us what you need to connect." lede="Say which system and which records. It shapes what is built first.">
+        <Btn href="/contact?subject=Integration%20and%20data%20access">Write to us</Btn><Btn href="/platform" line>See the architecture</Btn>
+      </FxCta>
+    </FxPage>
   );
 }

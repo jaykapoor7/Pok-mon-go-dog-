@@ -51,7 +51,7 @@ export function PhSignal() {
           <div className="ph-sig-line" style={{ bottom: `${(line / MAX) * 100}%` }} aria-hidden><span>Review line: {line} a week</span></div>
           <div className="ph-sig-flags" aria-hidden>{n.map((v, i) => <i key={i} className={v >= line ? "is-on" : undefined} style={{ left: `${((i * 10 + 5) / (WEEKS.length * 10)) * 100}%`, bottom: `${(v / MAX) * 100}%` }}>{v}</i>)}</div>
         </div>
-        <div className="ph-sig-x" aria-hidden>{WEEKS.map((w, i) => <span key={w} className={i % 2 ? "is-odd" : undefined}>{w}</span>)}</div>
+        <div className="ph-sig-x" aria-hidden>{WEEKS.map((w, i) => <span key={w} className={i % 3 ? "is-thin" : undefined}>{w}</span>)}</div>
       </div>
 
       <div className="ph-sig-foot">

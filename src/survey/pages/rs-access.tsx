@@ -65,7 +65,7 @@ export function RsAccess() {
         ))}
       </ol>
       <div className="rs-ac-map">
-        <div className="rs-ac-canvas" style={{ aspectRatio: `${W.w} / ${W.h}` }}>
+        <div className="rs-ac-view"><div className="rs-ac-canvas" style={{ aspectRatio: `${W.w} / ${W.h}` }}>
           <Painting name="ward" sizes="(max-width: 960px) 190vw, 1320px" />
           <svg viewBox={`0 0 ${W.w} ${W.h}`} aria-hidden focusable="false">
             <polygon className="rs-ac-own" points={POLY} />
@@ -79,7 +79,7 @@ export function RsAccess() {
             <span className="sy-tag is-id rs-ac-t-own" style={at(W, [OWNER.at[0] + 180, OWNER.at[1] + 20])}>The organisation that recorded it</span>
             <span className="sy-tag rs-ac-t-ask" style={at(W, [AWAY[0], AWAY[1] - 18])}>Research institution</span>
           </div>
-        </div>
+        </div></div>
         <div className="rs-ac-card" aria-live="polite">
           {step === 0 ? <>
             <header><FileText size={15} aria-hidden /><b>Access request</b></header>

@@ -42,6 +42,7 @@ export function CkWheel() {
               <text x={tx} y={ty + 14} textAnchor="middle">{x.name}</text>
             </g>
           ); })}
+          {STEPS.map((x, k) => <path key={x.name} className="ck-wheel-arrow" d="M-5 -6 L6 0 L-5 6 Z" transform={`translate(${pt(R + 12, -90 + k * (360 / N))}) rotate(${k * (360 / N)})`} />)}
           <circle className="ck-wheel-hub" cx={C} cy={C} r="7" />
         </svg>
         <p className="ck-wheel-mid" aria-hidden><b>Chakra</b><span>and round again</span></p>
@@ -50,7 +51,7 @@ export function CkWheel() {
         <div className="ck-wheel-tabs" role="group" aria-label="The steps of the wheel">
           {STEPS.map((x, k) => <button key={x.name} type="button" aria-pressed={step === k} onClick={() => go(k)}>{x.name}</button>)}
         </div>
-        <div className="ck-wheel-text" key={step} aria-live="polite">
+        <div className="ck-wheel-text" key={step}>
           <p className="fx-h3">{s.title}</p>
           <p className="fx-p">{s.line}</p>
           <p className="ck-wheel-apps"><span>Done by</span>{s.apps.map((a) => <b key={a}>{a}</b>)}</p>

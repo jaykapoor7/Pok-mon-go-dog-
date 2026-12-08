@@ -10,7 +10,8 @@
    the dogs standing within twenty metres, and which of them are notched. */
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { arc, projector, ring } from "../geo";
+import { projector, ring } from "../geo";
+import { bend } from "./ph-bend";
 import { Painting } from "../Painting";
 import { dogs, manifest, thing } from "../fx/Scene";
 import { useInView } from "../fx/useInView";
@@ -80,8 +81,8 @@ export function PhTrace() {
               <ellipse className="ph-t-area" cx={AREA_C[0]} cy={AREA_C[1]} rx={AREA.rx} ry={AREA.ry} />
               {NEAR.map((d) => <ellipse key={d.id} className={`ph-t-dot${d.tag === "notch" ? " is-vac" : ""}`} cx={d.base[0]} cy={d.base[1]} rx="17" ry="10.5" />)}
             </g>
-            <path className={`ph-t-route is-neem${stop >= 2 ? " is-on" : ""}`} pathLength={1} d={arc(D.base, A.base, -0.2)} />
-            <path className={`ph-t-route${stop >= 1 ? " is-on" : ""}`} pathLength={1} d={arc(P.base, D.base, 0.26)} />
+            <path className={`ph-t-route is-neem${stop >= 2 ? " is-on" : ""}`} pathLength={1} d={bend(D.base, A.base, -0.22)} />
+            <path className={`ph-t-route${stop >= 1 ? " is-on" : ""}`} pathLength={1} d={bend(P.base, D.base, -0.2)} />
             <ellipse className={`ph-t-ring is-neem${stop >= 2 ? " is-on" : ""}`} cx={A.base[0]} cy={A.base[1]} rx="60" ry="37" />
             <ellipse className={`ph-t-ring is-blue${stop >= 1 ? " is-on" : ""}`} cx={D.base[0]} cy={D.base[1]} rx="24" ry="15" />
             <ellipse className="ph-t-ring is-flame is-on" cx={P.base[0]} cy={P.base[1]} rx="26" ry="16" />

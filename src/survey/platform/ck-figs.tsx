@@ -141,11 +141,15 @@ export function CkDecide() {
         {TRAIL.map(([d, t, who, tone], k) => <li key={t} className={`ck-a${tone ? ` is-${tone}` : ""}`} style={i(k * 2)}><time>{d}</time><i aria-hidden>{tone === "warn" ? <RotateCcw size={10} strokeWidth={2.6} /> : tone === "ok" ? <Check size={10} strokeWidth={3.2} /> : null}</i><span><b>{t}</b><small>{who}</small></span></li>)}
       </ol>
       <div className="sy-card ck-sign ck-a" style={i(9)}>
-        <header><b className="sy-code">ABC-0924</b><em className="sy-v is-ok">Accepted</em></header>
-        <p className="ck-sign-note">Approved for payment. The payment itself stays in the office&rsquo;s own system.</p>
-        <div className="ck-signer">
-          <Crop art="office" focus={[0.473, 0.585]} zoom={7} ratio="1 / 1" />
-          <p><b>Reviewing officer</b><small>Ward office, 7 Oct 2026, 11:42 am</small></p>
+        <div className="ck-sign-art" aria-hidden>
+          <Crop art="office" focus={[0.5, 0.56]} zoom={2.1} ratio="16 / 8" />
+          <span className="sy-tag is-id">Reviewing officer</span>
+        </div>
+        <div className="ck-sign-in">
+          <header><b className="sy-code">ABC-0924</b><span className="ck-amt">{rupees(RATE)}</span></header>
+          <p className="ck-sign-acts" aria-hidden><span className="is-on"><Check size={13} strokeWidth={3} />Accepted</span><span><RotateCcw size={13} />Return</span></p>
+          <p className="ck-sign-note">Approved for payment. The payment itself stays in the office&rsquo;s own system.</p>
+          <p className="ck-signer"><b>Signed by the reviewing officer</b><small>Ward office, 7 Oct 2026, 11:42 am</small></p>
         </div>
         <p className="ck-stamp" aria-hidden>Decided by name</p>
       </div>
