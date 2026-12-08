@@ -63,13 +63,13 @@ export function Fragments() {
   const a = (i: number) => ({ "--a": (0.1 + i * 0.15).toFixed(2) }) as CSSProperties;
 
   return (
-    <section ref={root} className={`sy-frag${live ? " is-live" : ""}`} data-sy-sheet="2" data-sy-name="The gap" aria-labelledby="sy-frag-h">
+    <section ref={root} className={`sy-frag${live ? " is-live" : ""}`} data-sy-sheet="2" data-sy-name="The problem" aria-labelledby="sy-frag-h">
       <div className="sy-frag-pin">
         <div className="sy-wrap">
-          <div className="sy-sh"><span className="sy-m"><b>02</b> The gap</span><span className="sy-m">Illustrative records</span></div>
+          <p className="fx-eyebrow sy-frag-eyebrow">The problem</p>
           <div className="sy-frag-head">
-            <h2 id="sy-frag-h" className="sy-h2">One animal, on five registers that never meet.</h2>
-            <p className="sy-p is-lg">A resident&apos;s message. An operator&apos;s surgery register. A veterinarian&apos;s vaccination card. A hospital&apos;s bite register. A municipal claim sheet. Each institution keeps its own, and none can see the others. Sangam reads them into one record and keeps the source of every line.</p>
+            <h2 id="sy-frag-h" className="sy-h2">Your data already exists. It just does not connect.</h2>
+            <p className="sy-p is-lg">The same animal sits in a resident&apos;s message, a surgery register, a vaccination card, a hospital log and a claim sheet. Sangam reads all five into one record and keeps the source of every line.</p>
           </div>
 
           <div ref={stage} className="sy-frag-stage">
@@ -111,7 +111,7 @@ export function Fragments() {
             <article className="sy-rec" aria-label={`The record for ${DOG.id}, an illustrative record`}>
               <header>
                 <span><b className="sy-code">{DOG.id}</b><small>{DOG.place}</small></span>
-                <span className="sy-st is-demo">Illustrative</span>
+                <span className="sy-st is-demo">Demo data</span>
               </header>
               <dl>
                 {ROWS.map((r, i) => (

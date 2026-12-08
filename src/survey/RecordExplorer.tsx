@@ -133,7 +133,7 @@ export function RecordExplorer() {
           <article className="sy-rx-card sy-onpaper" aria-live="polite" key={`${sel}-${role}`}>
             <header>
               <span className="sy-rx-kind"><I size={14} aria-hidden />{r.kind}{r.code && !locked ? <b className="sy-code">{r.code}</b> : null}</span>
-              <span className="sy-st is-demo">Illustrative</span>
+              <span className="sy-st is-demo">Demo data</span>
             </header>
             {locked ? (
               <div className="sy-rx-locked">

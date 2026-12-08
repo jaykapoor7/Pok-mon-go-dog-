@@ -437,3 +437,13 @@
   .sy-stage-table span[role="cell"]::before { content: attr(data-stage); font: 500 0.6875rem/1.5 var(--sy-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--sy-ink-3); }
 }
 .sy-iq-note { margin-top: 16px; max-width: 52em; }
+
+/* ── homepage sections on the page kit (fx): no ruled, numbered headers ── */
+.sy-frag-eyebrow { margin-bottom: 16px; }
+.sy-stack .fx-eyebrow { margin-bottom: 16px; }
+.sy-data-head { margin-bottom: clamp(32px, 4.4vw, 60px); }
+.sy-data .fx-points { margin-top: clamp(32px, 4vw, 56px); }
+.sy-office .sy-intro { display: grid; gap: 16px; justify-items: start; }
+.sy-kaju-copy .fx-points { margin-top: 8px; gap: 18px 28px; }
+.sy-kaju-copy .fx-points dt { font-size: 0.9375rem; margin-bottom: 3px; }
+.sy-kaju-copy .fx-points dd { font-size: 0.875rem; }

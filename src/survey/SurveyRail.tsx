@@ -15,7 +15,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const STEPS = [2, 5, 10, 20, 25, 50, 100, 200, 500];
-const two = (n: number) => String(n).padStart(2, "0");
 
 export function SurveyRail() {
   const path = usePathname() ?? "/";
@@ -74,7 +73,7 @@ export function SurveyRail() {
       <div className="sy-wrap sy-rail-in">
         <p className="sy-rail-where" style={{ margin: 0 }}>
           <span className="sy-rail-dot" aria-hidden />
-          {where ? <><b>Sheet {two(where.n)}/{two(where.of)}</b><span>{where.name}</span></> : <><b>Junewell</b><span>{page}</span></>}
+          <b>Junewell</b><span>{where?.name || page}</span>
         </p>
         {scale ? (
           <>
@@ -84,8 +83,6 @@ export function SurveyRail() {
             <span className="sy-rail-sep" aria-hidden />
           </>
         ) : <span style={{ marginLeft: "auto" }} />}
-        <span className="sy-rail-note">Product views are illustrative, not customer data</span>
-        <span className="sy-rail-sep" aria-hidden />
         <span className="sy-rail-time" suppressHydrationWarning>{time ? `${time} IST` : ""}</span>
       </div>
     </div>

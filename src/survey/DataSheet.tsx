@@ -1,34 +1,25 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { Go, FxPoints } from "./fx/parts";
 import { RecordExplorer } from "./RecordExplorer";
 
-/* Sheet 04: Sangam, data infrastructure, the foundation. The page goes
-   to night here and stays there for two sheets, because data and
-   intelligence are one pillar: first the record itself, connected and
-   governed, then what a city's worth of it can answer.
-
-   The three properties under the drawing are the ones the security and
-   data-governance pages set out in full. */
-const FACTS: [string, string][] = [
-  ["Sourced", "Every line names the register, person or device it came from. What no source holds is shown as not recorded."],
-  ["Governed", "Each institution opens what its role allows. Every change is kept, with who made it and when."],
-  ["Portable", "Records leave as they arrived: spreadsheets, PDF and GeoJSON, with their sources attached."],
-];
-
+/* Sangam on the homepage: the page goes to night and the record itself
+   is on the table. Open any record and follow it to the others; change
+   who is looking and what they may open changes with it. */
 export function DataSheet() {
   return (
-    <section className="sy-sec sy-data sy-night" data-sy-sheet="4" data-sy-name="Sangam" data-pf="sangam" aria-labelledby="sy-data-h">
+    <section className="sy-sec sy-data sy-night" data-sy-sheet="" data-sy-name="Sangam" data-pf="sangam" aria-labelledby="sy-data-h">
       <div className="sy-wrap">
-        <div className="sy-sh"><span className="sy-m"><b>04</b> Sangam <i>Data infrastructure</i></span><span className="sy-m">Illustrative records</span></div>
-        <div className="sy-duo">
-          <h2 id="sy-data-h" className="sy-h2">Every animal, place and event, in one connected record.</h2>
-          <p className="sy-p is-lg">Sangam means confluence. It keeps a single record of what a programme touches: animals, places, events, institutions, and the contracts and claims between them. Open any one and follow it to the others.</p>
+        <div className="fx-head sy-data-head">
+          <p className="fx-eyebrow">Sangam · Data infrastructure</p>
+          <h2 id="sy-data-h" className="fx-h2">Everything you know, in one connected record.</h2>
+          <p className="fx-p">Animals, places, events, institutions and the contracts between them. Open any one and follow it to the rest. Switch who is looking, and see exactly what they can open.</p>
+          <div className="fx-more"><Go href="/platforms/sangam">Explore Sangam</Go></div>
         </div>
         <RecordExplorer />
-        <dl className="sy-trio">
-          {FACTS.map(([t, d]) => <div key={t}><dt className="sy-h3">{t}</dt><dd className="sy-s">{d}</dd></div>)}
-        </dl>
-        <p className="sy-data-more"><Link className="sy-link" href="/platforms/sangam">Sangam, in full<ArrowRight size={15} aria-hidden /></Link><Link className="sy-link" href="/data-governance">How the record is governed<ArrowRight size={15} aria-hidden /></Link></p>
+        <FxPoints cols={3} items={[
+          ["Sourced", "Every value names the register, person or device it came from."],
+          ["Governed", "Each institution opens what its role allows. Every change is kept."],
+          ["Portable", "Records leave as they arrived: spreadsheets, PDF and GeoJSON."],
+        ]} />
       </div>
     </section>
   );

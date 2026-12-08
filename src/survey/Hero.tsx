@@ -183,7 +183,7 @@ export function Hero() {
         {/* what the current reading opens: one record, the legend, one decision */}
         <div className="sy-hero-slot">
           <article className="sy-card sy-l sy-l1" aria-hidden={lens !== 1}>
-            <header><b className="sy-code">{DOG.id}</b><span className="sy-st is-demo">Illustrative</span></header>
+            <header><b className="sy-code">{DOG.id}</b><span className="sy-st is-demo">Demo data</span></header>
             <h2>{DOG.what}</h2>
             <p className="sy-card-sub">{DOG.place}</p>
             <dl>
@@ -194,7 +194,7 @@ export function Hero() {
           </article>
 
           <article className="sy-card sy-l sy-l2" aria-hidden={lens !== 2}>
-            <header><b>Animals on record, by area</b><span className="sy-st is-demo">Illustrative</span></header>
+            <header><b>Animals on record, by area</b><span className="sy-st is-demo">Demo data</span></header>
             <ul className="sy-legend">
               <li><i className="is-n1" />1</li><li><i className="is-n2" />2</li><li><i className="is-n3" />3 or more</li><li><i className="is-hatch" />Not surveyed</li>
             </ul>
@@ -202,14 +202,14 @@ export function Hero() {
           </article>
 
           <article className="sy-card sy-l sy-l3" aria-hidden={lens !== 3}>
-            <header><b>{PACKAGE.to}</b><span className="sy-st is-demo">Illustrative</span></header>
+            <header><b>{PACKAGE.to}</b><span className="sy-st is-demo">Demo data</span></header>
             <h2>{PACKAGE.period}: {CLAIMS.length} claims</h2>
             <p className="sy-card-sub">{PASSING} pass every check. {FLAGGED} returned with a reason.</p>
             <ul className="sy-reasons">{FLAG_CLAIMS.map((c) => <li key={c.ref}><span>{SHORT[c.fails ?? -1] ?? c.issue}</span><b className="sy-code">{c.ref}</b></li>)}</ul>
           </article>
 
           <article className="sy-card sy-l sy-l4 is-kaju" aria-hidden={lens !== 4}>
-            <header><b>Asked of Kaju</b><span className="sy-st is-demo">Illustrative</span></header>
+            <header><b>Asked of Kaju</b><span className="sy-st is-demo">Demo data</span></header>
             <h2>Which September claims are missing evidence?</h2>
             <p className="sy-card-sub">1 of {CLAIMS.length}. {FLAG_CLAIMS[0]?.ref} has no release photo; its other four pieces of evidence are on record.</p>
             <ul className="sy-reasons"><li><span>Note to the operator, drafted</span><b className="sy-code">Not sent</b></li><li><span>Decision</span><b className="sy-code">A coordinator</b></li></ul>

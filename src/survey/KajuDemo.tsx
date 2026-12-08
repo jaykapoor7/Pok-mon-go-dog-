@@ -80,7 +80,7 @@ export function KajuDemo() {
       <div className="sy-kd-top">
         <span className="sy-kd-dog"><Kaju state={done ? "explaining" : "thinking"} size={76} /></span>
         <span className="sy-kd-who"><b>Kaju</b><small>Signed in as a coordinator, {PACKAGE.from.toLowerCase()}</small></span>
-        <span className="sy-st is-demo">Illustrative records</span>
+        <span className="sy-st is-demo">Demo data</span>
       </div>
       <div className="sy-kd-body" aria-live="polite">
         <p className="sy-kd-q"><small>Asked</small>{a.q}</p>

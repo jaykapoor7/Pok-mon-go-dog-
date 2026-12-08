@@ -51,6 +51,9 @@ const ROUTES: { path: string; priority: number; freq: MetadataRoute.Sitemap[numb
   { path: "/cookies", priority: 0.3, freq: "yearly" },
 ];
 
+/** Pages that exist only in the Junewell marketing experience. */
+const SURVEY_ROUTES: typeof ROUTES = ["/platforms/sangam", "/platforms/drishti", "/platforms/chakra", "/platforms/kaju", "/platform", "/developers", "/solutions/procurement", "/solutions/enterprise", "/abc-operations", "/research"].map((path) => ({ path, priority: 0.8, freq: "monthly" as const }));
+
 /* Animal records are the atomic unit of this product and the thing worth
    citing, so each one belongs in the sitemap rather than being reachable
    only by browsing. The cap is deliberate: a sitemap has a 50,000-URL limit
@@ -83,7 +86,8 @@ async function recordEntries(now: Date): Promise<MetadataRoute.Sitemap> {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
-  const routes = ROUTES.map(({ path, priority, freq }) => ({
+  const all = process.env.MARKETING_EXPERIENCE === "survey" ? [...ROUTES, ...SURVEY_ROUTES.filter((r) => !ROUTES.some((x) => x.path === r.path))] : ROUTES;
+  const routes = all.map(({ path, priority, freq }) => ({
     url: `${SITE}${path}`,
     changeFrequency: freq,
     priority,

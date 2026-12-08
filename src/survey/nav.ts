@@ -18,16 +18,16 @@ export const MENUS: NavMenu[] = [
     id: "platform", label: "Platforms",
     cols: [
       { title: "Data and intelligence", links: [
-        { href: "/platforms/sangam", label: "Sangam", hint: "Data infrastructure, integration and records" },
-        { href: "/platforms/drishti", label: "Drishti", hint: "Geospatial intelligence, analytics and research" },
+        { href: "/platforms/sangam", label: "Sangam", hint: "Data infrastructure" },
+        { href: "/platforms/drishti", label: "Drishti", hint: "Spatial and scientific intelligence" },
       ] },
       { title: "Operations and AI", links: [
-        { href: "/platforms/chakra", label: "Chakra", hint: "Procurement, verification and operational intelligence" },
-        { href: "/platforms/kaju", label: "Kaju", hint: "Artificial intelligence, agents and automation" },
+        { href: "/platforms/chakra", label: "Chakra", hint: "Institutional operations" },
+        { href: "/platforms/kaju", label: "Kaju", hint: "Artificial intelligence" },
       ] },
       { title: "One foundation", links: [
-        { href: "/platform", label: "Technology and architecture", hint: "The ontology, identity and permissions all four share" },
-        { href: "/data-governance", label: "Data governance and security", hint: "Who owns, sees and may use what" },
+        { href: "/platform", label: "Technology and architecture", hint: "One ontology, identity and permission model" },
+        { href: "/data-governance", label: "Data governance and security", hint: "Ownership, access and audit" },
       ] },
     ],
     aside: { art: "banyan", line: "Sangam connects. Drishti discovers. Chakra executes. Kaju brings intelligence across everything.", href: "/platform", cta: "See how they fit together" },
@@ -37,25 +37,25 @@ export const MENUS: NavMenu[] = [
     cols: [
       { title: "Public institutions", links: sol(["gov", "procurement"]) },
       { title: "Health", links: sol(["health", "animal"]) },
-      { title: "Field and research", links: sol(["ngo", "research"]) },
+      { title: "Organisations", links: sol(["enterprise", "ngo", "research"]) },
     ],
-    aside: { art: "office", line: "Government procurement is where it starts: work an office can check before it accepts it.", href: "/solutions/procurement", cta: "Procurement and verification" },
+    aside: { art: "office", line: "Public programmes are where Junewell started. The same platforms work wherever operations are complex.", href: "/for-governments", cta: "Junewell for government" },
   },
   {
     id: "company", label: "Company",
     cols: [
       { title: "Junewell", links: [
-        { href: "/our-story", label: "Company and mission", hint: "What we are building, and where it stands" },
+        { href: "/our-story", label: "Company and mission", hint: "Why we are building Junewell" },
       ] },
       { title: "Trust", links: [
-        { href: "/data-governance", label: "Data governance and security", hint: "The organisation that records it owns it" },
+        { href: "/data-governance", label: "Data governance and security", hint: "Your data stays yours" },
       ] },
       { title: "Talk to us", links: [
         { href: "/demo", label: "Book a demo", hint: "A thirty-minute walkthrough" },
-        { href: "/contact", label: "Contact", hint: "Questions, partnerships and corrections" },
+        { href: "/contact", label: "Contact", hint: "Partnerships, press and questions" },
       ] },
     ],
-    aside: { art: "tank", line: "Animal health, rabies and municipal programmes are the first domain, on a foundation built for more.", href: "/our-story", cta: "Company and mission" },
+    aside: { art: "tank", line: "Data and intelligence infrastructure for the institutions that run the physical world.", href: "/our-story", cta: "Company and mission" },
   },
 ];
 

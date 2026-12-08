@@ -30,9 +30,9 @@ export type Platform = {
 
 export const PLATFORMS: Platform[] = [
   {
-    id: "sangam", name: "Sangam", means: "Confluence", role: "Data infrastructure, integration and records", verb: "Sangam connects.", href: "/platforms/sangam", art: "tank",
-    line: "Collects, connects and governs what institutions each record, as one record with the source of every line.",
-    lede: "Sangam is where fragmented information comes together. It collects records from the field and from the registers institutions already keep, resolves them to the same animals, places and institutions, and delivers them under each institution's own permissions.",
+    id: "sangam", name: "Sangam", means: "Confluence", role: "Data infrastructure", verb: "Sangam connects.", href: "/platforms/sangam", art: "tank",
+    line: "Connect every source into one governed record, with the origin of every value.",
+    lede: "Sangam brings field data, registers and documents into one connected record. It resolves them to the same real-world things, keeps the source of every value, and delivers them to each institution under its own permissions.",
     with: { takes: "Chakra and field work write into Sangam as work is done.", gives: "Sangam supplies governed records to Drishti.", kaju: "In Sangam, Kaju investigates records, finds inconsistencies and prepares corrections for a person to confirm." },
     apps: [
       { name: "Field Capture", line: "Animals, visits and evidence recorded on a phone, with or without signal.", stage: "live" },
@@ -50,9 +50,9 @@ export const PLATFORMS: Platform[] = [
     ],
   },
   {
-    id: "drishti", name: "Drishti", means: "Vision", role: "Geospatial intelligence, analytics and research", verb: "Drishti discovers.", href: "/platforms/drishti", art: "banyan",
-    line: "Turns connected records into maps, analysis, models and plans, with the unknown drawn as unknown.",
-    lede: "Drishti is where an institution sees what its records add up to: by place, by programme and over time. It is built for analysis that can be checked, and for science that states its method and its uncertainty.",
+    id: "drishti", name: "Drishti", means: "Vision", role: "Spatial and scientific intelligence", verb: "Drishti discovers.", href: "/platforms/drishti", art: "banyan",
+    line: "Maps, analysis and models on connected data. See what changed, where, and why.",
+    lede: "Drishti turns connected records into maps, charts and analysis an institution can act on. Explore by place and over time, investigate what changed, and plan with the uncertainty stated.",
     with: { takes: "Drishti reads governed records from Sangam.", gives: "What Drishti finds informs the decisions Chakra carries out.", kaju: "In Drishti, Kaju builds map layers and charts, runs analytical tools and reports what it did." },
     apps: [
       { name: "Interactive Maps", line: "Recorded animals and care, area by area. Public views never show exact locations.", stage: "live" },
@@ -70,9 +70,9 @@ export const PLATFORMS: Platform[] = [
     ],
   },
   {
-    id: "chakra", name: "Chakra", means: "Wheel", role: "Procurement, verification and operational intelligence", verb: "Chakra executes.", href: "/platforms/chakra", art: "office",
-    line: "Where governments and institutions plan, procure, carry out and verify work, with a name on every decision.",
-    lede: "Chakra is the operating environment for public programmes. An office sets what it pays for and on what evidence. Operators and field teams do the work on the same record. Each unit arrives checked, and an officer decides it by name.",
+    id: "chakra", name: "Chakra", means: "Wheel", role: "Institutional operations", verb: "Chakra executes.", href: "/platforms/chakra", art: "office",
+    line: "Plan work, run it in the field and verify it was done, on one record.",
+    lede: "Chakra runs institutional operations end to end. Set what is to be done and on what evidence, send teams into the field, and verify every unit of work before it is accepted.",
     with: { takes: "Chakra acts on what Drishti shows.", gives: "Work done in Chakra is recorded into Sangam as it happens.", kaju: "In Chakra, Kaju checks claims against contracts, prepares packages and drafts documents for an officer." },
     apps: [
       { name: "Field Operations", line: "Visits, rescues and follow-ups assigned, done and evidenced.", stage: "live" },
@@ -90,9 +90,9 @@ export const PLATFORMS: Platform[] = [
     ],
   },
   {
-    id: "kaju", name: "Kaju", means: "Our AI", role: "Artificial intelligence, agents and automation", verb: "Kaju brings intelligence across everything.", href: "/platforms/kaju", art: "centre",
-    line: "Connects AI to governed data, tools and authorised actions, inside the other three platforms and on its own.",
-    lede: "Kaju works on the connected record with the permissions of the person asking. It finds, checks, drafts and prepares. It shows each step, cites each record, and stops before anything is saved, approved or sent.",
+    id: "kaju", name: "Kaju", means: "Our AI", role: "Artificial intelligence", verb: "Kaju brings intelligence across everything.", href: "/platforms/kaju", art: "centre",
+    line: "AI that works on your own data and tools, with people in control of every action.",
+    lede: "Kaju puts AI to work across your data, maps and operations. It investigates, checks and drafts with the permissions of the person asking, cites every record, and waits for a person before anything changes.",
     with: { takes: "Kaju reads what the person asking may read, and nothing else.", gives: "What Kaju prepares becomes a change only when a person confirms it.", kaju: "Kaju is a platform of its own and the intelligence layer inside Sangam, Drishti and Chakra." },
     apps: [
       { name: "Kaju Workspace", line: "Ask for a job. The answer names the records behind it.", stage: "live" },
@@ -127,10 +127,11 @@ export const FOUNDATION: [string, string][] = [
    Every one has its own page (src/survey/pages), which names these platforms and links to them. */
 export type Solution = { key: string; name: string; line: string; href: string; art: "office" | "hospital" | "centre" | "tank" | "banyan" | "plot"; place: string; uses: PlatformId[] };
 export const SOLUTIONS: Solution[] = [
-  { key: "gov", name: "Government", line: "Fund and oversee public programmes, and see what they did, unit by unit.", href: "/for-governments", art: "banyan", place: "The banyan and market street", uses: ["chakra", "sangam", "drishti", "kaju"] },
-  { key: "health", name: "Public health and rabies", line: "Bite reports, dose courses and laboratory results joined to the animals and areas they came from.", href: "/for-hospitals", art: "hospital", place: "The government hospital", uses: ["sangam", "drishti", "kaju"] },
-  { key: "animal", name: "Animal population management", line: "Birth control and vaccination, animal by animal and ward by ward.", href: "/abc-operations", art: "centre", place: "The animal birth control centre", uses: ["sangam", "chakra", "drishti"] },
-  { key: "procurement", name: "Procurement and verification", line: "Each claimed unit read against its contract before an officer accepts it.", href: "/solutions/procurement", art: "office", place: "The ward office", uses: ["chakra", "sangam", "kaju"] },
-  { key: "research", name: "Research institutions", line: "Governed datasets with their provenance and limits, and a place to work on them.", href: "/research", art: "tank", place: "The tank", uses: ["sangam", "drishti"] },
-  { key: "ngo", name: "NGOs and field operators", line: "Rescue, treatment and programme work, recorded once in the field with its evidence.", href: "/for-ngos", art: "plot", place: "The vacant plot", uses: ["chakra", "sangam", "kaju"] },
+  { key: "gov", name: "Government", line: "See every programme a city funds, and verify the work before paying for it.", href: "/for-governments", art: "banyan", place: "The banyan and market street", uses: ["chakra", "sangam", "drishti", "kaju"] },
+  { key: "health", name: "Public health", line: "Trace every bite to the animal, the vaccine course and the place it happened.", href: "/for-hospitals", art: "hospital", place: "The government hospital", uses: ["sangam", "drishti", "kaju"] },
+  { key: "animal", name: "Animal health", line: "Run birth control and vaccination programmes animal by animal, ward by ward.", href: "/abc-operations", art: "centre", place: "The animal birth control centre", uses: ["sangam", "chakra", "drishti"] },
+  { key: "procurement", name: "Procurement and verification", line: "Check every claimed unit against its contract and evidence, automatically.", href: "/solutions/procurement", art: "office", place: "The ward office", uses: ["chakra", "sangam", "kaju"] },
+  { key: "research", name: "Research", line: "Governed datasets with their provenance, and a place to work on them.", href: "/research", art: "tank", place: "The tank", uses: ["sangam", "drishti"] },
+  { key: "enterprise", name: "Enterprise", line: "One foundation for organisations whose work spans many sites, teams and systems.", href: "/solutions/enterprise", art: "banyan", place: "The market street", uses: ["sangam", "drishti", "chakra", "kaju"] },
+  { key: "ngo", name: "Field operators", line: "Record rescue, treatment and programme work once, in the field, with its evidence.", href: "/for-ngos", art: "plot", place: "The vacant plot", uses: ["chakra", "sangam", "kaju"] },
 ];

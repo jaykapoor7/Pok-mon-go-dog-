@@ -55,7 +55,7 @@ export function Review() {
     <div className="sy-rv" role="group" aria-label="A package review, demonstrated with illustrative records">
       <div className="sy-rv-top">
         <span className="sy-rv-title"><b>Package review</b><small>{PACKAGE.ref}, {PACKAGE.period}, from the {PACKAGE.from.toLowerCase()}</small></span>
-        <span className="sy-st is-demo">Illustrative records</span>
+        <span className="sy-st is-demo">Demo data</span>
       </div>
 
       <div className="sy-rv-bar">

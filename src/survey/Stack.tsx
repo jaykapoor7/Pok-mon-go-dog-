@@ -48,10 +48,10 @@ const office = by(M.people, "clerk"), centre = by(M.places, "abc"), patient = by
 const HOUSES = ["office", "hospital", "abc"].map((id) => by(M.places, id)).filter((p) => p?.poly);
 
 const LAYERS = [
-  { name: "The world", line: "A city as it is. Animals, people, clinics, vans and offices, most of it on no register, or in pieces that never meet.", st: null },
-  { name: "Sangam", line: "Data infrastructure. Every animal, place and event as one record: where it came from, who touched it, and what is still unknown.", st: "/platforms/sangam" },
-  { name: "Drishti", line: "Geospatial intelligence, analytics and research. Records read by place, by programme and over time. An area nobody has surveyed is drawn as unsurveyed, never as zero.", st: "/platforms/drishti" },
-  { name: "Chakra", line: "Procurement, verification and operational intelligence. A claim checked before an office accepts it, a team sent where the record says it is due. Each decision carries a name and opens all the way down to the street.", st: "/platforms/chakra" },
+  { name: "The world", line: "A city as it is: animals, people, clinics, vehicles and offices, most of it on no register.", st: null },
+  { name: "Sangam", line: "Data infrastructure. Every animal, place and event as one record, with where it came from and what is still unknown.", st: "/platforms/sangam" },
+  { name: "Drishti", line: "Spatial and scientific intelligence. The record read by place and over time. What nobody has surveyed is drawn as unknown, never as zero.", st: "/platforms/drishti" },
+  { name: "Chakra", line: "Institutional operations. Teams sent where the record says they are due, and work verified before it is accepted.", st: "/platforms/chakra" },
 ] as const;
 
 export function Stack() {
@@ -73,9 +73,9 @@ export function Stack() {
       <div className="sy-stack-pin">
         <div className="sy-wrap sy-stack-grid">
           <div className="sy-stack-copy">
-            <div className="sy-sh"><span className="sy-m"><b>03</b> The platform</span></div>
+            <p className="fx-eyebrow">The foundation</p>
             <h2 id="sy-stack-h" className="sy-h2">One foundation, from the street to the decision.</h2>
-            <p className="sy-p is-lg">Three platforms, each made from the one beneath it, so any figure at the top opens all the way down to the street. Kaju, the fourth, works inside all of them.</p>
+            <p className="sy-p is-lg">Each platform is built on the one beneath it, so any number at the top opens all the way down to the street. Kaju works inside all of them.</p>
             <ol className="sy-stack-list">
               {LAYERS.map((l, i) => (
                 <li key={l.name} className={step === i ? "is-on" : undefined}>

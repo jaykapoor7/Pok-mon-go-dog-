@@ -1,83 +1,122 @@
-/* /for-hospitals: public health and rabies intelligence. A bite at a
-   hospital desk, the dose course, the animal and the laboratory result,
-   read as one case while each institution keeps its own part. Stated at
-   the stage it is at: this runs on the demonstration site. */
+/* /for-hospitals: public health. A bite is a thread: pull it and it
+   leads to an animal, a vaccination record, a place and a course of
+   treatment. The page lets the visitor pull it, then shows the three
+   things a programme does with the result: follow dose courses, read
+   bites against coverage on the map, and watch for a rising week. The
+   whole solution runs in staging on demonstration data, and the dark
+   card says so once. */
 
-import { Btn, Caps, Close, Go, Hero, Page, Panel, Sec, Stands, Uses, app, solution } from "./parts";
-import { Rise } from "./Rise";
+import { Check } from "lucide-react";
+import { arc } from "../geo";
+import { FxCta, FxDark, FxFaq, FxHero, FxPage, FxSec, FxWindow, Btn, Go, Wrap } from "../fx/parts";
+import { LayerMap } from "../fx/LayerMap";
+import { Scene, thing } from "../fx/Scene";
+import { DOG } from "../story";
+import { PhDoses } from "./ph-Doses";
+import { PhSignal } from "./ph-Signal";
+import { PhTrace } from "./ph-Trace";
+import "./ph.css";
 
-const S = solution("health");
-
-const CASE: { cls: string; t: string; d: string; who: string; chip: [string, string] }[] = [
-  { cls: "is-done", t: "Bite recorded at the treating facility", d: "Register no. 2291. Category III. No name is stored.", who: "Hospital", chip: ["is-ok", "On record"] },
-  { cls: "is-done", t: "Dose course started", d: "Day 0 and day 3 given. Day 7 due in two days.", who: "Hospital", chip: ["is-blue", "2 of 4 given"] },
-  { cls: "is-done", t: "Animal follow-up requested", d: "Sent to the field team for the area. The request carries the place, not the patient.", who: "Hospital to field team", chip: ["is-ok", "Accepted"] },
-  { cls: "is-now", t: "Animal found and under observation", d: "Matched to SP-D-4K7M2Q. Vaccinated in March. Day 4 of 10.", who: "Field team", chip: ["is-blue", "In progress"] },
-  { cls: "is-none", t: "Laboratory result", d: "No sample has been taken. Nothing is assumed.", who: "Laboratory", chip: ["is-none", "Not recorded"] },
-];
-
-function CaseView() {
+function ReportCard() {
   return (
-    <Rise>
-      <Panel title="Case, across three institutions" sub="One bite, the course of doses and the animal" tag="Illustrative records"
-        foot={<><span>Each institution sees its own part. The programme cell sees the case, without the patient.</span></>}>
-        <div className="sy-pn-body">
-          <ol className="sy-pn-steps">
-            {CASE.map((c) => <li key={c.t} className={c.cls}><b>{c.t}</b><em className={`sy-v ${c.chip[0]}`}>{c.chip[1]}</em><small>{c.d} <span className="sy-pn-who">{c.who}</span></small></li>)}
-          </ol>
-        </div>
-      </Panel>
-    </Rise>
+    <div className="sy-card ph-card">
+      <header><b>Bite report 0412</b><span className="ph-linked"><i aria-hidden />Animal linked</span></header>
+      <dl>
+        <div><dt>Animal</dt><dd><span className="sy-code">{DOG.id}</span></dd></div>
+        <div><dt>Rabies vaccine</dt><dd><Check size={13} strokeWidth={2.6} aria-hidden />Vaccinated {DOG.vaccinated.replace(" 2026", "")}</dd></div>
+        <div><dt>Observation</dt><dd>Day 4 of 10</dd></div>
+      </dl>
+      <p className="ph-card-course"><span>Dose course</span>
+        <svg viewBox="0 0 120 14" aria-hidden focusable="false">
+          <line x1="7" x2="113" y1="7" y2="7" />
+          {[7, 18.4, 33.5, 60, 113].map((x, i) => <circle key={x} className={i < 2 ? "is-done" : undefined} style={{ ["--i" as string]: i }} cx={x} cy="7" r={i < 2 ? 5 : 4} />)}
+        </svg>
+        <b>2 of 5 given</b></p>
+    </div>
   );
 }
 
+const LENSES: { who: string; sees: [string, string][]; never: string }[] = [
+  { who: "Hospital", sees: [["The bite and each dose", "Against its own register number"], ["Is the animal vaccinated", "Yes or no, with the date"]], never: "The centre's claim or contract" },
+  { who: "Field team", sees: [["Where the bite happened", "A place and a time"], ["The animal's record", "Identity, vaccination, observation"]], never: "The patient, in any form" },
+  { who: "Laboratory", sees: [["The sample", "With its chain of custody"], ["The result", "Recorded with its method"]], never: "The patient's name" },
+  { who: "Programme office", sees: [["Open cases by area", "Counts, current to today"], ["Overdue doses", "Counts, never a list of people"]], never: "Any patient record" },
+];
+
 export function PublicHealthPage() {
   return (
-    <Page id="public-health">
-      <Hero name="Public health and rabies" trail={["Solutions", "/#solutions"]} art={S.art} uses={S.uses}
-        title="A bite, a dose course and an animal, on one record."
-        lede="Rabies is prevented in two places at once: the person who was bitten, and the animal that bit. Those records sit in different institutions. Junewell joins them by place and by case, and moves no patient details to do it.">
-        <Btn href="/demo?type=programme">Book a demo</Btn><a href="#stage" className="sy-btn is-line">Where this stands</a>
-      </Hero>
+    <FxPage id="public-health" pf="drishti">
+      <FxHero name="Public health" eyebrow="Junewell for public health"
+        title="Trace every bite to its animal."
+        lede="One bite report leads to the animal, its vaccination record, the place it happened and the course of treatment. Every institution keeps its own records, and no patient name ever moves."
+        actions={<><Btn href="/demo?type=programme">Request a demo</Btn><Btn href="/platforms/drishti" line>Explore Drishti</Btn></>}
+        visual={
+          <Scene art="hospital" eager sizes="(max-width: 960px) 110vw, 62vw" className="ph-hero" card={<ReportCard />}
+            pins={(m) => [
+              { at: [thing(m, "hospital").at[0] + 40, thing(m, "hospital").at[1] - 6], text: "Government hospital", tone: "name" },
+              { at: [thing(m, "patient").at[0], thing(m, "patient").at[1] - 10], text: "Bite reported", tone: "flame" },
+              { at: [thing(m, "d-banyan-3").at[0], thing(m, "d-banyan-3").at[1] - 12], text: DOG.id, tone: "id" },
+              { at: [thing(m, "abc").at[0], thing(m, "abc").at[1] - 8], text: "Vaccination record" },
+            ]}>
+            {(m) => { const p = thing(m, "patient"), d = thing(m, "d-banyan-3"), a = thing(m, "abc"); return <>
+              <ellipse className="fx-ring is-flame" cx={p.base[0]} cy={p.base[1]} rx="28" ry="17.4" />
+              <path className="fx-route is-flame" pathLength={1} d={arc(p.base, d.base, 0.26)} />
+              <ellipse className="fx-ring" style={{ ["--i" as string]: 18 }} cx={d.base[0]} cy={d.base[1]} rx="24" ry="15" />
+              <path className="fx-route is-blue" style={{ ["--i" as string]: 4 }} pathLength={1} d={arc(d.base, a.base, -0.2)} />
+              <ellipse className="fx-ring is-neem" style={{ ["--i" as string]: 40 }} cx={a.base[0]} cy={a.base[1]} rx="62" ry="38.4" />
+            </>; }}
+          </Scene>
+        } />
 
-      <Sec n={2} name="One case" note="Illustrative records" tone="tint"
-        title="What happened to the person, and what is known about the animal."
-        lede="A hospital knows the bite and the doses. A field team knows the animal and its vaccination. A laboratory knows the result. Read together, they answer whether a course can stop and whether an area needs attention.">
-        <div className="sy-pg-split is-flip">
-          <CaseView />
-          <div className="sy-pg-stack">
-            <dl className="sy-rules">
-              <div><dt>Treating facility</dt><dd>Records the bite and each dose against its own register number. It never stores a name in Junewell.</dd></div>
-              <div><dt>Field team</dt><dd>Receives a request to find, observe or vaccinate an animal, with the place it was seen.</dd></div>
-              <div><dt>Laboratory</dt><dd>Receives a sample with its chain of custody, and records the result with its method.</dd></div>
-              <div><dt>Programme cell</dt><dd>Sees open cases, overdue doses and results by area, and decides what needs action.</dd></div>
-            </dl>
-            <p className="sy-s">Requests, results and referrals move between institutions. Patient details do not.</p>
-          </div>
-        </div>
-      </Sec>
+      <FxSec name="The trace" eyebrow="Follow one report" title="Pull one thread. See the whole case."
+        lede="Choose a stop. The map moves, the line draws and the record opens. Four institutions hold a part each, and the report joins them by place and time."
+        more={<><Go href="/platforms/sangam">How Sangam links records</Go><Go href="/abc-operations">Animal health programmes</Go></>}>
+        <Wrap><FxWindow title="Bite report 0412, traced"><PhTrace /></FxWindow></Wrap>
+      </FxSec>
 
-      <Sec n={3} name="Intelligence" note="What it is, and is not" id="stage"
-        title="Rabies intelligence here means reading the records together."
-        lede="Junewell does not run a predictive model of rabies, and it reports no epidemiological finding. What it offers now is plainer: the bite, the doses, the animal and the laboratory result in one view, by area and over time.">
-        <Caps items={[
-          app("drishti", "Interactive Maps"), app("drishti", "Population Intelligence"), app("sangam", "Permissions and Governance"),
-          app("drishti", "Surveillance and Early Warning"), app("kaju", "Document Intelligence"),
-          app("drishti", "Spatial Analysis"), app("drishti", "Simulation and Optimization"), app("drishti", "Outcome Evaluation"),
+      <FxSec name="Dose courses" tone="tint" eyebrow="Treatment" title="Know who is due today."
+        lede="Every open course sits on one scale of days, so a missed dose stands out the morning it is missed. Kaju lists who is due and who is overdue, and a nurse follows up."
+        more={<Go href="/platforms/kaju">Explore Kaju</Go>}
+        side={<PhDoses />} />
+
+      <FxSec name="By place" eyebrow="On the map" title="Read bites against coverage, street by street."
+        lede="Switch on bite reports over vaccination coverage and the gaps are plain. Areas nobody has surveyed stay hatched. They are never drawn as zero."
+        more={<Go href="/platforms/drishti">Explore Drishti</Go>} flip
+        side={<LayerMap compact sizes="(max-width: 960px) 160vw, 760px" />} />
+
+      <FxSec name="Surveillance" tone="night" eyebrow="Early signal" title="Catch a rising week as it happens."
+        lede="Set a review line for each area. A week that reaches it is flagged for a person to look at. Junewell runs no predictive model of rabies and reports no epidemiological finding.">
+        <Wrap><PhSignal /></Wrap>
+      </FxSec>
+
+      <FxDark name="Privacy" eyebrow="Privacy and maturity" title="Every desk sees its own part."
+        lede="Requests, results and referrals move between institutions. Patient details do not. A hospital records each bite against its own register number and stores no name in Junewell."
+        more={<><p className="ph-stage">Bite care, dose tracking and surveillance run in staging on demonstration data. No hospital or laboratory uses them yet. Transmission models are research, and none will ship without a stated method, validation and uncertainty.</p><Btn href="/data-governance" night line>Data governance and security</Btn></>}>
+        <ul className="ph-lens">
+          {LENSES.map((l, i) => (
+            <li key={l.who} style={{ ["--i" as string]: i }}>
+              <h3>{l.who}</h3>
+              {l.sees.map(([t, d]) => <p key={t} className="is-yes"><Check size={14} strokeWidth={2.6} aria-hidden /><span><b>{t}</b>{d}</span></p>)}
+              <p className="is-no"><i aria-hidden /><span><b>Never</b>{l.never}</span></p>
+            </li>
+          ))}
+        </ul>
+      </FxDark>
+
+      <FxSec name="Questions" eyebrow="FAQ" title="Common questions">
+        <FxFaq items={[
+          ["Does Junewell store patient names?", "No. A hospital records the bite and each dose against its own register number. What moves between institutions is a place, a time and a request, never a patient's details."],
+          ["Is this in use at a hospital today?", "Not yet. Bite care, dose tracking and laboratory surveillance run in staging on demonstration data. Field operations with partner organisations are live, which is where the animal records come from."],
+          ["Does it predict outbreaks?", "No. Junewell runs no predictive model of rabies. It reads the bite, the doses, the animal and the laboratory result together, by area and over time, and flags what crosses a line your programme sets."],
+          ["How is a bite linked to an animal?", "By the place, the time and the description in the report. A field coordinator confirms the link, and the field team is asked to find, observe or vaccinate the animal."],
+          ["Which dose schedule does it follow?", "The one your facility uses. The demonstration shows a five-dose course on days 0, 3, 7, 14 and 28."],
+          ["How does a programme start?", "With one hospital and one field team. Facilities, the laboratory, areas and responsibilities are agreed partner by partner, and each keeps control of its own records."],
         ]} />
-        <Stands stage="staging">Bite care, dose tracking and laboratory surveillance run on the demonstration site with sample records. No hospital or laboratory uses them yet. Transmission models are research: none will ship without a stated method, validation and uncertainty.</Stands>
-      </Sec>
+      </FxSec>
 
-      <Uses n={4} ids={S.uses} why={{
-        sangam: "Joins a facility's register, a field team's animal record and a laboratory's result, each under its own permissions.",
-        drishti: "Shows cases, overdue doses and vaccination records by area, with unrecorded areas drawn as unrecorded.",
-        kaju: "Lists doses that are overdue and cases with no animal follow-up, for a person to act on.",
-      }} />
-
-      <Close n={5} title="Begin with one hospital and one field team."
-        lede="A city programme is set up partner by partner: which facilities, which laboratory, which areas, and who is responsible for what. Each keeps control of its own records.">
-        <Btn href="/demo?type=programme">Book a demo</Btn><Go href="/data-governance">How patient and reporter details are kept out</Go>
-      </Close>
-    </Page>
+      <FxCta title="Start with one hospital and one field team." lede="Each partner joins with its own records, and keeps them.">
+        <Btn href="/demo?type=programme">Request a demo</Btn><Btn href="/contact" line>Talk to us</Btn>
+      </FxCta>
+    </FxPage>
   );
 }

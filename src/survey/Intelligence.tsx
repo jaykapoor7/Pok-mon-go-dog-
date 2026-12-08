@@ -112,7 +112,7 @@ export function Intelligence({ page = false }: { page?: boolean }) {
         </div>
         <div className="sy-wrap sy-iq-over">
           <article className="sy-card sy-onpaper sy-iq-card" aria-live="polite">
-            <header><b>{Q.title}</b><span className="sy-st is-demo">Illustrative</span></header>
+            <header><b>{Q.title}</b><span className="sy-st is-demo">Demo data</span></header>
             <p className="sy-iq-say">{say}</p>
             <p className="sy-iq-count"><b>{view.on}</b> of {CELLS.length} areas on record. The other {CELLS.length - view.on} carry no figure.</p>
           </article>
