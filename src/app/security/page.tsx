@@ -1,10 +1,15 @@
 import { Database, Download, Eye, Fingerprint, History, KeyRound, Server, ShieldCheck, Sparkles } from "lucide-react";
+import { redirect } from "next/navigation";
 import { ProductPage } from "@/sp4/site/ProductPage";
 import { AuditUi, MiniWindow } from "@/sp4/home/ui";
 
 export const metadata = { title: "Security, Junewell", description: "How Junewell protects programme records: database permissions, organisation isolation, provenance, audit history and an AI that cannot approve." };
 
+/* In the survey site, security is one page with data governance (src/survey/pages/Governance.tsx). */
+const SURVEY = process.env.MARKETING_EXPERIENCE === "survey";
+
 export default function SecurityPage() {
+  if (SURVEY) redirect("/data-governance#security");
   return <ProductPage s={{
     id: "sec",
     eyebrow: "Security",

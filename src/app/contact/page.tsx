@@ -3,8 +3,12 @@ import { PageHead, S4Page } from "@/sp4/site/kit";
 import { ContactForm } from "@/components/contact/ContactForm";
 import "./contact.css";
 
-export const metadata = { title: "Contact, Junewell", description: "Questions, partnerships, or feedback? Send us a message." };
+/* The survey site has its own page here (bundled only in that build, see next.config.mjs). */
+const Survey: typeof import("@/survey/pages/Contact").ContactPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/Contact").ContactPage : null;
+
+export const metadata = Survey ? { title: "Contact · Junewell", description: "Questions, partnerships, corrections or a security report. A person reads every message." } : { title: "Contact, Junewell", description: "Questions, partnerships, or feedback? Send us a message." };
 export default function ContactPage() {
+  if (Survey) return <Survey mode="contact" />;
   return <S4Page close={false} className="s4-docpage">
     <PageHead title="Get in touch." lede="Questions, partnerships, or feedback? Send us a message." />
     <section className="s4-wrap s4-doc">

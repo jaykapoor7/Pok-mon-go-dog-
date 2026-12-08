@@ -123,12 +123,14 @@ export const FOUNDATION: [string, string][] = [
   ["Authorised actions", "Changes go through checked actions, so a rule holds wherever the change is made."],
 ];
 
-/* Solutions are institutional problems, each solved with several platforms at once. */
+/* Solutions are institutional problems, each solved with several platforms at once.
+   Every one has its own page (src/survey/pages), which names these platforms and links to them. */
 export type Solution = { key: string; name: string; line: string; href: string; art: "office" | "hospital" | "centre" | "tank" | "banyan" | "plot"; place: string; uses: PlatformId[] };
 export const SOLUTIONS: Solution[] = [
-  { key: "gov", name: "Government", line: "Procure, fund and verify public programmes, and see what they achieved.", href: "/for-governments", art: "office", place: "The ward office", uses: ["chakra", "sangam", "drishti", "kaju"] },
-  { key: "health", name: "Public health", line: "Bite reports, dose courses and laboratory results joined to the animals and areas they came from.", href: "/for-hospitals", art: "hospital", place: "The government hospital", uses: ["sangam", "drishti", "kaju"] },
-  { key: "animal", name: "Animal health", line: "Birth control, vaccination, rescue and treatment, run with evidence at every step.", href: "/for-ngos", art: "centre", place: "The animal birth control centre", uses: ["chakra", "sangam", "kaju"] },
-  { key: "research", name: "Scientific research", line: "Governed datasets with their provenance and limits, and a place to work on them.", href: "/research", art: "tank", place: "The tank", uses: ["sangam", "drishti"] },
-  { key: "enterprise", name: "Enterprise intelligence", line: "Funders and large programmes seeing what a grant or a contract produced, record by record.", href: "/for-funders", art: "banyan", place: "The banyan and market street", uses: ["drishti", "sangam", "kaju"] },
+  { key: "gov", name: "Government", line: "Fund and oversee public programmes, and see what they did, unit by unit.", href: "/for-governments", art: "banyan", place: "The banyan and market street", uses: ["chakra", "sangam", "drishti", "kaju"] },
+  { key: "health", name: "Public health and rabies", line: "Bite reports, dose courses and laboratory results joined to the animals and areas they came from.", href: "/for-hospitals", art: "hospital", place: "The government hospital", uses: ["sangam", "drishti", "kaju"] },
+  { key: "animal", name: "Animal population management", line: "Birth control and vaccination, animal by animal and ward by ward.", href: "/abc-operations", art: "centre", place: "The animal birth control centre", uses: ["sangam", "chakra", "drishti"] },
+  { key: "procurement", name: "Procurement and verification", line: "Each claimed unit read against its contract before an officer accepts it.", href: "/solutions/procurement", art: "office", place: "The ward office", uses: ["chakra", "sangam", "kaju"] },
+  { key: "research", name: "Research institutions", line: "Governed datasets with their provenance and limits, and a place to work on them.", href: "/research", art: "tank", place: "The tank", uses: ["sangam", "drishti"] },
+  { key: "ngo", name: "NGOs and field operators", line: "Rescue, treatment and programme work, recorded once in the field with its evidence.", href: "/for-ngos", art: "plot", place: "The vacant plot", uses: ["chakra", "sangam", "kaju"] },
 ];

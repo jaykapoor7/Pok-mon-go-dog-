@@ -3,8 +3,12 @@ import { Block, PageHead, S4Page, TwoTone } from "@/sp4/site/kit";
 import { getFieldPartners } from "@/lib/partners";
 
 export const revalidate = 300;
-export const metadata = { title: "Our Story, Junewell", description: "Why Junewell exists, what we are building and how to get involved." };
+/* The survey site has its own page here (bundled only in that build, see next.config.mjs). */
+const Survey: typeof import("@/survey/pages/Company").CompanyPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/Company").CompanyPage : null;
+
+export const metadata = Survey ? { title: "Company and mission · Junewell", description: "Junewell connects data, operations and artificial intelligence so institutions can understand the world and act on it." } : { title: "Our Story, Junewell", description: "Why Junewell exists, what we are building and how to get involved." };
 export default async function StoryPage() {
+  if (Survey) return <Survey />;
   const partners = await getFieldPartners().catch(() => []);
   return <S4Page close={false} className="s4-docpage">
     <PageHead title={<TwoTone a="Every street animal deserves a history." b="So we are building one." />}

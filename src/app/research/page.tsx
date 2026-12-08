@@ -5,12 +5,16 @@ import { ACCESS_LABEL, DATASETS, PROJECTS, STATUS_LABEL, type Status } from "@/s
 import "@/sp4/home/home4.css";
 import "@/sp4/research/research.css";
 
-export const metadata = {
+/* The survey site has its own page here (bundled only in that build, see next.config.mjs). */
+const Survey: typeof import("@/survey/pages/Research").ResearchPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/Research").ResearchPage : null;
+
+export const metadata = Survey ? { title: "Research institutions · Junewell", description: "Governed datasets with their provenance and limits, a path to restricted data, and a research workspace in development." } : {
   title: "Research, Junewell",
   description: "Junewell Research: a dataset catalogue with provenance and limits, methods for animal-level programme records, research in progress and controlled access to partner data.",
 };
 
 export default function ResearchPage() {
+  if (Survey) return <Survey />;
   const count = (s: Status) => PROJECTS.filter((p) => p.status === s).length;
   const byAccess = (["open", "request", "restricted"] as const).map((k) => ({ k, n: DATASETS.filter((d) => d.access === k).length })).filter((x) => x.n > 0);
   return (

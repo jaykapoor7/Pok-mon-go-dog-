@@ -56,3 +56,19 @@ Researched 2026-12-08. **Method limit:** direct page fetches were blocked by the
 12. **Chakra work queue:** table + filters + record panel + action buttons; stage shown as an ordered stepper (solicitation → evaluation → award → contract); approvals are tasks with assignee, due date, direct link and reassign.
 13. **Kaju approvals:** agents only request tools; tools run with the requesting user's permissions; any write becomes a proposal with Approve/Reject before it is applied.
 14. **Kaju runs:** runs list with status filter (failed, running, succeeded, waiting for review), per-run step timeline and log, retry from the failed step.
+
+## What was built from these references
+
+| Pattern (reference) | Where it is in Junewell |
+|---|---|
+| Platform switcher at the top of a persistent left rail (Foundry, Databricks) | `src/nx/Shell.tsx` rail, `src/nx/platforms.ts` |
+| Object explorer: types on the left, table in the middle, record panel on the right (Foundry Object Explorer, Atlan) | `/sangam`, `src/nx/pages/sangam/Explorer.tsx` |
+| Record view: header, key properties, then linked records grouped by relationship with counts; side panel and full page (Foundry object views) | `RecordBody` in `src/nx/pages/sangam/parts.tsx`, `/sangam/[type]/[id]` |
+| Ontology as a registry of types, properties and links, shown as a graph beside its definition (Foundry Ontology Manager) | `src/lib/ontology/registry.ts`, `/sangam/ontology` |
+| Lineage and governance stated per asset (Atlan, Dagster asset catalog) | `/sangam/sources`, provenance and access on every record |
+| Map takes the page, layers and legend on the left (Felt, CARTO) | `/drishti` |
+| Review queue with stage, exceptions and a named decision (OpenGov, Foundry operational apps) | existing Chakra verification pages, kept and grouped |
+| AI proposes, a person approves; steps are shown (AIP, Dust) | existing Kaju confirmation gate; Sangam passes the selected record as context |
+
+Not adopted: pipeline builders, notebook-style analysis and agent builders. They are listed on the public site as
+in development or research, and nothing in the app pretends to be them.

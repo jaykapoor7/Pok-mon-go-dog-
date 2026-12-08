@@ -3,7 +3,10 @@ import { CalendarCheck, FileSearch, Users } from "lucide-react";
 import { DemoForm } from "@/sp3/site/DemoForm";
 import { S4Page } from "@/sp4/site/kit";
 
-export const metadata = { title: "Book a demo, Junewell", description: "See Junewell on a programme like yours: ABC and vaccination, municipal review, or a city-wide One Health programme with hospitals and a laboratory." };
+/* The survey site has its own page here (bundled only in that build, see next.config.mjs). */
+const Survey: typeof import("@/survey/pages/Contact").ContactPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/Contact").ContactPage : null;
+
+export const metadata = Survey ? { title: "Book a demo · Junewell", description: "A thirty-minute walkthrough of Junewell on a programme like yours." } : { title: "Book a demo, Junewell", description: "See Junewell on a programme like yours: ABC and vaccination, municipal review, or a city-wide One Health programme with hospitals and a laboratory." };
 
 const POINTS: [ReactNode, string, string][] = [
   [<FileSearch key="a" size={18} />, "Your workflow, not a script", "We walk through the work your institution does, from capture or a bite at the desk to the report, using a programme like yours."],
@@ -12,6 +15,7 @@ const POINTS: [ReactNode, string, string][] = [
 ];
 
 export default function DemoPage() {
+  if (Survey) return <Survey mode="demo" />;
   return (
     <S4Page close={false}>
       <section className="s4-wrap" style={{ display: "grid", gridTemplateColumns: "minmax(0,0.9fr) minmax(0,1.1fr)", gap: 64, alignItems: "start", padding: "112px var(--s4-gut) 128px" }} data-s4-stack>

@@ -2,12 +2,16 @@ import { Camera, ClipboardCheck, Copy, FileCheck2, History, Landmark, ShieldChec
 import { ProductPage, Status } from "@/sp4/site/ProductPage";
 import { CaptureUi, DuplicateUi, EvidenceUi, GovUi, MiniWindow, ProgrammeUi, ReportUi, ReviewUi, VetUi } from "@/sp4/home/ui";
 
-export const metadata = {
+/* The survey site has its own page here (bundled only in that build, see next.config.mjs). */
+const Survey: typeof import("@/survey/pages/Population").PopulationPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/Population").PopulationPage : null;
+
+export const metadata = Survey ? { title: "Animal population management · Junewell", description: "Birth control and vaccination, animal by animal and ward by ward, with a count of records never presented as an estimate." } : {
   title: "ABC Operations & Verification, Junewell",
   description: "For funded ABC operators: capture, vet-authorised treatment, evidence checks, operator review and report packages a municipal office can verify.",
 };
 
 export default function AbcOperationsPage() {
+  if (Survey) return <Survey />;
   return <ProductPage s={{
     id: "abc",
     eyebrow: "ABC Operations & Verification",

@@ -2,7 +2,10 @@ import { Ban, CalendarOff, ClipboardList, EyeOff, FlaskConical, Lightbulb, Phone
 import { ProductPage, Status } from "@/sp4/site/ProductPage";
 import { ListUi, MiniWindow } from "@/sp4/home/ui";
 
-export const metadata = {
+/* The survey site has its own page here (bundled only in that build, see next.config.mjs). */
+const Survey: typeof import("@/survey/pages/PublicHealth").PublicHealthPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/PublicHealth").PublicHealthPage : null;
+
+export const metadata = Survey ? { title: "Public health and rabies intelligence · Junewell", description: "A bite, a dose course, the animal and the laboratory result read as one case, while each institution keeps its own part." } : {
   title: "Hospitals & laboratories, Junewell",
   description: "For anti-rabies clinics, health centres and diagnostic laboratories in a city programme: a bite register, dose tracking under clinical control, service confirmations, and samples with their chain of custody.",
 };
@@ -10,6 +13,7 @@ export const metadata = {
 const rollout = <span className="s4-tag is-blue">In rollout · clinical review first</span>;
 
 export default function HospitalsPage() {
+  if (Survey) return <Survey />;
   return <ProductPage s={{
     id: "hosp",
     eyebrow: "Hospitals & laboratories",

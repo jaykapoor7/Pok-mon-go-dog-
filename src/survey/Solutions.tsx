@@ -19,7 +19,7 @@ export function Solutions() {
   const show = (i: number) => { setSel(i); setSeen((s) => (s.includes(i) ? s : [...s, i])); };
 
   return (
-    <section className="sy-sec sy-apps" data-sy-sheet="8" data-sy-name="Solutions" aria-labelledby="sy-apps-h">
+    <section className="sy-sec sy-apps" id="solutions" data-sy-sheet="8" data-sy-name="Solutions" aria-labelledby="sy-apps-h">
       <div className="sy-wrap">
         <div className="sy-sh"><span className="sy-m"><b>08</b> Solutions</span><span className="sy-m">One record, many institutions</span></div>
         <div className="sy-apps-grid">

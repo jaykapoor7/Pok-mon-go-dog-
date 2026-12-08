@@ -1,5 +1,6 @@
 "use client";
 
+import { InSangam } from "../../InSangam";
 import { AbcEvidence } from "../abc/AbcEvidence";
 import { RecordThread } from "../../RecordThread";
 
@@ -140,7 +141,7 @@ function LiveRecord({ id, org }: { id: string; org: Workspace }) {
       <RecordHead av={<PawPrint size={18} />} title={<><span className="num">{code}</span> · {title}</>}
         sub={<>{place || "Place not recorded"} · recorded {day(reg.occurred_at)} · {c.assignee_name ? <>held by <b>{c.assignee_name}</b></> : "nobody holds it yet"}</>}
         chips={<><Chip tone={STATUS_TONE[reg.status_class ?? "unknown"] ?? "plain"}>{statusLabel(reg.status_class)}</Chip>{imported ? <Chip>Imported record</Chip> : null}{cohort === "decide" ? <Chip tone="warn">Waiting on a decision</Chip> : null}</>}
-        actions={<><Link href="/ngo/cases" className="nx-btn is-quiet is-sm">All cases</Link><DeleteRecord kind="case" id={c.id} what="this case" label="Delete case" onDone={() => router.push("/ngo/cases")} onRestored={() => router.push(`/ngo/cases/${c.id}`)} /></>} />
+        actions={<><InSangam type="event" id={c.id} /><Link href="/ngo/cases" className="nx-btn is-quiet is-sm">All cases</Link><DeleteRecord kind="case" id={c.id} what="this case" label="Delete case" onDone={() => router.push("/ngo/cases")} onRestored={() => router.push(`/ngo/cases/${c.id}`)} /></>} />
       {reg.condition_text || c.description ? <p className="nr-lede">{reg.condition_text || c.description}</p> : null}
       <div className="kc-line"><KajuCapture compact idBase="case-kaju" label="Tell Kaju" context={{ path: `/ngo/cases/${c.id}`, workspace: "ngo", caseId: c.id, dogId: c.dog_id, title: `Case ${code}` }}
         placeholder={c.dog_id ? "For example: ate well, follow up Monday · vaccinated today, batch B-1" : "For example: ate well, follow up Monday · called the informer, no answer"}

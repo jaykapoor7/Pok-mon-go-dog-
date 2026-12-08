@@ -2,7 +2,10 @@ import Link from "next/link";
 import { Band, NextLinks, PageHead, S4Page, Steps, TwoTone } from "@/sp4/site/kit";
 import "@/sp4/home/home4.css";
 
-export const metadata = {
+/* The survey site has its own page here (bundled only in that build, see next.config.mjs). */
+const Survey: typeof import("@/survey/pages/Governance").GovernancePage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/Governance").GovernancePage : null;
+
+export const metadata = Survey ? { title: "Data governance and security · Junewell", description: "Who owns a record, who may open which part of it, the controls that run today, and the claims Junewell does not make." } : {
   title: "Data governance, Junewell",
   description:
     "What Junewell collects, what stays private, how long it is kept, and how to have something removed. Written in plain language against the DPDP Act, 2023.",
@@ -12,6 +15,7 @@ export const metadata = {
    resident deserves it without having to ask at all. It describes what the
    product actually does today; anything not yet true is not listed here. */
 export default function DataGovernancePage() {
+  if (Survey) return <Survey />;
   return (
     <S4Page close={false}>
       <PageHead back

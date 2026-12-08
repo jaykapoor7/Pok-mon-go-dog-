@@ -69,3 +69,14 @@
 }
 @media (prefers-reduced-motion: reduce) { .sy-eco-view { animation: none; } .sy-eco-rail button > i > i { animation: none !important; } }
 .sy-eco-view[hidden] { display: none !important; }
+/* Each view arrives in the order a person reads it: the map settles, claim rows and Kaju's steps follow one another. */
+@keyframes sy-eco-rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes sy-eco-map { from { opacity: 0; transform: scale(0.975); } }
+.sy-eco-view.is-map svg { transform-origin: 50% 50%; animation: sy-eco-map 0.7s var(--sy-ease) both; }
+.sy-eco-view.is-map aside { animation: sy-eco-rise 0.5s var(--sy-ease) 0.18s both; }
+.sy-eco-view.is-rev li, .sy-eco-view.is-kaju ol li { animation: sy-eco-rise 0.42s var(--sy-ease) both; }
+.sy-eco-view.is-rev li:nth-child(2), .sy-eco-view.is-kaju ol li:nth-child(2) { animation-delay: 0.07s; }
+.sy-eco-view.is-rev li:nth-child(3), .sy-eco-view.is-kaju ol li:nth-child(3) { animation-delay: 0.14s; }
+.sy-eco-view.is-rev li:nth-child(4) { animation-delay: 0.21s; } .sy-eco-view.is-rev li:nth-child(5) { animation-delay: 0.28s; }
+.sy-eco-src li { animation: sy-eco-rise 0.42s var(--sy-ease) both; } .sy-eco-src li:nth-child(2) { animation-delay: 0.08s; } .sy-eco-src li:nth-child(3) { animation-delay: 0.16s; }
+@media (prefers-reduced-motion: reduce) { .sy-eco-view *, .sy-eco-src li { animation: none !important; } }

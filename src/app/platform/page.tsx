@@ -6,7 +6,7 @@ import { fieldPartnerStrip } from "@/sp3/customers";
 export const metadata = { title: "Platform, Junewell", description: "One operating record for street-animal programmes: operations, Kaju and field intake, on the same data." };
 
 /* The survey site has its own page here: the four platforms and their shared foundation (bundled only in that build, see next.config.mjs). */
-const Technology: typeof import("@/survey/PlatformPage").TechnologyPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/PlatformPage").TechnologyPage : null;
+const Technology: typeof import("@/survey/pages/Technology").TechnologyPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/Technology").TechnologyPage : null;
 
 export default function PlatformPage() {
   if (Technology) return <Technology />;

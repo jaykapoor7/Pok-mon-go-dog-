@@ -42,7 +42,7 @@ export function SurveyFooter() {
           </nav>
         </div>
         <p className="sy-foot-margin" style={{ margin: 0 }}>
-          <span>The ward in these pictures is illustrative, not a real place</span>
+          <span>Product views and the painted ward are illustrative, not customer data or a real place</span>
           <span>Painted by code in this repository. No image model, no stock art</span>
         </p>
       </div>

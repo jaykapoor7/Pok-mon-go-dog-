@@ -2,12 +2,16 @@ import { ClipboardList, FileSpreadsheet, FileText, Inbox, PawPrint, Smartphone, 
 import { ProductPage, Status } from "@/sp4/site/ProductPage";
 import { CaptureUi, EvidenceUi, ListUi, MiniWindow, QueueUi, ReportUi } from "@/sp4/home/ui";
 
-export const metadata = {
+/* The survey site has its own page here (bundled only in that build, see next.config.mjs). */
+const Survey: typeof import("@/survey/pages/Operators").OperatorsPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/Operators").OperatorsPage : null;
+
+export const metadata = Survey ? { title: "NGOs and field operators · Junewell", description: "Record the work once, in the field, and keep the record that serves the vet, the coordinator, the report and the claim." } : {
   title: "ABC operators & NGOs, Junewell",
   description: "For NGOs and contractors running funded ABC and vaccination programmes: record the work once, check the evidence, and report it to the office that funds you.",
 };
 
 export default function OperatorsPage() {
+  if (Survey) return <Survey />;
   return <ProductPage s={{
     id: "ngo",
     eyebrow: "ABC operators & NGOs",

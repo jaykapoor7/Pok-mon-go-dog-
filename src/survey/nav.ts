@@ -1,32 +1,33 @@
 /* The survey site's navigation, as data: Platforms, Solutions, Research,
-   Developers, Company. Three of them open a sheet. Every address here is an existing public page; nothing is promised
-   that the page behind it does not hold. A plain module, so the header and
-   the footer read the same lists. */
+   Developers, Company. Three of them open a sheet. Every address in the
+   header's menus is a page built in the survey system (the homepage, the
+   four platform pages and src/survey/pages); the footer adds the working
+   public tools and the reading pages. A plain module, so the header and
+   the footer read the same lists. Solutions are read from platforms.ts. */
+
+import { SOLUTIONS } from "./platforms";
 
 export type NavLink = { href: string; label: string; hint?: string };
 export type NavCol = { title: string; links: NavLink[] };
 export type NavMenu = { id: "platform" | "solutions" | "company"; label: string; cols: NavCol[]; aside: { art: string; line: string; href: string; cta: string } };
 
+const sol = (keys: string[]): NavLink[] => keys.map((k) => { const s = SOLUTIONS.find((x) => x.key === k)!; return { href: s.href, label: s.name, hint: s.line }; });
+
 export const MENUS: NavMenu[] = [
   {
     id: "platform", label: "Platforms",
     cols: [
-      { title: "Four platforms", links: [
-        { href: "/platforms/sangam", label: "Sangam", hint: "Data infrastructure. Collect, connect and govern" },
-        { href: "/platforms/drishti", label: "Drishti", hint: "Spatial and scientific intelligence" },
-        { href: "/platforms/chakra", label: "Chakra", hint: "Institutional operations and procurement" },
-        { href: "/platforms/kaju", label: "Kaju", hint: "The artificial intelligence platform" },
+      { title: "Data and intelligence", links: [
+        { href: "/platforms/sangam", label: "Sangam", hint: "Data infrastructure, integration and records" },
+        { href: "/platforms/drishti", label: "Drishti", hint: "Geospatial intelligence, analytics and research" },
       ] },
-      { title: "Technology", links: [
-        { href: "/platform", label: "One foundation", hint: "The ontology, identity and permissions all four share" },
-        { href: "/security", label: "Security", hint: "Permissions, isolation and the audit trail" },
-        { href: "/data-governance", label: "Data governance", hint: "Who owns, sees and may use what" },
-        { href: "/roadmap", label: "Roadmap", hint: "What is live, what is next, what is research" },
+      { title: "Operations and AI", links: [
+        { href: "/platforms/chakra", label: "Chakra", hint: "Procurement, verification and operational intelligence" },
+        { href: "/platforms/kaju", label: "Kaju", hint: "Artificial intelligence, agents and automation" },
       ] },
-      { title: "Open to everyone", links: [
-        { href: "/explore", label: "The public map", hint: "Recorded animals and care, by area" },
-        { href: "/status", label: "Status", hint: "What is running right now" },
-        { href: "/community/report", label: "Report an animal", hint: "No account needed" },
+      { title: "One foundation", links: [
+        { href: "/platform", label: "Technology and architecture", hint: "The ontology, identity and permissions all four share" },
+        { href: "/data-governance", label: "Data governance and security", hint: "Who owns, sees and may use what" },
       ] },
     ],
     aside: { art: "banyan", line: "Sangam connects. Drishti discovers. Chakra executes. Kaju brings intelligence across everything.", href: "/platform", cta: "See how they fit together" },
@@ -34,58 +35,36 @@ export const MENUS: NavMenu[] = [
   {
     id: "solutions", label: "Solutions",
     cols: [
-      { title: "By institution", links: [
-        { href: "/for-governments", label: "Government", hint: "Procure, fund and verify public programmes" },
-        { href: "/for-hospitals", label: "Public health", hint: "Bite reports, dose courses and laboratory results" },
-        { href: "/for-ngos", label: "Animal health", hint: "Run funded programmes and prove the work" },
-        { href: "/research", label: "Scientific research", hint: "Governed datasets, with provenance and limits" },
-        { href: "/for-funders", label: "Enterprise intelligence", hint: "What a grant or contract produced, record by record" },
-      ] },
-      { title: "First programmes", links: [
-        { href: "/abc-operations", label: "Animal birth control", hint: "Sterilisation with evidence at every step" },
-        { href: "/solutions/abc-arv", label: "Rabies prevention", hint: "Doses recorded animal by animal" },
-        { href: "/solutions/rescue-care", label: "Rescue and treatment", hint: "Every case closed with an outcome" },
-        { href: "/for-feeders", label: "Community care", hint: "Know the animals you feed" },
-      ] },
-      { title: "By team", links: [
-        { href: "/teams/municipal-reviewers", label: "Municipal reviewers" },
-        { href: "/teams/coordinators", label: "Coordinators" },
-        { href: "/teams/veterinarians", label: "Veterinarians" },
-        { href: "/teams/field-staff", label: "Field staff" },
-        { href: "/teams/leadership", label: "Leadership" },
-      ] },
+      { title: "Public institutions", links: sol(["gov", "procurement"]) },
+      { title: "Health", links: sol(["health", "animal"]) },
+      { title: "Field and research", links: sol(["ngo", "research"]) },
     ],
-    aside: { art: "office", line: "Government procurement is where it starts: work an office can check before it pays.", href: "/for-governments", cta: "For governments" },
+    aside: { art: "office", line: "Government procurement is where it starts: work an office can check before it accepts it.", href: "/solutions/procurement", cta: "Procurement and verification" },
   },
   {
     id: "company", label: "Company",
     cols: [
       { title: "Junewell", links: [
-        { href: "/our-story", label: "Our story", hint: "Why we are building this" },
-        { href: "/customers", label: "Field partners", hint: "Who works with us, and in what capacity" },
-        { href: "/pricing", label: "Pricing", hint: "How programmes are priced" },
+        { href: "/our-story", label: "Company and mission", hint: "What we are building, and where it stands" },
       ] },
-      { title: "Reading", links: [
-        { href: "/blog", label: "Blog", hint: "Field guides and research notes" },
-        { href: "/product-updates", label: "Product updates", hint: "What changed, and when" },
-        { href: "/faq", label: "Questions", hint: "Common ones, plainly answered" },
+      { title: "Trust", links: [
+        { href: "/data-governance", label: "Data governance and security", hint: "The organisation that records it owns it" },
       ] },
       { title: "Talk to us", links: [
         { href: "/demo", label: "Book a demo", hint: "A thirty-minute walkthrough" },
-        { href: "/partner-apply", label: "Partner with us", hint: "Institutions, operators and universities" },
-        { href: "/contact", label: "Contact" },
+        { href: "/contact", label: "Contact", hint: "Questions, partnerships and corrections" },
       ] },
     ],
-    aside: { art: "tank", line: "Built in India, for the institutions that answer for animal and public health.", href: "/our-story", cta: "Read our story" },
+    aside: { art: "tank", line: "Animal health, rabies and municipal programmes are the first domain, on a foundation built for more.", href: "/our-story", cta: "Company and mission" },
   },
 ];
 
 /** The two words that are pages, not sheets, and where they sit among the menus. */
-export const SOLO: NavLink[] = [{ href: "/research", label: "Research" }, { href: "/docs", label: "Developers" }];
+export const SOLO: NavLink[] = [{ href: "/research", label: "Research" }, { href: "/developers", label: "Developers" }];
 
 export const FOOT_COLS: [string, NavLink[]][] = [
-  ["Platforms", [{ href: "/platforms/sangam", label: "Sangam" }, { href: "/platforms/drishti", label: "Drishti" }, { href: "/platforms/chakra", label: "Chakra" }, { href: "/platforms/kaju", label: "Kaju" }, { href: "/platform", label: "Technology" }, { href: "/roadmap", label: "Roadmap" }]],
-  ["Solutions", [{ href: "/for-governments", label: "Government" }, { href: "/for-hospitals", label: "Public health" }, { href: "/for-ngos", label: "Animal health" }, { href: "/research", label: "Scientific research" }, { href: "/for-funders", label: "Enterprise intelligence" }]],
-  ["Trust", [{ href: "/security", label: "Security" }, { href: "/data-governance", label: "Data governance" }, { href: "/status", label: "Status" }, { href: "/customers", label: "Field partners" }, { href: "/docs", label: "Developers" }, { href: "/licences", label: "Licences" }]],
-  ["Company", [{ href: "/our-story", label: "Our story" }, { href: "/pricing", label: "Pricing" }, { href: "/blog", label: "Blog" }, { href: "/partner-apply", label: "Partner with us" }, { href: "/contact", label: "Contact" }, { href: "/explore", label: "The public map" }]],
+  ["Platforms", [{ href: "/platforms/sangam", label: "Sangam" }, { href: "/platforms/drishti", label: "Drishti" }, { href: "/platforms/chakra", label: "Chakra" }, { href: "/platforms/kaju", label: "Kaju" }, { href: "/platform", label: "Technology and architecture" }, { href: "/data-governance", label: "Data governance and security" }]],
+  ["Solutions", SOLUTIONS.map((s) => ({ href: s.href, label: s.name }))],
+  ["Company", [{ href: "/our-story", label: "Company and mission" }, { href: "/research", label: "Research" }, { href: "/developers", label: "Developers" }, { href: "/demo", label: "Book a demo" }, { href: "/contact", label: "Contact" }]],
+  ["Open to everyone", [{ href: "/explore", label: "The public map" }, { href: "/community/report", label: "Report an animal" }, { href: "/status", label: "Status" }, { href: "/docs", label: "Product guide" }, { href: "/customers", label: "Field partners" }, { href: "/licences", label: "Licences" }]],
 ];

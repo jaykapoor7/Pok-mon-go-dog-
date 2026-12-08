@@ -13,7 +13,7 @@ import { Intelligence } from "./Intelligence";
 import { KajuDemo } from "./KajuDemo";
 import { Painting } from "./Painting";
 import { Glyph, StageMark } from "./PlatformBits";
-import { FOUNDATION, PLATFORMS, STAGES, platform, type PlatformId } from "./platforms";
+import { PLATFORMS, STAGES, platform, type PlatformId } from "./platforms";
 import { RecordExplorer } from "./RecordExplorer";
 import { Review } from "./Review";
 import { SurveyFooter } from "./SurveyFooter";
@@ -107,54 +107,6 @@ export function PlatformPage({ id }: { id: PlatformId }) {
               <p className="sy-lede">A first programme is scoped with the office and the operator it funds, before any work begins. What it records stays yours.</p>
               <div className="sy-acts"><Link className="sy-btn is-ink" href="/demo">Book a demo<ArrowRight size={16} aria-hidden /></Link><Link className="sy-btn is-line" href="/platform">The shared foundation</Link></div>
             </div>
-          </div>
-        </section>
-      </main>
-      <SurveyFooter />
-    </div>
-  );
-}
-
-/* /platform: the four together, and what they stand on. */
-export function TechnologyPage() {
-  return (
-    <div className={`sy sy-pf ${SV_FONTS}`}>
-      <SurveyNav />
-      <main id="sy-main">
-        <section className="sy-pf-hero" data-sy-sheet="1" data-sy-name="Technology" aria-labelledby="sy-pf-h">
-          <div className="sy-wrap sy-pf-hero-in">
-            <div className="sy-pf-copy">
-              <p className="sy-pf-role"><span className="sy-m">Technology</span></p>
-              <h1 id="sy-pf-h" className="sy-h1">Four platforms. One connected foundation.</h1>
-              <p className="sy-lede">Sangam connects. Drishti discovers. Chakra executes. Kaju brings intelligence across everything. They are four ways of working on one operational record of the world, not four products with four databases.</p>
-              <div className="sy-acts"><Link href="/demo" className="sy-btn is-ink">Book a demo<ArrowRight size={16} aria-hidden /></Link><Link href="/roadmap" className="sy-btn is-line">Roadmap</Link></div>
-            </div>
-            <figure className="sy-pf-art" aria-hidden><Painting name="plate" sizes="(max-width: 960px) 100vw, 52vw" eager /></figure>
-          </div>
-        </section>
-        <section className="sy-sec" data-sy-sheet="2" data-sy-name="The platforms" aria-labelledby="sy-tp-h">
-          <div className="sy-wrap">
-            <div className="sy-sh"><span className="sy-m"><b>02</b> The platforms</span><span className="sy-m">A cycle, not a list</span></div>
-            <div className="sy-duo"><h2 id="sy-tp-h" className="sy-h2">Work becomes data. Data becomes intelligence. Intelligence becomes work.</h2><p className="sy-p is-lg">Work done in Chakra is recorded into Sangam as it happens. Sangam supplies governed records to Drishti. What Drishti finds informs the next decision, which Chakra carries out. Kaju works at every step, with the permissions of the person asking.</p></div>
-            <ul className="sy-quad">
-              {PLATFORMS.map((o) => (
-                <li key={o.id} data-pf={o.id}><Link href={o.href}><Glyph id={o.id} /><span className="sy-quad-name">{o.name}<i>{o.means}</i></span><span className="sy-m">{o.role}</span><span className="sy-quad-line">{o.line}</span><span className="sy-quad-go">{o.verb.replace(/\.$/, "")}<ArrowRight size={15} aria-hidden /></span></Link></li>
-              ))}
-            </ul>
-          </div>
-        </section>
-        <section className="sy-sec sy-night" data-sy-sheet="3" data-sy-name="The foundation" aria-labelledby="sy-tf-h">
-          <div className="sy-wrap">
-            <div className="sy-sh"><span className="sy-m"><b>03</b> The foundation</span><span className="sy-m">Shared by all four</span></div>
-            <div className="sy-duo"><h2 id="sy-tf-h" className="sy-h2">One representation of the world a programme works in.</h2><p className="sy-p is-lg">This is the architecture the platforms are built toward. Parts of it run today: organisation and role permissions, the history of every change, the source of every imported line. The ontology that names all of it in one place is in development.</p></div>
-            <dl className="sy-trio sy-pf-found">{FOUNDATION.map(([t, x]) => <div key={t}><dt className="sy-h3">{t}</dt><dd className="sy-s">{x}</dd></div>)}</dl>
-            <p className="sy-data-more"><Link className="sy-link" href="/security">Security<ArrowRight size={15} aria-hidden /></Link><Link className="sy-link" href="/data-governance">Data governance<ArrowRight size={15} aria-hidden /></Link><Link className="sy-link" href="/docs">Developers<ArrowRight size={15} aria-hidden /></Link></p>
-          </div>
-        </section>
-        <section className="sy-pf-close" data-sy-sheet="4" data-sy-name="Begin" aria-labelledby="sy-pf-close-h">
-          <div className="sy-wrap sy-close-in">
-            <h2 id="sy-pf-close-h" className="sy-h1">Start with one programme.</h2>
-            <div><p className="sy-lede">Institutions own their records. What Junewell may do with them is set by contract and enforced by permission, not assumed.</p><div className="sy-acts"><Link className="sy-btn is-ink" href="/demo">Book a demo<ArrowRight size={16} aria-hidden /></Link></div></div>
           </div>
         </section>
       </main>
