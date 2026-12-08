@@ -68,7 +68,7 @@ export type Result<T> = { data: T | null; error: string | null; loading: boolean
 
 function message(e: unknown): string {
   const m = (e as { message?: string })?.message ?? "";
-  if (/fetch|network|Failed to fetch/i.test(m)) return "Could not reach StrayPaw. Check the connection and try again.";
+  if (/fetch|network|Failed to fetch/i.test(m)) return "Could not reach Junewell. Check the connection and try again.";
   if (/function .* does not exist|Could not find the function|schema cache/i.test(m)) return "Programmes are not set up on this database yet.";
   if (/violates (check|foreign key|not-null|unique) constraint|invalid input syntax/i.test(m)) return "Some details are not valid. Check the dates and entries, then try again.";
   if (/JWT|not authenticated/i.test(m)) return "Your session has ended. Sign in again.";
@@ -77,7 +77,7 @@ function message(e: unknown): string {
 
 export async function call<T>(fn: string, args: Record<string, unknown> = {}): Promise<{ data: T | null; error: string | null }> {
   const db = getSupabase();
-  if (!db) return { data: null, error: "StrayPaw is not configured on this site." };
+  if (!db) return { data: null, error: "Junewell is not configured on this site." };
   try {
     const { data, error } = await db.rpc(fn, args);
     if (error) return { data: null, error: message(error) };
@@ -88,7 +88,7 @@ export async function call<T>(fn: string, args: Record<string, unknown> = {}): P
 /** A bounded table read; row-level security decides which rows come back. */
 export async function select<T>(table: string, filters: Record<string, string> = {}, columns = "*", limit = 300): Promise<{ data: T[] | null; error: string | null }> {
   const db = getSupabase();
-  if (!db) return { data: null, error: "StrayPaw is not configured on this site." };
+  if (!db) return { data: null, error: "Junewell is not configured on this site." };
   try {
     let q = db.from(table).select(columns).limit(limit);
     for (const [k, v] of Object.entries(filters)) q = q.eq(k, v);

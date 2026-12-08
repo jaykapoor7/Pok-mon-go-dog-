@@ -24,7 +24,9 @@ const MARKETING_EXPERIENCE = ["cinematic", "survey"].includes(process.env.MARKET
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  env: { MARKETING_EXPERIENCE },
+  /* The four-platform frame of the signed-in app (src/nx/platforms.ts) ships with the Junewell public site, or
+     alone with NEXT_PUBLIC_PLATFORMS=on. Without either the app's frame is exactly as it was. */
+  env: { MARKETING_EXPERIENCE, NEXT_PUBLIC_PLATFORMS: process.env.NEXT_PUBLIC_PLATFORMS === "on" || MARKETING_EXPERIENCE === "survey" ? "on" : "" },
   /* Most pages are rendered per request, and with no client cache every
      Back and every return to a page waited on the server again. Thirty
      seconds is long enough for back-and-forth between screens and short

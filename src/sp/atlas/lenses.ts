@@ -29,7 +29,7 @@ export const LENSES: Record<LensId, Lens> = {
   help: { id: "help", label: "Needs help", q: "act", ink: "#c8371d", unit: "needing help",
     define: "Where the record says someone should look: an animal flagged as needing help, a request confirmed open, a missed recheck. Nothing reported is not the same as fine." },
   requests: { id: "requests", label: "Open requests", q: "needs", facet: "open", ink: "#b0702a", unit: "open requests", timed: true,
-    define: "Requests for help that are open by StrayPaw's own record. Open only in an imported register, never confirmed since, is shown apart as unconfirmed." },
+    define: "Requests for help that are open by Junewell's own record. Open only in an imported register, never confirmed since, is shown apart as unconfirmed." },
   care: { id: "care", label: "Care", q: "care", facet: "ster", ink: "#1f6f80", unit: "care records", timed: true,
     define: "Sterilisation, vaccination and treatment as recorded on animal records and dated care events. A record of care given, never coverage of a population; unknown is never counted as no." },
   abc: { id: "abc", label: "ABC · sterilisation", q: "care", facet: "ster", ink: "#1f6f80", unit: "sterilisation records", timed: true,

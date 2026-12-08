@@ -1,5 +1,7 @@
 # StrayPaw: product structure
 
+> **Name note (December 2026):** the company and product are now **Junewell** (Junewell Technologies Private Limited), formerly StrayPaw. Displayed text says Junewell. "StrayPaw" below, and in identifiers, domains, env vars (`STRAYPAW_*`), database columns, record prefixes (`SP-…`) and file names, is the earlier name for the same product and is kept on purpose.
+
 12 November 2026. The structure every screen follows, by role. Bengaluru's BeST
 programme informs it; nothing here is Bengaluru-specific (a programme is a
 configuration: its partners, areas, modules and settings are rows).

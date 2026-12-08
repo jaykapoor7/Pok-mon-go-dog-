@@ -29,7 +29,7 @@ export const COURSES: Course[] = [
           { kind: "text", body: "Every record of an animal answers some questions and leaves others blank. Was it sterilised? Sometimes the person who met it knew. Often they did not." },
           { kind: "text", body: "A blank is not a “no”. If twenty animals were seen and only eight have a sterilisation status, the honest statement is about those eight, with the other twelve shown as unknown." },
           { kind: "do", id: "unknown-ledger", prompt: "Sort the street's animals, then watch the same figure change depending on how blanks are treated." },
-          { kind: "note", body: "On StrayPaw, unknown is drawn with a hatch, never left out and never painted as “no”." },
+          { kind: "note", body: "On Junewell, unknown is drawn with a hatch, never left out and never painted as “no”." },
         ],
       },
       {
@@ -38,7 +38,7 @@ export const COURSES: Course[] = [
         blocks: [
           { kind: "text", body: "Some records carry a GPS point. Many carry a locality name. Some old registers only say which city. A map that draws them all as precise dots is inventing precision." },
           { kind: "do", id: "precision", prompt: "Move between the four ways a record can be placed and see what each one allows you to say." },
-          { kind: "note", body: "StrayPaw's public areas are about 0.74 km² each. They are analysis areas, not wards, and they protect animals and the people who feed them." },
+          { kind: "note", body: "Junewell's public areas are about 0.74 km² each. They are analysis areas, not wards, and they protect animals and the people who feed them." },
         ],
       },
       {
@@ -70,7 +70,7 @@ export const COURSES: Course[] = [
         blocks: [
           { kind: "text", body: "Rabies is preventable when treatment starts promptly, and almost always fatal once symptoms begin. Any bite or scratch that breaks the skin needs medical care, even from a dog that looks healthy." },
           { kind: "do", id: "bite-order", prompt: "Put the steps in order." },
-          { kind: "note", body: "This lesson repeats the guidance on StrayPaw's resources page. It is not medical advice: a doctor decides the vaccine schedule and whether immunoglobulin is needed." },
+          { kind: "note", body: "This lesson repeats the guidance on Junewell's resources page. It is not medical advice: a doctor decides the vaccine schedule and whether immunoglobulin is needed." },
         ],
       },
       {
@@ -114,9 +114,9 @@ export const COURSES: Course[] = [
         id: "practice-report", title: "Practise a report", minutes: 6,
         takeaway: "Place, a clear photo from a safe distance, and what you saw. That is enough for an organisation to act.",
         blocks: [
-          { kind: "text", body: "On StrayPaw a report goes to people who may act on it, so classroom practice happens here, in a copy of the form that cannot send." },
+          { kind: "text", body: "On Junewell a report goes to people who may act on it, so classroom practice happens here, in a copy of the form that cannot send." },
           { kind: "do", id: "practice-report", prompt: "Fill in the practice report. Nothing leaves this page." },
-          { kind: "note", body: "When you report for real, StrayPaw shows a receipt and its true status: received is not the same as accepted by an organisation." },
+          { kind: "note", body: "When you report for real, Junewell shows a receipt and its true status: received is not the same as accepted by an organisation." },
         ],
       },
     ],

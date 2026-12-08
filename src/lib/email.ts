@@ -52,6 +52,6 @@ export async function sendSightingLiveEmail(
     <hr style="border:none;border-top:1px solid #e7e6dd;margin:24px 0">
     <p style="font-size:12px;color:#a3a292">You got this because you left your email when reporting a sighting on Junewell. We only email you about your reports.</p>
   </div>`;
-  const text = `${hi}\n\nThe street dog you reported is now live on the map: ${dogUrl}\n\nThank you for helping. Spotted another dog? Report it: ${SITE}/report\n\nStrayPaw`;
+  const text = `${hi}\n\nThe street dog you reported is now live on the map: ${dogUrl}\n\nThank you for helping. Spotted another dog? Report it: ${SITE}/report\n\nJunewell`;
   return sendEmail({ to, subject: "Your Junewell sighting is now live 🐾", html, text });
 }

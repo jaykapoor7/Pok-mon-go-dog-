@@ -83,3 +83,55 @@ This is designed, not built: it touches the frame every signed-in page uses and 
 - Public demonstrations use illustrative records and say so.
 - Institutions own their records; use is set by contract and enforced by permission.
 - No migration, production deploy or workflow change without the owner asking for it.
+
+## Implemented in the signed-in app (December 2026, Junewell)
+
+The company is Junewell; StrayPaw is the legacy name. This section records what the four-platform work added to
+the authenticated product. It is behind a flag, so production is unchanged until the flag is set.
+
+**Flag.** `NEXT_PUBLIC_PLATFORMS=on`, or any build with `MARKETING_EXPERIENCE=survey` (`next.config.mjs`). Off: the
+frame is exactly as before and `e2e/platforms.spec.ts` skips.
+
+**One frame, four platforms** (`src/nx/platforms.ts`, `src/nx/Shell.tsx`, `src/nx/platforms.css`).
+- The rail's platform switcher: Sangam, Drishti, Chakra, Kaju, each with its glyph and accent. It replaces the old
+  Workspace and Kaju rail buttons. On a phone the same four sit at the top of the Menu sheet.
+- A page belongs to one platform, decided by its path (`pfOf`). No URL changed:
+  - Sangam: `/sangam…`, `/ngo/import`, `/research/datasets`, `/gov/data-requests`
+  - Drishti: `/drishti`, `/research/maps|explore|studies|reports`, `/gov/overview`, `/gov/surveillance`, `/health/surveillance`
+  - Kaju: `/kaju…`
+  - Chakra: everything else (programmes, cases, contracts, verification, submissions, clinical and laboratory work)
+- The sidebar lists the open workspace's pages for the current platform, so it is the same organisation, role
+  rules and records throughout. An organisation with no Chakra pages (a research unit) is not shown Chakra.
+- Shared across platforms and unchanged: organisation menu, ⌘K search (now also finds Sangam and Drishti pages),
+  notifications, work tabs (Sangam records become tabs), channels, the contextual Kaju panel (⌘J).
+
+**Shared ontology** (`src/lib/ontology/registry.ts`, checked by `scripts/test-ontology.ts`).
+Thirteen object types (Animal, Organisation, Location, Procedure, Vaccination, Evidence, Programme, Contract,
+Claim, Verification, User, Event, Dataset) mapped onto the tables that already exist, per kind of organisation,
+with properties, links, provenance and access notes. No table, column, policy or migration was added.
+
+**Sangam.**
+- Record Explorer `/sangam`: object types with counts, a searchable paged table, and a record panel with
+  properties, provenance and linked records grouped by relationship. Following a link moves the selection, so a
+  person can walk animal → case → claim → package. All reads go through the browser client under the member's own
+  session; row-level security decides the result. Signed out it shows no records and no sample table.
+- Record page `/sangam/[type]/[id]`, Ontology `/sangam/ontology`, Sources and lineage `/sangam/sources`.
+
+**Drishti.** `/drishti`: an operator gets its animals on the existing MapLibre map (`AnimalMap`, `org_animals`)
+with the register's filters as layers; programme bodies, facilities and research units get the existing programme
+area map. No model, forecast or estimate was added.
+
+**Chakra.** The existing programme, contract, verification and submission pages, grouped under one platform.
+Claims and packages are verification records; Junewell does not process payments.
+
+**Kaju.** Unchanged engine, tools and confirmation gate. The record selected in Sangam is passed as Kaju's subject.
+
+**Not verified.** No test credentials were available in the build session, so the Record Explorer and the
+operator map were exercised signed out and by the registry test only. They need a signed-in pass on staging for
+each kind of organisation before the flag is set anywhere real.
+
+**Departures from DESIGN.md.** DESIGN.md describes the legacy public site (one face, DM Sans, no serif). The
+Junewell public site uses Newsreader for display with Hanken Grotesk for text, on purpose, to give the company a
+voice distinct from the product; the signed-in app keeps its own single sans face and tokens. The app's shell is a
+rail and sidebar (already true before this work), not the single ink bar DESIGN.md describes for the older shell.
+Platform accents are limited to the switcher, the breadcrumb and selection marks.

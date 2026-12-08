@@ -1,5 +1,7 @@
 # StrayPaw product design system
 
+> **Name note (December 2026):** the company and product are now **Junewell** (Junewell Technologies Private Limited), formerly StrayPaw. Displayed text says Junewell. "StrayPaw" below, and in identifiers, domains, env vars (`STRAYPAW_*`), database columns, record prefixes (`SP-…`) and file names, is the earlier name for the same product and is kept on purpose.
+
 ## StrayPaw 4.0: the authoritative specification (3 November 2026)
 
 This section governs every surface after the homepage hero. Where any older

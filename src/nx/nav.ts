@@ -1,3 +1,4 @@
+import { SANGAM_NAV, DRISHTI_NAV, PLATFORMS_ON } from "./platforms";
 import { GraduationCap, Settings2, Upload, Users, SlidersHorizontal, Activity, BarChart3, Building2, CalendarDays, ClipboardCheck, ClipboardList, FileCheck2, FlaskConical, FolderKanban, Handshake, History, Home, Inbox, LayoutGrid, ListChecks, Microscope, PawPrint, Radar, Route, Scissors, ShieldCheck, Sparkles, Stethoscope, Syringe, Zap } from "lucide-react";
 
 /* Every page of the rebuilt app, by workspace. The sidebar, the phone bar and the command bar all read this. */
@@ -73,7 +74,7 @@ export const KAJU: NavItem[] = [
   { href: "/kaju/history", label: "History", icon: History },
   { href: "/kaju/rules", label: "Rules & memory", icon: SlidersHorizontal },
 ];
-export const BUILT = new Set(["/ngo/today", "/ngo/operations", "/ngo/programmes", "/ngo/inbox", "/ngo/submissions", "/ngo/cases", "/ngo/animals", "/gov/overview", "/gov/programmes", "/gov/partners", "/gov/verification", "/gov/surveillance", "/gov/reports", "/health/today", "/health/patients", "/health/appointments", "/health/care", "/health/procedures", "/health/followups", "/health/referrals", "/health/facilities", "/health/surveillance", "/health/testing", "/health/results", "/health/quality", "/health/bites", "/health/pep", "/health/samples", "/research/datasets", "/research/explore", "/research/maps", "/research/studies", "/research/reports", "/kaju", "/kaju/missions", "/kaju/automations", "/kaju/approvals", "/kaju/history", "/kaju/insights", "/kaju/rules", "/ngo/team", "/ngo/training", "/ngo/import", "/ngo/settings"]);
+export const BUILT = new Set(["/ngo/today", "/ngo/operations", "/ngo/programmes", "/ngo/inbox", "/ngo/submissions", "/ngo/cases", "/ngo/animals", "/gov/overview", "/gov/programmes", "/gov/partners", "/gov/verification", "/gov/surveillance", "/gov/reports", "/health/today", "/health/patients", "/health/appointments", "/health/care", "/health/procedures", "/health/followups", "/health/referrals", "/health/facilities", "/health/surveillance", "/health/testing", "/health/results", "/health/quality", "/health/bites", "/health/pep", "/health/samples", "/research/datasets", "/research/explore", "/research/maps", "/research/studies", "/research/reports", "/kaju", "/kaju/missions", "/kaju/automations", "/kaju/approvals", "/kaju/history", "/kaju/insights", "/kaju/rules", "/ngo/team", "/ngo/training", "/ngo/import", "/ngo/settings", "/sangam", "/sangam/ontology", "/sangam/sources", "/drishti"]);
 /** Where an organisation's workspace opens. Healthcare and research open in the current app until they are rebuilt. */
 export const homeOf = (w: string, id: string) => (w === "ngo" ? "/ngo/today" : w === "government" ? "/gov/overview" : w === "healthcare" ? "/health/today" : w === "research" ? "/research/datasets" : "/home");
 export const WS_LABEL: Record<string, string> = { ngo: "NGO workspace", government: "Government & Programmes", healthcare: "Healthcare", research: "Research" };
@@ -83,5 +84,6 @@ export const PAGES: { href: string; label: string; ws: string; icon: NavItem["ic
   ...NGO.map((i) => ({ ...i, ws: "NGO" })), ...NGO_MORE.map((i) => ({ ...i, ws: "NGO" })), ...GOV.map((i) => ({ ...i, ws: "Government & Programmes" })),
   ...HEALTH.map((i) => ({ ...i, ws: "Healthcare" })), ...LAB.filter((i) => i.href !== "/health/today").map((i) => ({ ...i, ws: "Laboratory", lab: true })),
   ...RESEARCH.map((i) => ({ ...i, ws: "Research" })), ...KAJU.map((i) => ({ ...i, ws: "Kaju" })),
+  ...(PLATFORMS_ON ? [...SANGAM_NAV.map((i) => ({ ...i, ws: "Sangam" })), ...DRISHTI_NAV.map((i) => ({ ...i, ws: "Drishti" }))] : []),
 ].filter((i) => BUILT.has(i.href));
 

@@ -42,7 +42,7 @@ export function KajuPage() {
           <div className={`cn8-world${ok ? "" : " is-flat"}`}>{ok ? <World view="kaju" onReady={setOk} /> : null}<span className="cn8-sky" aria-hidden /></div>
           <div className="cn8-kp-hero-in">
             <h1 className="cn8-h1"><span>Meet</span> <span>Kaju.</span></h1>
-            <p className="cn8-sub">The intelligence built into StrayPaw. Kaju reads the record of the whole programme, shows its working, and prepares what your team would otherwise assemble by hand.</p>
+            <p className="cn8-sub">The intelligence built into Junewell. Kaju reads the record of the whole programme, shows its working, and prepares what your team would otherwise assemble by hand.</p>
             <div className="cn8-acts"><a href="#cn8-caps" className="cn8-btn is-primary is-lg">See what Kaju does<ArrowRight size={16} aria-hidden /></a><a href={LIVE_DEMO_URL} className="cn8-btn is-ghost is-lg">Try it in the live demo</a></div>
           </div>
         </section>

@@ -74,7 +74,7 @@ function UnknownLedger({ onDone }: P) {
 
 /* ── Areas, not spots ──────────────────────────────────────────────── */
 const LEVELS = [
-  { k: "Exact point", r: 4, say: "Where this animal was seen. Kept private on StrayPaw: it could lead someone to an animal or to the person who feeds it.", can: "Route a rescuer (privately)" },
+  { k: "Exact point", r: 4, say: "Where this animal was seen. Kept private on Junewell: it could lead someone to an animal or to the person who feeds it.", can: "Route a rescuer (privately)" },
   { k: "Area (≈0.74 km²)", r: 34, say: "How many records fall in this area. This is what public maps show.", can: "Compare neighbourhoods" },
   { k: "Locality name", r: 70, say: "A neighbourhood someone named. Its edges are fuzzy, so dots inside it are schematic.", can: "Say “in Peelamedu”" },
   { k: "City only", r: 120, say: "Only the city is known, as in some clinical registers. It cannot describe any street.", can: "Count for the whole city" },

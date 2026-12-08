@@ -1,5 +1,7 @@
 # Architecture
 
+> **Name note (December 2026):** the company and product are now **Junewell** (Junewell Technologies Private Limited), formerly StrayPaw. Displayed text says Junewell. "StrayPaw" below, and in identifiers, domains, env vars (`STRAYPAW_*`), database columns, record prefixes (`SP-…`) and file names, is the earlier name for the same product and is kept on purpose.
+
 StrayPaw is a Next.js 15 (App Router) app on Vercel, backed by a single
 Supabase Postgres database. This document describes how data flows from the
 database to the browser, the spatial rollup pipeline, caching, and how the

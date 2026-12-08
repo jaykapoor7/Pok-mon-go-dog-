@@ -25,7 +25,7 @@ import { Ecosystem } from "./Ecosystem";
 import "./cine.css";
 
 export const CINEMATIC_METADATA = {
-  title: "StrayPaw · The whole world, connected",
+  title: "Junewell · The whole world, connected",
   description: "One connected platform for animal care, programme verification and public-health intelligence. Every animal, treatment and report on one record, with Kaju to read it.",
 };
 
@@ -54,7 +54,7 @@ export default function CinematicHome() {
             <div>
               <p className="cn8-k">Meet Kaju</p>
               <h2 id="cn8-kaju-h" className="cn8-h2">The intelligence in the network, answerable to the record.</h2>
-              <p className="cn8-lede">Kaju is built into StrayPaw. It reads what your role can read, shows each step it takes, names the records behind every answer, and prepares work for a person to confirm. It never approves a procedure or a payment.</p>
+              <p className="cn8-lede">Kaju is built into Junewell. It reads what your role can read, shows each step it takes, names the records behind every answer, and prepares work for a person to confirm. It never approves a procedure or a payment.</p>
               <Link href="/ai" className="cn8-btn is-line">Meet Kaju<ArrowRight size={15} aria-hidden /></Link>
             </div>
             <KajuDemo asks={undefined} />

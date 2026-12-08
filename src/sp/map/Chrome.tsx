@@ -400,7 +400,7 @@ function AnimalCard({ a, city, cell, variant, embedded }: { a: AreaAnimal; city:
   }, [a]);
   const share = async () => {
     const url = `${window.location.origin}/animal/${a.id}`;
-    try { if (navigator.share) await navigator.share({ title: `${a.title} on StrayPaw`, url }); else { await navigator.clipboard.writeText(url); setCopied(true); } } catch { /* dismissed */ }
+    try { if (navigator.share) await navigator.share({ title: `${a.title} on Junewell`, url }); else { await navigator.clipboard.writeText(url); setCopied(true); } } catch { /* dismissed */ }
   };
   return (
     <article className="fm-card fm-animal">
@@ -525,7 +525,7 @@ function MapSearch({ cities, onCity, onPlace, remote }: { cities: NationalCity[]
     <div className="fm-search" ref={box}>
       <label className="fm-search-in">
         <Search size={17} aria-hidden />
-        <input value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); setHi(0); }} onFocus={() => setOpen(true)} placeholder="A city, locality or animal" aria-label="Search the map: a city, locality, animal name or StrayPaw tag" role="combobox" aria-expanded={open && rows.length > 0} aria-controls={open && t.length > 0 ? "fm-found" : undefined} aria-activedescendant={open && rows.length ? `fm-result-${hi}` : undefined} aria-autocomplete="list"
+        <input value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); setHi(0); }} onFocus={() => setOpen(true)} placeholder="A city, locality or animal" aria-label="Search the map: a city, locality, animal name or Junewell tag" role="combobox" aria-expanded={open && rows.length > 0} aria-controls={open && t.length > 0 ? "fm-found" : undefined} aria-activedescendant={open && rows.length ? `fm-result-${hi}` : undefined} aria-autocomplete="list"
           onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); setHi((h) => Math.min(rows.length - 1, h + 1)); } else if (e.key === "ArrowUp") { e.preventDefault(); setHi((h) => Math.max(0, h - 1)); } else if (e.key === "Enter") { e.preventDefault(); pick(hi); } else if (e.key === "Escape") setOpen(false); }} />
       </label>
       {open && t.length > 0 && (

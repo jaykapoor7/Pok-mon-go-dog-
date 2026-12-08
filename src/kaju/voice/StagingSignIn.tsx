@@ -40,7 +40,7 @@ export function StagingSignIn() {
     finally { setBusy(false); }
   };
   return <form className="kv-access" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
-    <p>Sign in with your approved tester email. This uses StrayPaw’s staging account.</p>
+    <p>Sign in with your approved tester email. This uses Junewell’s staging account.</p>
     <label htmlFor="kv-email">Email</label>
     <input id="kv-email" type="email" autoComplete="email" required value={email} disabled={sent || busy} onChange={(e) => setEmail(e.target.value)} />
     {sent ? <>

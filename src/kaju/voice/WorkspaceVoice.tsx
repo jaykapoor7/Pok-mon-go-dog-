@@ -15,11 +15,11 @@ export function WorkspaceVoice({ ready, mode, compact = false }: { ready: boolea
   const authorize = async () => {
     if (mode === "local" && localCode.trim()) return localCode.trim();
     const token = (await getSupabase()?.auth.getSession())?.data.session?.access_token;
-    if (!token) throw Error("Sign in to StrayPaw to talk with Kaju.");
+    if (!token) throw Error("Sign in to Junewell to talk with Kaju.");
     return token;
   };
   const gate = mode === "production" ? (authReady && !user ? <div className="kv-access">
-      <p className="kv-note">Sign in to StrayPaw to talk with Kaju.</p>
+      <p className="kv-note">Sign in to Junewell to talk with Kaju.</p>
       <button type="button" onClick={openSignIn}>Sign in</button>
     </div> : null)
     : mode === "preview" ? (!user ? <StagingSignIn /> : <p className="kv-note">Signed in as {user.email}</p>)
@@ -28,13 +28,13 @@ export function WorkspaceVoice({ ready, mode, compact = false }: { ready: boolea
       <input id="kv-access" type="password" autoComplete="off" spellCheck={false} value={localCode}
         onChange={(e) => setLocalCode(e.target.value)} aria-describedby="kv-access-help" />
       <p className="kv-note" id="kv-access-help">Use SARVAM_VOICE_LOCAL_TOKEN from your local configuration. Keep the voice API key on the server.</p>
-      <button type="button" onClick={() => { if (user) setLocalCode(""); else openSignIn(); }}>{user ? "Use your signed-in StrayPaw account instead" : "Sign in to StrayPaw instead"}</button>
+      <button type="button" onClick={() => { if (user) setLocalCode(""); else openSignIn(); }}>{user ? "Use your signed-in Junewell account instead" : "Sign in to Junewell instead"}</button>
     </div>;
   return <VoiceExperience ready={ready} authorize={authorize} identity={user?.id ?? null} compact={compact}
     canStart={mode === "local" ? !!(localCode.trim() || user) : !!user} gate={gate}
     unavailable={<p>Kaju Voice is not available right now.</p>}
     diagnostics={mode !== "production"}
     privacy={mode === "production"
-      ? "A conversation stops after 2 minutes. The words stay on this screen only. StrayPaw records when each conversation starts and ends, never its audio or words."
+      ? "A conversation stops after 2 minutes. The words stay on this screen only. Junewell records when each conversation starts and ends, never its audio or words."
       : "Stops after 2 minutes. Transcript stays on this page; session metadata is recorded in the staging workspace. The voice provider's retention settings still apply."} />;
 }

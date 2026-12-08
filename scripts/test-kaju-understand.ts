@@ -36,8 +36,8 @@ eq("pasted text is not a command", canonical("Brown female dog limping near the 
 const H: [string, string | null][] = [
   ["how do i add a new team member", "Add someone to your team"], ["how can I invite our vet", "Add someone to your team"], ["how to import my excel register", "Bring in your existing register"],
   ["how do I register a dog", "Register an animal"], ["how do i sign off a sterilisation", "Sign off a procedure (veterinarians)"], ["where do I add the release photo", "Add release evidence"],
-  ["how do we submit the monthly claim", "Prepare and submit the monthly package"], ["how do i connect google drive", "Connect your tools"], ["can i use it offline on my phone", "Use StrayPaw on a phone, even offline"],
-  ["how much does it cost", "What StrayPaw costs"], ["how do i register my organisation", "Register your organisation"], ["how do we get verified", "Getting your organisation verified"],
+  ["how do we submit the monthly claim", "Prepare and submit the monthly package"], ["how do i connect google drive", "Connect your tools"], ["can i use it offline on my phone", "Use Junewell on a phone, even offline"],
+  ["how much does it cost", "What Junewell costs"], ["how do i register my organisation", "Register your organisation"], ["how do we get verified", "Getting your organisation verified"],
   ["what changed this week", null], ["Ginger", null],
 ];
 for (const [q, want] of H) eq(`howTo: ${q}`, howTo(q)?.text.match(/^\*\*(.+?)\*\*/)?.[1] ?? null, want);

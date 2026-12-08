@@ -36,7 +36,7 @@ export function CineFooter() {
       <div className={`cn8-foot-world${ok ? "" : " is-still"}`} aria-hidden>
         {ok ? <World onReady={setOk} /> : null}
       </div>
-      <div className="cn8-foot-legal"><span>© {new Date().getFullYear()} StrayPaw</span><span>Illustrative records in demonstrations are labelled as such.</span><Link href="/report-content">Report content</Link></div>
+      <div className="cn8-foot-legal"><span>© {new Date().getFullYear()} Junewell</span><span>Illustrative records in demonstrations are labelled as such.</span><Link href="/report-content">Report content</Link></div>
     </footer>
   );
 }

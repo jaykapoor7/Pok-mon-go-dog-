@@ -253,14 +253,14 @@ export function Onboarding({ signedIn, startAt, known }: { signedIn: boolean; st
             <header className="ob-top">
               {mode === "intro" ? (
                 <>
-                  <Link href="/" className="ob-brand" aria-label="StrayPaw home"><StrayPawMark size={24} /><span>StrayPaw</span></Link>
+                  <Link href="/" className="ob-brand" aria-label="Junewell home"><StrayPawMark size={24} /><span>Junewell</span></Link>
                   {!signedIn ? <Link className="ob-login" href="/sign-in?next=/app" aria-label="Sign in to your workspace">Log in</Link>
                     : known ? <button type="button" className="ob-login" onClick={() => finish(primaryHref())}>Skip</button> : <span />}
                 </>
               ) : (
                 <>
                   {f.trail.length && mode !== "done" ? <button type="button" className="ob-back" onClick={back} aria-label="Back"><ChevronLeft size={20} aria-hidden /></button> : <span className="ob-back is-empty" />}
-                  <motion.span className="ob-word" aria-hidden initial={{ opacity: 0, letterSpacing: "0.1em" }} animate={{ opacity: 1, letterSpacing: "0.32em" }}>STRAYPAW</motion.span>
+                  <motion.span className="ob-word" aria-hidden initial={{ opacity: 0, letterSpacing: "0.1em" }} animate={{ opacity: 1, letterSpacing: "0.32em" }}>JUNEWELL</motion.span>
                   {onSkip ? <button type="button" className="ob-skip" onClick={onSkip}>Skip</button> : <span className="ob-skip is-empty" />}
                 </>
               )}
@@ -315,7 +315,7 @@ export function Onboarding({ signedIn, startAt, known }: { signedIn: boolean; st
                   <img src={DOG_ART[s.dog].src} alt="" draggable={false} style={{ animationDelay: `${i * -0.9}s` }} />
                 </motion.span>
               ))}
-              <motion.div layoutId="ob-kaju" className="ob-kaju-hero"><Kaju state="greeting" size={176} label="Kaju, StrayPaw's assistant, waving hello" /></motion.div>
+              <motion.div layoutId="ob-kaju" className="ob-kaju-hero"><Kaju state="greeting" size={176} label="Kaju, Junewell's assistant, waving hello" /></motion.div>
               <IntroBubble reduce={reduce} />
             </div>
             {H(<>Every street dog,<br />with a tiny crew.</>, "Kaju and the crew keep reports, care and claims on one record, so nothing slips. You stay in charge.")}
@@ -347,7 +347,7 @@ export function Onboarding({ signedIn, startAt, known }: { signedIn: boolean; st
       case "role":
         return (
           <>
-            {H(<>What brings you<br />to StrayPaw?</>)}
+            {H(<>What brings you<br />to Junewell?</>)}
             <Wheel index={wheel} onChange={setWheel} onPick={() => void pickRole()} />
             <Err />
           </>
@@ -409,12 +409,12 @@ export function Onboarding({ signedIn, startAt, known }: { signedIn: boolean; st
               {install !== "none" && install !== "unknown" && (
                 <li className="ob-tool">
                   <span className="ob-tool-ico is-app"><Download size={17} aria-hidden /></span>
-                  <span className="ob-tool-t"><b>StrayPaw app</b><small>Opens from your home screen, field mode works offline</small></span>
+                  <span className="ob-tool-t"><b>Junewell app</b><small>Opens from your home screen, field mode works offline</small></span>
                   {install === "installed" ? <Done label="Installed" /> : <button type="button" className="ob-connect" onClick={() => setSheet("install")}>+ Add</button>}
                 </li>
               )}
             </ul>
-            <p className="ob-note is-box"><Check size={13} aria-hidden /> Both are optional. StrayPaw asks the browser first, and you can change either later.</p>
+            <p className="ob-note is-box"><Check size={13} aria-hidden /> Both are optional. Junewell asks the browser first, and you can change either later.</p>
           </>
         );
       case "keep":
@@ -468,7 +468,7 @@ export function Onboarding({ signedIn, startAt, known }: { signedIn: boolean; st
         onKeyDown={(e) => { if (e.key === "Escape" && !busy) setSheet(null); }}>
         <motion.div className="ob-sheet" role="dialog" aria-modal="true" aria-labelledby="ob-sheet-h" initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 420, damping: 40 }}>
           <span className="ob-grab" aria-hidden />
-          <div className="ob-sheet-top"><h2 id="ob-sheet-h">{isLoc ? (doneLoc ? (loc === "granted" ? "Location connected" : "Location is off") : "Connect location") : install === "ios" ? "Add to Home Screen" : "Install StrayPaw"}</h2>
+          <div className="ob-sheet-top"><h2 id="ob-sheet-h">{isLoc ? (doneLoc ? (loc === "granted" ? "Location connected" : "Location is off") : "Connect location") : install === "ios" ? "Add to Home Screen" : "Install Junewell"}</h2>
             <button type="button" className="ob-x" aria-label="Close" onClick={() => setSheet(null)} disabled={!!busy}><X size={16} aria-hidden /></button></div>
           <AnimatePresence mode="wait" initial={false}>
             {doneLoc ? (
@@ -486,14 +486,14 @@ export function Onboarding({ signedIn, startAt, known }: { signedIn: boolean; st
                 </div>
                 {isLoc ? (
                   <div className="ob-will">
-                    <p className="ob-will-h">StrayPaw will</p>
+                    <p className="ob-will-h">Junewell will</p>
                     <ul><li><Check size={14} aria-hidden /> Start a report where you are standing</li><li><Check size={14} aria-hidden /> Fill in the place on a field record</li></ul>
-                    <p className="ob-will-h">StrayPaw won&apos;t</p>
+                    <p className="ob-will-h">Junewell won&apos;t</p>
                     <ul className="is-no"><li><X size={14} aria-hidden /> Follow you in the background</li><li><X size={14} aria-hidden /> Show your exact point publicly</li></ul>
                   </div>
                 ) : install === "ios" ? (
-                  <ol className="ob-ios"><li>Tap <b>Share</b> in Safari</li><li>Choose <b>Add to Home Screen</b></li><li>Open StrayPaw from your home screen</li></ol>
-                ) : <p className="ob-sheet-p">StrayPaw opens from your home screen like an app, and field mode keeps working without signal.</p>}
+                  <ol className="ob-ios"><li>Tap <b>Share</b> in Safari</li><li>Choose <b>Add to Home Screen</b></li><li>Open Junewell from your home screen</li></ol>
+                ) : <p className="ob-sheet-p">Junewell opens from your home screen like an app, and field mode keeps working without signal.</p>}
                 {isLoc ? <Cta label={busy ?? "Allow access"} busy={!!busy} onClick={locate} autoFocus /> : install === "ready" ? <Cta label={busy ?? "Install"} busy={!!busy} onClick={() => void installApp().then(() => setSheet(null))} autoFocus /> : <Cta label="Got it" onClick={() => setSheet(null)} autoFocus />}
               </motion.div>
             )}
@@ -596,7 +596,7 @@ function Wheel({ index, onChange, onPick }: { index: number; onChange: (i: numbe
     else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(); }
   };
   return (
-    <div className="ob-wheel" role="listbox" tabIndex={0} data-ob-focus="role" aria-label="What brings you to StrayPaw" aria-activedescendant={`ob-role-${ROLES[index].id}`} onKeyDown={onKey}
+    <div className="ob-wheel" role="listbox" tabIndex={0} data-ob-focus="role" aria-label="What brings you to Junewell" aria-activedescendant={`ob-role-${ROLES[index].id}`} onKeyDown={onKey}
       onWheel={(e) => { const now = Date.now(); if (now - lock.current < 160 || Math.abs(e.deltaY) < 4) return; lock.current = now; onChange(clamp(index + (e.deltaY > 0 ? 1 : -1))); }}>
       <svg className="ob-wheel-arc" viewBox="0 0 60 300" preserveAspectRatio="none" aria-hidden><path d="M54 2 Q 6 150 54 298" fill="none" stroke="currentColor" strokeWidth="1.4" strokeDasharray="2 5" strokeLinecap="round" /></svg>
       <span className="ob-wheel-mark" aria-hidden />

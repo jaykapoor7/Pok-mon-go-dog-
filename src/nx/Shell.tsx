@@ -17,7 +17,10 @@ import { KajuProvider, useKaju, type KajuSubject } from "./kaju/state";
 import { useChannels, useDms, useLive, useOrgPeople, useUnread } from "./live";
 import { ConversationHost, isUnnamed, newConversation, personName } from "./conversations";
 import { Back, PhoneBar, PhoneMenu, PlusSheet, parentOf, phoneTabs, type PhoneKind } from "./Phone";
+import { Glyph } from "@/survey/PlatformBits";
+import { PF, PF_ORDER, PLATFORMS_ON, pfOf, platformNav, universal, type Pf } from "./platforms";
 import "./nx.css";
+import "./platforms.css";
 /* The compact Kaju panel's styles also place the top bar's Kaju button, so they load with the shell; the panel's code
    loads the first time it is opened. */
 import "./kaju/kaju.css";
@@ -60,12 +63,14 @@ export function Shell({ crumb, children, ws, flush, subject }: { crumb: [string,
 function FrameBody({ meta, children }: { meta: Meta; children: ReactNode }) {
   const path = usePathname();
   const { crumb, flush } = meta;
-  const ws = meta.ws ?? wsOf(path);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   useEffect(() => { try { const t = localStorage.getItem("nx.theme"); if (t === "dark" || t === "light") setTheme(t); else if (window.matchMedia("(prefers-color-scheme: dark)").matches) setTheme("dark"); } catch {} }, []);
   const flip = () => setTheme((t) => { const n = t === "dark" ? "light" : "dark"; try { localStorage.setItem("nx.theme", n); } catch {} return n; });
-  const on = (href: string) => path === href || (href !== "/kaju" && path.startsWith(href + "/"));
+  const on = (href: string) => path === href || (!["/kaju", "/sangam", "/drishti"].includes(href) && path.startsWith(href + "/"));
   const live = useLive();
+  /* Sangam and Drishti are the same pages for every organisation: they take the workspace of the one that is open. */
+  const openWs: Ws = live.org?.workspace === "government" ? "gov" : live.org?.workspace === "healthcare" ? "health" : live.org?.workspace === "research" ? "research" : "ngo";
+  const ws = meta.ws ?? (PLATFORMS_ON && universal(path) ? openWs : wsOf(path));
   const router = useRouter();
   const [cmd, setCmd] = useState(false);
   /* Once opened they stay mounted, so they close with their animation and keep what was typed. */
@@ -118,7 +123,14 @@ function FrameBody({ meta, children }: { meta: Meta; children: ReactNode }) {
   const cur = (ws !== "ngo" && ws !== "kaju" ? want : null) ?? live.org;
   const lab = live.org ? cur?.kind === "laboratory" : path.startsWith("/health/samples") || ["/health/testing", "/health/results", "/health/quality"].some((p) => path.startsWith(p));
   const vet = live.org ? cur?.kind === "veterinary" : VET_PATHS.some((p) => path.startsWith(p));
-  const nav = (ws === "gov" ? GOV : ws === "health" ? (vet ? (cur?.source === "vet_clinic" ? CLINIC_VET : VET) : lab ? LAB : HEALTH) : ws === "research" ? RESEARCH : ws === "kaju" ? KAJU : NGO).filter((i) => !i.office || !live.org || office);
+  const wsNav = (ws === "gov" ? GOV : ws === "health" ? (vet ? (cur?.source === "vet_clinic" ? CLINIC_VET : VET) : lab ? LAB : HEALTH) : ws === "research" ? RESEARCH : ws === "kaju" ? KAJU : NGO).filter((i) => !i.office || !live.org || office);
+  /* The platform in the rail decides which of the workspace's pages the sidebar lists. Kaju's own pages are a workspace already. */
+  const pf: Pf = pfOf(path);
+  const split = PLATFORMS_ON && ws !== "kaju" && !inChannel;
+  const nav = split ? platformNav(pf, wsNav, ws === "ngo" && pf !== "chakra" ? NGO_MORE : []) : wsNav;
+  const ngoMore = split ? (pf === "chakra" ? NGO_MORE.filter((i) => pfOf(i.href) === "chakra") : []) : NGO_MORE;
+  const chakraHome = wsNav.find((i) => pfOf(i.href) === "chakra")?.href ?? null;
+  const pfHome = (p: Pf) => (p === "chakra" ? chakraHome : PF[p].home);
   const sampleOrg = ws === "gov" ? GOV_ORG : ws === "health" ? (vet ? { name: "Kind Hour", short: "KH", kind: "Healthcare · Veterinary" } : lab ? { name: "Reference Rabies Diagnostic Laboratory", short: "RL", kind: "Healthcare · Laboratory" } : CLINIC) : ws === "research" ? { name: "Programme Epidemiology Unit", short: "PE", kind: "Research" } : ORG;
   const org = cur ? { name: cur.name, short: ((ws) => (ws.length > 1 ? ws.map((w) => w[0]).join("") : (ws[0] ?? "").slice(0, 2)).slice(0, 2).toUpperCase())((cur.short_name ?? cur.name).split(/[^A-Za-z0-9]+/).filter(Boolean)), kind: vet ? "Healthcare · Veterinary" : WS_LABEL[cur.workspace] ?? cur.kind } : sampleOrg;
   const me = live.org && live.userName ? live.userName.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() : ME.initials;
@@ -150,13 +162,14 @@ function FrameBody({ meta, children }: { meta: Meta; children: ReactNode }) {
     : [...CHANNELS.map((c) => ({ href: `/channels/${c.name}`, name: `#${c.name}`, n: c.unread ? 1 : 0 })), ...DMS.map((d) => ({ href: `/channels/${dmSlug(d.name)}`, name: d.name, n: 0, dm: true }))];
 
   return (
-    <div className="nx" data-theme={theme}>
+    <div className={`nx${PLATFORMS_ON ? " has-pf" : ""}`} data-theme={theme} data-platform={PLATFORMS_ON ? pf : undefined}>
       <a className="nx-skip" href="#nx-main">Skip to content</a>
       <nav className="nx-rail" aria-label="Junewell">
-        <Link href={home} className="nx-mark" aria-label="Junewell home">sp</Link>
-        <Link href={home} className={`nx-rail-b ${!inChannel && !inKaju ? "is-on" : ""}`} aria-label="Workspace" title="Workspace"><LayoutGrid size={17} /></Link>
+        <Link href={home} className="nx-mark" aria-label="Junewell home">{PLATFORMS_ON ? <svg width="17" height="17" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M27 8v13a10 10 0 0 1-20 0" stroke="currentColor" strokeWidth="6.5" strokeLinecap="square" /><path d="M27 8h.01" stroke="#F05B40" strokeWidth="6.5" strokeLinecap="square" /></svg> : "sp"}</Link>
+        {PLATFORMS_ON ? <div className="nx-pfs" role="group" aria-label="Platforms">{PF_ORDER.map((p) => { const href = pfHome(p); const cur = !inChannel && pf === p; return href ? <Link key={p} href={href} className={`nx-pf ${cur ? "is-on" : ""}`} data-pf={p} aria-current={cur ? "true" : undefined} title={`${PF[p].name}: ${PF[p].role}`}><Glyph id={p} size={20} /><span>{PF[p].name}</span></Link> : null; })}</div>
+          : <Link href={home} className={`nx-rail-b ${!inChannel && !inKaju ? "is-on" : ""}`} aria-label="Workspace" title="Workspace"><LayoutGrid size={17} /></Link>}
         <Link href={CHANNEL} className={`nx-rail-b ${inChannel ? "is-on" : ""}`} aria-label="Channels" title="Channels" data-n={unread}><MessageSquare size={17} /></Link>
-        <Link href="/kaju" className={`nx-rail-b ${inKaju ? "is-on" : ""}`} aria-label="Kaju" title="Kaju"><Sparkles size={17} /></Link>
+        {PLATFORMS_ON ? null : <Link href="/kaju" className={`nx-rail-b ${inKaju ? "is-on" : ""}`} aria-label="Kaju" title="Kaju"><Sparkles size={17} /></Link>}
         <button type="button" className="nx-rail-b" aria-label="Search" title="Search (⌘K)" onClick={() => setCmd(true)}><Search size={17} /></button>
         <span className="nx-rail-sp" />
         <button type="button" className="nx-rail-b" aria-label={theme === "dark" ? "Use light theme" : "Use dark theme"} title="Theme" onClick={flip}>{theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}</button>
@@ -166,9 +179,10 @@ function FrameBody({ meta, children }: { meta: Meta; children: ReactNode }) {
 
       <aside className="nx-side" aria-label={`${org.name} navigation`}>
         <OrgMenu shown={{ ...org, kind: ws === "kaju" ? "Kaju" : org.kind }} ws={ws} current={cur ?? null} />
+        {PLATFORMS_ON && !inChannel ? <div className="nx-pf-h" data-pf={pf}><Glyph id={pf} size={18} /><span><b>{PF[pf].name}</b><small>{PF[pf].role}</small></span></div> : null}
         <div className="nx-nav">
           {nav.map((i) => <Link key={i.href} href={i.href} className={`nx-item ${on(i.href) ? "is-on" : ""}`} aria-current={on(i.href) ? "page" : undefined}><i.icon size={15} /><span>{i.label}</span>{i.n && !live.org ? <i>{i.n}</i> : null}</Link>)}
-          {ws === "ngo" && !inChannel ? <><div className="nx-nav-h">Your organisation</div>{NGO_MORE.map((i) => <Link key={i.href} href={i.href} className={`nx-item ${on(i.href) ? "is-on" : ""}`} aria-current={on(i.href) ? "page" : undefined}><i.icon size={15} /><span>{i.label}</span></Link>)}{live.orgs.some((o) => ["admin", "lead"].includes(o.role)) ? <Link href="/requests" className={`nx-item ${on("/requests") ? "is-on" : ""}`}><UserPlus size={15} /><span>Requests to join</span></Link> : null}</> : null}
+          {ws === "ngo" && !inChannel && (!split || pf === "chakra") ? <><div className="nx-nav-h">Your organisation</div>{ngoMore.map((i) => <Link key={i.href} href={i.href} className={`nx-item ${on(i.href) ? "is-on" : ""}`} aria-current={on(i.href) ? "page" : undefined}><i.icon size={15} /><span>{i.label}</span></Link>)}{live.orgs.some((o) => ["admin", "lead"].includes(o.role)) ? <Link href="/requests" className={`nx-item ${on("/requests") ? "is-on" : ""}`}><UserPlus size={15} /><span>Requests to join</span></Link> : null}</> : null}
           {pins.length ? <><div className="nx-nav-h">Pinned</div>{pins.map((x) => <span key={x.id} className="nx-pin"><Link href={x.page} className={`nx-item ${path === x.page ? "is-on" : ""}`} aria-current={path === x.page ? "page" : undefined}><Pin size={13} /><span>{x.name}</span></Link><button type="button" aria-label={`Unpin ${x.name}`} onClick={() => void unpin(x.id)}><X size={12} /></button></span>)}</> : null}
           <div className="nx-nav-h">Channels<button type="button" aria-label="New channel" title="New channel" onClick={() => newConversation({ kind: "channel" })}><Plus size={13} /></button></div>
           {live.org ? <>
@@ -190,7 +204,7 @@ function FrameBody({ meta, children }: { meta: Meta; children: ReactNode }) {
       <div className="nx-main">
         <header className={`nx-top ${back ? "has-back" : ""}`} data-title={titleGone ? "bar" : "page"}>
           {back ? <Back href={back.href} label={back.label} /> : null}
-          <div className="nx-crumb">{crumb[1] ? <><Link href={home} className="nx-hide-s">{crumb[0]}</Link><span className="nx-hide-s">/</span><b>{crumb[1]}</b></> : <b>{crumb[0]}</b>}</div>
+          <div className="nx-crumb">{PLATFORMS_ON && !inChannel && crumb[0] !== PF[pf].name ? <><Link href={pfHome(pf) ?? home} className="nx-hide-s nx-crumb-pf" data-pf={pf}>{PF[pf].name}</Link><span className="nx-hide-s">/</span></> : null}{crumb[1] ? <><Link href={PLATFORMS_ON && crumb[0] === PF[pf].name ? pfHome(pf) ?? home : home} className={`nx-hide-s${PLATFORMS_ON && crumb[0] === PF[pf].name ? " nx-crumb-pf" : ""}`} data-pf={pf}>{crumb[0]}</Link><span className="nx-hide-s">/</span><b>{crumb[1]}</b></> : <b>{crumb[0]}</b>}</div>
           <div className="nx-top-r">
             <button type="button" className="nx-search" onClick={() => setCmd(true)} aria-keyshortcuts="Meta+K Control+K"><Search size={14} /><span>Search anything</span><kbd>⌘K</kbd></button>
             <button type="button" className="nx-ib nx-only-s" aria-label="Search" onClick={() => setCmd(true)}><Search size={18} /></button>
@@ -210,8 +224,8 @@ function FrameBody({ meta, children }: { meta: Meta; children: ReactNode }) {
       {path.startsWith("/kaju") || !dockUsed ? null : <KajuDock crumb={crumb[1] ?? crumb[0]} />}
       <PhoneBar tabs={phoneTabs(kind, home)} on={on} plus={kind === "ngo" || kind === "clinic" || kind === "vet"} onPlus={() => setPlus(true)} onMenu={() => setMenu(true)} menuOpen={menu} unread={unread} />
       <PlusSheet open={plus} onClose={closePlus} kind={kind} onKaju={() => { if (path.startsWith("/kaju")) router.push("/kaju"); else setKaju(true); }} />
-      <PhoneMenu open={menu} onClose={closeMenu} on={on} nav={nav} more={ws === "ngo" && !inChannel ? NGO_MORE : []} convs={convs} newConv={() => newConversation({ kind: "message" })}
-        org={<OrgMenu shown={{ ...org, kind: ws === "kaju" ? "Kaju" : org.kind }} ws={ws} current={cur ?? null} />} theme={theme} flip={flip}
+      <PhoneMenu open={menu} onClose={closeMenu} on={on} nav={nav} more={ws === "ngo" && !inChannel && (!split || pf === "chakra") ? ngoMore : []} convs={convs} newConv={() => newConversation({ kind: "message" })}
+        org={<>{PLATFORMS_ON ? <div className="nx-pfs is-row" role="group" aria-label="Platforms">{PF_ORDER.map((p) => { const href = pfHome(p); const cur = !inChannel && pf === p; return href ? <Link key={p} href={href} className={`nx-pf ${cur ? "is-on" : ""}`} data-pf={p} aria-current={cur ? "true" : undefined}><Glyph id={p} size={20} /><span>{PF[p].name}</span></Link> : null; })}</div> : null}<OrgMenu shown={{ ...org, kind: ws === "kaju" ? "Kaju" : org.kind }} ws={ws} current={cur ?? null} /></>} theme={theme} flip={flip}
         settings={live.orgFor("ngo") ? "/ngo/settings" : "/settings"} kajuHome={!!live.org} />
     </div>
   );

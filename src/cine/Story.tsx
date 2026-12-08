@@ -101,7 +101,7 @@ export function Story() {
         {/* 01 · the world */}
         <div className="cn8-hero" style={{ opacity: hero, transform: `translateY(${(1 - hero) * -24}px)` }} aria-hidden={hero < 0.05}>
           <h1 className="cn8-h1"><span>The whole world,</span> <span>connected.</span></h1>
-          <p className="cn8-sub">StrayPaw is one connected platform for animal care, programme verification and public-health intelligence. Every animal, treatment and report on one record that anyone responsible can trace.</p>
+          <p className="cn8-sub">Junewell is one connected platform for animal care, programme verification and public-health intelligence. Every animal, treatment and report on one record that anyone responsible can trace.</p>
           <div className="cn8-acts">
             <a href={LIVE_DEMO_URL} className="cn8-btn is-primary is-lg" tabIndex={hero < 0.5 ? -1 : 0}>Explore live demo<ArrowRight size={16} aria-hidden /></a>
             <a href="#how" className="cn8-btn is-ghost is-lg" tabIndex={hero < 0.5 ? -1 : 0} onClick={(e) => { e.preventDefault(); const el = box.current; if (el) window.scrollTo({ top: el.offsetTop + (el.offsetHeight - window.innerHeight) * 0.5, behavior: still ? "auto" : "smooth" }); }}>See how it connects</a>

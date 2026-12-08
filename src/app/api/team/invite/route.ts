@@ -138,7 +138,7 @@ export async function POST(req: Request) {
       `Hello ${name.split(" ")[0]},\n\n` +
       `You have been added to ${orgName} on Junewell as a ${ROLE_WORD[role]}${from ? `, by ${from}` : ""}.\n\n` +
       `Your code: ${code}\n\n` +
-      `Open ${SITE}/join and type it in. Keep the code: there is no password and no account to create, it is how you get in every time.\n\nStrayPaw`,
+      `Open ${SITE}/join and type it in. Keep the code: there is no password and no account to create, it is how you get in every time.\n\nJunewell`,
   });
 
   return NextResponse.json({ ...(minted as object), emailed });

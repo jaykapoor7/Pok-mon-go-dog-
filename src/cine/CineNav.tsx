@@ -71,10 +71,10 @@ export function CineNav() {
   return (
     <header ref={bar} className={`cn8-nav is-${open ? "bar" : state}${open ? " is-open" : ""}${page ? " is-page" : ""}`}>
       <div className="cn8-nav-in">
-        <Link href="/" className="cn8-brand" aria-label="StrayPaw home">
+        <Link href="/" className="cn8-brand" aria-label="Junewell home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/straypaw-mark.png" alt="" width={26} height={26} />
-          <span>StrayPaw</span>
+          <span>Junewell</span>
         </Link>
         <nav className="cn8-links" aria-label="Site">
           {CINE_LINKS.map((l) => <Link key={l.href} href={l.href} aria-current={here(l.href) ? "page" : undefined}>{l.label}</Link>)}

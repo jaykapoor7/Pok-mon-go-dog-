@@ -12,7 +12,7 @@ export const PLANS = [
     { m: 6, t: "Close: each child says one thing they will do differently. Show where to find local rescue contacts." },
   ] },
   { id: "read-the-map", title: "Reading a map of animals", who: "Senior school, college, council staff", minutes: 60, docs: ["gully-gang-goa"], steps: [
-    { m: 5, t: "Show a city on the StrayPaw map. Ask: what does an empty area mean?" },
+    { m: 5, t: "Show a city on the Junewell map. Ask: what does an empty area mean?" },
     { m: 15, ...lesson("reading-the-record", "unknown-is-not-zero") },
     { m: 12, ...lesson("reading-the-record", "areas-not-spots") },
     { m: 10, ...lesson("reading-the-record", "count-the-right-thing") },

@@ -371,7 +371,7 @@ export function BiteHelp({ slug }: { slug: string | null }) {
   return (
     <div className="kb" data-at={at} data-mode={mode} data-busy={busy ? "1" : "0"} data-ai={ai ? "1" : "0"} data-reached={reached.join(" ")} data-sent-to={sent?.to}>
       <header className="kb-top">
-        <Link href="/" className="kb-brand" aria-label="StrayPaw home"><img src="/icon-192.png" alt="" width={28} height={28} /><span>StrayPaw</span></Link>
+        <Link href="/" className="kb-brand" aria-label="Junewell home"><img src="/icon-192.png" alt="" width={28} height={28} /><span>Junewell</span></Link>
         <span className="kb-app"><b>Kaju</b><span>Help after a dog bite</span></span>
         {pub.data?.programme?.illustrative ? <span className="kb-demo">Demo</span> : null}
         <a className="kb-108" href="tel:108" aria-label="Emergency: call 108"><Phone size={14} aria-hidden /><span>Emergency</span> <b>108</b></a>
@@ -507,7 +507,7 @@ function CallView({ at, chips, busy, log, err, ready, slug, talk, sent, sarvam, 
           <p className="kv-sub">{talk.problem ? problemText(talk.problem) : sent ? `${sent.to} knows you're coming. ${clock(endedAt - talk.started)}` : `Call again, or carry on in the chat. ${clock(endedAt - talk.started)}`}</p>
         </> : <>
           <h2>Kaju</h2>
-          <p className="kv-sub">StrayPaw&apos;s helpline after a dog bite. Talk as you would to a person; Kaju fills the report and tells the clinic.</p>
+          <p className="kv-sub">Junewell&apos;s helpline after a dog bite. Talk as you would to a person; Kaju fills the report and tells the clinic.</p>
           {sarvam ? <div className="kv-langs" role="radiogroup" aria-label="Language">{CALL_LANGS.map(([c, l]) => <button key={c} type="button" role="radio" aria-checked={lang === c} className={lang === c ? "is-on" : undefined} onClick={() => { setLang(c); onLang(c); }}>{l}</button>)}</div> : null}
         </>}
         <button type="button" className="kv-call" onClick={() => onStart(lang)} disabled={!ready || sarvam === null} data-tour="bite-call"><Phone size={20} aria-hidden /> {ready && sarvam !== null ? (talk.ended ? "Call again" : "Call Kaju") : "One moment…"}</button>

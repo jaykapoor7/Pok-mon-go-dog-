@@ -59,7 +59,7 @@ export function findings(ds: SpatialDataset, ix: Index, city: string, period: Pe
   const periodText = period === "12m" ? "the last 12 months, by request date" : ld.capped ? "the loaded record, by request date" : "everything on the record, by request date";
   const loaded = ld.capped ? `The most recent ${ld.totals.cases ? `${f(ld.cases)} of ${f(ld.totals.cases)} requests and ` : ""}${f(ld.animals)} of ${f(ld.totals.animals)} animal profiles in ${city}. Older records are not in this figure.` : undefined;
   const of = (n: number, unit: string) => (ld.capped ? `the ${f(n)} most recent ${unit} loaded` : `${f(n)} ${unit}`);
-  const src = `Records of organisations working in ${city}, imported or recorded in StrayPaw`;
+  const src = `Records of organisations working in ${city}, imported or recorded in Junewell`;
   const out: Finding[] = [];
   const street = ev.kind !== "clinical";
 

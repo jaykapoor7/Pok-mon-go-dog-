@@ -87,7 +87,7 @@ export function Enter() {
       /* The server never says whether an address has an account. Someone who came to register goes on to
          register; everyone else is shown the code screen, with a way to create an account from there. */
       if (as === "org") go("org"); else if (as === "feeder" || as === "individual") go("me"); else { setNote("maybe"); go("code"); }
-    } catch { setError("Could not reach StrayPaw. Check your connection and try again."); }
+    } catch { setError("Could not reach Junewell. Check your connection and try again."); }
     finally { setBusy(null); }
   };
 
@@ -99,7 +99,7 @@ export function Enter() {
       const r = await post<{ emailed?: boolean }>("/api/access/request", { name: name.trim(), email: email.trim().toLowerCase(), role: kind });
       if (!r.ok) { setError(r.data.error ?? "Could not send a code."); return; }
       setNote(r.data.emailed === false ? "unsent" : "new"); go("code");
-    } catch { setError("Could not reach StrayPaw. Check your connection and try again."); }
+    } catch { setError("Could not reach Junewell. Check your connection and try again."); }
     finally { setBusy(null); }
   };
 
@@ -113,7 +113,7 @@ export function Enter() {
       const r = await post<{ emailed?: boolean; code?: string }>("/api/register/org", { orgName: orgName.trim(), name: name.trim(), email: email.trim().toLowerCase(), city: city.trim() });
       if (!r.ok) { setError(r.data.error ?? "Could not create the workspace."); return; }
       setNote(r.data.emailed === false ? "unsent" : "new"); go("code");
-    } catch { setError("Could not reach StrayPaw. Check your connection and try again."); }
+    } catch { setError("Could not reach Junewell. Check your connection and try again."); }
     finally { setBusy(null); }
   };
 
@@ -124,7 +124,7 @@ export function Enter() {
     signing.current = true; setError(null); setBusy("Checking your code");
     const r = await signInWithCode(email, entered, (s) => setBusy(s));
     if (!r.ok) { signing.current = false; setBusy(null); setError(r.error); setShake((n) => n + 1); return; }
-    setBusy("Opening StrayPaw");
+    setBusy("Opening Junewell");
     router.replace(next);
   }, [code, email, next, router]);
 
@@ -144,8 +144,8 @@ export function Enter() {
     : note === "maybe" ? "If you have an account, your code is in your inbox now."
     : note === "sent" ? "I've emailed your code. It's the same one every time."
     : note === "new" ? `Done${name ? `, ${firstName(name)}` : ""}! Your code is in your inbox.`
-    : note === "have" ? "Enter the code from your StrayPaw email."
-    : "Enter the code from your StrayPaw email.";
+    : note === "have" ? "Enter the code from your Junewell email."
+    : "Enter the code from your Junewell email.";
 
   const cta: { label: string; onClick: () => void; disabled?: boolean } =
     step === "email" ? { label: busy ?? "Continue", onClick: () => void start(), disabled: !!busy || !EMAIL.test(email.trim()) }
@@ -163,8 +163,8 @@ export function Enter() {
         <div className="ob-app">
           <header className="ob-top">
             {trail.length ? <button type="button" className="ob-back" onClick={back} aria-label="Back"><ChevronLeft size={20} aria-hidden /></button>
-              : <Link href="/" className="ob-back" aria-label="StrayPaw home"><StrayPawMark size={22} /></Link>}
-            <span className="ob-word" aria-hidden>STRAYPAW</span>
+              : <Link href="/" className="ob-back" aria-label="Junewell home"><StrayPawMark size={22} /></Link>}
+            <span className="ob-word" aria-hidden>JUNEWELL</span>
             <span className="ob-skip is-empty" />
           </header>
           <div className="ob-chat">
@@ -225,12 +225,12 @@ export function Enter() {
                 )}
                 {step === "code" && (
                   <form onSubmit={(e) => { e.preventDefault(); void signIn(); }} noValidate>
-                    {H("Enter your code", <>{note === "unsent" || note === "have" || note === "maybe" ? "Six characters, from your StrayPaw email for" : "Six characters, sent to"} <b>{maskEmail(email)}</b>.</>)}
+                    {H("Enter your code", <>{note === "unsent" || note === "have" || note === "maybe" ? "Six characters, from your Junewell email for" : "Six characters, sent to"} <b>{maskEmail(email)}</b>.</>)}
                     <CodeBoxes value={code} onChange={(v) => { setCode(v); if (cleanCode(v).length === 6) void signIn(v); }} shake={shake} invalid={!!error} disabled={!!busy} />
                     <Err />
-                    {note === "unsent" && !error && <p className="ob-note is-box">The email did not go just now. If you have an earlier StrayPaw email, that code still works.</p>}
+                    {note === "unsent" && !error && <p className="ob-note is-box">The email did not go just now. If you have an earlier Junewell email, that code still works.</p>}
                     <p className="ob-note">Nothing yet? Check spam, or <button type="button" className="ob-link" onClick={() => void resend()} disabled={!!busy}>send it again</button>.</p>
-                    {note === "maybe" && <p className="ob-note is-box">New to StrayPaw? <button type="button" className="ob-link" data-en-new onClick={() => go("who")}>Create your account</button>. It is free and takes a minute.</p>}
+                    {note === "maybe" && <p className="ob-note is-box">New to Junewell? <button type="button" className="ob-link" data-en-new onClick={() => go("who")}>Create your account</button>. It is free and takes a minute.</p>}
                     <button type="submit" hidden />
                   </form>
                 )}

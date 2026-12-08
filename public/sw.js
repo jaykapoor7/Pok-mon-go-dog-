@@ -127,9 +127,9 @@ self.addEventListener('message',event=>{
 self.addEventListener("push", (event) => {
   let d = {};
   try { d = event.data ? event.data.json() : {}; } catch { d = {}; }
-  const title = typeof d.title === "string" && d.title ? d.title.slice(0, 120) : "StrayPaw";
+  const title = typeof d.title === "string" && d.title ? d.title.slice(0, 120) : "Junewell";
   const url = typeof d.url === "string" && d.url.startsWith(self.location.origin) ? d.url : "/home";
-  event.waitUntil(self.registration.showNotification(title, { body: "Open it in StrayPaw", data: { url }, tag: url, icon: "/icon.png", badge: "/icon.png" }));
+  event.waitUntil(self.registration.showNotification(title, { body: "Open it in Junewell", data: { url }, tag: url, icon: "/icon.png", badge: "/icon.png" }));
 });
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();

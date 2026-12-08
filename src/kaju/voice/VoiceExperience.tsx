@@ -151,7 +151,7 @@ export function VoiceExperience({ ready, authorize, canStart, gate, unavailable,
       } catch { if (current()) setUsageWarning("The session event could not be recorded."); }
     };
     try {
-      if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) throw Error("This browser cannot use a microphone here. Open StrayPaw in Chrome, Safari or Firefox.");
+      if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) throw Error("This browser cannot use a microphone here. Open Junewell in Chrome, Safari or Firefox.");
       headers = { ...VOICE_TEST_HEADERS, Authorization: `Bearer ${await authorize()}` };
       const response = await fetch("/api/kaju/voice/config", { headers, cache: "no-store", signal: AbortSignal.timeout(10_000) });
       if (!response.ok) { const body = await response.json().catch(() => ({})); throw Error(typeof body.error === "string" ? body.error : "Kaju Voice is not available right now."); }

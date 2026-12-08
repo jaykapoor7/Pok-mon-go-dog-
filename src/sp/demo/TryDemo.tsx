@@ -58,14 +58,14 @@ export function TryDemo() {
   return (
     <div className="dl">
       <header className="dl-bar">
-        <a href="https://straypaw.org" className="dl-brand"><img src="/icon-192.png" alt="" width={28} height={28} /><span>StrayPaw</span></a>
+        <a href="https://straypaw.org" className="dl-brand"><img src="/icon-192.png" alt="" width={28} height={28} /><span>Junewell</span></a>
         <span className="dl-tag">Demo</span>
         <a className="dl-out" href="https://straypaw.org">straypaw.org<ArrowUpRight size={14} aria-hidden /></a>
       </header>
       <main id="main" className="dl-main">
         <section className="dl-hero">
-          <p className="dl-k">The StrayPaw demo · a fictional city, the real product</p>
-          <h1>Follow one dog bite through StrayPaw.</h1>
+          <p className="dl-k">The Junewell demo · a fictional city, the real product</p>
+          <h1>Follow one dog bite through Junewell.</h1>
           <p className="dl-lede">A resident tells Kaju. The clinic treats her, the NGO finds the dog, and the city sees what is missing.</p>
           <div className="dl-go">
             {/* A link, so it still starts if pressed before the page is interactive (/try?go=1 starts on load). */}

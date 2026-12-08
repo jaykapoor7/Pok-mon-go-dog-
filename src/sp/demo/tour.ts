@@ -37,7 +37,7 @@ export const SHOWN_LABEL: Partial<Record<DemoRole, { label: string; who: string 
 /** What an action shows, in the grant's own terms. */
 export type Avail = "live" | "staging" | "pilot" | "external";
 export const AVAIL: Record<Avail, { label: string; note: string }> = {
-  live: { label: "Live and tested", note: "In use in StrayPaw and covered by its tests" },
+  live: { label: "Live and tested", note: "In use in Junewell and covered by its tests" },
   staging: { label: "In staging", note: "Built and tested on the demonstration database; not yet in programme use" },
   pilot: { label: "Planned for the pilot", note: "Part of the proposed six-month pilot; not built yet" },
   external: { label: "Awaiting integration", note: "Needs a partner's data, an approval or a third-party connection" },

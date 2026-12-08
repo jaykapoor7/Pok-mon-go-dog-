@@ -11,9 +11,9 @@ export default function manifest(): MetadataRoute.Manifest {
     /* Opens the workspace for someone signed in, and the way in for everyone else. */
     start_url: "/app",
     display: "standalone",
-    background_color: "#fbfdff",
+    background_color: "#f4f1e8",
     /* The logo's own ground, so the install splash and the icon agree. */
-    theme_color: "#164a8c",
+    theme_color: "#10163a",
     orientation: "portrait",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

@@ -20,7 +20,7 @@ export function PublicVoice({ ready, mode, compact = false }: { ready: boolean; 
     const headers: Record<string, string> = { ...VOICE_TEST_HEADERS, "Content-Type": "application/json" };
     if (mode === "owner") {
       const token = (await getSupabase()?.auth.getSession())?.data.session?.access_token;
-      if (!token) throw Error("Sign in to StrayPaw to try Kaju Voice before it opens to everyone.");
+      if (!token) throw Error("Sign in to Junewell to try Kaju Voice before it opens to everyone.");
       headers.Authorization = `Bearer ${token}`;
     }
     const used = human;
@@ -44,5 +44,5 @@ export function PublicVoice({ ready, mode, compact = false }: { ready: boolean; 
   return <VoiceExperience ready={ready && HAS_TURNSTILE} authorize={authorize} identity={user?.id ?? "public"} compact={compact}
     canStart={consent && !!human && (mode === "on" || !!user)} gate={gate}
     unavailable={<p>Kaju Voice is not available right now. Please try again later.</p>}
-    privacy="A conversation stops after 2 minutes. The words stay on this screen only. StrayPaw records when each conversation starts and ends, never its audio or words." />;
+    privacy="A conversation stops after 2 minutes. The words stay on this screen only. Junewell records when each conversation starts and ends, never its audio or words." />;
 }

@@ -158,7 +158,7 @@ export async function POST(req: Request) {
         `Hello ${first},\n\n${orgName} now has a dashboard on Junewell and you have access to it.\n\n` +
         `Your code: ${code}\n\n` +
         `Open ${SITE}/join and type it in. Keep the code: there is no password, it is how you sign in every time.\n\n` +
-        `Once you are in, you can add your own team from Team and codes.\n\nStrayPaw`,
+        `Once you are in, you can add your own team from Team and codes.\n\nJunewell`,
     });
 
     return NextResponse.json({ ...(minted as object), emailed });
