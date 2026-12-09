@@ -32,8 +32,8 @@ function Phones() {
 
 export function FieldSheet() {
   return (
-    <FxSec name="The field" eyebrow="Chakra · In the field" title={<>Close the loop between<br />the street and the office.</>}
-      lede="Teams carry the day's work on a phone. Each visit is recorded once, with its photo, place and time, even without signal. The office sees it the moment it syncs."
+    <FxSec name="The field" eyebrow="Chakra · In the field" title="From the street to the office."
+      lede="Recorded once, on a phone. Seen by the office when it syncs."
       more={<Go href="/for-ngos">For field operators</Go>} side={<Phones />} />
   );
 }

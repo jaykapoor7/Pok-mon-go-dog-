@@ -11,15 +11,11 @@
 
 import { PageView } from "@/components/analytics/PageView";
 import { fieldPartnerStrip } from "@/sp3/customers";
-import { DataSheet } from "./DataSheet";
-import { Collage, FieldSheet } from "./FieldSheet";
+import { FieldSheet } from "./FieldSheet";
 import { SV_FONTS } from "./fonts";
-import { Btn, FxCta, FxDark, FxPoints, FxSec, Go } from "./fx/parts";
-import { LayerMap } from "./fx/LayerMap";
+import { Btn, FxCta, FxDark, FxPoints } from "./fx/parts";
 import { Flywheel, Applications } from "./Flywheel";
 import { CityStory, Hero } from "./Hero";
-import { KajuSheet } from "./KajuSheet";
-import { ReviewSheet } from "./ReviewSheet";
 import { Stack } from "./Stack";
 import { SurveyFooter } from "./SurveyFooter";
 import { SurveyNav } from "./SurveyNav";
@@ -65,43 +61,21 @@ export default function SurveyHome() {
 
         <CityStory />
         <Stack />
+        <FieldSheet />
         <Flywheel />
         <Applications />
 
-        <DataSheet />
-
-        <FxSec name="Drishti" tone="tint" eyebrow="Drishti · Spatial and scientific intelligence" title="Watch a programme reach a city."
-          lede="Drishti reads the connected record by place and over time. Switch layers, play the months, and see where nobody has been yet."
-          more={<Go href="/platforms/drishti">Explore Drishti</Go>}>
-          <div className="sy-wrap fx-body" data-pf="drishti">
-            <LayerMap />
-            <FxPoints cols={4} items={[
-              [<><small>01</small>Layers</>, "Animals, vaccination coverage and bite reports on one map. Switch each on or off."],
-              [<><small>02</small>Change over time</>, "Play the months and watch a programme spread from street to street."],
-              [<><small>03</small>Honest gaps</>, "Areas nobody has surveyed stay hatched. They are never drawn as zero."],
-              [<><small>04</small>Down to the record</>, "Every count opens to the records behind it, each with its source."],
-            ]} />
-          </div>
-        </FxSec>
-
-        <FieldSheet />
-
-        <ReviewSheet />
-        <KajuSheet />
-
-        <Collage />
-
         <FxDark name="Your data" eyebrow="Governance" title="Your data stays yours."
-          lede="Junewell is infrastructure. The institution that records the data owns it, decides who sees it, and can take it with it."
+          lede="The institution that records it owns it."
           more={<Btn href="/data-governance" night line>Data governance and security</Btn>}>
           <FxPoints cols={3} items={[
-            ["Access by role", "Every institution opens only what its role allows. Permissions are enforced in the database, not in the interface."],
-            ["Every change kept", "Who recorded a value, from which source, and who changed it since. Nothing is overwritten silently."],
-            ["AI under the same rules", "Kaju reads with the permissions of the person asking, and nothing changes until a person confirms."],
+            ["Access by role", "Each institution opens only what its role allows."],
+            ["Every change kept", "Who recorded it, from where, and who changed it."],
+            ["AI under the same rules", "Kaju reads with your permissions. A person confirms."],
           ]} />
         </FxDark>
 
-        <FxCta title="See it on your own operation." lede="A thirty-minute walkthrough, on your programme and your questions.">
+        <FxCta title="See it on your own operation." lede="Thirty minutes, on your programme.">
           <Btn href="/demo">Request a demo</Btn><Btn href="/platform" line>Explore the platform</Btn>
         </FxCta>
       </main>

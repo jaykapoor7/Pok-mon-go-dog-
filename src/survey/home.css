@@ -272,7 +272,7 @@
 .sy-stack-notes .sy-stack-name.is-n3 { opacity: clamp(0, calc(var(--e3) * 3 - 1), 1); }
 
 /* with motion: the sheet is held while the layers lift, one at a time */
-.sy-stack.is-live { height: 430vh; }
+.sy-stack.is-live { height: 280vh; }
 .sy-stack.is-live .sy-stack-pin { position: sticky; top: var(--sy-rail-h); height: calc(100svh - var(--sy-rail-h)); padding-block: 0; display: flex; align-items: center; }
 .sy-stack.is-live .sy-stack-copy { align-self: start; padding-top: clamp(40px, 13vh, 132px); }
 .sy-stack.is-live .sy-stack-grid { width: 100%; }
@@ -507,7 +507,7 @@
 .sy-city { --hero-h: auto; background: var(--sy-paper); padding-block: clamp(20px, 4vw, 56px) 0; }
 .sy-city-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 72px); align-items: start; }
 .sy-city-steps { list-style: none; margin: 0; padding: 0; }
-.sy-city-steps li { min-height: 92svh; display: grid; align-content: center; justify-items: start; gap: 14px; --fx-accent: var(--pf); }
+.sy-city-steps li { min-height: 74svh; display: grid; align-content: center; justify-items: start; gap: 14px; --fx-accent: var(--pf); }
 .sy-city-steps .fx-h2 { max-width: 9em; }
 .sy-city-steps .fx-p { max-width: 22em; font-size: 1.125rem; }
 .sy-city-stage { position: sticky; top: calc(var(--sy-nav-h) + 20px); height: calc(100svh - var(--sy-nav-h) - 40px); min-height: 420px; }
@@ -687,3 +687,7 @@
   .sy-hero:not(.sy-city) .sy-hero-window { height: min(60svh, 124vw); }
   .sy-hero:not(.sy-city) .sy-ask { top: calc(min(60svh, 124vw) - 82px); }
 }
+
+/* a shorter page: sections sit closer, and the phone's city steps are brief */
+.sy-home .fx-sec { padding-block: clamp(56px, 6vw, 92px); }
+@media (max-width: 1020px) { .sy-city-steps li { min-height: 40svh; padding-block: 20px; } .sy-city-steps li:last-child { min-height: 34svh; } }
