@@ -7,8 +7,7 @@
    card says so once. */
 
 import { Check } from "lucide-react";
-import { FxCta, FxDark, FxFaq, FxHero, FxPage, FxSec, FxWindow, Btn, Go, Wrap } from "../fx/parts";
-import { LayerMap } from "../fx/LayerMap";
+import { FxCta, FxDark, FxHero, FxPage, FxSec, FxWindow, Btn, Go, Wrap } from "../fx/parts";
 import { Scene, thing } from "../fx/Scene";
 import { DOG } from "../story";
 import { PhDoses } from "./ph-Doses";
@@ -80,10 +79,6 @@ export function PublicHealthPage() {
         more={<Go href="/platforms/kaju">Explore Kaju</Go>}
         side={<PhDoses />} />
 
-      <FxSec name="By place" eyebrow="On the map" title="Read bites against coverage, street by street."
-        lede="Switch on bite reports over vaccination coverage and the gaps are plain. Areas nobody has surveyed stay hatched. They are never drawn as zero."
-        more={<Go href="/platforms/drishti">Explore Drishti</Go>} flip
-        side={<LayerMap compact sizes="(max-width: 960px) 160vw, 760px" />} />
 
       <FxSec name="Surveillance" tone="night" eyebrow="Early signal" title="Catch a rising week as it happens."
         lede="Set a review line for each area. A week that reaches it is flagged for a person to look at. Junewell runs no predictive model of rabies and reports no epidemiological finding.">
@@ -104,16 +99,6 @@ export function PublicHealthPage() {
         </ul>
       </FxDark>
 
-      <FxSec name="Questions" eyebrow="FAQ" title="Common questions">
-        <FxFaq items={[
-          ["Does Junewell store patient names?", "No. A hospital records the bite and each dose against its own register number. What moves between institutions is a place, a time and a request, never a patient's details."],
-          ["Is this in use at a hospital today?", "Not yet. Bite care, dose tracking and laboratory surveillance run in staging on demonstration data. Field operations with partner organisations are live, which is where the animal records come from."],
-          ["Does it predict outbreaks?", "No. Junewell runs no predictive model of rabies. It reads the bite, the doses, the animal and the laboratory result together, by area and over time, and flags what crosses a line your programme sets."],
-          ["How is a bite linked to an animal?", "By the place, the time and the description in the report. A field coordinator confirms the link, and the field team is asked to find, observe or vaccinate the animal."],
-          ["Which dose schedule does it follow?", "The one your facility uses. The demonstration shows a five-dose course on days 0, 3, 7, 14 and 28."],
-          ["How does a programme start?", "With one hospital and one field team. Facilities, the laboratory, areas and responsibilities are agreed partner by partner, and each keeps control of its own records."],
-        ]} />
-      </FxSec>
 
       <FxCta title="Start with one hospital and one field team." lede="Each partner joins with its own records, and keeps them.">
         <Btn href="/demo?type=programme">Request a demo</Btn><Btn href="/contact" line>Talk to us</Btn>

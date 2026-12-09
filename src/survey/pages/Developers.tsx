@@ -10,7 +10,7 @@
 import { ONTOLOGY } from "@/lib/ontology/registry";
 import { Crop, FxCta, FxDark, FxHero, FxPage, FxPoints, FxSec, Btn, Go, Wrap } from "../fx/parts";
 import { platform } from "../platforms";
-import { DvExplorer, type DvType } from "./dv-explorer";
+import { type DvType } from "./dv-explorer";
 import { DvFiles } from "./dv-files";
 import { DvHero } from "./dv-hero";
 import { DvRoles } from "./dv-roles";
@@ -36,7 +36,7 @@ export function DevelopersPage() {
       <FxHero name="Developers" eyebrow="Developers"
         title="Build on the record the platforms use."
         lede="Animals, places, programmes and claims as one governed record, with the source of every value and the permissions of whoever is asking. Take it out as open files today. Governed APIs are being built."
-        actions={<><a href="#today" className="sy-btn is-ink">What works today</a><a href="#explore" className="sy-btn is-line">Explore the record</a></>}
+        actions={<><a href="#today" className="sy-btn is-ink">What works today</a></>}
         visual={<DvHero />} />
 
       <div className="dv-early" role="note">
@@ -60,10 +60,6 @@ export function DevelopersPage() {
         </Wrap>
       </FxSec>
 
-      <FxSec name="The record" id="explore" tone="tint" eyebrow="The record" title="Thirteen object types. One way to ask for each."
-        lede="The ontology that the platforms share is the contract an integration would read. Choose a type to see its fields, its links and who may read it.">
-        <Wrap><DvExplorer types={TYPES} /></Wrap>
-      </FxSec>
 
       <FxSec name="Permissions" eyebrow="Governed access" title="The reader decides the response."
         lede="Access is checked in the database on every read, by organisation and role. An export, a research extract and an answer from Kaju can never show more than the person asking may open."

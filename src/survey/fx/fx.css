@@ -154,8 +154,8 @@
 .fx-spine-text > div { display: grid; gap: 12px; padding-top: 14px; }
 .fx-spine:not(.is-live) .fx-spine-text .sy-h3 { display: none; }
 .fx-spine:not(.is-live) .fx-spine-fig { margin-top: 22px; }
-.fx-spine.is-live .fx-spine-pin { position: sticky; top: calc(var(--sy-rail-h) + var(--sy-nav-h)); height: calc(100svh - var(--sy-rail-h) - var(--sy-nav-h)); display: flex; align-items: center; }
-.fx-spine.is-live .fx-spine-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 4.5vw, 80px); align-items: center; }
+
+.fx-spine.is-live .fx-spine-grid { display: grid; grid-template-columns: minmax(0, 3.4fr) minmax(0, 8.6fr); gap: clamp(28px, 4.5vw, 80px); align-items: center; }
 .fx-spine.is-live .fx-spine-rail { gap: 0; }
 .fx-spine.is-live .fx-spine-rail li { border-left: 2px solid var(--sy-line); padding: 9px 0 9px 22px; transition: border-color 0.4s; }
 .fx-spine.is-live .fx-spine-rail li.is-on { border-left-color: var(--fx-accent); }
@@ -243,3 +243,10 @@
 }
 .sy-paint .fx-crop.is-in:not(.is-done) .fx-crop-ink { animation: fx-bloom 2.8s cubic-bezier(0.4, 0.05, 0.25, 1) 0.55s both; }
 @keyframes fx-bloom { 0% { --fx-r1: 0%; --fx-r2: 0%; --fx-r3: 0%; } 24% { --fx-r2: 0%; } 40% { --fx-r3: 0%; } 100% { --fx-r1: 150%; --fx-r2: 150%; --fx-r3: 150%; } }
+
+/* the stepper on a phone: steps above, the open step's picture below */
+@media (max-width: 960px) {
+  .fx-spine.is-live .fx-spine-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+  .fx-spine-rail button { font-size: 1.2rem; min-height: 44px; align-items: center; }
+  .fx-spine.is-live .fx-spine-rail li { padding-block: 2px; }
+}

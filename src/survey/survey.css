@@ -338,3 +338,9 @@
 .sy .sy-night .fx-eyebrow { color: #82b8ff; }
 .sy .sy-btn { border-radius: 6px; }
 .sy .sy-h1, .sy .sy-h2, .sy .sy-h3, .sy .fx-h1, .sy .fx-h2, .sy .fx-h3 { font-weight: 600; font-variation-settings: normal; }
+
+/* inner pages: sections sit closer, and the painted city band stays on the landing only, so it is not at the foot of every page */
+.sy .fx-sec { padding-block: clamp(56px, 6vw, 92px); }
+:root:not(:has(.sy-home)) .sy-foot-art { display: none; }
+:root:not(:has(.sy-home)) .fx-cta-art { display: none; }
+:root:not(:has(.sy-home)) .fx-cta { padding-block: clamp(64px, 8vw, 110px); }

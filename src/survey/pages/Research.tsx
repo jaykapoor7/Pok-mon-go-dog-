@@ -9,14 +9,13 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { PROJECTS, STATUS_LABEL, type Status } from "@/sp4/research/catalogue";
-import { Btn, FxCta, FxDark, FxFaq, FxHero, FxPage, FxSec, Go, Wrap } from "../fx/parts";
+import { Btn, FxCta, FxDark, FxHero, FxPage, FxSec, Go, Wrap } from "../fx/parts";
 import { Scene } from "../fx/Scene";
 import { STAGES, platform, type PlatformId, type Stage } from "../platforms";
 import { RsAccess } from "./rs-access";
 import { RsAnatomy } from "./rs-anatomy";
 import { RsChart } from "./rs-chart";
 import { AREA_R, CELLS, RECORDS, SURVEYED, UNSURVEYED } from "./rs-data";
-import { RsNotebook } from "./rs-notebook";
 import "./rs.css";
 
 const HATCHED = UNSURVEYED.slice().sort((a, b) => a.c[1] - b.c[1])[Math.floor(UNSURVEYED.length / 2)];
@@ -74,10 +73,6 @@ export function ResearchPage() {
         more={<Go href="/research-standards">Research standards</Go>}
         side={<RsChart />} />
 
-      <FxSec name="Reproducible analysis" tone="night" eyebrow="Research workspace, in development" title="Question, method, result. Run it again."
-        lede="An analysis pins the dataset version it read and keeps every step, so a colleague gets the same answer from the same data.">
-        <Wrap><RsNotebook /></Wrap>
-      </FxSec>
 
       <FxSec name="Access" eyebrow="Restricted data" title="The owner of the data decides who studies it."
         lede="Junewell hosts partner records and does not own them. A request goes to the organisation that recorded the data, and only an agreed extract leaves."
@@ -98,15 +93,6 @@ export function ResearchPage() {
         </div>
       </FxDark>
 
-      <FxSec name="Questions" eyebrow="FAQ" title="Before you write the proposal">
-        <FxFaq items={[
-          ["Which data is open today?", <>One dataset is published by Junewell for reuse with attribution: survey results that organisations choose to publish. Other entries point to their original publishers. <Link href="/research/catalogue">See the catalogue</Link>.</>],
-          ["Can Junewell release partner records to us?", "Not on its own. Partner programme records belong to the organisations that recorded them. The owner approves, narrows or declines each request, and exact locations and reporter details are never released."],
-          ["Do you provide population or coverage estimates?", "No. A count on Junewell is a count of records. Estimation methods are research here and will be offered only with their method, validation and uncertainty."],
-          ["Is historical data mixed with current work?", "No. Imported historical datasets keep their source file and batch, are labelled as history, and never count as operational activity."],
-          ["Can we collaborate on a method?", <>Yes. Propose a study or a method and we will say plainly what the data can and cannot support. <Link href="/contact?subject=Research%20collaboration">Write to us</Link>.</>],
-        ]} />
-      </FxSec>
 
       <FxCta title="Bring a question the records might answer." lede="Propose a study, ask about a de-identified extract, or work with us on a method.">
         <Btn href="/research/access">Request data access</Btn><Btn href="/platforms/sangam" line>Explore Sangam</Btn><Btn href="/platforms/drishti" line>Explore Drishti</Btn>

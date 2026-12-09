@@ -6,13 +6,12 @@
    and what is research is said once, in the dark card. */
 
 import { Check, TriangleAlert } from "lucide-react";
-import { FxCta, FxDark, FxFaq, FxHero, FxPage, FxPlatforms, FxPoints, FxSec, Btn, Go, Wrap } from "../fx/parts";
+import { FxCta, FxDark, FxHero, FxPage, FxPoints, FxSec, Btn, Go, Wrap } from "../fx/parts";
 import { Scene, thing } from "../fx/Scene";
 import { Spine } from "../fx/Spine";
 import { STAGES, platform, type PlatformId } from "../platforms";
 import { DOG } from "../story";
 import { AhCoverage } from "./ah-Coverage";
-import { AhIdentity } from "./ah-Identity";
 import { AhCatch, AhRecovery, AhRelease, AhSurgery, AhVaccine } from "./ah-Steps";
 import { bend } from "./ph-bend";
 import "./ah.css";
@@ -93,10 +92,6 @@ export function PopulationPage() {
         <Wrap><AhCoverage /></Wrap>
       </FxSec>
 
-      <FxSec name="One identity" eyebrow="One identity" title="One animal. Three views of the same record."
-        lede="A handler, a veterinarian and a paying office open the same animal and each see the part their work needs. Nothing is copied between them, so nothing drifts apart."
-        more={<Go href="/platforms/sangam">Explore Sangam</Go>}
-        side={<AhIdentity />} />
 
       <FxDark name="Where it stands" eyebrow="Where it stands" title="Live in the field today."
         lede="Field capture, programme steps, evidence checks and maps by area run on real records with partner organisations. Recognising one animal across organisations and planning from models are research."
@@ -108,19 +103,7 @@ export function PopulationPage() {
         ]} />
       </FxDark>
 
-      <FxSec name="Platforms" eyebrow="Built on" title="Three platforms behind every programme."
-        lede="Chakra runs the work, Sangam keeps the record and Drishti shows where it has reached.">
-        <FxPlatforms except="kaju" />
-      </FxSec>
 
-      <FxSec name="Questions" eyebrow="FAQ" title="Common questions">
-        <FxFaq items={[
-          ["Can we bring our existing registers?", "Yes. Past registers are read in as they are, labelled as imported and kept apart from new work. They belong to the organisation that recorded them."],
-          ["Does it work without mobile signal?", "Yes. Field capture records the photograph, place and time on the phone and sends them when there is signal."],
-          ["How is the work claimed?", "Each unit becomes one claim line tied to its animal and its evidence, ready for the office that pays to review. Junewell does not process payments."],
-          ["What does a first programme need?", "One programme, the team that runs it and whatever registers it already keeps. New work is recorded on phones from the first day."],
-        ]} />
-      </FxSec>
 
       <FxCta title="Bring one programme, and its old registers." lede="New work goes on phones. Old registers come in as they are.">
         <Btn href="/demo">Request a demo</Btn><Btn href="/solutions/procurement" line>How work is verified</Btn>

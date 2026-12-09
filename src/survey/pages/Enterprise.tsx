@@ -9,11 +9,10 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { arc } from "../geo";
-import { Btn, FxCta, FxDark, FxFaq, FxHero, FxPage, FxSec, Wrap } from "../fx/parts";
+import { Btn, FxCta, FxDark, FxHero, FxPage, FxSec, Wrap } from "../fx/parts";
 import { Scene, thing } from "../fx/Scene";
 import { EnConnect } from "./en-connect";
 import { EnControl } from "./en-control";
-import { EnDemos } from "./en-demos";
 import { EnScope } from "./en-scope";
 import "./en.css";
 
@@ -67,11 +66,6 @@ export function EnterprisePage() {
         <div className="sy-wrap"><p className="fx-cap"><span>Spreadsheet and register imports run today</span><span>Connectors to other systems are built with each design partner</span></p></div>
       </FxSec>
 
-      <FxSec name="Four platforms" tone="tint" center eyebrow="Connect, see, run, ask" title="Four platforms you can try right here."
-        lede="Each one is a product in its own right. Together they turn scattered operational data into work that gets done and checked.">
-        <Wrap><EnDemos /></Wrap>
-        <div className="sy-wrap"><p className="fx-cap en-cap-c"><span>Demo data throughout</span></p></div>
-      </FxSec>
 
       <FxDark name="Control" eyebrow="Deployment and control" title="Your data stays yours. Here is how."
         lede="Roles decide who opens what, every change is kept, and the whole record exports in open formats. Junewell holds no ISO 27001 or SOC 2 report and has had no external audit yet. What is in place today is drawn below."
@@ -84,15 +78,6 @@ export function EnterprisePage() {
         <Wrap><EnScope /></Wrap>
       </FxSec>
 
-      <FxSec name="Questions" eyebrow="FAQ" title="Questions before a first call">
-        <FxFaq items={[
-          ["Do we have to replace the systems we run?", "No. Junewell sits beside them. Spreadsheets and registers are read in and labelled by source today, and the record exports to spreadsheet, CSV, PDF and GeoJSON. Connectors to other systems are built with a design partner when the work needs them."],
-          ["What does a design partner commit to?", "One operation, a named owner on your side and candid feedback. Scope, roles, what success means and price are agreed before any work begins."],
-          ["Where is our data hosted, and who owns it?", "In a managed Postgres database behind a hosted web application, both over TLS. The database is not in an Indian region today, so tell us if your contract requires that. You own the record. Hosting it gives Junewell no right to sell, license or reuse it."],
-          ["What can Kaju do with our data?", "Kaju reads only what the person asking may read, names the records behind every answer and keeps each step it took. Anything that would change a record is a preview until a person confirms it."],
-          ["How mature is each platform?", <>It varies by application, and each platform page lists every one as live, in staging, in development or research. Start with <Link href="/platform">the technology overview</Link>.</>],
-        ]} />
-      </FxSec>
 
       <FxCta title="Bring us your hardest operation." lede="Tell us where the work is scattered across sites, teams and systems. We will show you what one record would look like.">
         <Btn href="/demo">Request a demo</Btn><Btn href="/contact?subject=Design%20partner" line>Write to us</Btn>

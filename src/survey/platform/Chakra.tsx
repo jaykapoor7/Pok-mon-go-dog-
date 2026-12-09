@@ -6,13 +6,11 @@
    programme seen from above, and the wheel itself as a diagram that
    names what each part does. Stages are read from platforms.ts. */
 
-import { FxCta, FxDark, FxFaq, FxHero, FxPage, FxPlatforms, FxPoints, FxSec, FxShipping, FxWindow, Btn, Go, Wrap } from "../fx/parts";
+import { FxCta, FxHero, FxPage, FxSec, FxShipping, Btn, Wrap } from "../fx/parts";
 import { Spine } from "../fx/Spine";
 import { StageMark } from "../PlatformBits";
 import { platform } from "../platforms";
 import { Review } from "../Review";
-import { CHECKS } from "../story";
-import { CkCommand } from "./ck-command";
 import { CkCapture, CkDecide, CkDispatch, CkPlan, CkVerify } from "./ck-figs";
 import { CkHero } from "./ck-hero";
 import { CkWheel } from "./ck-wheel";
@@ -50,10 +48,6 @@ export function ChakraPage() {
         <Wrap><Review /></Wrap>
       </FxSec>
 
-      <FxSec name="Command view" eyebrow="Command centre" title="See the whole programme. Open any ward."
-        lede="Every total opens down to the units behind it, so the exceptions find you first. Pick a ward to see its month."
-        more={<p className="ck-stage"><StageMark stage="building" />Shown as a preview, on demo data.</p>}
-        side={<FxWindow dark className="ck-cmd-win" title="Birth control programme, September" tag="Preview"><CkCommand /></FxWindow>} />
 
       <FxSec name="Applications" tone="tint" center eyebrow="The platform" title="One wheel. Twelve applications."
         lede="Each part of the wheel is done by applications that share one record. Point at a segment to see what happens there.">
@@ -64,32 +58,8 @@ export function ChakraPage() {
         </Wrap>
       </FxSec>
 
-      <FxDark name="Accountability" eyebrow="Accountability" title="Every decision has a name on it."
-        lede="Chakra records the work and the decision. Payment stays in the system your office already runs."
-        more={<><Btn href="/data-governance" night line>Data governance and security</Btn><Go href="/solutions/procurement">Procurement and verification</Go></>}>
-        <FxPoints cols={4} items={[
-          ["Junewell does not process payments", "Accepted means approved for payment. The transfer happens in your own system, backed by the record."],
-          ["People decide", "Checks run on their own. Acceptance never does: each line waits for an officer."],
-          ["Nothing is overwritten", "Submissions, queries, returns and decisions are kept in order, with who made them and when."],
-          ["Where it stands", "Field operations run with partner organisations today. Review by a paying office runs in staging on demo data, ready for a first pilot."],
-        ]} />
-      </FxDark>
 
-      <FxSec name="Questions" eyebrow="FAQ" title="Common questions">
-        <FxFaq items={[
-          ["Does Chakra make payments?", "No. Your office keeps its own payment system. Chakra records which units were accepted, by whom and why, so the payment you make is backed by evidence."],
-          ["What are the eight checks?", <>{CHECKS.join(". ")}. They run on every claim before an officer opens it.</>],
-          ["Does it work without signal?", "Yes. A field team records the work on a phone as it happens. The record is saved on the phone and sent when signal returns."],
-          ["Who uses Chakra today?", "Partner organisations run field operations and programmes on it today. Review by the office that pays is in staging with demo data, and no office has accepted a package on Junewell yet."],
-          ["Is it only for animal birth control?", "Animal birth control and vaccination are the first programmes it runs. Underneath is a general model of work, evidence, checks and decisions, and new programme types are built with the institution that needs them."],
-          ["What does Kaju do in Chakra?", "Kaju checks claims against the terms, prepares the monthly package and drafts the note for each exception. It never accepts or returns a claim. An officer does."],
-        ]} />
-      </FxSec>
 
-      <FxSec name="Platforms" tone="tint" eyebrow="One foundation" title="Chakra works with the other three."
-        lede="It acts on what Drishti shows, writes every unit into Sangam as it happens, and has Kaju check claims and draft documents for an officer.">
-        <FxPlatforms except="chakra" />
-      </FxSec>
 
       <FxCta title="Put one programme on the wheel." lede="Start with one programme and the operator you already fund.">
         <Btn href="/demo">Request a demo</Btn><Btn href="/for-governments" line>Junewell for government</Btn>

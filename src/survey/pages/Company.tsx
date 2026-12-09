@@ -12,12 +12,10 @@ import { arc, lattice, ring, type Area } from "../geo";
 import { Crop, FxCta, FxDark, FxHero, FxPage, FxSec, Btn, Go, Wrap } from "../fx/parts";
 import { Reveal } from "../fx/Reveal";
 import { Scene, dogs, manifest, thing } from "../fx/Scene";
-import { Spine } from "../fx/Spine";
 import { Glyph } from "../PlatformBits";
 import { FOUNDATION, PLATFORMS, STAGES } from "../platforms";
 import { DOG } from "../story";
 import { CoPano } from "./co-pano";
-import { CoPrinciples } from "./co-principles";
 import "./co.css";
 
 const V = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -121,11 +119,6 @@ export function CompanyPage() {
 
       <FxSec name="Mission" eyebrow="Why Junewell exists" title="The record is scattered. The decision is not."
         lede="A city's animals, its bite cases and the programmes it pays for are recorded by different institutions, in different registers. The person who must decide sees none of it whole. We build the shared record, and the tools to understand it and act on it.">
-        <Spine label="The thesis, in three steps" steps={[
-          { name: "Work becomes data", title: "Recorded once, where it happens", body: "A field team records an animal on the street: photograph, place and time together. No form is filled in later from memory.", visual: <Work /> },
-          { name: "Data becomes intelligence", title: "Counted by place, gaps included", body: "Records add up to a picture of the ward. Where nobody has surveyed, the picture says so instead of showing a zero.", visual: <Data /> },
-          { name: "Intelligence becomes work", title: "The next round goes where it is due", body: "The picture says which area is due. Kaju prepares the round, a coordinator sends the team, and the work they do becomes data again.", visual: <Act /> },
-        ]} />
       </FxSec>
 
       <FxSec name="Where we start" tone="tint" eyebrow="Where we started, where it goes" title="One domain first. A foundation built for more."
@@ -133,9 +126,6 @@ export function CompanyPage() {
         <Wrap><Domains /></Wrap>
       </FxSec>
 
-      <FxSec name="How we work" eyebrow="How we work" title="Four rules you can test." lede="They hold in every platform. Try each one.">
-        <Wrap><CoPrinciples /></Wrap>
-      </FxSec>
 
       <FxDark name="Where it stands" eyebrow="Where Junewell stands" title="An early company, and it says so."
         lede={`Field operations are live with ${partners.length} partner organisations in ${cities} cities. Review by a paying office runs in staging on demonstration records. Every application on this site carries its stage.`}

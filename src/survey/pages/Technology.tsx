@@ -6,7 +6,7 @@
    stages come from platforms.ts and the registry. */
 
 import { ONTOLOGY } from "@/lib/ontology/registry";
-import { FxCta, FxDark, FxHero, FxPage, FxPlatforms, FxPoints, FxSec, Btn, Go, Wrap } from "../fx/parts";
+import { FxCta, FxDark, FxHero, FxPage, FxPoints, FxSec, Btn, Go, Wrap } from "../fx/parts";
 import { Reveal } from "../fx/Reveal";
 import { Ontology, type OgType } from "./Ontology";
 import { TcArch } from "./tc-arch";
@@ -78,9 +78,6 @@ export function TechnologyPage() {
         ]} />
       </FxDark>
 
-      <FxSec name="The platforms" eyebrow="Go deeper" title="Four ways to work on one record." center>
-        <FxPlatforms />
-      </FxSec>
 
       <FxCta title="Start with one programme." lede="Animal health, rabies prevention and municipal programmes are the first domain on this foundation. The foundation itself is general.">
         <Btn href="/demo">Book a demo</Btn><Btn href="/data-governance" line>Who owns the record</Btn>

@@ -9,12 +9,10 @@
 
 import Link from "next/link";
 import { fieldPartnerStrip } from "@/sp3/customers";
-import { Btn, FxCta, FxDark, FxFaq, FxHero, FxPage, FxPoints, FxSec, Go, Wrap } from "../fx/parts";
+import { Btn, FxCta, FxDark, FxHero, FxPage, FxPoints, FxSec, Go, Wrap } from "../fx/parts";
 import { Spine } from "../fx/Spine";
 import { EvidenceBoard, HeroScene, MorningQueue, RouteScene, SyncPhone } from "./op-bits";
 import { OpDesk } from "./op-desk";
-import { OpKaju } from "./op-kaju";
-import { OpPaper } from "./op-paper";
 import "./op.css";
 
 export function OperatorsPage() {
@@ -51,21 +49,7 @@ export function OperatorsPage() {
         <Wrap><OpDesk /></Wrap>
       </FxSec>
 
-      <FxSec name="Paperwork" tone="night" eyebrow="Reports and claims" title="A month of field work, already written up."
-        lede="The funder's report, the claim package and the register are the same entries read three ways. Choose a document and watch it assemble.">
-        <Wrap><OpPaper /></Wrap>
-      </FxSec>
 
-      <FxSec name="Kaju" eyebrow="Kaju for field teams" title="One line instead of a long form.">
-        <div className="sy-wrap op-split">
-          <OpKaju />
-          <div className="op-split-copy">
-            <p className="fx-p">Tell Kaju the job. It looks the record up, fills the form in and shows where every value came from.</p>
-            <p className="fx-p">Kaju works through the product&apos;s own record tools and fixed rules today. It finds what is missing and prepares the next step. A person confirms it.</p>
-            <Go href="/platforms/kaju">Explore Kaju</Go>
-          </div>
-        </div>
-      </FxSec>
 
       <FxDark name="Your records" eyebrow="Ownership" title="What you record is yours."
         lede="Junewell hosts your organisation's records. Hosting gives Junewell no ownership of them and no right to sell or share them."
@@ -78,15 +62,6 @@ export function OperatorsPage() {
         ]} />
       </FxDark>
 
-      <FxSec name="Questions" eyebrow="FAQ" title="Questions from the field">
-        <FxFaq items={[
-          ["Does it work without signal?", "Yes. Field capture saves animals, visits and evidence on the phone and sends them when the phone is back in range."],
-          ["Do field staff need to install anything?", "No. Capture runs in the phone's browser."],
-          ["Can we bring the registers we already keep?", "Yes. Existing spreadsheets are read in and labelled by source file and batch, so imported history stays separate from current work."],
-          ["Which parts are live, and which are coming?", <>Field capture, field operations, programme management, register imports, evidence verification and Kaju with human approval are live. Reading forms and field notes into draft records is in staging on demo data. Work orders for contracted operators are in development. Each platform page lists <Link href="/platforms/chakra">every application and its stage</Link>.</>],
-          ["Does Junewell pay us or process claims?", "No. Junewell prepares the package and the evidence behind it. The office that funds you reviews it and pays through its own system."],
-        ]} />
-      </FxSec>
 
       <FxCta title="Start with the register you already keep." lede="Bring a spreadsheet and one programme. We walk through your own workflow, from capture to report, before anything is agreed.">
         <Btn href="/demo?type=demo">Book a demo</Btn><Btn href="/platforms/chakra" line>Explore Chakra</Btn><Btn href="/platforms/sangam" line>Explore Sangam</Btn>

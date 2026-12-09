@@ -7,7 +7,7 @@
    said once, in the dark card. */
 
 import { Check, TriangleAlert } from "lucide-react";
-import { FxCta, FxDark, FxFaq, FxHero, FxPage, FxPoints, FxSec, FxWindow, Btn, Go, Wrap } from "../fx/parts";
+import { FxCta, FxDark, FxHero, FxPage, FxPoints, FxSec, FxWindow, Btn, Go, Wrap } from "../fx/parts";
 import { Scene, thing } from "../fx/Scene";
 import { Review } from "../Review";
 import { CLAIMS, EVIDENCE, FLAGGED, PACKAGE, PASSING, RATE, rupees } from "../story";
@@ -73,10 +73,6 @@ export function ProcurementPage() {
         <Wrap><PrContract /></Wrap>
       </FxSec>
 
-      <FxSec name="Review" tone="tint" center eyebrow="Your turn" title="Now decide a month yourself."
-        lede="Twelve claims from one centre, already checked. Open one, accept the nine that pass in one action, and send the rest back with the reason written for you.">
-        <Wrap><Review /></Wrap>
-      </FxSec>
 
       <FxSec name="What a check catches" eyebrow="Three problems, caught early" title="Problems surface before the officer opens the file."
         lede="Each check is a rule from the contract. When one fails, the claim says which, and the people involved put it right."
@@ -100,14 +96,6 @@ export function ProcurementPage() {
         ]} />
       </FxDark>
 
-      <FxSec name="Questions" eyebrow="FAQ" title="Common questions">
-        <FxFaq items={[
-          ["Can Kaju approve a claim?", "No. Kaju checks every waiting package and drafts the note for a returned claim. It cannot accept, query, return or reject. An officer decides each line."],
-          ["What happens to a returned claim?", "It stays on the record with the reason. The operator corrects it and submits again, and both versions are kept with who made them and when."],
-          ["Who can see a claim's evidence?", "The operator that submitted it and the office that reviews it. A hospital can learn that an animal is vaccinated, but never sees a claim."],
-          ["What does a first review look like?", "One month of one contract. The office and the operator it funds agree which units and which evidence, and the office keeps its own payment system and records."],
-        ]} />
-      </FxSec>
 
       <FxCta title="Check one month of one contract." lede="Bring the contract and the operator you already fund.">
         <Btn href="/demo?type=pilot">Request a demo</Btn><Btn href="/abc-operations" line>How the work is recorded</Btn>
