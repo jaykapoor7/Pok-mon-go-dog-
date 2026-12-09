@@ -91,7 +91,7 @@ export function Stack() {
               <Painting name="plate" sizes="(max-width: 960px) 100vw, 56vw" className="sy-stack-plate" />
               <svg viewBox={`0 ${-TOP} ${BOX.w} ${BOX.h}`} aria-hidden focusable="false">
                 <defs>
-                  <pattern id="sy-hatch-b" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="11" stroke="#141a35" strokeWidth="2.6" opacity="0.5" /></pattern>
+                  <pattern id="sy-hatch-b" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="11" stroke="#11243f" strokeWidth="2.6" opacity="0.5" /></pattern>
                   <clipPath id="sy-plane-clip"><polygon points={PLANE} /></clipPath>
                 </defs>
 

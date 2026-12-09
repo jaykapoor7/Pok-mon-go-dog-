@@ -106,7 +106,7 @@ export function DrWards() {
         </div>
         <p aria-live="polite"><b>{MONTHS[m]} {year(m)}</b><span>Demo data</span></p>
       </div>
-      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false"><defs><pattern id="dr-wd-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="6" stroke="#141a35" strokeWidth="1.4" opacity="0.4" /></pattern></defs></svg>
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false"><defs><pattern id="dr-wd-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="6" stroke="#11243f" strokeWidth="1.4" opacity="0.4" /></pattern></defs></svg>
       <ul className="dr-wd-grid">
         {WARDS.map((w, n) => {
           const s = w[M.id], first = s.findIndex((v) => v !== null), v = s[m];

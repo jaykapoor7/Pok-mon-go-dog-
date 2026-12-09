@@ -112,7 +112,7 @@ function WardArt({ lens, onNext }: { lens: number; onNext: () => void }) {
 
           <svg className="sy-hero-geo" viewBox={`0 0 ${W.w} ${W.h}`} aria-hidden focusable="false">
             <defs>
-              <pattern id="sy-hatch-a" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="9" stroke="#141a35" strokeWidth="2.4" opacity="0.5" /></pattern>
+              <pattern id="sy-hatch-a" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="9" stroke="#11243f" strokeWidth="2.4" opacity="0.5" /></pattern>
             </defs>
 
             {/* 2 · the record: a ring under every dog in the painting; a filled centre where the ear is notched */}

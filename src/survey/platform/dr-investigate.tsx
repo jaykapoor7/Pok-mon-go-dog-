@@ -69,7 +69,7 @@ export function DrInvestigate() {
         <div className="dr-iv-box" style={{ aspectRatio: `${M.w} / ${M.h}` }}>
           <Painting name="hospital" sizes="(max-width: 960px) 100vw, 60vw" />
           <svg viewBox={`0 0 ${M.w} ${M.h}`} aria-hidden focusable="false">
-            <defs><pattern id="dr-iv-hatch" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="11" stroke="#141a35" strokeWidth="2.6" opacity="0.45" /></pattern></defs>
+            <defs><pattern id="dr-iv-hatch" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="11" stroke="#11243f" strokeWidth="2.6" opacity="0.45" /></pattern></defs>
             {AREAS.map((x, i) => (
               <ellipse key={x.id} className={`dr-iv-area${x.known ? "" : " is-gap"}${sel === x.id ? " is-on" : ""}`} style={{ "--i": i, ...(x.known ? null : { fill: "url(#dr-iv-hatch)" }) } as CSSProperties}
                 cx={x.c[0]} cy={x.c[1]} rx={R.rx} ry={R.ry} onClick={() => open(x.id)} />

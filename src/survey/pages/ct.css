@@ -8,7 +8,7 @@
 .ctp-copy .fx-h1 { font-size: clamp(2.5rem, 1.3rem + 3.4vw, 4rem); }
 .ctp-tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--sy-line-2); border-radius: 6px; background: var(--sy-card); }
 .sy .ctp-tabs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 4px; font: 550 0.9375rem/1 var(--sy-sans); color: var(--sy-ink-2); transition: background-color 0.16s, color 0.16s; }
-.sy .ctp-tabs a:hover { background: rgba(20, 26, 53, 0.06); }
+.sy .ctp-tabs a:hover { background: rgba(17, 36, 63, 0.06); }
 .sy .ctp-tabs a[aria-current="page"] { background: var(--sy-ink); color: var(--sy-paper); }
 
 /* what happens next: three stops on one line */
@@ -21,7 +21,7 @@
 .ctp-next.is-in li { opacity: 1; translate: 0 0; }
 .ctp-next li i { grid-row: span 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--sy-paper); border: 1px solid var(--sy-ink); font: 500 0.75rem/1 var(--sy-mono); font-style: normal; color: var(--sy-ink); }
 .ctp-next li:first-child i { background: var(--sy-ink); color: var(--sy-paper); }
-.ctp-next li b { align-self: end; font: 380 1.4rem/1.15 var(--sy-serif); letter-spacing: -0.012em; }
+.ctp-next li b { align-self: end; font: 600 1.4rem/1.15 var(--sy-serif); letter-spacing: -0.012em; }
 .ctp-next li span { grid-column: 2; font: 400 0.9375rem/1.5 var(--sy-sans); color: var(--sy-ink-2); max-width: 30em; }
 
 .ctp-fig { width: 100%; margin: 6px 0 0; }
@@ -29,9 +29,9 @@
 
 /* the form's card: the forms keep their own markup; this dresses it */
 .ctp-side { position: sticky; top: calc(var(--sy-rail-h) + var(--sy-nav-h) + 20px); min-width: 0; }
-.ctp-box { --s4-green: var(--sy-neem); --s4-blue: var(--sy-blue); position: relative; background: var(--sy-card); border: 1px solid var(--sy-line-2); border-radius: 10px; box-shadow: 0 1px 0 rgba(20, 26, 53, 0.04), 0 34px 64px -30px rgba(20, 26, 53, 0.4); min-width: 0; }
+.ctp-box { --s4-green: var(--sy-neem); --s4-blue: var(--sy-blue); position: relative; background: var(--sy-card); border: 1px solid var(--sy-line-2); border-radius: 10px; box-shadow: 0 1px 0 rgba(17, 36, 63, 0.04), 0 34px 64px -30px rgba(17, 36, 63, 0.4); min-width: 0; }
 .ctp-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding: 16px clamp(18px, 3vw, 32px); border-bottom: 1px solid var(--sy-line); }
-.ctp-head b { font: 380 1.4rem/1.1 var(--sy-serif); letter-spacing: -0.012em; }
+.ctp-head b { font: 600 1.4rem/1.1 var(--sy-serif); letter-spacing: -0.012em; }
 .ctp-head span { font: 500 0.6875rem/1.2 var(--sy-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sy-ink-3); }
 .ctp-box .s4-form, .ctp-box .ct-form { display: grid; gap: 18px; padding: clamp(18px, 3vw, 32px); border: 0; border-radius: 0; background: none; box-shadow: none; }
 .ctp-box .s4-form-grid, .ctp-box .ct-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
@@ -46,7 +46,7 @@
 .sy.fx .ctp-box select { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23141a35' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
 .sy.fx .ctp-box :is(input, select, textarea)::placeholder { color: #767b8e; }
 .sy.fx .ctp-box :is(input, select, textarea):hover { border-color: var(--sy-ink-3); }
-.sy.fx .ctp-box :is(input, select, textarea):focus { border-color: var(--sy-blue); box-shadow: 0 0 0 3px rgba(36, 87, 206, 0.2); }
+.sy.fx .ctp-box :is(input, select, textarea):focus { border-color: var(--sy-blue); box-shadow: 0 0 0 3px rgba(7, 86, 214, 0.2); }
 .sy.fx .ctp-box [aria-invalid="true"] { border-color: var(--sy-flame-ink); }
 .ctp-box .ct-field-error { margin: 0; font: 400 0.875rem/1.4 var(--sy-sans); color: var(--sy-flame-ink); }
 .ctp-box :is(.ct-error, .s4-err) { margin: 0; padding: 11px 14px; border: 0; border-left: 3px solid var(--sy-flame); border-radius: 0 4px 4px 0; background: rgba(240, 91, 64, 0.09); font: 400 0.9375rem/1.45 var(--sy-sans); color: var(--sy-flame-ink); }
@@ -58,7 +58,7 @@
 .ctp-box :is(.s4-btn, .ct-actions button) svg { width: 16px; height: 16px; flex: none; }
 .ctp-box .s4-small { margin: 0; font: 400 0.875rem/1.5 var(--sy-sans); color: var(--sy-ink-3); }
 .sy .ctp-box .s4-small a { color: var(--sy-ink); text-decoration: underline; text-underline-offset: 3px; }
-.ctp-box .s4-h4, .ctp-box .ct-success h3 { margin: 0; font: 380 1.75rem/1.1 var(--sy-serif); letter-spacing: -0.014em; }
+.ctp-box .s4-h4, .ctp-box .ct-success h3 { margin: 0; font: 600 1.75rem/1.1 var(--sy-serif); letter-spacing: -0.014em; }
 .ctp-box .s4-body, .ctp-box .ct-success p { margin: 0; font: 400 1rem/1.55 var(--sy-sans); color: var(--sy-ink-2); max-width: 34em; }
 .ctp-box .ct-success { min-height: 320px; display: grid; gap: 12px; align-content: center; justify-items: start; padding: clamp(18px, 3vw, 32px); border: 0; background: none; text-align: left; }
 .ctp-box .ct-success > svg { width: 28px; height: 28px; color: var(--sy-neem); }
@@ -70,9 +70,9 @@
 /* quicker routes */
 .ctp-routes { list-style: none; margin: clamp(28px, 4vw, 52px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px clamp(14px, 2vw, 28px); }
 .sy .ctp-routes a { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 20px; padding: 10px; border-radius: 10px; background: var(--sy-card); border: 1px solid var(--sy-line); transition: border-color 0.25s, box-shadow 0.3s, translate 0.4s var(--sy-ease-out); }
-.sy .ctp-routes a:hover { border-color: var(--sy-ink); box-shadow: 0 18px 30px -22px rgba(20, 26, 53, 0.5); translate: 0 -2px; }
+.sy .ctp-routes a:hover { border-color: var(--sy-ink); box-shadow: 0 18px 30px -22px rgba(17, 36, 63, 0.5); translate: 0 -2px; }
 .ctp-routes a > span { display: grid; gap: 4px; padding-right: 10px; }
-.ctp-routes b { display: flex; align-items: center; gap: 8px; font: 380 1.35rem/1.2 var(--sy-serif); letter-spacing: -0.01em; }
+.ctp-routes b { display: flex; align-items: center; gap: 8px; font: 600 1.35rem/1.2 var(--sy-serif); letter-spacing: -0.01em; }
 .ctp-routes b svg { flex: none; transition: translate 0.25s var(--sy-ease); }
 .ctp-routes a:hover b svg { translate: 4px 0; }
 .ctp-routes small { font: 400 0.9375rem/1.45 var(--sy-sans); color: var(--sy-ink-2); }

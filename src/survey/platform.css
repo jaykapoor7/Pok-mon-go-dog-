@@ -4,8 +4,8 @@
 .sy-pf-hero-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 4vw, 64px); align-items: center; min-height: clamp(460px, 64svh, 640px); }
 .sy-pf-copy { display: grid; gap: clamp(16px, 2vw, 24px); justify-items: start; padding-block: clamp(40px, 6vw, 80px); }
 .sy-pf-role { margin: 0; display: flex; align-items: center; gap: 14px; }
-.sy-pf-copy .sy-h1 i { display: inline-block; margin-left: 0.5em; font: italic 400 0.36em/1 var(--sy-serif); letter-spacing: 0; color: var(--sy-ink-3); }
-.sy-pf-verb { margin: 0; font: 380 clamp(1.5rem, 1.1rem + 1.3vw, 2.1rem)/1.15 var(--sy-serif); letter-spacing: -0.014em; color: var(--pf, var(--sy-ink)); }
+.sy-pf-copy .sy-h1 i { display: inline-block; margin-left: 0.5em; font: italic 400 0.36em/1 var(--sy-script); letter-spacing: 0; color: var(--sy-ink-3); }
+.sy-pf-verb { margin: 0; font: 600 clamp(1.5rem, 1.1rem + 1.3vw, 2.1rem)/1.15 var(--sy-serif); letter-spacing: -0.014em; color: var(--pf, var(--sy-ink)); }
 .sy-pf-art { margin: 0 -8vw 0 0; }
 .sy-pf-art picture, .sy-pf-art img { display: block; width: 100%; height: auto; }
 /* the page's one arrival: the plate comes up as a pencil drawing, then the colour runs into it */
@@ -26,7 +26,7 @@
 .sy-pf-group .sy-s { color: var(--sy-ink-3); max-width: 22em; }
 .sy-pf-group ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(16px, 3vw, 48px); }
 .sy-pf-group li { display: grid; gap: 4px; align-content: start; padding: 0 0 18px; }
-.sy-pf-group li b { font: 380 1.3125rem/1.2 var(--sy-serif); letter-spacing: -0.01em; }
+.sy-pf-group li b { font: 600 1.3125rem/1.2 var(--sy-serif); letter-spacing: -0.01em; }
 .sy-pf-group li span { font-size: 0.9375rem; line-height: 1.5; color: var(--sy-ink-2); max-width: 30em; }
 .sy-pf-cycle { background: var(--sy-paper-2); }
 .sy-pf-others { margin-top: clamp(34px, 4vw, 56px); grid-template-columns: repeat(3, minmax(0, 1fr)); }

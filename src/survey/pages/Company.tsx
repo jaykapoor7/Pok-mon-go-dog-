@@ -51,7 +51,7 @@ function Data() {
     <Scene art="banyan" sizes="(max-width: 960px) 100vw, 60vw" className="co-scene"
       card={<div className="sy-card"><header><b>The banyan area</b><span className="co-chip">Counted from records</span></header><dl><div><dt>Animals on record</dt><dd>{HERE.n}</dd></div><div><dt>Sterilised</dt><dd>{HERE_DONE} of {HERE.n}</dd></div><div><dt>East of the market</dt><dd className="co-none">Not surveyed</dd></div></dl></div>}>
       {(m) => <>
-        <defs><pattern id="co-hatch-b" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="11" stroke="#141a35" strokeWidth="2.4" opacity="0.5" /></pattern></defs>
+        <defs><pattern id="co-hatch-b" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="11" stroke="#11243f" strokeWidth="2.4" opacity="0.5" /></pattern></defs>
         {AREAS.map((a, i) => <ellipse key={a.key} className={`fx-area ${blank(a) ? "is-hatch" : a.n ? `is-${Math.min(a.n, 3)}` : ""}`} style={{ ...V(i), ...(blank(a) ? { fill: "url(#co-hatch-b)" } : {}) }} cx={a.c[0]} cy={a.c[1]} rx={GRID.rx} ry={GRID.ry} />)}
         {AREAS.filter((a) => a.n > 0).map((a) => <text key={a.key} className="co-n" x={a.c[0]} y={a.c[1] + 11}>{a.n}</text>)}
         {dogs(m).map((d) => <ellipse key={d.id} className="fx-ring is-fill" cx={d.base[0]} cy={d.base[1]} {...ring(m, 0.55)} />)}

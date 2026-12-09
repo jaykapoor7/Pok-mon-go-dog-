@@ -34,7 +34,7 @@ export function CoPrinciples() {
       <li className={`co-rule is-unknown${zero ? " is-zero" : ""}`}>
         <div className="co-rule-demo">
           <svg viewBox="0 0 300 150" role="img" aria-label={zero ? "A map where unsurveyed areas are wrongly drawn as zero" : "A map where three areas are hatched as not surveyed"}>
-            <defs><pattern id="co-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#141a35" strokeWidth="1.6" opacity="0.55" /></pattern></defs>
+            <defs><pattern id="co-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#11243f" strokeWidth="1.6" opacity="0.55" /></pattern></defs>
             {CELLS.map((n, i) => { const x = 34 + (i % 5) * 58 + (Math.floor(i / 5) % 2 ? 29 : 0) - 14, y = 28 + Math.floor(i / 5) * 47; const unknown = n === null; return (
               <g key={i}>
                 <ellipse cx={x} cy={y} rx="27" ry="19" className={unknown ? (zero ? "is-n0" : "is-hatch") : `is-n${Math.min(n, 3)}`} fill={unknown && !zero ? "url(#co-hatch)" : undefined} />

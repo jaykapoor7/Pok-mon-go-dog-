@@ -10,7 +10,7 @@
 .sy .sy-iq-qs button:hover { color: var(--sy-on-night); }
 .sy .sy-iq-qs button[aria-pressed="true"] { color: var(--sy-on-night); border-top-color: var(--sy-on-night); }
 .sy-iq-qs b { font: 500 0.6875rem/1 var(--sy-mono); color: #ff9c85; }
-.sy-iq-qs span { font: 380 clamp(1.0625rem, 0.9rem + 0.5vw, 1.3125rem) / 1.2 var(--sy-serif); letter-spacing: -0.01em; text-wrap: balance; max-width: 13em; }
+.sy-iq-qs span { font: 600 clamp(1.0625rem, 0.9rem + 0.5vw, 1.3125rem) / 1.2 var(--sy-serif); letter-spacing: -0.01em; text-wrap: balance; max-width: 13em; }
 
 .sy-iq-stage { position: relative; }
 .sy-iq-field { position: relative; height: clamp(300px, 31vw, 460px); }

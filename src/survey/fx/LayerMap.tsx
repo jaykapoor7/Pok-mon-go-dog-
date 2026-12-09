@@ -75,7 +75,7 @@ export function LayerMap({ sizes = "(max-width: 960px) 160vw, 1320px", compact =
         <div className="fx-lm-canvas" style={{ aspectRatio: `${W.w} / ${W.h}` }}>
           <Painting name="ward" sizes={sizes} />
           <svg viewBox={`0 0 ${W.w} ${W.h}`} aria-hidden focusable="false">
-            <defs><pattern id="fx-lm-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="9" stroke="#141a35" strokeWidth="2.4" opacity="0.5" /></pattern></defs>
+            <defs><pattern id="fx-lm-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="9" stroke="#11243f" strokeWidth="2.4" opacity="0.5" /></pattern></defs>
             <g className="fx-lm-l is-coverage">
               {AREAS.map((a, i) => {
                 const here = near(a).filter((d) => d.rec <= t), vac = here.filter((d) => d.vac <= t).length;

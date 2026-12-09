@@ -58,7 +58,7 @@ export function DrUnknown() {
       </div>
       <div className="dr-un-map">
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={on ? `${KNOWN.length} surveyed areas with their counts. ${GAPS.size} areas are hatched as not surveyed and show no number.` : `All ${CELLS.length} areas show a number, including ${GAPS.size} that were never surveyed.`}>
-          <defs><pattern id="dr-un-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#141a35" strokeWidth="1.6" opacity="0.42" /></pattern></defs>
+          <defs><pattern id="dr-un-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#11243f" strokeWidth="1.6" opacity="0.42" /></pattern></defs>
           {CELLS.map((c) => (
             <g key={c.k} className={`dr-un-c is-${level(c.n)}${c.gap ? " is-gap" : ""}`} style={{ "--i": c.i } as CSSProperties}>
               <ellipse cx={c.x} cy={c.y} rx={RX} ry={RY} />

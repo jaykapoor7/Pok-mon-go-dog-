@@ -26,14 +26,14 @@
 .ph-t-route { fill: none; stroke: var(--sy-flame); stroke-width: 2.2px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s var(--sy-ease) 0.2s; }
 .ph-t-route.is-neem { stroke: var(--sy-neem); }
 .ph-t-route.is-on { stroke-dashoffset: 0; }
-.ph-t-ring { fill: rgba(36, 87, 206, 0.16); stroke: var(--sy-blue); stroke-width: 1.8px; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; scale: 0.2; opacity: 0; transition: scale 0.7s var(--sy-ease-out) 0.9s, opacity 0.3s 0.9s; }
+.ph-t-ring { fill: rgba(7, 86, 214, 0.16); stroke: var(--sy-blue); stroke-width: 1.8px; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; scale: 0.2; opacity: 0; transition: scale 0.7s var(--sy-ease-out) 0.9s, opacity 0.3s 0.9s; }
 .ph-t-ring.is-flame { fill: rgba(240, 91, 64, 0.2); stroke: var(--sy-flame); transition-delay: 0.1s; }
 .ph-t-ring.is-neem { fill: rgba(28, 107, 88, 0.16); stroke: var(--sy-neem); }
 .ph-t-ring.is-on { scale: 1; opacity: 1; }
 .ph-t-core { fill: var(--sy-flame); }
 .ph-t-l { opacity: 0; transition: opacity 0.6s 0.5s; }
 .ph-t-l.is-on { opacity: 1; }
-.ph-t-area { fill: rgba(36, 87, 206, 0.08); stroke: var(--sy-blue); stroke-width: 1.5px; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+.ph-t-area { fill: rgba(7, 86, 214, 0.08); stroke: var(--sy-blue); stroke-width: 1.5px; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
 .ph-t-dot { fill: rgba(240, 91, 64, 0.18); stroke: var(--sy-flame); stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
 .ph-t-dot.is-vac { fill: rgba(28, 107, 88, 0.3); stroke: var(--sy-neem); }
 .ph-trace-pins { position: absolute; inset: 0; pointer-events: none; }
@@ -58,14 +58,14 @@
 .ph-trace-rec { align-self: start; animation: ph-rec 0.5s var(--sy-ease-out) both; }
 @keyframes ph-rec { from { opacity: 0; translate: 0 8px; } }
 .ph-trace-code { margin: 0 0 6px; font: 500 0.6875rem/1.2 var(--sy-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sy-flame-ink); }
-.ph-trace-rec h3 { margin: 0; font: 380 1.45rem/1.15 var(--sy-serif); letter-spacing: -0.012em; text-wrap: balance; }
+.ph-trace-rec h3 { margin: 0; font: 600 1.45rem/1.15 var(--sy-serif); letter-spacing: -0.012em; text-wrap: balance; }
 .ph-trace-rec dl { margin: 14px 0 0; display: grid; }
 .ph-trace-rec dl > div { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--sy-line); font-size: 0.8125rem; line-height: 1.35; }
 .ph-trace-rec dt { color: var(--sy-ink-3); }
 .ph-trace-rec dd { margin: 0; font-weight: 500; color: var(--sy-ink); }
 .ph-trace-rec dd.is-ok { color: var(--sy-neem); }
 .ph-trace-rec dd.is-warn { color: var(--sy-amber); }
-.ph-trace-rec dd.is-hid { color: var(--sy-ink-3); font-weight: 400; background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(20, 26, 53, 0.07) 4px 5px); border-radius: 3px; padding: 1px 6px; margin: -1px -6px; }
+.ph-trace-rec dd.is-hid { color: var(--sy-ink-3); font-weight: 400; background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(17, 36, 63, 0.07) 4px 5px); border-radius: 3px; padding: 1px 6px; margin: -1px -6px; }
 .ph-trace-rec > p:last-child { margin: 14px 0 0; padding: 10px 12px; border-radius: 6px; background: var(--sy-paper); font: 400 0.8125rem/1.45 var(--sy-ui); color: var(--sy-ink-2); }
 .ph-trace-nav { display: flex; gap: 8px; }
 .fx .ph-trace-nav button { min-height: 44px; padding: 0 16px; border-radius: 4px; border: 1px solid var(--sy-line-2); font: 550 0.875rem/1 var(--sy-sans); color: var(--sy-ink); cursor: pointer; transition: background-color 0.18s, border-color 0.18s; }
@@ -75,14 +75,14 @@
 .fx .ph-trace-nav button.is-next:hover { background: #242d5c; }
 
 /* ── dose courses ──────────────────────────────────────────────────── */
-.ph-doses { font-family: var(--sy-ui); background: var(--sy-card); border: 1px solid var(--sy-line-2); border-radius: 10px; box-shadow: 0 1px 0 rgba(20, 26, 53, 0.04), 0 30px 60px -28px rgba(20, 26, 53, 0.4); overflow: hidden; }
+.ph-doses { font-family: var(--sy-ui); background: var(--sy-card); border: 1px solid var(--sy-line-2); border-radius: 10px; box-shadow: 0 1px 0 rgba(17, 36, 63, 0.04), 0 30px 60px -28px rgba(17, 36, 63, 0.4); overflow: hidden; }
 .ph-doses-counts { display: flex; align-items: stretch; gap: 8px; padding: 14px; border-bottom: 1px solid var(--sy-line); }
 .fx .ph-doses-counts button { display: grid; gap: 4px; justify-items: start; min-width: 92px; min-height: 60px; padding: 9px 12px; border-radius: 6px; border: 1px solid var(--sy-line); text-align: left; cursor: pointer; transition: border-color 0.2s, background-color 0.2s; }
 .ph-doses-counts button b { font: 600 1.6rem/1 var(--sy-ui); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .ph-doses-counts button span { font: 500 0.75rem/1 var(--sy-ui); color: var(--sy-ink-2); }
 .ph-doses-counts button.is-today b { color: var(--sy-blue); } .ph-doses-counts button.is-late b { color: var(--sy-flame-ink); } .ph-doses-counts button.is-complete b { color: var(--sy-neem); }
 .fx .ph-doses-counts button:hover { border-color: var(--sy-line-2); }
-.fx .ph-doses-counts button[aria-pressed="true"] { border-color: var(--sy-ink); background: rgba(20, 26, 53, 0.04); }
+.fx .ph-doses-counts button[aria-pressed="true"] { border-color: var(--sy-ink); background: rgba(17, 36, 63, 0.04); }
 .ph-doses-counts p { margin: 0 4px 0 auto; align-self: center; text-align: right; font: 400 0.78125rem/1.3 var(--sy-ui); color: var(--sy-ink-3); }
 .ph-doses-counts p b { color: var(--sy-ink); font-weight: 600; }
 .ph-doses-chart { padding: 10px 14px 14px; }
@@ -98,7 +98,7 @@
 .ph-doses-chart li { transition: opacity 0.3s; }
 .ph-doses-chart li.is-dim { opacity: 0.28; }
 .fx .ph-doses-chart li button { width: 100%; min-height: 44px; padding: 0 6px; margin: 0 -6px; width: calc(100% + 12px); border-radius: 5px; cursor: pointer; text-align: left; transition: background-color 0.16s; }
-.fx .ph-doses-chart li.is-on button { background: rgba(36, 87, 206, 0.07); }
+.fx .ph-doses-chart li.is-on button { background: rgba(7, 86, 214, 0.07); }
 .ph-doses-id { font: 500 0.75rem/1 var(--sy-mono); color: var(--sy-ink-3); }
 .ph-doses-chart li svg { width: 100%; height: auto; overflow: visible; display: block; }
 .ph-d-base { stroke: var(--sy-line); stroke-width: 2; stroke-linecap: round; }
@@ -112,7 +112,7 @@
 .ph-d-dose.is-next { fill: var(--sy-card); stroke: var(--sy-ink-3); stroke-width: 1.5; }
 .ph-d-now { stroke: var(--sy-ink); stroke-width: 1.5; stroke-dasharray: 2 2; opacity: 0; transition: opacity 0.4s calc(1s + var(--i) * 70ms); }
 .ph-doses.is-in .ph-d-now { opacity: 0.55; }
-.ph-chip { justify-self: end; font: 500 0.6875rem/1 var(--sy-ui); font-style: normal; padding: 4px 7px; border-radius: 3px; white-space: nowrap; color: var(--sy-ink-2); background: rgba(20, 26, 53, 0.07); }
+.ph-chip { justify-self: end; font: 500 0.6875rem/1 var(--sy-ui); font-style: normal; padding: 4px 7px; border-radius: 3px; white-space: nowrap; color: var(--sy-ink-2); background: rgba(17, 36, 63, 0.07); }
 .ph-chip.is-today { color: var(--sy-blue); background: var(--sy-blue-wash); }
 .ph-chip.is-late { color: var(--sy-flame-ink); background: rgba(240, 91, 64, 0.14); }
 .ph-chip.is-complete { color: var(--sy-neem); background: var(--sy-neem-wash); }
@@ -162,7 +162,7 @@
 /* ── who sees what (in the dark card) ──────────────────────────────── */
 .ph-lens { list-style: none; margin: clamp(26px, 3.4vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .ph-lens li { display: grid; align-content: start; gap: 12px; padding: 18px; border-radius: 8px; border: 1px solid var(--sy-on-night-line); background: rgba(241, 238, 228, 0.04); }
-.ph-lens h3 { margin: 0 0 4px; font: 380 1.3rem/1.15 var(--sy-serif); letter-spacing: -0.01em; color: var(--sy-on-night); }
+.ph-lens h3 { margin: 0 0 4px; font: 600 1.3rem/1.15 var(--sy-serif); letter-spacing: -0.01em; color: var(--sy-on-night); }
 .ph-lens p { margin: 0; display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; align-items: start; }
 .ph-lens p svg { margin-top: 2px; color: #7fd6bd; }
 .ph-lens p span { display: grid; gap: 2px; font: 400 0.8125rem/1.4 var(--sy-sans); color: var(--sy-on-night-2); }

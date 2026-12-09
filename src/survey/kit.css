@@ -12,8 +12,8 @@
   --s4-sans: var(--sy-sans);
   font-feature-settings: normal;
 }
-.s4.sy-kit :where(h1, h2, .s4-h1, .s4-h2, .s4-display) { font-family: var(--sy-serif); font-weight: 360; letter-spacing: -0.02em; }
-.s4.sy-kit :where(h3, .s4-h3) { font-family: var(--sy-serif); font-weight: 400; letter-spacing: -0.01em; }
+.s4.sy-kit :where(h1, h2, .s4-h1, .s4-h2, .s4-display) { font-family: var(--sy-serif); font-weight: 600; letter-spacing: -0.035em; }
+.s4.sy-kit :where(h3, .s4-h3) { font-family: var(--sy-serif); font-weight: 600; letter-spacing: -0.02em; }
 .s4.sy-kit .s4-eyebrow { font-family: var(--sy-mono); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.6875rem; color: var(--sy-ink-3); }
 .s4.sy-kit .s4-pp-hero .s4-wrap { position: relative; }
 .sy-kit-art { float: right; width: min(44%, 560px); margin: -20px -4vw 12px 28px; }
