@@ -18,9 +18,9 @@ const EV_ICON = [Camera, FileText, Camera, Camera, MapPin];
 const CASES: { id: string; title: string; line: string; said: string[] }[] = [
   { id: "photo", title: "A missing photograph", line: "Five pieces of evidence are required. The check names the one that is absent.",
     said: ["ABC-0924 arrives with four of its five pieces.", "Release photo is not on record. The officer returns it with a note Kaju drafted.", "The operator adds the photo. Five of five on record."] },
-  { id: "amount", title: "An amount that does not add up", line: "Units times the contract rate is the only amount that passes.",
+  { id: "amount", title: "A wrong amount", line: "Units times the contract rate is the only amount that passes.",
     said: [`ABC-0927 claims ${rupees(1800)} for one unit.`, `One unit at ${rupees(RATE)} is ${rupees(RATE)}. The claim is ${rupees(1800 - RATE)} over, and the officer queries it.`, `The operator corrects the amount to ${rupees(RATE)}.`] },
-  { id: "twice", title: "The same animal, claimed twice", line: "One sterilisation for each animal, once in each package.",
+  { id: "twice", title: "One animal, claimed twice", line: "One sterilisation for each animal, once in each package.",
     said: ["Two claims arrive a fortnight apart.", "Both name SP-D-9T3HXA for the same procedure. The second is returned.", "The operator withdraws ABC-0931. One claim stands."] },
 ];
 

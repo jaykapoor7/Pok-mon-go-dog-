@@ -27,13 +27,13 @@ const END = `${DOG[0]} ${DOG[1] - 4}`;
 
 type Src = { id: string; name: string; p: [number, number]; d: string; k: string; v: string; tone?: "warn"; doc: ReactNode };
 const SOURCES: Src[] = [
-  { id: "sheet", name: "Operator spreadsheet", p: [262, 236], d: `M262 236 C 500 300, 760 540, ${END}`, k: "Animal", v: "Dog, male, adult. Sterilised 1 Sep 2026",
+  { id: "sheet", name: "Operator spreadsheet", p: [262, 236], d: `M262 236 C 500 300, 760 540, ${END}`, k: "Animal", v: "Dog, male, adult. Sterilised 1 Sep",
     doc: <span className="sg-doc-sheet"><i>A</i><i>B</i><i>C</i><b>{CLAIM.animal}</b><b>M</b><b>1 Sep</b></span> },
-  { id: "photo", name: "Field photograph", p: [800, 196], d: `M800 196 C 800 400, 910 620, ${END}`, k: "Last seen", v: "Tank bund, 3 Sep 2026, 6:58 am",
+  { id: "photo", name: "Field photograph", p: [800, 196], d: `M800 196 C 800 400, 910 620, ${END}`, k: "Last seen", v: "Tank bund, 3 Sep, 6:58 am",
     doc: <span className="sg-doc-photo"><span className="sg-doc-thumb"><Painting name="tank" sizes="420px" scale={false} /></span><span><b>6:58 am</b><small>Place and time, from the phone</small></span></span> },
-  { id: "register", name: "Hospital register", p: [1296, 392], d: `M1296 392 C 1200 540, 1100 700, ${END}`, k: "Bite report", v: "30 Aug, near the tank. A coordinator confirms the animal", tone: "warn",
+  { id: "register", name: "Hospital register", p: [1296, 392], d: `M1296 392 C 1200 540, 1100 700, ${END}`, k: "Bite report", v: "30 Aug. A coordinator confirms", tone: "warn",
     doc: <span className="sg-doc-reg"><em>30/8 &nbsp;dog bite, nr tank</em><em>day 0 dose given</em></span> },
-  { id: "claim", name: "Claim sheet", p: [236, 716], d: `M236 716 C 480 650, 800 810, ${END}`, k: "Claim", v: `${CLAIM.ref}, ${rupees(RATE)}. ${CHECKS.length} of ${CHECKS.length} checks pass`,
+  { id: "claim", name: "Claim sheet", p: [176, 566], d: `M176 566 C 420 500, 840 640, ${END}`, k: "Claim", v: `${CLAIM.ref}, ${rupees(RATE)}. ${CHECKS.length} of ${CHECKS.length} checks`,
     doc: <span className="sg-doc-claim"><b>{CLAIM.ref}</b><span>Sterilisation × 1</span><span>{rupees(RATE)}</span></span> },
 ];
 /* how long each beat of the loop lasts: four arrivals, a rest on the finished record, a clearing */
@@ -75,6 +75,7 @@ export function SgConfluence() {
               <circle cx={s.p[0]} cy={s.p[1]} r="9" />
             </g>
           ))}
+          <path className="sg-cf-tie" d={`M${DOG[0]} ${DOG[1]} L${DOG[0] - 110} ${DOG[1] + 34}`} />
           <ellipse className="sg-cf-ring" cx={DOG[0]} cy={DOG[1]} rx="40" ry="24.8" />
           <ellipse className={`sg-cf-ring is-core${live >= 0 ? " is-live" : ""}`} cx={DOG[0]} cy={DOG[1]} rx="15" ry="9.3" />
         </svg>
@@ -99,7 +100,7 @@ export function SgConfluence() {
             </div>
           ))}
         </dl>
-        <p className="sg-rec-foot"><b>{filled}</b> of {SOURCES.length} sources joined<span>Demo data</span></p>
+        <p className="sg-rec-foot"><span><b>{filled}</b> of {SOURCES.length} sources joined</span><em>Demo data</em></p>
       </article>
     </div>
   );

@@ -37,6 +37,7 @@ const TWIN: [string, string, string][] = [["Coat", "Black, white socks", "Black,
 function Twin({ step }: { step: number }) {
   return (
     <>
+      <p className={`kj-twin-eq${step >= 2 ? " is-on" : ""}`}><span>3 fields match</span></p>
       <div className="kj-twin">
         {[0, 1].map((s) => (
           <div key={s} className="kj-rec">
@@ -44,7 +45,6 @@ function Twin({ step }: { step: number }) {
             <dl>{TWIN.map(([k, a, b], n) => <div key={k} className={step >= 1 && n < 3 ? "is-match" : undefined} style={iv(n)}><dt>{k}</dt><dd>{s ? b : a}</dd></div>)}</dl>
           </div>
         ))}
-        <span className={`kj-twin-eq${step >= 2 ? " is-on" : ""}`}>3 fields match</span>
       </div>
       <p className={`kj-mini-foot${step >= 3 ? " is-on" : ""}`}><b>Possible duplicate.</b> Merge drafted for a coordinator.</p>
     </>

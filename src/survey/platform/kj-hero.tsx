@@ -23,7 +23,7 @@ import { useSteps, useTyped } from "./ck-steps";
 const M = manifest("banyan");
 const T = (id: string) => thing(M, id);
 const DOGS = M.animals.filter((a) => a.kind === "dog" || a.id.startsWith("d-"));
-const dog = T("d-banyan-1"), team = T("team-1"), plot = T("plot"), street = T("d-market-1");
+const dog = T("d-banyan-1"), team = T("team-1"), street = T("d-market-1");
 const R = ring(M, 1.5), AREA = ring(M, 8.5), PC = projector(M)(-14, 19);
 
 type Cite = { icon: typeof PawPrint; code: string; label: string; tag: string; tone: string };
@@ -55,8 +55,8 @@ export function KjHero() {
   const lay = (i: number, n: number) => on(k === i && ph >= n);
 
   return (
-    <div ref={ref} className="kj-hero" data-ask={k} data-ph={ph} {...hold}>
-      <div className="kj-hero-box" style={{ aspectRatio: `${M.w} / ${M.h}` }}>
+    <div ref={ref} className="kj-hero" data-ask={k} data-ph={ph}>
+      <div className="kj-hero-box" {...hold} style={{ aspectRatio: `${M.w} / ${M.h}` }}>
         <Painting name="banyan" sizes="(max-width: 960px) 110vw, 62vw" eager />
         <svg viewBox={`0 0 ${M.w} ${M.h}`} aria-hidden focusable="false">
           {/* Sangam: one animal and the records linked to it */}
@@ -78,13 +78,11 @@ export function KjHero() {
           <span className={`sy-tag is-flame${lay(0, 2)}`} style={pin(street.at, 16)}>Bite report, to confirm</span>
           <span className={`sy-tag is-flame${lay(1, 2)}`} style={pin([PC[0], PC[1] - AREA.ry], 2)}>Vacant plot: 1 of 3 vaccinated</span>
           <span className={`sy-tag is-flame${lay(2, 2)}`} style={pin(dog.at)}>ABC-0924: no release photo</span>
-          <span className={`sy-tag${lay(2, 1)}`} style={pin(T("d-banyan-3").at)}>ABC-0923</span>
           <span className={`sy-tag${lay(2, 1)}`} style={pin(T("d-plot-2").at)}>ABC-0926</span>
-          <span className="sy-name" style={pin(plot.at, 86)}>Vacant plot</span>
         </div>
       </div>
 
-      <div className="kj-prompt">
+      <div className="kj-prompt" {...hold}>
         <span className="kj-face" aria-hidden><KajuFace size={30} /></span>
         <p className="kj-q" aria-hidden>{typed}{ph === 0 ? <i /> : null}</p>
         <p className="sy-vh">{a.q}</p>
@@ -92,7 +90,7 @@ export function KjHero() {
         <p className={`kj-status${ph > 0 ? " is-busy" : ""}`}>{ph >= 2 ? <><Check size={11} strokeWidth={3} aria-hidden />{a.read}</> : ph === 1 ? <><b aria-hidden />{a.reading}</> : "Signed in as a coordinator"}</p>
       </div>
 
-      <div className={`sy-card kj-answer${ph === 3 ? " is-on" : ""}`} key={k}>
+      <div className={`sy-card kj-answer${ph === 3 ? " is-on" : ""}`} key={k} {...hold}>
         <p className="kj-answer-t">{a.answer}</p>
         <ul>
           {a.cites.map((c) => <li key={c.code}><c.icon size={14} aria-hidden /><span><b>{c.code}</b><small>{c.label}</small></span><em className={`sy-v ${c.tone}`}>{c.tag}</em></li>)}

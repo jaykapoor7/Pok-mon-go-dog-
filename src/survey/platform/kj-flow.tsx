@@ -8,10 +8,11 @@
    pulse. Each station opens on hover, focus or tap to say what happens
    there, and lights its line in the run underneath. */
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Database, MessageSquareText, UserCheck, Wrench } from "lucide-react";
 import { KajuFace } from "@/kaju/Kaju";
 import { Reveal } from "../fx/Reveal";
+import { useSteps } from "./ck-steps";
 
 type Node = { key: string; label: string; title: string; icon: ReactNode; detail: string; log: [string, ReactNode] };
 const NODES: Node[] = [
@@ -24,9 +25,13 @@ const NODES: Node[] = [
 const iv = (n: number) => ({ ["--i" as string]: n }) as CSSProperties;
 
 export function KjFlow() {
-  const [hot, setHot] = useState<number | null>(null);
+  const ref = useRef<HTMLDivElement>(null);
+  const [mine, setHot] = useState<number | null>(null);
+  const { step } = useSteps(ref, NODES.length, 2400, { loop: false, first: 1500 });
+  const hot = mine ?? step;
   return (
     <Reveal className="kj-flow kj-rv">
+      <div ref={ref} className="kj-flow-in">
       <ol className="kj-nodes">
         {NODES.map((n, i) => (
           <li key={n.key} className={`${hot === i ? "is-hot" : ""}${i === NODES.length - 1 ? " is-end" : ""}`} style={iv(i)} onMouseEnter={() => setHot(i)} onMouseLeave={() => setHot(null)}>
@@ -42,6 +47,7 @@ export function KjFlow() {
       </ol>
       <div className="kj-log" aria-label="An example run">
         {NODES.map((n, i) => <p key={n.key} className={hot === i ? "is-hot" : undefined} style={iv(i)}><b>{n.log[0]}</b><span>{n.log[1]}</span></p>)}
+      </div>
       </div>
     </Reveal>
   );

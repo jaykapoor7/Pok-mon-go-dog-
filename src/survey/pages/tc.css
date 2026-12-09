@@ -22,6 +22,7 @@
 .sy .tc-pin { position: absolute; transform: translate(-50%, -100%); display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 13px 0 9px; border-radius: 18px; background: var(--sy-card); border: 1px solid var(--sy-line-2); box-shadow: 0 8px 18px -10px rgba(20, 26, 53, 0.55); font: 600 0.875rem/1 var(--sy-ui); color: var(--sy-ink); opacity: 0; translate: 0 8px; transition: opacity 0.4s, translate 0.7s var(--sy-ease-out), border-color 0.2s; transition-delay: calc(1s + var(--i) * 0.12s), calc(1s + var(--i) * 0.12s), 0s; }
 .tc-hero.is-in .tc-pin { opacity: 1; translate: 0 0; animation: tc-turn 10s calc(2.4s + var(--i) * 2.5s) infinite; }
 .sy .tc-pin:hover { border-color: var(--pf); }
+.tc-pin::before { content: ""; position: absolute; inset: -8px -4px; }
 @keyframes tc-turn { 0%, 25%, 100% { box-shadow: 0 8px 18px -10px rgba(20, 26, 53, 0.55); border-color: var(--sy-line-2); } 3%, 21% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--pf) 22%, transparent), 0 8px 18px -10px rgba(20, 26, 53, 0.55); border-color: var(--pf); } }
 .tc-hero-card { position: absolute; right: 5%; top: 0; width: min(272px, 36%); z-index: 2; opacity: 0; translate: 0 12px; transition: opacity 0.5s 0.7s, translate 0.8s var(--sy-ease-out) 0.7s; }
 .tc-hero.is-in .tc-hero-card { opacity: 1; translate: 0 0; }
@@ -210,6 +211,8 @@
   .tc-hero-key { display: flex; }
   .sy .tc-pin { min-height: 28px; padding: 0 9px 0 6px; font-size: 0.75rem; gap: 5px; }
   .tc-pin .sy-glyph { width: 16px; height: 16px; }
+  .sy .tc-pin[data-pf="chakra"] { transform: translate(-96%, -100%); }
+  .sy .tc-pin[data-pf="drishti"] { transform: translate(-30%, -100%); }
   .tc-arch-row { grid-template-columns: minmax(0, 1fr) repeat(4, 30px); }
   .tc-arch-row.is-top { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .tc-arch-cap { display: none; }

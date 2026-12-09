@@ -40,7 +40,7 @@ export function DvStream({ source }: { source: ReactNode }) {
       <ol className="dv-st-log" aria-label="An example stream of events">
         {rows.map((k, i) => { const e = EVENTS[k % EVENTS.length]; return (
           <li key={k} className={i === 0 ? "is-new" : undefined}>
-            <code>{e[0]}</code><span>{e[1]}</span><span className="dv-st-by">{e[2]}</span><em>delivered, logged</em>
+            <code>{e[0]}</code><span>{e[1]}</span><span className="dv-st-by">{e[2]}</span><em>written to history</em>
           </li>
         ); })}
       </ol>

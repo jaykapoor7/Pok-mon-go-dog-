@@ -18,7 +18,7 @@ const OPS = [
 ];
 const SOURCES = ["Spreadsheets", "A field app", "Documents", "An existing database"];
 const WHO = ["Operations lead", "Site managers", "Finance and audit"];
-const list = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+const list = (xs: string[]) => { const t = (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`).toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
 
 export function EnScope() {
   const [op, setOp] = useState(0);
@@ -40,7 +40,7 @@ export function EnScope() {
         </fieldset>
       </div>
       <article className="en-sc-note" aria-live="polite">
-        <Crop art="banyan" focus={[0.62, 0.42]} zoom={1.25} ratio="5 / 2" />
+        <Crop art="banyan" focus={[0.62, 0.42]} zoom={1.25} ratio="7 / 2" />
         <div>
           <p className="en-sc-k">Scope note, first engagement</p>
           <h3>{o.name}, across a few of your sites</h3>

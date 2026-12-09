@@ -35,13 +35,16 @@
 
 /* ── the day's pictures ────────────────────────────────────────────── */
 .op-fig { display: grid; justify-items: center; }
-.op-queue { width: 100%; max-width: 620px; }
-.op-queue-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; padding: 16px 18px 8px; }
-.op-queue-h b { font: 650 1.0625rem/1.2 var(--sy-ui); } .op-queue-h span { font: 400 0.8125rem/1 var(--sy-ui); color: var(--sy-ink-3); }
-.op-queue ul { list-style: none; margin: 0; padding: 0 8px 10px; display: grid; }
-.op-queue li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 10px; border-top: 1px solid var(--sy-line); }
-.op-queue li b { display: block; font: 600 0.9375rem/1.3 var(--sy-ui); } .op-queue li small { font: 400 0.8125rem/1.3 var(--sy-ui); color: var(--sy-ink-3); }
-.fx-spine-fig.is-on .op-queue li { animation: op-arrive 0.6s var(--sy-ease-out) calc(0.25s + var(--i) * 0.11s) both; }
+.op-morn { display: grid; grid-template-columns: auto minmax(0, 250px); gap: clamp(20px, 3vw, 44px); align-items: center; justify-content: center; }
+.op-morn .op-ph { width: 290px; max-width: 290px; } .op-morn .op-ph-in { padding: 22px 14px 16px; gap: 12px; }
+.op-stops { list-style: none; margin: 0; padding: 0; display: grid; }
+.op-stops li { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-top: 1px solid var(--sy-line); }
+.op-stops i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--sy-blue); color: #fff; font: 650 0.6875rem/1 var(--sy-ui); font-style: normal; }
+.op-stops b { display: block; font: 600 0.8125rem/1.3 var(--sy-ui); } .op-stops small { display: block; font: 400 0.6875rem/1.3 var(--sy-ui); color: var(--sy-ink-3); }
+.op-start b { font: 500 0.6875rem/1 var(--sy-mono); color: #c9d7ff; }
+.op-morn-side { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.op-morn-side li { font: 400 0.9375rem/1.45 var(--sy-sans); color: var(--sy-ink-2); } .op-morn-side b { display: block; font: 380 1.2rem/1.2 var(--sy-serif); letter-spacing: -0.01em; color: var(--sy-ink); margin-bottom: 3px; }
+.fx-spine-fig.is-on :is(.op-stops li, .op-morn-side li) { animation: op-arrive 0.6s var(--sy-ease-out) calc(0.25s + var(--i) * 0.14s) both; }
 @keyframes op-arrive { from { opacity: 0; translate: 0 10px; } }
 .op-route .fx-ring { fill-opacity: 1; }
 
@@ -214,7 +217,8 @@
   .op-split-copy { order: -1; }
 }
 @media (max-width: 560px) {
-  .op-sync { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .op-sync, .op-morn { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .op-morn-side { max-width: 290px; }
   .op-sync-side { max-width: 250px; }
   .op-ev ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .op-kj-form dl { grid-template-columns: minmax(0, 1fr); }
@@ -223,3 +227,4 @@
   .op-seg { display: flex; justify-self: stretch; } .fx .op-seg button { flex: 1; padding: 0 6px; font-size: 0.8125rem; white-space: normal; }
   .op-desk-r dl > div { grid-template-columns: 88px 1fr; }
 }
+@media (prefers-reduced-motion: reduce) { .op-kj-ask p i, .op-pp .op-pp-flow .is-pulse { animation: none !important; } }

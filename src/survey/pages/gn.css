@@ -38,7 +38,7 @@
 .gn-acc-card li.is-none b { color: var(--sy-ink-3); text-decoration: line-through; text-decoration-color: rgba(20, 26, 53, 0.35); }
 .gn-acc-card li.is-none small { opacity: 0.6; }
 .gn-acc-card li.is-none em { color: var(--sy-ink-3); background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(20, 26, 53, 0.09) 4px 5px); }
-.gn-acc-says { margin: 0 0 0 auto; width: min(100%, calc(50% - 20px)); min-height: 4.4em; font: 400 0.9375rem/1.5 var(--sy-sans); color: var(--sy-ink-2); }
+.gn-acc-says { margin: 0 0 0 auto; padding-right: calc(var(--sy-gut) + 12px); width: min(100%, 62%); min-height: 4.4em; font: 400 0.9375rem/1.5 var(--sy-sans); color: var(--sy-ink-2); }
 .gn-acc-says b { font-weight: 650; color: var(--sy-ink); }
 
 /* ── ownership ─────────────────────────────────────────────────────── */
@@ -129,7 +129,7 @@
 
 @media (max-width: 960px) {
   .gn-acc-card { position: relative; left: auto; bottom: auto; width: auto; margin: -24px 12px 0; }
-  .gn-acc-says { width: auto; margin: 0; min-height: 0; }
+  .gn-acc-says { width: auto; margin: 0; min-height: 0; padding-right: 0; }
   .gn-own-top { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .gn-own-gates { gap: 10px; padding-top: 10px; }
   .gn-trio { grid-template-columns: minmax(0, 1fr); gap: 40px; }

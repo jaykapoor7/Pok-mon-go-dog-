@@ -35,7 +35,7 @@
 .kj-status svg { flex: none; width: 15px; height: 15px; padding: 2.5px; border-radius: 50%; background: var(--sy-neem); color: #fff; }
 .kj-status b { flex: none; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--sy-line-2); border-top-color: var(--kj); animation: kj-spin 0.7s linear infinite; }
 @keyframes kj-spin { to { rotate: 360deg; } }
-.kj-answer { position: absolute; z-index: 2; right: 0; bottom: 56px; width: min(330px, 52%); padding: 14px 16px 14px; opacity: 0; translate: 0 10px; transition: opacity 0.25s, translate 0.25s; }
+.kj-answer { position: absolute; z-index: 2; right: 7%; bottom: 62px; width: min(330px, 52%); padding: 14px 16px 14px; opacity: 0; translate: 0 10px; transition: opacity 0.25s, translate 0.25s; }
 .kj-answer.is-on { opacity: 1; translate: 0 0; transition: opacity 0.45s, translate 0.7s var(--sy-ease-out); }
 .kj-answer-t { margin: 0; font: 400 0.875rem/1.48 var(--sy-ui); color: var(--sy-ink); } .kj-answer-t b { font-weight: 600; }
 .kj-answer ul { list-style: none; margin: 11px 0 0; padding: 0; border: 1px solid var(--sy-line); border-radius: 6px; }
@@ -50,8 +50,8 @@
 .sy .kj-chips button[aria-pressed="true"] { border-color: var(--kj); color: var(--sy-ink); box-shadow: inset 0 0 0 1px var(--kj); }
 
 /* ── how it works (on night) ───────────────────────────────────────── */
-.kj-flow { display: grid; gap: clamp(28px, 4vw, 48px); }
-.kj-nodes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 36px); align-items: start; }
+.kj-flow-in { display: grid; gap: clamp(28px, 4vw, 48px); }
+.kj-nodes { list-style: none; margin: 0; padding: 0; min-height: 252px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 36px); align-items: start; }
 .kj-nodes > li { position: relative; opacity: var(--on); translate: 0 calc((1 - var(--on)) * 12px); transition: opacity 0.5s, translate 0.8s var(--sy-ease-out); transition-delay: calc(var(--on) * var(--i) * 0.38s); }
 .sy .kj-nodes button { display: grid; gap: 6px; justify-items: start; width: 100%; text-align: left; border-radius: 8px; }
 .sy .kj-nodes button:focus-visible { outline-color: #c9d8ff; outline-offset: 6px; }
@@ -91,7 +91,8 @@
 .kj-rec dl > div.is-match { background: rgba(36, 87, 206, 0.12); }
 .kj-rec dt { font: 500 0.5625rem/1.2 var(--sy-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--sy-ink-3); }
 .kj-rec dd { margin: 1px 0 0; font: 500 0.75rem/1.25 var(--sy-ui); color: var(--sy-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.kj-twin-eq { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 5px 9px; border-radius: 999px; background: var(--sy-blue); color: #fff; font: 600 0.6875rem/1 var(--sy-ui); white-space: nowrap; box-shadow: 0 0 0 3px var(--sy-paper-2); scale: 0.4; opacity: 0; transition: scale 0.25s, opacity 0.2s; }
+.kj-twin-eq { margin: 0 0 -4px; display: grid; justify-items: center; scale: 0.6; opacity: 0; transition: scale 0.25s, opacity 0.2s; }
+.kj-twin-eq span { padding: 5px 10px; border-radius: 999px; background: var(--sy-blue); color: #fff; font: 600 0.6875rem/1 var(--sy-ui); }
 .kj-twin-eq.is-on { scale: 1; opacity: 1; transition: scale 0.5s var(--sy-ease-out), opacity 0.25s; }
 .kj-mini-drishti { padding: 0; align-content: stretch; }
 .kj-lmap { position: absolute; left: 50%; top: 50%; width: 118%; translate: -52% -54%; }
@@ -156,7 +157,7 @@
   .kj-prompt, .kj-answer { position: relative; left: auto; right: auto; top: auto; bottom: auto; width: auto; margin-inline: 12px; }
   .kj-answer { min-height: 232px; }
   .kj-chips { margin: 0 12px; }
-  .kj-nodes { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .kj-nodes { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; }
   .kj-nodes > li { padding: 0 0 26px 84px; min-height: 90px; }
   .kj-nodes > li:last-child { padding-bottom: 0; min-height: 64px; }
   .kj-node-i { position: absolute; left: 0; top: 0; margin: 0; }

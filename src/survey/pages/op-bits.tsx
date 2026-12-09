@@ -8,7 +8,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Camera, Check, CloudOff, FileCheck2, MapPin, RefreshCw, Wifi } from "lucide-react";
 import type { ArtName } from "../art";
 import { arc } from "../geo";
-import { Crop, FxWindow } from "../fx/parts";
+import { Crop } from "../fx/parts";
 import { Reveal } from "../fx/Reveal";
 import { Scene, manifest, thing } from "../fx/Scene";
 import { EVIDENCE } from "../story";
@@ -50,21 +50,27 @@ export function HeroScene() {
   );
 }
 
-const TODAY: [string, string, string, string][] = [
-  ["Post-operative check due", "SP-D-4K7M2Q, day 3", "Due today", "is-warn"],
-  ["Release photograph missing", "Claim ABC-0924", "Evidence", "is-warn"],
-  ["Draft from the field", "New capture, Ward 12", "Review", "is-blue"],
-  ["Follow-up requested", "By the hospital, two days ago", "Assign", "is-blue"],
-  ["Month's package", "9 of 12 units pass every check", "Prepared", "is-ok"],
+const STOPS: [string, string, string, string][] = [
+  ["Post-operative check", "SP-D-4K7M2Q, vacant plot", "Day 3", "is-warn"],
+  ["Draft to confirm", "New capture, the banyan", "Review", "is-blue"],
+  ["Hospital follow-up", "Market street, asked two days ago", "Visit", "is-blue"],
 ];
 
-/** Step one of the day: what needs a person, in one list. */
+/** Step one of the day: the team's own list, on the phone it will carry. */
 export function MorningQueue() {
   return (
-    <FxWindow title="Today" className="op-queue">
-      <p className="op-queue-h"><b>5 things need a person</b><span>Thursday, 8:30 am</span></p>
-      <ul>{TODAY.map(([t, r, n, c], k) => <li key={t} style={i(k)}><span><b>{t}</b><small>{r}</small></span><em className={`sy-v ${c}`}>{n}</em></li>)}</ul>
-    </FxWindow>
+    <div className="op-morn">
+      <Phone label="The day's stops on a field team's phone. Demo data.">
+        <div className="op-ph-bar"><b>Today</b><span className="op-chip">3 stops</span></div>
+        <ol className="op-stops">{STOPS.map(([t, r, n, c], k) => <li key={t} style={i(k)}><i aria-hidden>{k + 1}</i><span><b>{t}</b><small>{r}</small></span><em className={`sy-v ${c}`}>{n}</em></li>)}</ol>
+        <p className="op-saved op-start"><span>Start the route</span><b>8:30 am</b></p>
+      </Phone>
+      <ul className="op-morn-side" aria-hidden>
+        <li style={i(3)}><b>Sorted overnight</b>Due checks first, then drafts, then requests.</li>
+        <li style={i(4)}><b>Each stop has a reason</b>The record opens with what to capture when you arrive.</li>
+        <li style={i(5)}><b>The office sees the same list</b>Nothing is phoned in or typed twice.</li>
+      </ul>
+    </div>
   );
 }
 

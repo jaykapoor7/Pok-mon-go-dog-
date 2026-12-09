@@ -32,7 +32,7 @@
 .sy .ck-pin::after { background: #835a00; opacity: 1; }
 .sy .ck-pin.is-on { opacity: 1; translate: 0 0; transition-delay: 1.35s; }
 .ck-pin svg { color: var(--sy-neem); }
-.ck-order { position: absolute; z-index: 2; left: -3%; bottom: -8%; width: min(300px, 44%); }
+.ck-order { position: absolute; z-index: 2; left: -3%; bottom: -1%; width: min(300px, 44%); }
 .ck-order header { margin-bottom: 2px; }
 .ck-order ol { list-style: none; margin: 11px 0 0; padding: 0; display: grid; }
 .ck-order li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 7px 0; border-top: 1px solid var(--sy-line); font: 500 0.8125rem/1.2 var(--sy-ui); color: var(--sy-ink-2); }
@@ -136,7 +136,7 @@
 .ck-trail i { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--sy-card); box-shadow: inset 0 0 0 2px var(--sy-ink-3); color: #fff; }
 .ck-trail .is-warn i { background: #ffc533; color: #4a3500; box-shadow: none; } .ck-trail .is-ok i { background: var(--sy-neem); box-shadow: none; }
 .ck-trail span { display: grid; gap: 2px; } .ck-trail b { font: 600 0.9375rem/20px var(--sy-ui); color: var(--sy-ink); } .ck-trail small { font: 400 0.8125rem/1.3 var(--sy-ui); color: var(--sy-ink-3); }
-.ck-sign { position: relative; padding: 0; }
+.sy-card.ck-sign { position: relative; padding: 0; }
 .ck-sign-art { position: relative; border-radius: 5px 5px 0 0; overflow: hidden; }
 .ck-sign-art .fx-crop { border-radius: 0; }
 .ck-sign-art .sy-tag { left: 46%; top: 44%; }
@@ -220,11 +220,15 @@
 
 .ck-cmd-win { box-shadow: 0 1px 0 rgba(20, 26, 53, 0.04), 0 40px 80px -36px rgba(16, 22, 58, 0.7); }
 
+@media (min-width: 1280px) {
+  .fx-spine.is-live .ck-fig:not(.ck-dispatch) { scale: 1.14; }
+}
 @media (max-width: 960px) {
   .ck-hero-box { width: 100%; margin: 0; }
   .ck-order { position: relative; left: auto; bottom: auto; width: auto; margin: -24px 12px 0; }
   .ck-slip { position: relative; right: auto; margin: 12px 0 0 auto; }
   .ck-plan { padding-bottom: 0; }
+  .ck-stamp { right: 16px; top: -12px; scale: 1; }
   .ck-wheel { grid-template-columns: minmax(0, 1fr); }
   .ck-wheel-fig { max-width: 420px; margin-inline: auto; width: 100%; }
   .ck-wheel-text { min-height: 0; }
@@ -237,7 +241,6 @@
   .ck-wards { grid-template-columns: repeat(2, minmax(0, 1fr)); border-right: 0; border-bottom: 1px solid rgba(241, 238, 228, 0.12); }
   .ck-cmd-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ck-cmd-top > div:nth-child(3) { border-left: 0; } .ck-cmd-top > div:nth-child(n + 3) { border-top: 1px solid rgba(241, 238, 228, 0.12); }
   .ck-ex li { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 24px; }
-  .ck-stamp { right: 6px; }
   .ck-seg text { font-size: 19px; }
 }
 @media (max-width: 420px) {

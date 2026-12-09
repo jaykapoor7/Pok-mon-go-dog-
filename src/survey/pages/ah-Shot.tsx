@@ -20,7 +20,7 @@ export function AhShot({ art, focus, zoom = 2, ratio = 1.4, sizes = "(max-width:
   const m = manifest(art), f = focus(m);
   const tall = m.w / m.h / ratio; // the frame's height, in heights of the painting at zoom 1
   const tx = clamp(0.5 - (f[0] / m.w) * zoom, 1 - zoom, 0), ty = clamp(0.5 * tall - (f[1] / m.h) * zoom, tall - zoom, 0);
-  const place = (p: number[]): CSSProperties => ({ left: `${r2(((p[0] / m.w) * zoom + tx) * 100)}%`, top: `${r2((((p[1] / m.h) * zoom + ty) / tall) * 100)}%` });
+  const place = (p: number[]): CSSProperties => ({ ["--x" as string]: `${r2(((p[0] / m.w) * zoom + tx) * 100)}%`, top: `${r2((((p[1] / m.h) * zoom + ty) / tall) * 100)}%` });
   return (
     <div className={`ah-shot ${className}`} style={{ aspectRatio: String(ratio) }}>
       <div className="ah-shot-cam" style={{ aspectRatio: `${m.w} / ${m.h}`, transform: `translate(${r2(tx * 100)}%, ${r2(ty * 100)}%) scale(${zoom})` }}>

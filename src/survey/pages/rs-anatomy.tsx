@@ -20,6 +20,9 @@ const PARTS: { id: Part; mark: string; name: string; line: string }[] = [
 const SHORT: Record<Access, string> = { open: "Open", request: "From its publisher", restricted: "By approved request" };
 const TAB: Record<string, string> = { "published-surveys": "Published surveys", "jamshedpur-cnvr": "Jamshedpur clinic records", "ranchi-mission-rabies": "Ranchi vaccination drive", "iiser-kolkata": "West Bengal observations", "partner-operations": "Partner programme records" };
 
+/* how an entry reached the catalogue, in three stops, by the kind of entry it is */
+const chain = (d: (typeof DATASETS)[number]): string[] => d.access === "open" ? ["Survey on Junewell", "Organisation publishes", "Catalogue"] : d.access === "restricted" ? ["Field record", "Evidence and sign-off", "Catalogue"] : ["Holder's release", "Import, file and batch kept", "Catalogue"];
+
 export function RsAnatomy() {
   const [id, setId] = useState(DATASETS[DATASETS.length - 1].id);
   const [part, setPart] = useState<Part | null>(null);
@@ -48,6 +51,7 @@ export function RsAnatomy() {
             <i aria-hidden>A</i>
             <p className="rs-an-k">Held by</p><p className="rs-an-v">{d.holder}</p>
             <p className="rs-an-t">{d.provenance}</p>
+            <ol className="rs-an-chain">{chain(d).map((c) => <li key={c}>{c}</li>)}</ol>
           </div>
           <div {...zone("coverage")}>
             <i aria-hidden>B</i>

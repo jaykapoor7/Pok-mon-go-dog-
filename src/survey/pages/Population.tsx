@@ -9,6 +9,7 @@ import { Check, TriangleAlert } from "lucide-react";
 import { FxCta, FxDark, FxFaq, FxHero, FxPage, FxPlatforms, FxPoints, FxSec, Btn, Go, Wrap } from "../fx/parts";
 import { Scene, thing } from "../fx/Scene";
 import { Spine } from "../fx/Spine";
+import { STAGES, platform, type PlatformId } from "../platforms";
 import { DOG } from "../story";
 import { AhCoverage } from "./ah-Coverage";
 import { AhIdentity } from "./ah-Identity";
@@ -18,6 +19,26 @@ import "./ah.css";
 
 const short = (d: string) => d.replace(" 2026", "");
 const LIFE: [string, string][] = [["Caught", "1 Sep"], ["Sterilised", short(DOG.sterilised)], ["Vaccinated", short(DOG.vaccinated)], ["Released", short(DOG.released)]];
+
+/* What this solution is made of, by maturity, read from platforms.ts so it moves when the product does. */
+const USES: [PlatformId, string][] = [
+  ["sangam", "Field Capture"], ["chakra", "Programme Management"], ["chakra", "Evidence Verification"], ["drishti", "Interactive Maps"], ["drishti", "Population Intelligence"],
+  ["sangam", "Data Quality and Validation"], ["drishti", "Geographic Layers"],
+  ["sangam", "Identity Studio"], ["drishti", "Intervention Planning and Scenario Comparison"], ["drishti", "Simulation and Optimization"],
+];
+function Stages() {
+  const apps = USES.flatMap(([pf, name]) => { const a = platform(pf).apps.find((x) => x.name === name); return a ? [{ ...a, pf: platform(pf).name }] : []; });
+  return (
+    <div className="ah-stages">
+      {STAGES.map((s) => { const here = apps.filter((a) => a.stage === s.id); return here.length ? (
+        <div key={s.id} className={`is-${s.id}`} style={{ ["--n" as string]: here.length }}>
+          <p><i aria-hidden />{s.label}</p>
+          <ul>{here.map((a) => <li key={a.name}><b>{a.name}</b><span>{a.pf}</span></li>)}</ul>
+        </div>
+      ) : null; })}
+    </div>
+  );
+}
 
 function IdentityCard() {
   return (
@@ -39,7 +60,7 @@ export function PopulationPage() {
         visual={
           <Scene art="centre" eager sizes="(max-width: 960px) 110vw, 62vw" className="ah-hero" card={<IdentityCard />}
             pins={(m) => [
-              { at: [thing(m, "d-plot-1").at[0], thing(m, "d-plot-1").at[1] - 14], text: "Caught, then released here", tone: "id" },
+              { at: [thing(m, "d-plot-1").at[0], thing(m, "d-plot-1").at[1] - 14], text: "Caught here", tone: "id" },
               { at: [thing(m, "abc").at[0], thing(m, "abc").at[1] - 8], text: "Surgery and vaccination", i: 4 },
               { at: [thing(m, "d-abc-1").at[0], thing(m, "d-abc-1").at[1] - 4], text: "Recovery kennels", i: 7 },
             ]}>
@@ -78,13 +99,12 @@ export function PopulationPage() {
         side={<AhIdentity />} />
 
       <FxDark name="Where it stands" eyebrow="Where it stands" title="Live in the field today."
-        lede="Field capture, programme steps, evidence checks and maps by area run on real records with partner organisations. The rest is named for what it is."
+        lede="Field capture, programme steps, evidence checks and maps by area run on real records with partner organisations. Recognising one animal across organisations and planning from models are research."
         more={<Btn href="/data-governance" night line>Data governance and security</Btn>}>
-        <FxPoints cols={4} items={[
-          ["Your records stay yours", "Past registers are read in as they are and labelled as imported. They are never counted as today's work, and they leave as spreadsheets whenever you ask."],
+        <Stages />
+        <FxPoints cols={2} items={[
           ["A count is not an estimate", "The charts count animals someone has recorded. Estimating a whole population needs a method and its uncertainty. That research is not done, so no estimate is shown."],
-          ["One identity across organisations", "Recognising the same animal in two organisations' registers is research. Today each organisation's records keep their own identifiers."],
-          ["Planning from models", "Comparing where to work next with population models is research. It will arrive with its method and its uncertainty stated."],
+          ["Your records stay yours", "Past registers are read in as they are and labelled as imported. They are never counted as today's work, and they leave as spreadsheets whenever you ask."],
         ]} />
       </FxDark>
 

@@ -34,7 +34,7 @@ function status(c: Course): Status {
 const LABEL: Record<Status, string> = { today: "Due today", late: "Overdue", complete: "Complete", track: "On schedule" };
 function line(c: Course) {
   const st = status(c), next = DAYS.find((d) => !c.given.includes(d));
-  const given = `Given on day ${c.given.join(", ")}.`;
+  const given = c.given.length === 1 ? `Given on day ${c.given[0]}.` : `Given on days ${c.given.slice(0, -1).join(", ")} and ${c.given[c.given.length - 1]}.`;
   if (st === "complete") return `${given} The course is complete.`;
   if (st === "late") return `${given} The day ${next} dose is ${c.day - (next ?? 0)} days overdue.`;
   if (st === "today") return `${given} The day ${next} dose is due today.`;
