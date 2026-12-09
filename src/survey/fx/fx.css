@@ -223,3 +223,23 @@
 }
 @keyframes fx-motif-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes fx-motif-pop { from { scale: 0.3; opacity: 0; } to { scale: 1; opacity: 1; } }
+
+/* ════════ a painting arrives as Felt's do: pencil first, then the colour runs in from three
+   places with soft wet edges. Played once, over time, when the crop comes into view
+   (PaintIn sets `sy-paint` on the page and `is-in` on each crop). Without the script,
+   or with reduced motion, the finished painting is simply there. ════════ */
+@property --fx-r1 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --fx-r2 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --fx-r3 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.fx-crop-ink { position: absolute; inset: 0; overflow: hidden; }
+.fx-crop-sketch { display: none; }
+.sy-paint .fx-crop-sketch { display: block; opacity: 0; transition: opacity 0.7s ease; }
+.sy-paint .fx-crop-sketch img { filter: grayscale(1) brightness(1.45) contrast(2.4); mix-blend-mode: multiply; }
+.sy-paint .fx-crop.is-in .fx-crop-sketch { opacity: 0.85; }
+.sy-paint .fx-crop.is-done .fx-crop-sketch { display: none; }
+.sy-paint .fx-crop:not(.is-done) .fx-crop-ink {
+  -webkit-mask-image: radial-gradient(circle at 34% 40%, #000 calc(var(--fx-r1) - 26%), transparent var(--fx-r1)), radial-gradient(circle at 72% 58%, #000 calc(var(--fx-r2) - 26%), transparent var(--fx-r2)), radial-gradient(circle at 46% 84%, #000 calc(var(--fx-r3) - 26%), transparent var(--fx-r3));
+  mask-image: radial-gradient(circle at 34% 40%, #000 calc(var(--fx-r1) - 26%), transparent var(--fx-r1)), radial-gradient(circle at 72% 58%, #000 calc(var(--fx-r2) - 26%), transparent var(--fx-r2)), radial-gradient(circle at 46% 84%, #000 calc(var(--fx-r3) - 26%), transparent var(--fx-r3));
+}
+.sy-paint .fx-crop.is-in:not(.is-done) .fx-crop-ink { animation: fx-bloom 2.8s cubic-bezier(0.4, 0.05, 0.25, 1) 0.55s both; }
+@keyframes fx-bloom { 0% { --fx-r1: 0%; --fx-r2: 0%; --fx-r3: 0%; } 24% { --fx-r2: 0%; } 40% { --fx-r3: 0%; } 100% { --fx-r1: 150%; --fx-r2: 150%; --fx-r3: 150%; } }
