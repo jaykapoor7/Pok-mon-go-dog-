@@ -673,3 +673,17 @@
 @keyframes sy-belt { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) { .sy-belt { -webkit-mask-image: none; mask-image: none; } .sy-belt-run { width: auto; } .sy-belt ul { flex-wrap: wrap; justify-content: center; row-gap: 18px; flex: 1; } .sy-belt ul[aria-hidden] { display: none; } }
 @media (max-width: 640px) { .sy-belt img { height: 36px; max-width: 110px; } .sy-belt li { gap: 10px; padding-inline: 18px; } .sy-belt b { font-size: 0.875rem; } }
+
+/* ════════ the hero, pared back: no card, no labels, the painting runs under the header and the words sit in a soft clearing of paper ════════ */
+.sy-hero:not(.sy-city) .sy-hero-slot, .sy-hero:not(.sy-city) .sy-hero-names, .sy-hero:not(.sy-city) .sy-name { display: none; }
+@media (min-width: 1021px) {
+  .sy-hero:not(.sy-city) { --hero-h: max(620px, 100svh); --art-w: max(128vw, calc(var(--hero-h) * 1.7)); --art-x: 60vw; margin-top: calc(-1 * var(--sy-nav-h)); }
+  .sy-hero:not(.sy-city)::after { background: radial-gradient(ellipse 46% 62% at 20% 56%, var(--sy-paper) 0, color-mix(in srgb, var(--sy-paper) 94%, transparent) 46%, color-mix(in srgb, var(--sy-paper) 0%, transparent) 100%), linear-gradient(180deg, color-mix(in srgb, var(--sy-paper) 88%, transparent) 0, color-mix(in srgb, var(--sy-paper) 0%, transparent) 16%), linear-gradient(0deg, var(--sy-paper) 0, color-mix(in srgb, var(--sy-paper) 0%, transparent) 12%); }
+  .sy-hero:not(.sy-city) .sy-hero-top { padding-top: var(--sy-nav-h); }
+  .sy-hero:not(.sy-city) .sy-hero-copy { width: min(540px, 40vw); gap: 18px; }
+  .sy-hero:not(.sy-city) .sy-hero-copy .fx-lede { max-width: 23em; font-size: 1.125rem; }
+}
+@media (max-width: 1020px) {
+  .sy-hero:not(.sy-city) .sy-hero-window { height: min(60svh, 124vw); }
+  .sy-hero:not(.sy-city) .sy-ask { top: calc(min(60svh, 124vw) - 82px); }
+}

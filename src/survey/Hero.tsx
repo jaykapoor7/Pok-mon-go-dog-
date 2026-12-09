@@ -248,7 +248,6 @@ export function Hero() {
 
       <div className="sy-wrap sy-hero-top">
         <div className="sy-hero-copy">
-          <p className="fx-eyebrow">Data and intelligence infrastructure</p>
           <h1 id="sy-hero-h" className="sy-h1 fx-h1">The intelligence infrastructure for a healthier world.</h1>
           <p className="fx-lede">Connecting real-world data, scientific intelligence and institutional operations to transform how organisations understand and act.</p>
           <div className="sy-acts">
