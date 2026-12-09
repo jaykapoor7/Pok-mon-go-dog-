@@ -324,3 +324,7 @@
 .sy-dd-aside::after { content: ""; position: absolute; inset: 34% 0 0 0; background: linear-gradient(to top, var(--sy-paper) 52%, color-mix(in srgb, var(--sy-paper) 0%, transparent)); pointer-events: none; }
 .sy-dd-aside p, .sy-dd-aside a { z-index: 1; }
 .sy-dd-aside p { text-shadow: none; }
+/* the narrowest phones: a smaller mark and a tighter button, so the header never runs off the edge */
+@media (max-width: 360px) { .sy-brand img { height: 28px; width: auto; } .sy-end { gap: 6px; } .sy-end .sy-btn { padding: 0 10px; font-size: 0.8125rem; } }
+/* nothing a page paints past its edge may widen the document */
+.sy main { overflow-x: clip; }

@@ -44,7 +44,22 @@ export default function SurveyHome() {
         <div className="fx-strip">
           <div className="sy-wrap fx-strip-in">
             <p className="fx-eyebrow">In the field with {partners.length} partner organisations across {cities} cities</p>
-            <ul>{partners.map((p) => <li key={p.name}>{p.name}<small>{p.city}</small></li>)}</ul>
+          </div>
+          {/* the same row twice, so the belt can run without a seam; the copy is hidden from screen readers */}
+          <div className="sy-belt">
+            <div className="sy-belt-run">
+              {[0, 1].map((k) => (
+                <ul key={k} aria-hidden={k === 1 || undefined}>
+                  {partners.map((p) => (
+                    <li key={p.name}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {p.logo ? <img src={p.logo} alt="" loading="lazy" decoding="async" /> : null}
+                      <span><b>{p.name}</b><small>{p.city}</small></span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
           </div>
         </div>
 
