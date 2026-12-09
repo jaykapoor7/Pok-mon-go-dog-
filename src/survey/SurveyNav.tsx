@@ -21,7 +21,6 @@ import { DEMO_SITE } from "@/lib/demo-site";
 import { SV_FONTS } from "./fonts";
 import { Lockup } from "./Mark";
 import { MENUS, SOLO, type NavMenu } from "./nav";
-import { SurveyRail } from "./SurveyRail";
 import "./survey.css";
 
 const CTA = DEMO_SITE ? { href: "/try?go=1", label: "Start the live demo" } : { href: "/demo", label: "Book a demo" };
@@ -90,7 +89,6 @@ export function SurveyNav() {
   return (
     <header ref={head} className={`sy sy-head ${SV_FONTS} is-${state}${sheet ? " is-open" : ""}${menu ? " has-menu" : ""}${path === "/" ? "" : " is-page"}`}>
       <a href="#sy-main" className="sy-skip">Skip to the page</a>
-      <SurveyRail />
       <div className="sy-nav" onPointerLeave={hoverOut} onPointerEnter={(e) => { if (e.pointerType === "mouse") hold(); }}>
         <div className="sy-wrap sy-nav-in">
           <Link href="/" className="sy-brand" aria-label="Junewell home"><Lockup height={34} /></Link>

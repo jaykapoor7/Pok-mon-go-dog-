@@ -44,7 +44,7 @@
 
   --sy-max: 1320px;
   --sy-gut: clamp(20px, 4.2vw, 60px);
-  --sy-rail-h: 32px;
+  --sy-rail-h: 0px;
   --sy-nav-h: 68px;
   --sy-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --sy-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -318,3 +318,9 @@
 /* the skip link, first thing the keyboard finds */
 .sy .sy-skip { position: absolute; left: 12px; top: -60px; z-index: 5; padding: 10px 14px; border-radius: 4px; background: var(--sy-ink); color: var(--sy-paper); font: 550 0.875rem/1 var(--sy-sans); transition: top 0.15s; }
 .sy .sy-skip:focus { top: 8px; }
+
+/* The painting in a menu fades into paper under its line, so the words
+   never sit on roofs and trees. */
+.sy-dd-aside::after { content: ""; position: absolute; inset: 34% 0 0 0; background: linear-gradient(to top, var(--sy-paper) 52%, color-mix(in srgb, var(--sy-paper) 0%, transparent)); pointer-events: none; }
+.sy-dd-aside p, .sy-dd-aside a { z-index: 1; }
+.sy-dd-aside p { text-shadow: none; }

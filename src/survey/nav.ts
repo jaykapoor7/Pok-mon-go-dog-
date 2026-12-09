@@ -30,7 +30,7 @@ export const MENUS: NavMenu[] = [
         { href: "/data-governance", label: "Data governance and security", hint: "Ownership, access and audit" },
       ] },
     ],
-    aside: { art: "banyan", line: "Sangam connects. Drishti discovers. Chakra executes. Kaju brings intelligence across everything.", href: "/platform", cta: "See how they fit together" },
+    aside: { art: "banyan", line: "Four platforms. One foundation.", href: "/platform", cta: "See how they fit together" },
   },
   {
     id: "solutions", label: "Solutions",
@@ -39,7 +39,7 @@ export const MENUS: NavMenu[] = [
       { title: "Health", links: sol(["health", "animal"]) },
       { title: "Organisations", links: sol(["enterprise", "ngo", "research"]) },
     ],
-    aside: { art: "office", line: "Public programmes are where Junewell started. The same platforms work wherever operations are complex.", href: "/for-governments", cta: "Junewell for government" },
+    aside: { art: "office", line: "One infrastructure. Starting with animal and public health.", href: "/for-governments", cta: "Junewell for government" },
   },
   {
     id: "company", label: "Company",
@@ -55,7 +55,7 @@ export const MENUS: NavMenu[] = [
         { href: "/contact", label: "Contact", hint: "Partnerships, press and questions" },
       ] },
     ],
-    aside: { art: "tank", line: "Data and intelligence infrastructure for the institutions that run the physical world.", href: "/our-story", cta: "Company and mission" },
+    aside: { art: "tank", line: "The intelligence infrastructure for a healthier world.", href: "/our-story", cta: "Company and mission" },
   },
 ];
 

@@ -19,10 +19,11 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowRight, ArrowUp, ArrowUpRight, Pause, Play, Sparkle } from "lucide-react";
+import { Glyph } from "./PlatformBits";
+import { ArrowRight, ArrowUp, ArrowUpRight, Sparkle } from "lucide-react";
 import { LIVE_DEMO_PUBLIC, LIVE_DEMO_URL } from "@/lib/demo-site";
 import wardJson from "./art/ward.json";
-import { arc, at, lattice, ring, type Area, type Man } from "./geo";
+import { arc, at, lattice, projector, ring, type Area, type Man } from "./geo";
 import { Painting } from "./Painting";
 import { CLAIMS, DOG, FLAGGED, PACKAGE, PASSING } from "./story";
 
@@ -62,13 +63,6 @@ const EVENTS: { who: string; text: string; wide?: boolean }[] = [
   { who: "clerk", text: "Claim review" },
 ];
 
-const LENSES = [
-  { title: "The world", by: "", line: "One ward, as it is. Every institution in it keeps its own records." },
-  { title: "Sangam", by: "Data", line: "Every animal, place and event, connected into one governed record." },
-  { title: "Drishti", by: "Geospatial", line: "The record on the map. See coverage, change and the gaps." },
-  { title: "Chakra", by: "Operations", line: "Teams sent, work verified, claims decided on evidence." },
-  { title: "Kaju", by: "AI", line: "Ask a question. Kaju reads the records and drafts the next step." },
-];
 
 /* what someone asks, and the platform that answers: the hero's one line of dialogue per reading */
 const ASKS = [
@@ -76,7 +70,7 @@ const ASKS = [
   "Show me everything on record for the dog at the banyan.",
   "Where are the animals on record, and where has nobody looked?",
   "Which September claims can the ward office accept?",
-  "Which September claims are missing evidence?",
+  "Where are the gaps, and what should we do next?",
 ];
 
 const subject = by(W.animals, "d-banyan-3");
@@ -89,41 +83,26 @@ const FLOWS: { key: string; from: number[]; to: number[]; bow: number; flame?: b
   { key: "round", from: van.base, to: [plot.base[0] + 40, plot.base[1] + 40], bow: 0.22, flame: true },
 ];
 /* Kaju: what it read to answer one question, in the order it read it, ending at the person who decides */
+const GAPS = AREAS.filter((a) => unsurveyed(a) && !a.n);
+const GAP: number[] = GAPS.length ? [GAPS.reduce((t, a) => t + a.c[0], 0) / GAPS.length, GAPS.reduce((t, a) => t + a.c[1], 0) / GAPS.length] : office.base;
 const READS: { key: string; p: number[]; text: string; wide?: boolean }[] = [
-  { key: "claim", p: [centre.at[0] + 60, centre.at[1] + 40], text: "Read: claim and surgery record", wide: true },
-  { key: "animal", p: [subject.base[0], subject.base[1]], text: "Read: release photo, not on record", wide: true },
-  { key: "person", p: office.base, text: "Drafted a note. Waiting for a person." },
+  { key: "records", p: [centre.at[0] + 60, centre.at[1] + 40], text: "Read: vaccination records", wide: true },
+  { key: "gap", p: GAP, text: "Found: no survey here" },
+  { key: "due", p: [plot.base[0], plot.base[1] + 26], text: "Found: round due" },
+  { key: "person", p: office.base, text: "Plan drafted. Waiting for a person.", wide: true },
 ];
+/* Drishti's areas as hexagons: the lattice is already hexagonal, so each cell is its centre's six neighbours' midpoints */
+const PROJ = projector(W);
+const HEX_R = (12 * 2) / Math.sqrt(3) * 0.96;
+const hex = (a: Area) => Array.from({ length: 6 }, (_, k) => { const t = Math.PI / 6 + (k * Math.PI) / 3; return PROJ(a.map[0] + HEX_R * Math.cos(t), a.map[1] + HEX_R * Math.sin(t)).join(","); }).join(" ");
+/* the ward's boundary, for Chakra: the ground the programme answers for */
+const WARD = [[-58, -64], [96, -64], [112, 10], [84, 68], [-40, 68], [-60, 20]].map(([x, y]) => PROJ(x, y).join(",")).join(" ");
 const FLAG_CLAIMS = CLAIMS.filter((c) => c.issue);
 const SHORT: Record<number, string> = { 0: "Release photo missing", 5: "Amount is not 1 × rate", 7: "Claimed twice" };
 
-export function Hero() {
-  const root = useRef<HTMLElement>(null);
-  const [lens, setLens] = useState(0);
-  const [auto, setAuto] = useState(false);
-  const [held, setHeld] = useState(false);
-  const [seen, setSeen] = useState(true);
-
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const img = el.querySelector<HTMLImageElement>("img[data-sy-hero]");
-    let t = 0;
-    let t2 = 0;
-    const go = () => { el.classList.add("is-in"); t2 = window.setTimeout(() => el.classList.add("is-painted"), still ? 0 : 3300); if (!still) t = window.setTimeout(() => setAuto(true), 3600); };
-    if (!img || (img.complete && img.naturalWidth > 0)) go();
-    else { img.addEventListener("load", go, { once: true }); img.addEventListener("error", go, { once: true }); }
-    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.3 });
-    io.observe(el);
-    return () => { window.clearTimeout(t); window.clearTimeout(t2); io.disconnect(); img?.removeEventListener("load", go); img?.removeEventListener("error", go); };
-  }, []);
-
-  const choose = (i: number) => { setAuto(false); setLens(i); };
-  const next = () => setLens((l) => (l + 1) % LENSES.length);
-
+/** The painted ward with its overlays, read through one lens: 0 the world, 1 Sangam, 2 Drishti, 3 Chakra, 4 Kaju. */
+function WardArt({ lens, onNext }: { lens: number; onNext: () => void }) {
   return (
-    <section ref={root} className="sy-hero" data-lens={lens} data-auto={auto ? 1 : 0} data-held={held || !seen ? 1 : 0} data-sy-sheet="1" data-sy-name="Junewell" aria-labelledby="sy-hero-h">
       <div className="sy-hero-art">
         <div className="sy-hero-window">
         <div className="sy-hero-canvas">
@@ -150,12 +129,13 @@ export function Hero() {
             {/* 3 · the picture: the same dogs, counted by round area */}
             <g className="sy-l sy-l2">
               {AREAS.map((a, i) => (
-                <ellipse key={a.key} className={`sy-area is-n${Math.min(a.n, 3)}${!a.n && unsurveyed(a) ? " is-hatch" : ""}`} cx={a.c[0]} cy={a.c[1]} rx={GRID.rx} ry={GRID.ry} style={{ "--i": Math.min(i, 40), ...(!a.n && unsurveyed(a) ? { fill: "url(#sy-hatch-a)" } : null) } as CSSProperties} />
+                <polygon key={a.key} className={`sy-area is-n${Math.min(a.n, 3)}${!a.n && unsurveyed(a) ? " is-hatch" : ""}`} points={hex(a)} style={{ "--i": Math.min(i, 40), ...(!a.n && unsurveyed(a) ? { fill: "url(#sy-hatch-a)" } : null) } as CSSProperties} />
               ))}
             </g>
 
             {/* 4 · the decision: what moves between places because of the record */}
             <g className="sy-l sy-l3">
+              <polygon className="sy-ward" points={WARD} />
               <ellipse className="sy-due" cx={plot.base[0]} cy={plot.base[1] + 26} rx={PLOT_RING.rx} ry={PLOT_RING.ry} />
               {FLOWS.map((f, i) => (
                 <g key={f.key} style={{ "--i": i } as CSSProperties}>
@@ -167,7 +147,7 @@ export function Hero() {
 
             {/* 5 · Kaju: the records it read for one answer, and where the answer waits */}
             <g className="sy-l sy-l4">
-              <ellipse className="sy-ring-k" cx={subject.base[0]} cy={subject.base[1]} rx={DOT.rx * 1.5} ry={DOT.ry * 1.5} />
+              <ellipse className="sy-ring-k" cx={plot.base[0]} cy={plot.base[1] + 26} rx={PLOT_RING.rx} ry={PLOT_RING.ry} />
               {READS.slice(1).map((r, i) => <path key={r.key} className="sy-read" pathLength={1} style={{ "--i": i } as CSSProperties} d={arc(READS[i].p, r.p, i ? -0.24 : 0.26)} />)}
               {READS.map((r, i) => <path key={r.key} className="sy-spark" style={{ "--i": i } as CSSProperties} transform={`translate(${r.p[0]} ${r.p[1] - 4})`} d="M0 -17 L3.6 -3.6 L17 0 L3.6 3.6 L0 17 L-3.6 3.6 L-17 0 L-3.6 -3.6 Z" />)}
             </g>
@@ -193,7 +173,7 @@ export function Hero() {
         <div className="sy-ask">
           <Sparkle size={18} aria-hidden className="sy-ask-mark" />
           <p aria-live="off">{ASKS.map((a, i) => <span key={a} className={`sy-l sy-l${i}`} aria-hidden={lens !== i}>{a}</span>)}</p>
-          <button type="button" onClick={next} aria-label="Next question"><ArrowUp size={16} aria-hidden /></button>
+          <button type="button" onClick={onNext} aria-label="Next question"><ArrowUp size={16} aria-hidden /></button>
         </div>
 
         <div className="sy-hero-slot">
@@ -233,38 +213,98 @@ export function Hero() {
           </article>
 
           <article className="sy-card sy-l sy-l4 is-kaju" aria-hidden={lens !== 4}>
-            <header><b>Asked of Kaju</b><span className="sy-st is-demo">Demo data</span></header>
-            <h2>Which September claims are missing evidence?</h2>
-            <p className="sy-card-sub">1 of {CLAIMS.length}. {FLAG_CLAIMS[0]?.ref} has no release photo; its other four pieces of evidence are on record.</p>
-            <ul className="sy-reasons"><li><span>Note to the operator, drafted</span><b className="sy-code">Not sent</b></li><li><span>Decision</span><b className="sy-code">A coordinator</b></li></ul>
+            <header><b>Kaju</b><span className="sy-st is-demo">Demo data</span></header>
+            <h2>{HATCHED} areas have no survey. One round is due.</h2>
+            <ul className="sy-reasons"><li><span>Plan drafted</span><b className="sy-code">Not sent</b></li><li><span>Decision</span><b className="sy-code">A coordinator</b></li></ul>
           </article>
         </div>
       </div>
+  );
+}
+
+/* the painting arrives as a pencil drawing and the colour runs in, once, when it is first seen */
+function useArrival(root: React.RefObject<HTMLElement | null>, onSeen = false) {
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const img = el.querySelector<HTMLImageElement>("img[data-sy-hero]");
+    let t = 0, done = false;
+    const go = () => { if (done) return; done = true; el.classList.add("is-in"); t = window.setTimeout(() => el.classList.add("is-painted"), still ? 0 : 3300); };
+    const ready = () => { if (!img || (img.complete && img.naturalWidth > 0)) go(); else { img.addEventListener("load", go, { once: true }); img.addEventListener("error", go, { once: true }); } };
+    let io: IntersectionObserver | null = null;
+    if (onSeen) { io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ready(); io?.disconnect(); } }, { threshold: 0.2 }); io.observe(el); } else ready();
+    return () => { window.clearTimeout(t); io?.disconnect(); img?.removeEventListener("load", go); img?.removeEventListener("error", go); };
+  }, [root, onSeen]);
+}
+
+export function Hero() {
+  const root = useRef<HTMLElement>(null);
+  useArrival(root);
+  const toCity = () => document.getElementById("city")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  return (
+    <section ref={root} className="sy-hero" data-lens={0} data-sy-sheet="1" data-sy-name="Junewell" aria-labelledby="sy-hero-h">
+      <WardArt lens={0} onNext={toCity} />
 
       <div className="sy-wrap sy-hero-top">
         <div className="sy-hero-copy">
           <p className="fx-eyebrow">Data and intelligence infrastructure</p>
-          <h1 id="sy-hero-h" className="sy-h1 fx-h1">Making complex systems work together.</h1>
-          <p className="fx-lede">Junewell connects data, operations and artificial intelligence to help institutions understand the world and act on it.</p>
+          <h1 id="sy-hero-h" className="sy-h1 fx-h1">The intelligence infrastructure for a healthier world.</h1>
+          <p className="fx-lede">Connecting real-world data, scientific intelligence and institutional operations to transform how organisations understand and act.</p>
           <div className="sy-acts">
-            <Link href="/demo" className="sy-btn is-ink">Request a demo<ArrowRight size={16} aria-hidden /></Link>
+            <Link href="/platform" className="sy-btn is-ink">Explore the platform<ArrowRight size={16} aria-hidden /></Link>
             {LIVE_DEMO_PUBLIC
               ? <a href={LIVE_DEMO_URL} className="sy-btn is-line">Open the live demo<ArrowUpRight size={16} aria-hidden /></a>
-              : <Link href="/platform" className="sy-btn is-line">See the four platforms</Link>}
+              : <Link href="/demo" className="sy-btn is-line">Request a demo</Link>}
           </div>
         </div>
       </div>
+    </section>
+  );
+}
 
-      <div className="sy-wrap">
-        <div className="sy-lens" role="group" aria-label="The world, and the four platforms that read it" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
-          {LENSES.map((l, i) => (
-            <button key={l.title} type="button" className="sy-lens-b" aria-pressed={lens === i} onClick={() => choose(i)}>
-              <i aria-hidden><i onAnimationEnd={lens === i ? next : undefined} /></i>
-              <span className="sy-lens-t"><b>{i + 1}</b><span>{i ? l.title : <><span className="sy-lens-the">The </span><span className="sy-lens-word">world</span></>}</span>{l.by ? <em>{l.by}</em> : null}</span>
-              <span className="sy-lens-d">{l.line}</span>
-            </button>
+/* ════════════════════════════════════════════════════════════════════
+   The same city, four times. The painting stays put while the page
+   scrolls past four short statements; each one turns on its platform's
+   layer and moves the camera to where that layer is busiest.
+   ════════════════════════════════════════════════════════════════════ */
+const STORY: { id: "sangam" | "drishti" | "chakra" | "kaju"; verb: string; body: string; href: string }[] = [
+  { id: "sangam", verb: "Connect the world.", body: "Every animal, clinic and field visit, in one record.", href: "/platforms/sangam" },
+  { id: "drishti", verb: "Understand the world.", body: "Coverage, patterns and change. Gaps stay visible.", href: "/platforms/drishti" },
+  { id: "chakra", verb: "Act on the world.", body: "Wards, teams and programmes. Work verified before it counts.", href: "/platforms/chakra" },
+  { id: "kaju", verb: "Intelligence across everything.", body: "Ask. Kaju finds the gap, cites the evidence, drafts the plan.", href: "/platforms/kaju" },
+];
+
+export function CityStory() {
+  const root = useRef<HTMLElement>(null);
+  const [lens, setLens] = useState(1);
+  useArrival(root, true);
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const steps = Array.from(el.querySelectorAll<HTMLElement>("[data-step]"));
+    const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setLens(Number((e.target as HTMLElement).dataset.step)); }, { rootMargin: "-45% 0px -45% 0px" });
+    steps.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
+  const next = () => root.current?.querySelector<HTMLElement>(`[data-step="${lens === 4 ? 1 : lens + 1}"]`)?.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  return (
+    <section ref={root} id="city" className="sy-hero sy-city" data-lens={lens} data-pf={STORY[lens - 1].id} data-sy-sheet="2" data-sy-name="One city, four layers" aria-labelledby="sy-city-h">
+      <h2 id="sy-city-h" className="sy-vh">One city, four layers</h2>
+      <div className="sy-wrap sy-city-grid">
+        <ol className="sy-city-steps">
+          {STORY.map((s, i) => (
+            <li key={s.id} data-step={i + 1} data-pf={s.id} className={lens === i + 1 ? "is-on" : undefined}>
+              <p className="fx-eyebrow"><Glyph id={s.id} size={18} />{s.id.charAt(0).toUpperCase() + s.id.slice(1)}</p>
+              <h3 className="fx-h2">{s.verb}</h3>
+              <p className="fx-p">{s.body}</p>
+              <Link href={s.href} className="sy-link">Explore<ArrowRight size={15} aria-hidden /></Link>
+            </li>
           ))}
-          <button type="button" className="sy-lens-play" onClick={() => setAuto((a) => !a)} aria-label={auto ? "Pause the platforms" : "Play the platforms"}>{auto ? <Pause size={14} aria-hidden /> : <Play size={14} aria-hidden />}</button>
+        </ol>
+        <div className="sy-city-stage">
+          <WardArt lens={lens} onNext={next} />
+          <ol className="sy-city-dots" aria-hidden>{STORY.map((s, i) => <li key={s.id} className={lens === i + 1 ? "is-on" : undefined} />)}</ol>
         </div>
       </div>
     </section>

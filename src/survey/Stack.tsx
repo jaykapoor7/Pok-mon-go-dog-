@@ -75,7 +75,7 @@ export function Stack() {
           <div className="sy-stack-copy">
             <p className="fx-eyebrow">The foundation</p>
             <h2 id="sy-stack-h" className="sy-h2">One foundation, from the street to the decision.</h2>
-            <p className="sy-p is-lg">Each platform is built on the one beneath it, so any number at the top opens all the way down to the street. Kaju works inside all of them.</p>
+            <p className="sy-p is-lg">Four platforms on one record. Every number opens down to the street.</p>
             <ol className="sy-stack-list">
               {LAYERS.map((l, i) => (
                 <li key={l.name} className={step === i ? "is-on" : undefined}>

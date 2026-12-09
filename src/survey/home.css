@@ -502,3 +502,157 @@
   .sy-collage li:nth-child(n + 4) { grid-column: span 3; margin-top: -18px; }
 }
 .fx-points dt small { display: block; margin-bottom: 8px; font: 500 0.6875rem/1 var(--sy-mono); letter-spacing: 0.08em; color: var(--fx-accent); }
+
+/* ── one city, four layers: the painting holds still while four statements scroll past it ── */
+.sy-city { --hero-h: auto; background: var(--sy-paper); padding-block: clamp(20px, 4vw, 56px) 0; }
+.sy-city-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 72px); align-items: start; }
+.sy-city-steps { list-style: none; margin: 0; padding: 0; }
+.sy-city-steps li { min-height: 92svh; display: grid; align-content: center; justify-items: start; gap: 14px; --fx-accent: var(--pf); }
+.sy-city-steps .fx-h2 { max-width: 9em; }
+.sy-city-steps .fx-p { max-width: 22em; font-size: 1.125rem; }
+.sy-city-stage { position: sticky; top: calc(var(--sy-nav-h) + 20px); height: calc(100svh - var(--sy-nav-h) - 40px); min-height: 420px; }
+.sy-city .sy-hero-art { position: absolute; inset: 0; top: 0; right: 0; width: auto; aspect-ratio: auto; }
+.sy-city .sy-hero-window { overflow: hidden; border-radius: 14px; -webkit-mask-image: radial-gradient(120% 120% at 50% 50%, #000 62%, transparent 86%); mask-image: radial-gradient(120% 120% at 50% 50%, #000 62%, transparent 86%); }
+.sy-city .sy-hero-canvas { inset: auto; left: 50%; top: 50%; width: max(118%, calc((100svh - var(--sy-nav-h) - 40px) * 1.5)); aspect-ratio: 2400 / 1700; transform-origin: var(--ox, 50%) var(--oy, 50%); transform: translate(calc(-50% + var(--cx, 0%)), calc(-50% + var(--cy, 0%))) scale(var(--cz, 1)); transition: transform 1.5s cubic-bezier(0.6, 0, 0.2, 1); will-change: transform; }
+.sy-city[data-lens="1"] { --cz: 1.42; --ox: 47%; --oy: 45%; --cx: 2%; --cy: 4%; }
+.sy-city[data-lens="2"] { --cz: 1.02; --cx: 0%; --cy: 0%; }
+.sy-city[data-lens="3"] { --cz: 1.22; --ox: 34%; --oy: 52%; --cx: 6%; --cy: -2%; }
+.sy-city[data-lens="4"] { --cz: 1.1; --ox: 42%; --oy: 40%; --cx: 2%; --cy: 3%; }
+.sy-city .sy-ask { left: 50%; translate: -50% 0; bottom: 5%; width: min(400px, 70%); border-color: color-mix(in srgb, var(--pf, var(--sy-flame)) 55%, var(--sy-card)); }
+.sy-city .sy-ask-mark { color: var(--pf, var(--sy-flame)); }
+.sy .sy-city .sy-ask button { background: var(--pf, var(--sy-flame)); }
+.sy-city .sy-hero-slot { left: auto; right: 4%; top: 6%; width: 264px; }
+.sy-city .sy-hero-slot > * { align-self: start; }
+.sy-city-dots { position: absolute; left: 50%; bottom: -4px; translate: -50% 0; display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.sy-city-dots li { width: 22px; height: 3px; border-radius: 2px; background: var(--sy-line-2); transition: background-color 0.3s, width 0.3s; }
+.sy-city-dots li.is-on { width: 38px; background: var(--sy-ink); }
+/* layers a later platform still stands on stay faintly drawn */
+.sy-hero[data-lens="4"] g.sy-l2 { opacity: 1; visibility: visible; }
+.sy-city .sy-lead { display: none; }
+.sy-hero[data-lens="4"] .sy-area.is-hatch { transform: none; opacity: 1; transition: transform 0.7s var(--sy-ease-out), opacity 0.4s; }
+.sy-ward { fill: rgba(20, 26, 53, 0.03); stroke: var(--sy-ink); stroke-width: 2.5px; stroke-dasharray: 10 7; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: 0; transition: opacity 0.6s; }
+.sy-hero[data-lens="3"] .sy-ward { opacity: 0.7; }
+@media (max-width: 1020px) {
+  .sy-city { display: block; padding-top: 0; }
+  .sy-city-grid { display: flex; flex-direction: column-reverse; gap: 0; padding-inline: 0; }
+  .sy-city-stage { top: var(--sy-nav-h); height: auto; min-height: 0; z-index: 3; width: 100%; background: var(--sy-paper); }
+  .sy-city .sy-hero-art { position: relative; inset: auto; }
+  .sy-city .sy-hero-window { position: relative; height: min(50svh, 440px); border-radius: 0; -webkit-mask-image: none; mask-image: none; }
+  .sy-city .sy-hero-canvas { left: 50%; top: var(--wy); width: max(230%, 860px); transform: translate(calc(-1 * var(--fx)), calc(-1 * var(--fy))); transform-origin: 50% 50%; }
+  .sy-city .sy-ask { display: none; }
+  .sy-city .sy-hero-slot { left: auto; right: 10px; top: auto; bottom: 10px; width: min(236px, 62%); }
+  .sy-city .sy-hero-slot .sy-card { padding: 10px 12px; }
+  .sy-city-dots { bottom: 8px; left: 16px; translate: 0 0; }
+  .sy-city-steps { padding-inline: var(--sy-gut); }
+  .sy-city-steps li { min-height: 46svh; padding-block: 28px; align-content: start; }
+  .sy-city-steps li:last-child { min-height: 40svh; }
+}
+@media (prefers-reduced-motion: reduce) { .sy-city .sy-hero-canvas, .sy-city-steps li { transition: none; } }
+
+/* ── how it compounds: a loop with four stations and one thing going round ── */
+.sy-loop { position: relative; width: min(74%, 440px); aspect-ratio: 1; margin-inline: auto; }
+.sy-loop svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sy-loop-ring { fill: none; stroke: var(--sy-line-2); stroke-width: 1.5; }
+.sy-loop-run { fill: none; stroke: var(--sy-ink); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0.18 0.82; }
+.sy-loop-dot { fill: var(--sy-card); stroke: var(--sy-ink); stroke-width: 2; }
+.sy-loop-core { position: absolute; inset: 27%; border-radius: 50%; overflow: hidden; box-shadow: 0 20px 50px -24px rgba(20, 26, 53, 0.5); }
+.sy-loop-core .fx-crop { width: 100%; height: 100%; border-radius: 50%; }
+.sy-loop ol { list-style: none; margin: 0; padding: 0; }
+.sy-loop li { position: absolute; width: 11.5em; translate: -50% -50%; text-align: center; font: 500 0.9375rem/1.25 var(--sy-sans); color: var(--sy-ink); }
+.sy-loop li small { display: block; margin-bottom: 4px; font: 500 0.6875rem/1 var(--sy-mono); letter-spacing: 0.08em; color: var(--sy-flame-ink); }
+.sy-loop li:nth-child(1) { left: 50%; top: -3%; } .sy-loop li:nth-child(2) { left: 100%; top: 50%; translate: 18px -50%; text-align: left; width: auto; white-space: nowrap; } .sy-loop li:nth-child(3) { left: 50%; top: 103%; } .sy-loop li:nth-child(4) { left: 0; top: 50%; translate: calc(-100% - 18px) -50%; text-align: right; width: auto; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { .is-in .sy-loop-run, .sy-loop-run { animation: sy-loop-go 9s linear infinite; } }
+@keyframes sy-loop-go { to { stroke-dashoffset: -1; } }
+@media (max-width: 760px) { .sy-loop { width: min(46vw, 230px); margin-block: 64px; } .sy-loop li { font-size: 0.75rem; } .sy-loop li:nth-child(2) { translate: 10px -50%; white-space: normal; width: 6em; } .sy-loop li:nth-child(4) { translate: calc(-100% - 10px) -50%; white-space: normal; width: 6em; } }
+.sy-apps-tag { display: inline-block; margin-top: 8px; font: 500 0.625rem/1 var(--sy-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sy-ink-3); }
+
+/* ════════ the hero fills the screen: the painting is the page, the words stand on its paper ════════ */
+@media (min-width: 1021px) {
+  .sy-hero:not(.sy-city) { --hero-h: max(600px, calc(100svh - var(--sy-nav-h))); --art-w: max(116vw, calc(var(--hero-h) * 1.56)); --art-x: 66vw; --crop: calc((var(--art-w) / 1.4118 - var(--hero-h)) / 2); height: var(--hero-h); overflow: hidden; }
+  .sy-hero:not(.sy-city) .sy-hero-art { top: 50%; right: auto; left: var(--art-x); width: var(--art-w); translate: -50% -50%; }
+  .sy-hero:not(.sy-city)::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--sy-paper) 0, var(--sy-paper) 33%, color-mix(in srgb, var(--sy-paper) 86%, transparent) 42%, color-mix(in srgb, var(--sy-paper) 0%, transparent) 58%), linear-gradient(0deg, var(--sy-paper) 0, color-mix(in srgb, var(--sy-paper) 0%, transparent) 14%); }
+  .sy-hero:not(.sy-city) .sy-hero-top { height: 100%; min-height: 0; }
+  .sy-hero:not(.sy-city) .sy-hero-copy { width: min(600px, 44vw); }
+  .sy-hero:not(.sy-city) .sy-hero-copy .fx-lede { max-width: 25em; }
+  .sy-hero:not(.sy-city) .sy-hero-copy .fx-h1 { font-size: clamp(3.1rem, 1rem + 4.1vw, 5rem); line-height: 1; letter-spacing: -0.024em; text-wrap: balance; }
+  .sy-hero:not(.sy-city) .sy-ask { left: calc(var(--art-w) / 2 - var(--art-x) + 54vw); bottom: calc(var(--crop) + 44px); width: 384px; }
+  .sy-hero:not(.sy-city) .sy-hero-slot { right: auto; left: calc(var(--art-w) / 2 - var(--art-x) + 100vw - 264px - var(--sy-gut)); top: calc(var(--crop) + 36px); }
+}
+
+/* ════════ the phone: words first, then the painting edge to edge, then one line of figures ════════ */
+@media (max-width: 1020px) {
+  .sy-hero:not(.sy-city) > .sy-hero-top { order: 1; }
+  .sy-hero:not(.sy-city) > .sy-hero-art { order: 2; }
+  .sy-hero:not(.sy-city) .sy-hero-copy { padding-block: 28px 26px; gap: 16px; }
+  .sy-hero:not(.sy-city) .fx-h1 { font-size: clamp(2.35rem, 10.4vw, 3.4rem); line-height: 1.02; letter-spacing: -0.022em; text-wrap: balance; }
+  .sy-hero:not(.sy-city) .fx-lede { font-size: 1.0625rem; line-height: 1.45; }
+  .sy-hero:not(.sy-city) .sy-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+  .sy-hero:not(.sy-city) .sy-acts .sy-btn { justify-content: center; padding-inline: 10px; min-height: 48px; }
+  .sy-hero:not(.sy-city) .sy-hero-window { height: min(52svh, 112vw); border-bottom: 0; }
+  .sy-hero:not(.sy-city) .sy-ask { top: calc(min(52svh, 112vw) - 82px); bottom: auto; }
+  .sy-hero:not(.sy-city) .sy-hero-slot { position: static; width: auto; max-width: none; margin: 0; }
+  .sy-hero:not(.sy-city) .sy-hero-slot > :not(.sy-l0) { display: none; }
+  .sy-hero:not(.sy-city) .sy-hero-slot > * { transform: none; }
+  .sy-hero:not(.sy-city) .sy-hero-slot .sy-card { border-radius: 0; border-inline: 0; box-shadow: none; padding: 16px var(--sy-gut); }
+  .sy-hero:not(.sy-city) .sy-world { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .sy-hero:not(.sy-city) .sy-world b { font-size: 1.5rem; }
+  .sy-hero:not(.sy-city) .sy-world span { font-size: 0.75rem; }
+}
+@media (max-width: 380px) { .sy-hero:not(.sy-city) .sy-acts { grid-template-columns: 1fr; } }
+
+/* ════════ motion tied to the scroll itself. Each effect has one job: the hero
+   recedes as you leave it, the city tips up into place, colour runs into a
+   painting as it arrives, prints fan out, phones lift. Browsers without
+   scroll timelines, and anyone who asks for less motion, get the finished page. ════════ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @media (min-width: 1021px) {
+      .sy-hero:not(.sy-city) .sy-hero-canvas { animation: sy-recede linear both; animation-timeline: scroll(root); animation-range: 0 100svh; transform-origin: 62% 46%; }
+      .sy-hero:not(.sy-city) .sy-hero-copy { animation: sy-lift-out linear both; animation-timeline: scroll(root); animation-range: 0 70svh; }
+    }
+    @keyframes sy-recede { to { transform: scale(1.16) translateY(4%); } }
+    @keyframes sy-lift-out { to { transform: translateY(-64px); } }
+
+    .sy .fx-crop img { animation: sy-ink-in linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    @keyframes sy-ink-in { from { filter: grayscale(1) contrast(1.7) brightness(1.3); scale: 1.1; } 55% { filter: grayscale(0.55) contrast(1.2) brightness(1.1); } to { filter: none; scale: 1; } }
+
+    .sy .fx-h2 { animation: sy-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 20%; }
+    @keyframes sy-rise { from { translate: 0 44px; clip-path: inset(0 0 100% 0); } to { translate: 0 0; clip-path: inset(-20% -5% -20% -5%); } }
+
+    .sy-collage li { animation: sy-fan linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    @keyframes sy-fan { from { transform: translate(calc((2 - var(--i)) * 64%), 60px) scale(0.86) rotate(calc((2 - var(--i)) * -4deg)); } to { transform: none; } }
+
+    .sy-phones > * { animation: sy-phone linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+    .sy-phones > :nth-child(1) { --ph: 70px; } .sy-phones > :nth-child(2) { --ph: 150px; }
+    @keyframes sy-phone { from { transform: translateY(var(--ph)); } to { transform: translateY(calc(var(--ph) * -0.5)); } }
+
+    .sy .fx-tiles > li { animation: sy-tile linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .sy .fx-tiles > li:nth-child(2) { --td: 50px; } .sy .fx-tiles > li:nth-child(3) { --td: 80px; } .sy .fx-tiles > li:nth-child(4) { --td: 110px; }
+    @keyframes sy-tile { from { transform: translateY(calc(40px + var(--td, 20px))); } to { transform: none; } }
+
+    .sy-loop-ring { stroke-dasharray: 1; animation: sy-draw linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
+    @keyframes sy-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+    .fx-dark { animation: sy-open linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+    @keyframes sy-open { from { transform: perspective(1600px) rotateX(14deg) scale(0.9); transform-origin: 50% 100%; } to { transform: none; transform-origin: 50% 100%; } }
+  }
+  @supports (animation-timeline: view()) {
+    @media (min-width: 1021px) {
+      .sy-city { view-timeline: --sy-city block; }
+      .sy-city .sy-city-stage { perspective: 1500px; }
+      .sy-city .sy-hero-art { animation: sy-tip linear both; animation-timeline: --sy-city; animation-range: entry 0% entry 100%; transform-origin: 50% 100%; }
+      @keyframes sy-tip { from { transform: rotateX(34deg) scale(0.8); } to { transform: none; } }
+    }
+  }
+}
+
+/* ════════ phone: the city sticks to the very top, and rows of tiles become a deck you swipe ════════ */
+@media (max-width: 1020px) {
+  .sy-city-stage { top: 0; }
+  .sy-city-steps li { min-height: 52svh; }
+}
+@media (max-width: 640px) {
+  .sy .fx-tiles.is-4, .sy .fx-tiles.is-3 { display: flex; gap: 14px; padding-inline: var(--sy-gut); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--sy-gut); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .sy .fx-tiles.is-4::-webkit-scrollbar, .sy .fx-tiles.is-3::-webkit-scrollbar { display: none; }
+  .sy .fx-tiles.is-4 > li, .sy .fx-tiles.is-3 > li { flex: 0 0 76vw; scroll-snap-align: start; }
+}
