@@ -458,3 +458,47 @@
 .sy-world b { font: 400 1.7rem/1 var(--sy-serif); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .sy-world span { font-size: 0.8125rem; color: var(--sy-ink-3); }
 .sy-world .is-none b { color: var(--sy-flame, #b4431f); }
+
+/* the hero as a conversation: a question at the foot of the painting, its answer in a card at the top, as each platform takes its turn */
+.sy-ask { position: absolute; z-index: 4; left: 30%; bottom: 9%; width: min(372px, 44%); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; background: var(--sy-card); border: 1.5px solid color-mix(in srgb, var(--sy-flame) 55%, var(--sy-card)); border-radius: 8px; box-shadow: 0 10px 30px -12px rgba(20, 26, 53, 0.35); }
+.sy-ask-mark { color: var(--sy-flame); }
+.sy-ask p { margin: 0; display: grid; font: 400 0.9375rem/1.4 var(--sy-sans); color: var(--sy-ink); }
+.sy-ask p > span { grid-area: 1 / 1; align-self: center; }
+.sy .sy-ask button { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 6px; background: var(--sy-flame); color: #fff; transition: transform 0.15s; }
+.sy .sy-ask button:hover { transform: translateY(-1px); }
+.sy .sy-ask button::after { content: ""; position: absolute; inset: -6px; }
+.sy .sy-ask button { position: relative; }
+@media (min-width: 1021px) {
+  .sy-hero-slot { left: auto; right: calc(7vw + var(--sy-gut)); top: 13%; width: 264px; }
+  .sy-hero-slot > * { align-self: start; }
+  .sy-lens { display: flex; align-items: center; gap: 6px 26px; padding-bottom: 30px; }
+  .sy-hero { --hero-h: clamp(470px, calc(100svh - var(--sy-rail-h) - var(--sy-nav-h) - 84px), 760px); }
+  .sy-hero-copy .fx-h1 { font-size: clamp(2.9rem, 1rem + 3.7vw, 4.32rem); line-height: 1.02; letter-spacing: -0.02em; }
+  .sy .sy-lens-b { padding: 12px 0 4px; min-width: 0; }
+  .sy-lens-b > i { width: 100%; }
+  .sy-lens-d, .sy-lens-t em, .sy-lens-t b { display: none; }
+  .sy-lens-t { font-size: 0.875rem; font-weight: 500; }
+  .sy .sy-lens-play { margin: 0 0 0 4px; width: 32px; height: 32px; align-self: center; }
+}
+@media (max-width: 1020px) {
+  .sy-ask { left: var(--sy-gut); right: var(--sy-gut); bottom: auto; top: 12px; width: auto; max-width: 420px; }
+}
+
+/* two phones, as a field team carries them */
+.sy-phones { display: flex; justify-content: center; align-items: flex-start; gap: clamp(14px, 2.4vw, 32px); padding-block: 8px; }
+.sy-phones > :nth-child(2) { margin-top: 44px; }
+@media (max-width: 560px) { .sy-phones { gap: 10px; } .sy-phones > * { zoom: 0.78; } }
+
+/* the collage: people cut from the paintings they stand in, overlapping like prints on a table */
+.sy-collage { list-style: none; margin: clamp(10px, 2vw, 28px) 0 0; padding: 0 0 26px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; }
+.sy-collage li { position: relative; margin-inline: -4%; rotate: calc((var(--i) - 2) * 1.6deg); translate: 0 calc((var(--i) * 37 - 60) * 0.25px); z-index: calc(5 - var(--i)); transition: rotate 0.3s var(--sy-ease-out), translate 0.3s var(--sy-ease-out), scale 0.3s var(--sy-ease-out); }
+.sy-collage li:nth-child(even) { translate: 0 22px; z-index: 6; }
+.sy-collage .fx-crop { border: 7px solid var(--sy-card); border-radius: 3px; box-shadow: 0 18px 40px -18px rgba(20, 26, 53, 0.45), 0 2px 6px rgba(20, 26, 53, 0.12); }
+.sy-collage span { position: absolute; left: 14px; bottom: 14px; padding: 4px 8px; background: var(--sy-card); border-radius: 3px; font: 500 0.6875rem/1.2 var(--sy-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sy-ink-2); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .sy-collage li:hover { rotate: 0deg; scale: 1.05; z-index: 9; } }
+@media (max-width: 760px) {
+  .sy-collage { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 0; }
+  .sy-collage li { grid-column: span 2; margin-inline: -3%; }
+  .sy-collage li:nth-child(n + 4) { grid-column: span 3; margin-top: -18px; }
+}
+.fx-points dt small { display: block; margin-bottom: 8px; font: 500 0.6875rem/1 var(--sy-mono); letter-spacing: 0.08em; color: var(--fx-accent); }

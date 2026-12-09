@@ -19,7 +19,7 @@ import { ArrowRight, ChevronDown, Menu, Plus, X } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { DEMO_SITE } from "@/lib/demo-site";
 import { SV_FONTS } from "./fonts";
-import { Mark } from "./Mark";
+import { Lockup } from "./Mark";
 import { MENUS, SOLO, type NavMenu } from "./nav";
 import { SurveyRail } from "./SurveyRail";
 import "./survey.css";
@@ -93,7 +93,7 @@ export function SurveyNav() {
       <SurveyRail />
       <div className="sy-nav" onPointerLeave={hoverOut} onPointerEnter={(e) => { if (e.pointerType === "mouse") hold(); }}>
         <div className="sy-wrap sy-nav-in">
-          <Link href="/" className="sy-brand" aria-label="Junewell home"><Mark size={26} /><span>Junewell</span></Link>
+          <Link href="/" className="sy-brand" aria-label="Junewell home"><Lockup height={34} /></Link>
           <nav className="sy-links" aria-label="Site">
             {ORDER.map((x) => isMenu(x) ? (
               <div key={x.id} className="sy-item">

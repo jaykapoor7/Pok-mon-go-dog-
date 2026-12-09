@@ -12,6 +12,7 @@
 import { PageView } from "@/components/analytics/PageView";
 import { fieldPartnerStrip } from "@/sp3/customers";
 import { DataSheet } from "./DataSheet";
+import { Collage, FieldSheet } from "./FieldSheet";
 import { SV_FONTS } from "./fonts";
 import { Fragments } from "./Fragments";
 import { Btn, FxCta, FxDark, FxPlatforms, FxPoints, FxSec, FxTiles, Go } from "./fx/parts";
@@ -65,11 +66,23 @@ export default function SurveyHome() {
         <FxSec name="Drishti" tone="tint" eyebrow="Drishti · Spatial and scientific intelligence" title="Watch a programme reach a city."
           lede="Drishti reads the connected record by place and over time. Switch layers, play the months, and see where nobody has been yet."
           more={<Go href="/platforms/drishti">Explore Drishti</Go>}>
-          <div className="sy-wrap fx-body" data-pf="drishti"><LayerMap /></div>
+          <div className="sy-wrap fx-body" data-pf="drishti">
+            <LayerMap />
+            <FxPoints cols={4} items={[
+              [<><small>01</small>Layers</>, "Animals, vaccination coverage and bite reports on one map. Switch each on or off."],
+              [<><small>02</small>Change over time</>, "Play the months and watch a programme spread from street to street."],
+              [<><small>03</small>Honest gaps</>, "Areas nobody has surveyed stay hatched. They are never drawn as zero."],
+              [<><small>04</small>Down to the record</>, "Every count opens to the records behind it, each with its source."],
+            ]} />
+          </div>
         </FxSec>
+
+        <FieldSheet />
 
         <ReviewSheet />
         <KajuSheet />
+
+        <Collage />
 
         <FxSec name="Solutions" eyebrow="Solutions" title="Built for institutions that run the physical world."
           lede="Public programmes and animal health are where Junewell works today. The foundation underneath is general.">

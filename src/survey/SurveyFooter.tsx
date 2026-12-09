@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { FeedbackButton } from "@/components/feedback/FeedbackButton";
 import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 import { SV_FONTS } from "./fonts";
-import { Mark } from "./Mark";
+import { Lockup } from "./Mark";
 import { FOOT_COLS } from "./nav";
 import { Painting } from "./Painting";
 import "./survey.css";
@@ -21,7 +21,7 @@ export function SurveyFooter() {
       <div className="sy-wrap">
         <div className="sy-foot-grid">
           <div className="sy-foot-brand">
-            <Link href="/" className="sy-brand" aria-label="Junewell home"><Mark size={26} night /><span>Junewell</span></Link>
+            <Link href="/" className="sy-brand" aria-label="Junewell home"><Lockup height={36} night /></Link>
             <p>Data, operations and artificial intelligence, working together for institutions.</p>
             <Link href="/for-community" className="sy-link" style={{ color: "var(--sy-on-night)" }}>Report an animal<ArrowRight size={14} aria-hidden /></Link>
             <div className="sy-foot-controls"><LanguageSwitcher /></div>

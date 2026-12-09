@@ -19,7 +19,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowUpRight, Pause, Play, Sparkle } from "lucide-react";
 import { LIVE_DEMO_PUBLIC, LIVE_DEMO_URL } from "@/lib/demo-site";
 import wardJson from "./art/ward.json";
 import { arc, at, lattice, ring, type Area, type Man } from "./geo";
@@ -68,6 +68,15 @@ const LENSES = [
   { title: "Drishti", by: "Geospatial", line: "The record on the map. See coverage, change and the gaps." },
   { title: "Chakra", by: "Operations", line: "Teams sent, work verified, claims decided on evidence." },
   { title: "Kaju", by: "AI", line: "Ask a question. Kaju reads the records and drafts the next step." },
+];
+
+/* what someone asks, and the platform that answers: the hero's one line of dialogue per reading */
+const ASKS = [
+  "What do we know about this ward today?",
+  "Show me everything on record for the dog at the banyan.",
+  "Where are the animals on record, and where has nobody looked?",
+  "Which September claims can the ward office accept?",
+  "Which September claims are missing evidence?",
 ];
 
 const subject = by(W.animals, "d-banyan-3");
@@ -181,6 +190,12 @@ export function Hero() {
         </div>
 
         {/* what the current reading opens: one record, the legend, one decision */}
+        <div className="sy-ask">
+          <Sparkle size={18} aria-hidden className="sy-ask-mark" />
+          <p aria-live="off">{ASKS.map((a, i) => <span key={a} className={`sy-l sy-l${i}`} aria-hidden={lens !== i}>{a}</span>)}</p>
+          <button type="button" onClick={next} aria-label="Next question"><ArrowUp size={16} aria-hidden /></button>
+        </div>
+
         <div className="sy-hero-slot">
           <article className="sy-card sy-l sy-l0 is-world" aria-hidden={lens !== 0}>
             <header><b>One ward, today</b><span className="sy-st is-demo">Demo data</span></header>

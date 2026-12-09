@@ -105,7 +105,7 @@ function Ask() {
   const done = typed >= ASK.length;
   return (
     <div className={`en-as${done ? " is-done" : ""}`}>
-      <p className="en-as-q" aria-label={ASK}><span aria-hidden>{ASK.slice(0, typed)}</span></p>
+      <p className="en-as-q"><span className="sy-vh">{ASK}</span><span aria-hidden>{ASK.slice(0, typed)}</span></p>
       <div className="en-as-a">
         <p><b>2 of 9 inspections</b> at Site B are overdue. Both are on pump P-07.</p>
         <ul><li><FileText size={12} aria-hidden />WO-1042, due 3 Sep</li><li><FileText size={12} aria-hidden />WO-1038, due 28 Aug</li></ul>

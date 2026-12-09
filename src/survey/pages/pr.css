@@ -104,7 +104,7 @@
 .pr-c-twice svg path { fill: none; stroke: var(--sy-flame); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.6s var(--sy-ease); }
 [data-phase="1"] .pr-c-twice p b { background: rgba(240, 91, 64, 0.16); color: var(--sy-flame-ink); }
 [data-phase="1"] .pr-c-twice svg path { stroke-dashoffset: 0; }
-[data-phase="2"] .pr-c-twice p.is-second { opacity: 0.55; border-style: dashed; }
+[data-phase="2"] .pr-c-twice p.is-second { opacity: 1; background: transparent; border-style: dashed; }
 [data-phase="2"] .pr-c-twice p.is-second .sy-code, [data-phase="2"] .pr-c-twice p.is-second b { text-decoration: line-through; }
 [data-phase="2"] .pr-c-twice p.is-second em { opacity: 1; }
 [data-phase="2"] .pr-c-twice p > i { scale: 1; }

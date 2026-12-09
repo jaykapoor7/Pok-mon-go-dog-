@@ -46,7 +46,7 @@ export function OpKaju() {
     <div className="op-kj">
       <div className="op-kj-ask">
         <Glyph id="kaju" size={22} />
-        <p aria-label={j.line}><span aria-hidden>{j.line.slice(0, typed)}</span>{typed < j.line.length ? <i aria-hidden /> : null}</p>
+        <p><span className="sy-vh">{j.line}</span><span aria-hidden>{j.line.slice(0, typed)}</span>{typed < j.line.length ? <i aria-hidden /> : null}</p>
         <CornerDownLeft size={15} aria-hidden />
       </div>
       <div className="op-kj-picks" role="group" aria-label="Try a line">

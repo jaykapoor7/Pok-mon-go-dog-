@@ -75,7 +75,9 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
     title: "Junewell",
   },
-  icons: {
+  icons: process.env.MARKETING_EXPERIENCE === "survey"
+    ? { icon: [{ url: "/brand/junewell/favicon.ico", sizes: "any" }, { url: "/brand/junewell/icon-32.png", sizes: "32x32", type: "image/png" }], apple: "/brand/junewell/apple-touch-icon.png" }
+    : {
     icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/straypaw-symbol.svg", type: "image/svg+xml" }],
     apple: "/apple-icon.png",
   },

@@ -48,7 +48,7 @@
 .sy .tc-tower[aria-pressed="true"] { border-color: var(--pf); box-shadow: 0 0 0 1px var(--pf), 0 18px 30px -18px rgba(20, 26, 53, 0.5); translate: 0 -4px; }
 .tc-arch-row.is-layer { min-height: 54px; border-radius: 6px; background: var(--sy-card); border: 1px solid var(--sy-line-2); transition: opacity 0.3s, border-color 0.3s, background-color 0.3s; }
 .tc-arch-row.is-layer.is-building { background: rgba(252, 251, 247, 0.45); border-style: dashed; }
-.tc-arch[data-pf] .tc-arch-row.is-layer:not(.is-lit) { opacity: 0.55; }
+.tc-arch[data-pf] .tc-arch-row.is-layer:not(.is-lit) { opacity: 0.84; }
 .tc-arch-row.is-layer.is-lit, .tc-arch-row.is-layer.is-open { border-color: var(--sy-ink); border-style: solid; opacity: 1 !important; }
 .sy .tc-layer { display: flex; align-items: center; gap: 11px; padding: 0 16px; text-align: left; font: 600 0.9375rem/1.25 var(--sy-sans); color: var(--sy-ink); border-radius: 6px; }
 .tc-layer em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

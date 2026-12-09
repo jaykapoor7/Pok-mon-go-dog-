@@ -1,9 +1,11 @@
-/* The Junewell symbol: a J whose bowl is a well, with one point of flame where the stroke begins. Drawn on the page itself, so it sits on paper or on night without a tile behind it. */
-export function Mark({ size = 26, night = false }: { size?: number; night?: boolean }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <path d="M27 8v13a10 10 0 0 1-20 0" stroke={night ? "#8fb0ff" : "#141a35"} strokeWidth="6.5" strokeLinecap="square" />
-      <path d="M27 8h.01" stroke="#F05B40" strokeWidth="6.5" strokeLinecap="square" />
-    </svg>
-  );
+/* The approved Junewell artwork, used as supplied: the ribbon symbol, and the lockup for headers and footers. */
+import Image from "next/image";
+
+export function Mark({ size = 26 }: { size?: number; night?: boolean }) {
+  return <Image src="/brand/junewell/junewell-symbol.png" alt="" width={825} height={805} sizes={`${size}px`} style={{ width: size, height: "auto", objectFit: "contain" }} />;
+}
+
+/** The lockup: symbol and wordmark as one piece of artwork. `night` picks the variant drawn for dark grounds. */
+export function Lockup({ height = 34, night = false }: { height?: number; night?: boolean }) {
+  return <Image className="sy-lockup" src={night ? "/brand/junewell/junewell-lockup-dark.png" : "/brand/junewell/junewell-lockup.png"} alt="Junewell" width={1899} height={480} priority sizes={`${Math.round(height * 3.96)}px`} style={{ height, width: "auto", objectFit: "contain" }} />;
 }
