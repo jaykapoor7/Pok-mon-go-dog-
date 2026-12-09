@@ -12,7 +12,6 @@
    five words open as one sheet that holds the keyboard until it closes.
    ════════════════════════════════════════════════════════════════════ */
 
-import { PaintIn } from "./fx/PaintIn";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -90,7 +89,6 @@ export function SurveyNav() {
   return (
     <header ref={head} className={`sy sy-head ${SV_FONTS} is-${state}${sheet ? " is-open" : ""}${menu ? " has-menu" : ""}${path === "/" ? "" : " is-page"}`}>
       <a href="#sy-main" className="sy-skip">Skip to the page</a>
-      <PaintIn />
       <div className="sy-nav" onPointerLeave={hoverOut} onPointerEnter={(e) => { if (e.pointerType === "mouse") hold(); }}>
         <div className="sy-wrap sy-nav-in">
           <Link href="/" className="sy-brand" aria-label="Junewell home"><Lockup height={34} /></Link>

@@ -93,7 +93,7 @@
 .op-ev li.op-ev-done { align-content: center; justify-items: center; text-align: center; gap: 4px; border-radius: 6px; background: var(--sy-neem-wash); color: var(--sy-neem); padding: 12px; }
 .op-ev-done b { font: 650 0.9375rem/1.2 var(--sy-ui); } .op-ev-done small { font: 400 0.75rem/1.3 var(--sy-ui); color: var(--sy-ink-2); }
 :is(.fx-spine-fig.is-on, .fx-spine:not(.is-live)) .op-ev.is-in li { animation: op-proof 0.7s var(--sy-ease-out) calc(0.3s + var(--i) * 0.34s) both; }
-@keyframes op-proof { from { opacity: 0.25; filter: grayscale(1); scale: 0.94; } }
+@keyframes op-proof { from { opacity: 0.25; scale: 0.94; } }
 
 /* ── queue, record, action ─────────────────────────────────────────── */
 .op-desk { max-width: 1080px; margin-inline: auto; }

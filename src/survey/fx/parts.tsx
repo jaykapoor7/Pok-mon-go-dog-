@@ -112,7 +112,6 @@ export function Crop({ art, focus = [0.5, 0.5], zoom = 1.6, ratio = "1 / 1", cla
   return (
     <div className={`fx-crop ${className}`} style={{ aspectRatio: ratio, "--fx": focus[0], "--fy": focus[1], "--z": zoom } as CSSProperties}>
       {/* the same file twice: once as a pencil drawing, once in colour. The colour is let in through a mask (fx.css) when the crop comes into view. */}
-      <Painting name={art} sizes="(max-width: 700px) 90vw, 420px" scale={false} className="fx-crop-sketch" />
       <div className="fx-crop-ink"><Painting name={art} sizes="(max-width: 700px) 90vw, 420px" scale={false} /></div>
       {children}
     </div>

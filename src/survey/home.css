@@ -689,3 +689,7 @@
 /* a shorter page: sections sit closer, and the phone's city steps are brief */
 .sy-home .fx-sec { padding-block: clamp(56px, 6vw, 92px); }
 @media (max-width: 1020px) { .sy-city-steps li { min-height: 40svh; padding-block: 20px; } .sy-city-steps li:last-child { min-height: 34svh; } }
+
+/* paintings arrive in full colour: no pencil stage */
+.sy-hero .sy-hero-colour { opacity: 1 !important; animation: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
+.sy-hero .sy-hero-sketch { display: none !important; }
