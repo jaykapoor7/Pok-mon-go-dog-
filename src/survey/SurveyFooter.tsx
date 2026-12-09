@@ -41,10 +41,6 @@ export function SurveyFooter() {
             <FeedbackButton label="Feedback" />
           </nav>
         </div>
-        <p className="sy-foot-margin" style={{ margin: 0 }}>
-          <span>Product views and the painted ward are illustrative, not customer data or a real place</span>
-          <span>Painted by code in this repository. No image model, no stock art</span>
-        </p>
       </div>
     </footer>
   );
