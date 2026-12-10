@@ -20,7 +20,7 @@ import "./ct.css";
 
 const COPY = {
   demo: {
-    name: "Book a demo", eyebrow: "Book a demo",
+    name: "Request a demo", eyebrow: "Request a demo",
     title: "See it on a programme like yours.",
     lede: "Thirty minutes with the people who build it. We start from the work your institution does, not from a script.",
     box: "Demo request",
@@ -90,7 +90,7 @@ export function ContactPage({ mode }: { mode: "demo" | "contact" }) {
         <div className="sy-wrap ctp-grid">
           <div className="ctp-copy">
             <nav className="ctp-tabs" aria-label="Contact Junewell">
-              <Link href="/demo" aria-current={mode === "demo" ? "page" : undefined}>Book a demo</Link>
+              <Link href="/demo" aria-current={mode === "demo" ? "page" : undefined}>Request a demo</Link>
               <Link href="/contact" aria-current={mode === "contact" ? "page" : undefined}>Send a message</Link>
             </nav>
             <h1 id="fx-h" className="fx-h1">{c.title}</h1>
@@ -133,7 +133,7 @@ export function ContactPage({ mode }: { mode: "demo" | "contact" }) {
 
       <FxCta title="Rather look around first?" lede="The public map, the four platforms and the way records are governed are all open to read.">
         <Btn href="/platform">How the platform works</Btn><Btn href="/data-governance" line>How records are kept</Btn>
-        {mode === "contact" ? <Btn href="/demo" line>Book a demo</Btn> : null}
+        {mode === "contact" ? <Btn href="/demo" line>Request a demo</Btn> : null}
       </FxCta>
     </FxPage>
   );

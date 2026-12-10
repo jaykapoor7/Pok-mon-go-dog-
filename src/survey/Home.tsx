@@ -1,12 +1,13 @@
 /* ════════════════════════════════════════════════════════════════════
    The Junewell homepage: "Make the world's data work."
 
-   The painted ward, read five ways, opens the page. Under it: who works
-   with Junewell today, the four platforms as four painted doors, the
-   problem (data that exists but does not connect), the platforms as one
-   stack lifted off the street, then each platform shown working, where
-   it is used, the terms on which an institution's data is held, and one
-   thing to do next. Shown only when next.config.mjs says "survey".
+   Junewell builds data and intelligence infrastructure; animal health is
+   its first deployment. In order: the connected world, what Junewell
+   builds, the same ward read four ways (one deployment, not the limit),
+   where it is in use today, how deployments compound, an explorer for
+   bringing your own data, the same platforms under other applications,
+   who owns the data, and one thing to do next. Shown only when
+   next.config.mjs says "survey".
    ════════════════════════════════════════════════════════════════════ */
 
 import { PageView } from "@/components/analytics/PageView";

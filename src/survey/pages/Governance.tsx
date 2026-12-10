@@ -70,7 +70,7 @@ export function GovernancePage() {
       <FxHero name="Data governance and security" eyebrow="Data governance and security"
         title="Your records stay yours."
         lede="Junewell hosts records for institutions. Hosting gives it no ownership and no commercial right. Who may open each part is decided by the owner and enforced in the database. Choose a reader and see."
-        actions={<><Btn href="/demo">Book a demo</Btn><a href="#today" className="sy-btn is-line">What is in place today</a></>}
+        actions={<><Btn href="/demo">Request a demo</Btn><a href="#today" className="sy-btn is-line">What is in place today</a></>}
         visual={<GnAccess />} />
 
       <FxSec name="Ownership" tone="tint" eyebrow="Ownership" title="Recorded by you. Owned by you. Shared only by you."

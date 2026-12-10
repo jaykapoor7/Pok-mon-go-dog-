@@ -23,7 +23,7 @@ export function OperatorsPage() {
       <FxHero name="Field operators" eyebrow="Junewell for field operators"
         title="Record it once. The paperwork writes itself."
         lede="For the teams that catch, treat, sterilise, vaccinate and release. Capture the work on a phone as it happens, and the same record serves the vet, the coordinator, the funder's report and the claim."
-        actions={<><Btn href="/demo?type=demo">Book a demo</Btn><Btn href="/partner-apply" line>Apply for a workspace</Btn></>}
+        actions={<><Btn href="/demo?type=demo">Request a demo</Btn><Btn href="/partner-apply" line>Apply for a workspace</Btn></>}
         visual={<HeroScene />} />
 
       <section className="fx-strip op-strip" aria-label="Field partners">
@@ -64,7 +64,7 @@ export function OperatorsPage() {
 
 
       <FxCta title="Start with the register you already keep." lede="Bring a spreadsheet and one programme. We walk through your own workflow, from capture to report, before anything is agreed.">
-        <Btn href="/demo?type=demo">Book a demo</Btn><Btn href="/platforms/chakra" line>Explore Chakra</Btn><Btn href="/platforms/sangam" line>Explore Sangam</Btn>
+        <Btn href="/demo?type=demo">Request a demo</Btn><Btn href="/platforms/chakra" line>Explore Chakra</Btn><Btn href="/platforms/sangam" line>Explore Sangam</Btn>
       </FxCta>
     </FxPage>
   );

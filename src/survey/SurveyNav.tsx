@@ -6,7 +6,7 @@
 
    Five words: Platform, Solutions, Kaju, Research, Company. Three open a
    sheet of links (a title and one quiet line each); two are pages. Then
-   Sign in (Open app for someone signed in) and one button, Book a demo.
+   Sign in (Open app for someone signed in) and one button, Request a demo.
    The margin stays while the page is read; the navigation steps out of
    the way going down and comes back on the first move up. On a phone the
    five words open as one sheet that holds the keyboard until it closes.

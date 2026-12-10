@@ -149,7 +149,7 @@ export function CompanyPage() {
       </FxDark>
 
       <FxCta title="Built in India, for the people who do the work." lede="Junewell Technologies Private Limited is an early company. If you run a programme, fund one or study one, tell us how you keep its records today.">
-        <Btn href="/demo">Book a demo</Btn><Btn href="/partner-apply" line>Partner with us</Btn><Btn href="/contact" line>Get in touch</Btn>
+        <Btn href="/demo">Request a demo</Btn><Btn href="/partner-apply" line>Partner with us</Btn><Btn href="/contact" line>Get in touch</Btn>
       </FxCta>
     </FxPage>
   );
