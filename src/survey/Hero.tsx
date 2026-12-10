@@ -1,20 +1,16 @@
 "use client";
 
 /* ════════════════════════════════════════════════════════════════════
-   Sheet 01: the ward.
+   Sheet 01, the opening: the words, and the world painting asked five
+   questions, one application each (WorldArt.tsx).
 
-   One painting of an illustrative ward, read four ways: the world, then
-   what Sangam, Drishti and Chakra each make of it. The world is
-   the painting alone. The record puts a ring under every dog the
-   painting holds and opens one of them. The picture counts those dogs by
-   round area, hatching what nobody has surveyed. The decision draws what
-   an office does with it. Each overlay is placed from the painting's own
-   manifest, so a ring sits under the dog it belongs to at any size.
-
-   The page's one arrival: the ward appears as a pencil drawing and the
-   colour runs into it. After that the four readings turn on their own,
-   slowly, until someone chooses one; there is a pause button, and with
-   reduced motion nothing turns by itself.
+   Sheet 02, the ward: one painting of an illustrative ward, read through
+   Sangam, Drishti, Chakra and Kaju as the page scrolls. The record puts a
+   ring under every dog the painting holds and opens one of them. The
+   picture counts those dogs by round area, hatching what nobody has
+   surveyed. The decision draws what an office does with it. Each overlay
+   is placed from the painting's own manifest, so a ring sits under the
+   dog it belongs to at any size.
    ════════════════════════════════════════════════════════════════════ */
 
 import Link from "next/link";
@@ -25,6 +21,7 @@ import { LIVE_DEMO_PUBLIC, LIVE_DEMO_URL } from "@/lib/demo-site";
 import wardJson from "./art/ward.json";
 import { arc, at, lattice, projector, ring, type Area, type Man } from "./geo";
 import { Painting } from "./Painting";
+import { WorldArt } from "./WorldArt";
 import { CLAIMS, DOG, FLAGGED, PACKAGE, PASSING } from "./story";
 
 type Thing = { id: string; at: number[]; base: number[]; map: number[]; kind?: string; tag?: string; label?: string; role?: string };
@@ -238,14 +235,10 @@ function useArrival(root: React.RefObject<HTMLElement | null>, onSeen = false) {
   }, [root, onSeen]);
 }
 
+/* The opening: the words, and the world painting asked five questions (WorldArt.tsx). */
 export function Hero() {
-  const root = useRef<HTMLElement>(null);
-  useArrival(root);
-  const toCity = () => document.getElementById("city")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   return (
-    <section ref={root} className="sy-hero" data-lens={0} data-sy-sheet="1" data-sy-name="Junewell" aria-labelledby="sy-hero-h">
-      <WardArt lens={0} onNext={toCity} />
-
+    <section className="sy-hero sy-wh" data-sy-sheet="1" data-sy-name="Junewell" aria-labelledby="sy-hero-h">
       <div className="sy-wrap sy-hero-top">
         <div className="sy-hero-copy">
           <h1 id="sy-hero-h" className="sy-h1 fx-h1">Make the world&rsquo;s data work.</h1>
@@ -257,6 +250,7 @@ export function Hero() {
           </div>
         </div>
       </div>
+      <WorldArt eager />
     </section>
   );
 }

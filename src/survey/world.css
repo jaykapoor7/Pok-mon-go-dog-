@@ -1,0 +1,148 @@
+/* ════════════════════════════════════════════════════════════════════
+   The hero's world (WorldArt.tsx): one painting, a camera that moves
+   over it, an answer drawn on it, one card and one question.
+
+   Wide screens: the words on the left, the painting on the right,
+   drying into the paper on its left and running off the right and
+   bottom edges. Phones: the words, then the painting full width, then
+   the question and the controls under it.
+
+   These rules sit on `.sy-hero.sy-wh`, the homepage hero, and are written
+   to outrank home.css's general `.sy-hero:not(.sy-city)` rules.
+   ════════════════════════════════════════════════════════════════════ */
+
+.sy-wa { --acc: var(--sy-blue); --acc-2: var(--sy-flame); --wa-u: 1.5; --pin: 1; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.sy-wa.is-amber { --acc: #b07a12; }
+.sy-wa.is-flame { --acc: var(--sy-flame); }
+.sy-wa.is-neem { --acc: var(--sy-neem); }
+.sy-wa > * { pointer-events: auto; }
+.sy-hero.sy-wh:not(.sy-city)::after { content: none; }
+
+/* the stage and its camera: --fx/--fy is the painted point the camera looks at, --sx/--sy where it
+   lands on the stage, --z how close. One transform, so a change of scene is one camera move. */
+.sy-wa-stage {
+  position: absolute; top: calc(var(--sy-nav-h) + 6px); bottom: 0; left: 36%; right: 0; overflow: hidden; container-type: size;
+  /* the left edge: the site's watercolour shore (wash-wide), stretched so only its left side falls on the stage, softened by a gradient */
+  -webkit-mask: url(/survey/wash-wide.webp) 12% 50% / 300% 140% no-repeat, linear-gradient(90deg, transparent 0, #000 24%), linear-gradient(180deg, transparent 0, #000 8%);
+  -webkit-mask-composite: source-in, source-in;
+  mask: url(/survey/wash-wide.webp) 12% 50% / 300% 140% no-repeat, linear-gradient(90deg, transparent 0, #000 24%), linear-gradient(180deg, transparent 0, #000 8%);
+  mask-composite: intersect;
+}
+.sy-wa-cam {
+  --k: 1.5; --sx: var(--sxd, 0.5); --sy: var(--syd, 0.5); --zoom: var(--z);
+  position: absolute; left: 0; top: 0; width: calc(var(--k) * 100cqw); aspect-ratio: 2400 / 1700; transform-origin: 0 0;
+  transform: translate(calc(var(--sx) * 100cqw), calc(var(--sy) * 100cqh)) scale(var(--zoom)) translate(calc(var(--fx) * -100%), calc(var(--fy) * -100%));
+  transition: transform 0.9s var(--sy-ease-out);
+}
+.sy-wa-cam picture, .sy-wa-cam img, .sy-wa-cam svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.sy-wa-cam img { user-select: none; }
+.sy-wa-cam svg { overflow: visible; pointer-events: none; }
+
+/* the answer on the painting */
+.sy-wa-g.is-blue { --acc: var(--sy-blue); }
+.sy-wa-g.is-amber { --acc: #b07a12; }
+.sy-wa-g.is-flame { --acc: var(--sy-flame); }
+.sy-wa-g.is-neem { --acc: var(--sy-neem); }
+.sy-wa-g { visibility: hidden; transition: visibility 0s 0.3s; }
+.sy-wa-g.is-on { visibility: visible; transition: none; }
+.sy-wa-area { fill: color-mix(in srgb, var(--acc) 15%, transparent); stroke: var(--acc); stroke-width: 1.6px; stroke-dasharray: 6 4; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: 0; transition: opacity 0.25s; }
+.sy-wa-area.is-soft { fill: color-mix(in srgb, var(--acc) 8%, transparent); stroke-width: 1.2px; }
+.sy-wa-area.is-spot { fill: color-mix(in srgb, var(--acc) 28%, transparent); stroke-dasharray: none; }
+.sy-wa-g.is-on .sy-wa-area { opacity: 1; transition: opacity 0.6s var(--sy-ease-out) calc(0.35s + var(--i, 0) * 0.1s); }
+.sy-wa-route { fill: none; stroke: var(--acc); stroke-width: calc(1.7px * var(--wa-u)); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0s 0.3s; }
+.sy-wa-g.is-on .sy-wa-route { stroke-dashoffset: 0; transition: stroke-dashoffset 0.9s var(--sy-ease-out) calc(0.5s + var(--i, 0) * 0.12s); }
+.sy-wa-pin > g { transform-box: fill-box; transform-origin: center; scale: var(--pin); translate: 0 -10px; opacity: 0; transition: opacity 0.2s, translate 0s 0.3s; }
+.sy-wa-pin circle:first-child { fill: var(--sy-card); stroke: var(--acc); stroke-width: 2.6; }
+.sy-wa-pin circle:last-child { fill: var(--acc); }
+.sy-wa-pin.is-flame { --acc: var(--sy-flame); }
+.sy-wa-g.is-on .sy-wa-pin > g { opacity: 1; translate: 0 0; transition: opacity 0.4s calc(0.7s + var(--i, 0) * 0.07s), translate 0.7s var(--sy-ease-out) calc(0.7s + var(--i, 0) * 0.07s); }
+
+/* the answer card: white, a hairline, one figure. It rises 8px into place after the camera has moved. */
+.sy-wa-cards { position: absolute; top: calc(var(--sy-nav-h) + 26px); right: max(var(--sy-gut), calc((100% - var(--sy-max)) / 2)); width: 272px; display: grid; pointer-events: none; }
+.sy-wa-card { grid-area: 1 / 1; align-self: start; font: 400 0.8125rem/1.35 var(--sy-ui); color: var(--sy-ink); background: var(--sy-card); border: 1px solid var(--sy-line-2); border-radius: 8px; box-shadow: 0 14px 34px -16px rgba(17, 36, 63, 0.42); padding: 14px 16px 15px; opacity: 0; translate: 0 8px; visibility: hidden; transition: opacity 0.2s, translate 0s 0.2s, visibility 0s 0.2s; }
+.sy-wa-card.is-on { opacity: 1; translate: 0 0; visibility: visible; transition: opacity 0.5s var(--sy-ease-out) 0.45s, translate 0.7s var(--sy-ease-out) 0.45s, visibility 0s 0.45s; }
+.sy-wa-card.is-amber { --acc: #b07a12; } .sy-wa-card.is-flame { --acc: var(--sy-flame); } .sy-wa-card.is-neem { --acc: var(--sy-neem); } .sy-wa-card.is-blue { --acc: var(--sy-blue); }
+.sy-wa-card header b { font: 600 0.875rem/1.25 var(--sy-sans); letter-spacing: -0.005em; }
+.sy-wa-card ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; }
+.sy-wa-card li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: 9px; }
+.sy-wa-card li b { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--sy-ink-2); }
+.sy-wa-big { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--sy-line); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 3px 10px; }
+.sy-wa-big > span:first-child { grid-column: 1 / -1; font-size: 0.75rem; color: var(--sy-ink-3); }
+.sy-wa-big .sy-st { margin-bottom: 3px; font-size: 0.5625rem; padding: 4px 6px 3px; }
+.sy-wa-big b { font: 500 1.625rem/1.1 var(--sy-sans); letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+
+/* the legend's marks, drawn as the painting draws them */
+.sy-wa-key { display: block; width: 14px; height: 14px; }
+.sy-wa-key.is-area { height: 11px; border: 1.5px dashed var(--acc); border-radius: 2px; background: color-mix(in srgb, var(--acc) 15%, transparent); }
+.sy-wa-key.is-dot { border-radius: 50%; border: 2px solid var(--acc); background: radial-gradient(circle, var(--acc) 0 2.5px, var(--sy-card) 3px); }
+.sy-wa-card.is-blue .sy-wa-key.is-dot { border-color: var(--sy-flame); background: radial-gradient(circle, var(--sy-flame) 0 2.5px, var(--sy-card) 3px); }
+.sy-wa-key.is-route { height: 2px; border-radius: 1px; background: var(--acc); }
+.sy-wa-key.is-ok { border-radius: 50%; background: var(--sy-neem); -webkit-mask: none; position: relative; }
+.sy-wa-key.is-ok::after { content: ""; position: absolute; left: 4px; top: 2.5px; width: 4px; height: 7px; border: solid var(--sy-card); border-width: 0 1.6px 1.6px 0; rotate: 45deg; }
+.sy-wa-key.is-flag { border-radius: 50%; background: var(--sy-flame); position: relative; }
+.sy-wa-key.is-flag::after { content: ""; position: absolute; left: 6.2px; top: 3px; width: 1.6px; height: 8px; background: var(--sy-card); }
+
+/* the question */
+.sy-wa-ask { position: absolute; left: calc(36% + 13%); bottom: 72px; width: min(420px, 38%); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; background: var(--sy-card); border: 1.5px solid color-mix(in srgb, var(--acc) 50%, var(--sy-card)); border-radius: 8px; box-shadow: 0 12px 30px -14px rgba(17, 36, 63, 0.4); transition: border-color 0.5s; }
+.sy-wa-ask-mark { color: var(--acc); transition: color 0.5s; }
+.sy-wa-ask p { margin: 0; display: grid; font: 400 0.9375rem/1.4 var(--sy-sans); color: var(--sy-ink); }
+.sy-wa-ask p > span { grid-area: 1 / 1; align-self: center; opacity: 0; translate: 0 4px; visibility: hidden; transition: opacity 0.2s, translate 0s 0.2s, visibility 0s 0.2s; }
+.sy-wa-ask p > span.is-on { opacity: 1; translate: 0 0; visibility: visible; transition: opacity 0.45s 0.1s, translate 0.6s var(--sy-ease-out) 0.1s, visibility 0s 0.1s; }
+.sy .sy-wa-ask button { position: relative; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 6px; background: var(--acc); color: #fff; transition: background-color 0.5s, transform 0.15s; }
+.sy .sy-wa-ask button::after { content: ""; position: absolute; inset: -6px; }
+.sy .sy-wa-ask button:hover { transform: translateY(-1px); }
+.sy-wa.is-amber .sy-wa-ask button { background: var(--sy-amber); }
+.sy-wa.is-neem .sy-wa-ask button { background: color-mix(in srgb, var(--sy-neem) 86%, #000); }
+.sy-wa.is-flame .sy-wa-ask button { background: var(--sy-flame-ink); }
+
+/* the controls: pause, one dot a question (the current one fills as its time runs), and what it is */
+.sy-wa-nav { position: absolute; left: max(var(--sy-gut), calc((100% - var(--sy-max)) / 2)); bottom: 34px; display: flex; align-items: center; gap: 12px; }
+.sy .sy-wa-play { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--sy-line-2); border-radius: 50%; color: var(--sy-ink-2); background: var(--sy-paper); transition: background-color 0.16s, color 0.16s; }
+.sy .sy-wa-play:hover { background: var(--sy-paper-2); color: var(--sy-ink); }
+.sy-wa-dots { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
+.sy .sy-wa-dots button { width: 24px; height: 28px; display: grid; place-items: center; border-radius: 4px; }
+.sy-wa-dots i { position: relative; display: block; width: 6px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--sy-ink) 26%, transparent); overflow: hidden; transition: width 0.4s var(--sy-ease-out), background-color 0.3s; }
+.sy .sy-wa-dots button:hover i { background: color-mix(in srgb, var(--sy-ink) 50%, transparent); }
+.sy-wa-dots button.is-on i { width: 22px; background: color-mix(in srgb, var(--sy-ink) 22%, transparent); }
+.sy-wa-dots button.is-on:not(:has(b)) i { background: var(--sy-ink); }
+.sy-wa-run { position: absolute; inset: 0; background: var(--sy-ink); transform-origin: 0 50%; animation: sy-wa-run 6.5s linear both; }
+@keyframes sy-wa-run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.sy-wa[data-hold] .sy-wa-run, .sy-wa:has(:focus-visible) .sy-wa-run { animation-play-state: paused; }
+@media (hover: hover) { .sy-wa:has(.sy-wa-stage:hover, .sy-wa-cards:hover, .sy-wa-ask:hover, .sy-wa-nav:hover) .sy-wa-run { animation-play-state: paused; } }
+.sy-wa-app { margin: 0 0 0 4px; display: flex; align-items: center; gap: 10px; font: 500 0.8125rem/1.2 var(--sy-sans); color: var(--sy-ink-2); white-space: nowrap; }
+.sy-wa-app .sy-st { font-size: 0.5625rem; padding: 4px 6px 3px; }
+.sy-wa-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ── phones and tablets: the words, the painting edge to edge, then the question and the controls ── */
+@media (max-width: 1020px) {
+  .sy-hero.sy-wh:not(.sy-city) > .sy-wa { order: 2; }
+  .sy-wa { --wa-u: 2.8; --pin: 1.7; position: relative; inset: auto; display: flex; flex-direction: column; pointer-events: auto; }
+  .sy-wa-stage { position: relative; inset: auto; height: clamp(300px, 56svh, 620px); -webkit-mask: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent); mask: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent); }
+  .sy-wa-cam { --k: 2.3; --sx: 0.5; --sy: 0.65; --zoom: var(--zp, var(--z)); }
+  .sy-wa-cards { top: 14px; right: var(--sy-gut); width: min(212px, 58%); }
+  .sy-wa-card { padding: 10px 12px 11px; font-size: 0.75rem; }
+  .sy-wa-card header b { font-size: 0.8125rem; }
+  .sy-wa-card ul { margin-top: 7px; gap: 5px; }
+  .sy-wa-card li { grid-template-columns: 12px minmax(0, 1fr) auto; gap: 7px; }
+  .sy-wa-key { width: 12px; height: 12px; }
+  .sy-wa-key.is-area { height: 10px; }
+  .sy-wa-big { margin-top: 8px; padding-top: 7px; }
+  .sy-wa-big > span:first-child { font-size: 0.6875rem; }
+  .sy-wa-big .sy-st { font-size: 0.5rem; padding: 3px 5px 2px; letter-spacing: 0.06em; }
+  .sy-wa-big b { font-size: 1.25rem; }
+  .sy-wa-ask { position: relative; left: auto; bottom: auto; width: auto; margin: 6px var(--sy-gut) 0; }
+  .sy-wa-nav { position: relative; left: auto; bottom: auto; margin: 12px var(--sy-gut) 4px; flex-wrap: wrap; row-gap: 4px; }
+  .sy-wa-app { flex-basis: 100%; margin: 0; min-height: 22px; }
+}
+@media (min-width: 640px) and (max-width: 1020px) {
+  .sy-wa { --wa-u: 2; --pin: 1.25; }
+  .sy-wa-cam { --k: 1.55; }
+  .sy-wa-ask { max-width: 520px; }
+}
+
+/* ── reduced motion: nothing turns by itself, the camera cuts, every overlay is simply there ── */
+@media (prefers-reduced-motion: reduce) {
+  .sy-wa-cam, .sy-wa-card, .sy-wa-ask, .sy-wa-ask p > span, .sy-wa-g, .sy-wa-area, .sy-wa-route, .sy-wa-pin > g, .sy-wa-dots i { transition: none !important; }
+  .sy-wa-run { animation: none; display: none; }
+  .sy-wa-card, .sy-wa-ask p > span, .sy-wa-pin > g { translate: none !important; }
+}
