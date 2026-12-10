@@ -116,7 +116,7 @@ export function KjWork() {
       { name: "Understand", title: "Reads authorised data, with your permissions", body: "Kaju works through the session of the person asking. What that person may not open, Kaju cannot read, and the sources it may use are listed before it starts.", visual: <Bench phase={0} />, more: mark("Kaju Workspace") },
       { name: "Retrieve and reason", title: "Shows the records and evidence it used", body: "Records are retrieved, counted and drawn as a layer and a chart. The answer names what it read, and what it could not count stays marked as unknown.", visual: <Bench phase={1} />, more: mark("Tool Integrations") },
       { name: "Prepare", title: "Drafts the plan, the layer and the note", body: "The finding becomes work a person can use: a map layer, an ordered list and a note with its reasons. Each one is a draft and says so.", visual: <Bench phase={2} />, more: mark("Execution History") },
-      { name: "Hand to a person", title: "Nothing consequential happens without confirmation", body: "Every change waits as a preview. A person confirms it, edits it or discards it, and the record keeps who decided. Try it.", visual: <Bench phase={3} />, more: mark("Human Approval") },
+      { name: "Hand to a person", title: "Nothing consequential happens without confirmation", body: "Every change waits as a preview. A person confirms it or discards it, and the record keeps who decided. Try it.", visual: <Bench phase={3} />, more: mark("Human Approval") },
     ]} />
   );
 }

@@ -217,3 +217,5 @@
 /* the stage of the application behind each capability, in the stepper's text */
 .dr-stage { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; font-size: 0.875rem; line-height: 1.35; color: var(--sy-ink-3); }
 .dr-stage + .dr-stage { margin-top: -4px; }
+/* the stepper's small step numbers: Drishti's teal is a shade too light for 11px text on paper (4.47:1) */
+.fx[data-pf="drishti"] .fx-spine-rail button b { color: #006e6a; }
