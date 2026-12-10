@@ -15,8 +15,8 @@
 
 @property --zo-z { syntax: "<number>"; inherits: true; initial-value: 0; }
 
-.zo { --zo-ink: var(--sy-ink); }
-.zo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 330px); gap: clamp(32px, 4vw, 64px); align-items: center; }
+.zo { margin-top: clamp(28px, 4vw, 56px); }
+.zo-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 25vw, 330px); gap: clamp(28px, 4vw, 64px); align-items: center; }
 .zo-view { min-width: 0; container-type: inline-size; }
 
 /* ── the stage ── */
@@ -27,7 +27,7 @@
   --zo-c: calc(1.94591 * clamp(0, var(--zo-z), 1) + 1.60944 * clamp(0, var(--zo-z) - 1, 1) + 1.28093 * clamp(0, var(--zo-z) - 2, 1));
 }
 .zo-stage::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--sy-line-2); pointer-events: none; }
-.zo-l { position: absolute; inset: 0; transform-origin: 50% 50%; scale: exp(var(--zo-l) - var(--zo-c)); }
+.zo-l { position: absolute; inset: 0; transform-origin: 50% 50%; scale: calc(var(--zo-fit, 1) * exp(var(--zo-l) - var(--zo-c))); }
 .zo-l.is-0 { --zo-l: 0; } .zo-l.is-1 { --zo-l: 1.94591; } .zo-l.is-2 { --zo-l: 3.55535; } .zo-l.is-3 { --zo-l: 4.83628; }
 .zo-l svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 /* anything placed in stage units: 1200 units is the stage's shorter side */
@@ -82,7 +82,7 @@
 .zo-illus { position: absolute; z-index: 2; top: 14px; right: 14px; background: rgba(252, 251, 247, 0.92); }
 .zo-legend { position: absolute; z-index: 2; left: 14px; bottom: 14px; display: grid; }
 .zo-legend p { grid-area: 1 / 1; align-self: end; justify-self: start; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 7px 10px; border-radius: 6px; background: rgba(252, 251, 247, 0.92); box-shadow: 0 0 0 1px var(--sy-line); font: 500 0.75rem/1.2 var(--sy-sans); color: var(--sy-ink-2); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
-.zo-legend[data-level="0"] .is-0, .zo-legend[data-level="1"] .is-1, .zo-legend[data-level="2"] .is-2, .zo-legend[data-level="3"] .is-3 { opacity: 1; visibility: visible; transition: opacity 0.3s, visibility 0s; }
+.zo-legend[data-level="0"] .is-0, .zo-legend[data-level="1"] .is-1, .zo-legend[data-level="2"] .is-2 { opacity: 1; visibility: visible; transition: opacity 0.3s, visibility 0s; }
 .zo-legend p > i:not(:first-child) { margin-left: 6px; }
 .zo-legend i { flex: none; display: block; }
 .zo-key-dog { width: 13px; height: 13px; border-radius: 50%; background: rgba(7, 86, 214, 0.16); box-shadow: inset 0 0 0 1.6px var(--sy-blue); }
@@ -92,7 +92,6 @@
 .zo-key-hatch { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(17, 36, 63, 0.4); background: repeating-linear-gradient(130deg, #f6f1e4 0 2px, rgba(17, 36, 63, 0.4) 2px 3px); }
 .zo-key-home { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle, #23857a 0 2px, transparent 2.5px) 0 0 / 6px 6px; box-shadow: 0 0 0 1px rgba(17, 36, 63, 0.3); }
 .zo-key-other { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle, rgba(17, 36, 63, 0.4) 0 2px, transparent 2.5px) 0 0 / 6px 6px; box-shadow: 0 0 0 1px rgba(17, 36, 63, 0.2); }
-.zo-key-kind { width: 10px; height: 10px; border-radius: 2px; background: #314b84; }
 
 /* ── the controls, the level in words, and what the record holds ── */
 .zo-panel { display: grid; gap: 26px; align-content: center; min-width: 0; }
@@ -118,12 +117,13 @@
 
 .zo-read { display: grid; gap: 14px; padding-top: 18px; border-top: 1px solid var(--sy-line); }
 .zo-read-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; font: 500 0.6875rem/1.2 var(--sy-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sy-ink-2); }
-.zo-read dl { margin: 0; display: grid; gap: 12px; }
-.zo-read dl > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 4px 12px; align-items: baseline; }
-.zo-read dt { font: 500 0.8125rem/1.3 var(--sy-sans); color: var(--sy-ink-3); }
-.zo-read dd { margin: 0; display: grid; gap: 7px; }
-.zo-read dd > span { font: 600 0.9375rem/1.25 var(--sy-sans); color: var(--sy-ink); }
-.zo-bar { position: relative; display: block; height: 5px; border-radius: 3px; background: rgba(17, 36, 63, 0.1); }
+.zo-read dl { margin: 0; display: grid; gap: 14px; }
+/* a row: the measure and its word on one line, the bar under both */
+.zo-read dl > div { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 13px; }
+.zo-read dt { flex: none; font: 500 0.8125rem/1.3 var(--sy-sans); color: var(--sy-ink-3); }
+.zo-read dd { margin: 0; min-width: 0; text-align: right; }
+.zo-read dd > span { justify-items: end; font: 600 0.9375rem/1.25 var(--sy-sans); color: var(--sy-ink); }
+.zo-bar { position: absolute; left: 0; right: 0; bottom: 0; display: block; height: 5px; border-radius: 3px; background: rgba(17, 36, 63, 0.1); }
 .zo-bar > i {
   position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; background: var(--sy-ink);
   width: calc(100% * (var(--v0) + (var(--v1) - var(--v0)) * clamp(0, var(--zo-z), 1) + (var(--v2) - var(--v1)) * clamp(0, var(--zo-z) - 1, 1) + (var(--v3) - var(--v2)) * clamp(0, var(--zo-z) - 2, 1)));
@@ -132,7 +132,7 @@
 /* ── tablet and phone: the stage across the screen, the four levels as one segmented control beneath it ── */
 @media (max-width: 999px) {
   .zo-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .zo-stage { height: min(66.667cqw, calc(100svh - var(--sy-nav-h) - 300px)); }
+  .zo-stage { height: min(66.667cqw, calc(100svh - 160px)); }
   .zo-panel { gap: 16px; }
   .zo-steps { grid-template-columns: 1fr 1fr; gap: 10px; }
   .zo-group { grid-template-columns: 1fr 1fr; gap: 0 4px; }
@@ -144,21 +144,24 @@
   .zo-now-p { font-size: 0.9375rem; }
   .zo-read { padding-top: 12px; gap: 10px; }
   .zo-read dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .zo-read dl > div { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 3px; align-items: stretch; }
-  .zo-read dd { grid-template-rows: 1fr auto; gap: 6px; }
-  .zo-read dd > span { font-size: 0.875rem; }
+  .zo-read dl > div { position: static; display: grid; grid-template-rows: auto 1fr; align-items: stretch; gap: 3px; padding: 0; }
+  .zo-read dd { display: grid; grid-template-rows: 1fr auto; gap: 6px; text-align: left; }
+  .zo-read dd > span { justify-items: start; font-size: 0.875rem; }
+  .zo-bar { position: relative; }
   .zo-read dt { font-size: 0.75rem; }
 }
 @media (max-width: 640px) {
   .zo-view { margin-inline: calc(var(--sy-gut) * -1); }
-  .zo-stage { height: min(100cqw, calc(100svh - var(--sy-nav-h) - 290px)); min-height: 300px; border-radius: 0; box-shadow: none; }
+  .zo-stage { height: min(100cqw, calc(100svh - 160px)); min-height: 250px; border-radius: 0; box-shadow: none; }
+  .zo-now-h { display: none; }                   /* the segmented control already names the level and whether it is today */
   .zo-stage::after { border-radius: 0; box-shadow: inset 0 1px 0 var(--sy-line-2), inset 0 -1px 0 var(--sy-line-2); }
   .zo-illus { top: 10px; right: 10px; }
   .zo-legend { left: 10px; bottom: 10px; right: 10px; }
   .zo-legend p { font-size: 0.6875rem; padding: 6px 8px; }
 }
-/* a narrow stage: the institutions stack their names under a mark, so five fit round the ring */
+/* a narrow stage: the institutions stack their names under a mark, and the ring draws in a little, so five fit round it */
 @container zo (max-width: 600px) {
+  .zo-l.is-3 { --zo-fit: 0.84; }
   .zo-kind { translate: -50% -12px; flex-direction: column; gap: 5px; padding: 0; background: none; box-shadow: none; white-space: normal; width: 7.4em; text-align: center; font-size: 0.75rem; line-height: 1.15; }
   .zo-kind i { width: 24px; height: 24px; border-radius: 50%; background: var(--sy-card); box-shadow: inset 0 0 0 1.2px rgba(17, 36, 63, 0.55); display: grid; place-items: center; }
   .zo-kind i::after { content: ""; width: 8px; height: 8px; border-radius: 1.5px; background: #314b84; }
@@ -169,6 +172,9 @@
 /* ════════ the camera follows the page: the section holds while it pulls back ════════ */
 @media (prefers-reduced-motion: no-preference) {
   .zo-bar > i { transition: width 0.6s var(--sy-ease-out); }
+}
+/* only where the held stage, its controls and its words fit on one screen */
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
   @supports (animation-timeline: view()) and (scale: exp(1)) {
     .zo { view-timeline: --zo block; height: 250svh; }
     .zo-pin {
@@ -176,6 +182,9 @@
       animation: zo-cam linear both; animation-timeline: --zo; animation-range: contain 0% contain 100%; animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
     }
     .zo-pin > .zo-grid { width: 100%; }
+    /* held, the stage gives up height to whatever must share the screen with it */
+    @media (max-width: 999px) { .zo-stage { height: min(66.667cqw, calc(100svh - var(--sy-nav-h) - 300px)); } }
+    @media (max-width: 640px) { .zo-stage { height: min(100cqw, calc(100svh - var(--sy-nav-h) - 330px)); } }
     .zo-bar > i { transition: none; }
     @keyframes zo-cam { 0%, 4% { --zo-z: 0; } 30%, 40% { --zo-z: 1; } 62%, 70% { --zo-z: 2; } 94%, 100% { --zo-z: 3; } }
   }

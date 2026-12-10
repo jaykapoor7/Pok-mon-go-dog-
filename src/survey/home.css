@@ -702,3 +702,8 @@
 .sy-city-head .fx-h2 { margin: 0; max-width: 18ch; }
 .sy-shown { margin: 0; display: inline-flex; align-items: center; gap: 8px; font: 500 0.75rem/1.3 var(--sy-mono); letter-spacing: 0.03em; color: var(--sy-ink-2); padding: 6px 10px; border: 1px solid var(--sy-line); border-radius: 6px; background: var(--sy-paper); }
 .sy-shown i { width: 7px; height: 7px; border-radius: 50%; background: var(--sy-neem); }
+
+/* the explorer's place on the page, held before it loads */
+.sy-xp { margin-top: clamp(28px, 3.6vw, 48px); }
+.sy-xp-wait { min-height: 680px; border: 1px solid var(--sy-line); border-radius: 10px; background: var(--sy-paper-2); }
+@media (max-width: 700px) { .sy-xp-wait { min-height: 760px; } }

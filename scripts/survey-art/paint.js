@@ -59,7 +59,7 @@
   const mid = (x, y) => MID[(((y | 0) & 511) << 9) | ((x | 0) & 511)];
 
   /* ── the sheet ────────────────────────────────────────────────────── */
-  let RICH = 1;
+  let RICH = 1, CALMX = null;   // CALMX: a lighter hand toward one side of the sheet, per column (the world asks for it)
   let W = 0, H = 0, T = null, sc = null, sx = null, ic = null, ix = null, REG = null, RW = 0, RH = 0;
   let cfg = null;
   function sheet(w, h) {
@@ -135,6 +135,7 @@
         if (bloom) { /* a backrun: wetter paint pushing into drier, leaving its tide line */ const t = MID[((((Y * bs + off) | 0) & 511) << 9) | (((X * bs + off * 3) | 0) & 511)] - 0.53; d *= 1 + bloom * (t > 0 ? -0.26 : 0.1); const tl = 1 - Math.abs(t) / 0.02; if (tl > 0) d *= 1 + bloom * 0.6 * tl; }
         if (edge > 0) { const e = m - im[i4 + 2] / 255; if (e > 0) d += d0 * edge * e * 2.1 * a; }
         if (g) d *= 1 + g[2] * ((X - p.bb[0]) / (p.bb[2] - p.bb[0] + 1) * g[0] + (Y - p.bb[1]) / (p.bb[3] - p.bb[1] + 1) * g[1] - 0.5);
+        if (CALMX) d *= CALMX[X];
         if (d <= 0) continue; if (d > 1.15) d = 1.15;
         const i = (Y * W + X) * 3; T[i] *= Math.max(0, 1 - d * c0); T[i + 1] *= Math.max(0, 1 - d * c1); T[i + 2] *= Math.max(0, 1 - d * c2);
       }
@@ -663,6 +664,542 @@
     for (let i = 0; i < (cfg.fringe ?? 200); i++) { const px = rnd(0, W), py = rnd(0, H), rv = regAt(px, py); if (rv > 0.64 || rv < 0.42) continue; const a = (px - OX) / S, bb = (py - OY) / (S * K), x = a * CS + bb * SN, y = -a * SN + bb * CS; if (XS.some((s) => Math.abs(x - s.x) < s.w / 2 + 1) || YS.some((s) => Math.abs(y - s.y) < s.w / 2 + 1)) continue; tree(x, y, { force: true, r: rnd(2.6, 5), dabs: 7, bloom: chance(0.08) ? pick([C.gul, C.copper]) : null }); }
   }
 
+  /* ════════════════════════════ the world ══════════════════════════
+     The same hand, standing further back: the city the ward belongs to,
+     the river along its southern edge, a research campus on the city's
+     rim, and across the bridge the villages and farms. It is a model of
+     its own, in the same metres and painted with the same brushes. The
+     ward's pictures never pass through it, so they stay as they were.
+     Each part of it rolls its own chances (reseed), so a close study
+     paints the same farm the overview does.                          */
+  const reseed = (k) => { R = mulberry32(0x51ab + k * 7919); };
+
+  /* new kinds of wall and roof; only the world's buildings ask for them */
+  function ribbon(B, wl, f, t0, t1, hh, o) {           /* a continuous band of glazing on every floor */
+    const q = B.q(0.035, t0 - 0.06, 0.965, t1 + 0.07);
+    wash(poly(q, 0.3), o.glass || C.win, { d: wl.lit ? 0.5 : 0.74, edge: 0.4, rim: 1.4, gran: 0.2, grad: [1, 0, 0.5] });
+    outline([q[0], q[1]], { w: 0.7, a: 0.55, over: 0.8 }, false); outline([q[3], q[2]], { w: 0.6, a: 0.45, over: 0.8 }, false);
+    const n = Math.max(2, Math.round(B.len / 1.7));
+    for (let k = 1; k < n; k++) { if (chance(0.1)) continue; const s = 0.035 + (0.93 * k) / n, m = B.q(s, t0 - 0.06, s, t1 + 0.07); line(m[0][0], m[0][1], m[3][0], m[3][1], { w: 0.5, a: 0.34, over: 0, flat: true }); }
+    if (f === 0 && wl.i === (o.doorWall ?? 2)) { const dq = B.q(0.45, 0, 0.55, 2.4 / hh); lift(poly(dq, 0.2), 0.7, 0.3, false); wash(poly(dq, 0.3), o.door || hex("#3a5f8a"), { d: 0.8, rim: 1.2 }); outline(dq, { w: 0.7, a: 0.6 }); }
+  }
+  function glazedWall(B, wl, o) {                       /* a glasshouse wall, or the wire mesh of a poultry house */
+    if (o.mesh) {
+      const lo = B.q(0, 0, 1, 0.3); wash(poly(lo, 0.3), o.wall || C.lime, { d: 0.6, edge: 0.4, rim: 1.4 }); if (!wl.lit) wash(poly(lo, 0.3), C.shade, { d: 0.3 }); outline(lo, { w: 0.6, a: 0.5, skip: 0.2 });
+      const up = B.q(0, 0.3, 1, 1); lift(poly(up, 0.2), 0.55, 0.4, false); wash(poly(up, 0.3), C.shade, { d: 0.12, rim: 1 });
+      const n = Math.max(3, Math.round(B.len / 0.7)); for (let k = 1; k < n; k++) { const m = B.q(k / n, 0.3, k / n, 1); line(m[0][0], m[0][1], m[3][0], m[3][1], { w: 0.35, a: 0.28, over: 0, flat: true, jit: 0.2 }); }
+      return;
+    }
+    const q = B.q(0, 0, 1, 1);
+    wash(poly(q, 0.4, -0.4), o.glass || hex("#a9cbd8"), { d: wl.lit ? 0.34 : 0.52, edge: 0.6, rim: 2, vary: 0.5, grad: [1, -1, 0.6] });
+    const n = Math.max(2, Math.round(B.len / 1.5));
+    for (let k = 1; k < n; k++) { const m = B.q(k / n, 0, k / n, 1); line(m[0][0], m[0][1], m[3][0], m[3][1], { w: 0.45, a: 0.36, over: 0, flat: true }); }
+    const m = B.q(0, 0.45, 1, 0.45); line(m[0][0], m[0][1], m[1][0], m[1][1], { w: 0.45, a: 0.32, over: 0, flat: true });
+    const s0 = rnd(0.15, 0.55), a = B.q(s0, 0.08, s0 + 0.07, 0.08), b = B.q(s0 + 0.16, 0.92, s0 + 0.23, 0.92);
+    lift(poly([a[0], a[1], b[1], b[0]], 0.2), 0.5, 0.6, false);
+  }
+  function newRoof(o, h, kind) {
+    const x0 = o.x - o.w / 2, x1 = o.x + o.w / 2, y0 = o.y - o.d / 2, y1 = o.y + o.d / 2;
+    if (kind === "saw") {                                /* north lights turned to the south: rows of glass stepping across the roof */
+      const n = o.teeth || Math.max(2, Math.round(o.d / 4.5)), rise = o.rise || 1.7;
+      lift(poly(hull([P(x0, y0, h), P(x1, y0, h), P(x1, y1, h), P(x0, y1, h), P(x1, y1, h + rise), P(x0, y1, h + rise), P(x0, y0 + o.d / n, h + rise), P(x1, y0 + o.d / n, h + rise)]), 0.3), 1, 0.5);
+      for (let k = 0; k < n; k++) {
+        const ya = y0 + (o.d * k) / n, yb = y0 + (o.d * (k + 1)) / n;
+        const sl = [P(x0, ya, h), P(x1, ya, h), P(x1, yb, h + rise), P(x0, yb, h + rise)], gl = [P(x0, yb, h), P(x1, yb, h), P(x1, yb, h + rise), P(x0, yb, h + rise)], end = [P(x1, ya, h), P(x1, yb, h), P(x1, yb, h + rise)];
+        wash(poly(sl, 0.4), o.roofC || hex("#d5d8d4"), { d: 0.46, edge: 0.55, vary: 0.4, gran: 0.4, grad: [0, 1, 0.4] });
+        wash(poly(end, 0.3), o.wall || C.lime, { d: 0.6, edge: 0.4, rim: 1.6 }); wash(poly(end, 0.3), C.shade, { d: 0.3 });
+        wash(poly(gl, 0.3), o.glass || hex("#7fb0cf"), { d: 0.74, edge: 0.5, rim: 1.6, grad: [1, 0, 0.6] });
+        const m = Math.max(3, Math.round(o.w / 1.7)); for (let i = 1; i < m; i++) { const u = i / m; if (chance(0.1)) continue; line(lerp(gl[0][0], gl[1][0], u), lerp(gl[0][1], gl[1][1], u), lerp(gl[3][0], gl[2][0], u), lerp(gl[3][1], gl[2][1], u), { w: 0.45, a: 0.4, over: 0, flat: true }); }
+        const s0 = rnd(0.1, 0.6); lift(poly([lerp4(gl, s0, 0.1), lerp4(gl, s0 + 0.05, 0.1), lerp4(gl, s0 + 0.12, 0.9), lerp4(gl, s0 + 0.07, 0.9)], 0.1), 0.45, 0.5, false);
+        outline([sl[3], sl[0]], { w: 0.6, a: 0.5 }, false); line(gl[3][0], gl[3][1], gl[2][0], gl[2][1], { w: 0.9, a: 0.7 }); line(gl[0][0], gl[0][1], gl[1][0], gl[1][1], { w: 0.7, a: 0.55 }); line(end[0][0], end[0][1], end[2][0], end[2][1], { w: 0.7, a: 0.55 });
+      }
+      return;
+    }
+    /* a pitched roof along the long side: glass over a glasshouse or an atrium, sheet over a shed */
+    const glass = kind === "glass", long = o.w >= o.d, rise = o.rise || Math.min(o.w, o.d) * 0.24, e = o.eave ?? (glass ? 0.15 : 0.5);
+    const X0 = x0 - e, X1 = x1 + e, Y0 = y0 - e, Y1 = y1 + e;
+    let far, near, gable;
+    if (long) { const r0 = P(X0, o.y, h + rise), r1 = P(X1, o.y, h + rise); far = [P(X0, Y0, h), P(X1, Y0, h), r1, r0]; near = [r0, r1, P(X1, Y1, h), P(X0, Y1, h)]; gable = [P(x1, y0, h), P(x1, o.y, h + rise), P(x1, y1, h)]; }
+    else { const r0 = P(o.x, Y0, h + rise), r1 = P(o.x, Y1, h + rise); far = [P(X0, Y0, h), r0, r1, P(X0, Y1, h)]; near = [r0, P(X1, Y0, h), P(X1, Y1, h), r1]; gable = [P(x0, y1, h), P(o.x, y1, h + rise), P(x1, y1, h)]; }
+    lift(poly(hull(far.concat(near, gable)), 0.3), 1, 0.5);
+    const rc = o.roofC || (glass ? hex("#9cc6dc") : C.tin);
+    wash(poly(far, 0.4), rc, { d: glass ? 0.36 : 0.42, edge: 0.55, vary: 0.4, gran: 0.4 });
+    wash(poly(gable, 0.3), glass ? hex("#bcd9e2") : o.wall || C.lime, { d: 0.5, edge: 0.5, rim: 1.6 }); if (long) wash(poly(gable, 0.3), C.shade, { d: 0.26 });
+    wash(poly(near, 0.4), rc, { d: glass ? 0.58 : 0.62, edge: 0.55, vary: 0.45, gran: glass ? 0.3 : 0.5, grad: glass ? [1, 0, 0.5] : null });
+    if (!long) wash(poly(near, 0.4), C.shade, { d: 0.18 });
+    /* glazing bars, or corrugations, down the near slope */
+    const n = Math.max(3, Math.round((long ? o.w : o.d) / (glass ? 1.4 : 0.8)));
+    for (let k = 1; k < n; k++) { const u = k / n; if (!glass && chance(0.2)) continue; const a = long ? [lerp(near[0][0], near[1][0], u), lerp(near[0][1], near[1][1], u)] : [lerp(near[0][0], near[3][0], u), lerp(near[0][1], near[3][1], u)], b = long ? [lerp(near[3][0], near[2][0], u), lerp(near[3][1], near[2][1], u)] : [lerp(near[1][0], near[2][0], u), lerp(near[1][1], near[2][1], u)]; line(a[0], a[1], b[0], b[1], { w: glass ? 0.5 : 0.42, a: glass ? 0.42 : 0.26, over: 0, flat: true }); }
+    if (glass) { const p0 = long ? [lerp4(near, 0, 0.5), lerp4(near, 1, 0.5)] : null; if (p0) line(p0[0][0], p0[0][1], p0[1][0], p0[1][1], { w: 0.45, a: 0.35, over: 0 }); for (let i = 0; i < 2; i++) { const s0 = rnd(0.1, 0.8); lift(poly([lerp4(near, s0, 0.05), lerp4(near, s0 + 0.04, 0.05), lerp4(near, s0 + 0.1, 0.95), lerp4(near, s0 + 0.06, 0.95)], 0.1), 0.5, 0.6, false); } }
+    outline(near, { w: 0.85, a: 0.65, skip: 0.08 }); outline(gable, { w: 0.7, a: 0.5, skip: 0.2 }); line(near[0][0], near[0][1], near[1][0], near[1][1], { w: 1.1, a: 0.75 });
+  }
+  /* a point on a quad: u along its first edge, v from that edge to the opposite one */
+  const lerp4 = (q, u, v) => [lerp(lerp(q[0][0], q[1][0], u), lerp(q[3][0], q[2][0], u), v), lerp(lerp(q[0][1], q[1][1], u), lerp(q[3][1], q[2][1], u), v)];
+  function labRoof(o, h) {                              /* skylights, exhaust stacks and the air handling plant on a laboratory's roof */
+    const at = (lx, ly, z = 0) => P(o.x + lx, o.y + ly, h + z);
+    const n = Math.max(2, Math.floor((o.w - 4) / 4.4));
+    for (let i = 0; i < n; i++) { const lx = -o.w / 2 + 2.6 + (i * (o.w - 5.2)) / Math.max(1, n - 1), q = [at(lx - 1.3, -o.d * 0.3, 0.3), at(lx + 1.3, -o.d * 0.3, 0.3), at(lx + 1.3, -o.d * 0.02, 0.3), at(lx - 1.3, -o.d * 0.02, 0.3)]; lift(poly(q, 0.2), 0.8, 0.3); wash(poly(q, 0.3), hex("#8fb9d6"), { d: 0.7, edge: 0.4, rim: 1.2 }); outline(q, { w: 0.6, a: 0.55, skip: 0.1 }); }
+    subBox(o, o.w * 0.22, o.d * 0.22, Math.min(7, o.w * 0.3), 3.2, h, 1.9);
+    const fan = at(o.w * 0.22, o.d * 0.22, 1.9); ix.strokeStyle = INK; ix.globalAlpha = 0.5; ix.lineWidth = 0.7 * inkScale; ix.beginPath(); ix.ellipse(fan[0], fan[1], 0.9 * S, 0.9 * S * K, 0, 0, TAU); ix.stroke(); ix.globalAlpha = 1;
+    const m = Math.max(3, Math.round(o.w / 5));
+    for (let i = 0; i < m; i++) { const lx = -o.w / 2 + 2 + (i * (o.w * 0.4)) / m, a = at(lx, o.d / 2 - 2, 0), b = at(lx, o.d / 2 - 2, 3.4), r = 0.32 * S; const body = { bb: [a[0] - r - 1, b[1] - r - 1, a[0] + r + 1, a[1] + r + 1], fn: (c) => c.rect(a[0] - r, b[1], r * 2, a[1] - b[1]) }; lift(body, 1, 0.3); wash(body, hex("#b9c0c4"), { d: 0.7, edge: 0.4, rim: 1, grad: [1, 0, 0.8] }); line(a[0] - r, a[1], b[0] - r, b[1], { w: 0.6, a: 0.6, over: 0 }); line(a[0] + r, a[1], b[0] + r, b[1], { w: 0.6, a: 0.6, over: 0 }); dot(b[0], b[1], r / inkScale, { a: 0.6 }); }
+  }
+
+  /* ── the river ───────────────────────────────────────────────────── */
+  const RIV = {
+    c: (x) => 3.4 * Math.sin(x / 60) + 1.6 * (Math.sin(x / 19 + 1.3) - Math.sin(1.3)) + 9 * smooth(-110, -280, x) * Math.sin((x + 110) / 46),
+    w: (x) => 22.5 + 2.4 * Math.sin(x / 41 + 0.7) + 5 * smooth(-150, -300, x),
+    z: 2.4,
+  };
+  const nBank = (x) => RIV.c(x) - RIV.w(x) / 2, sBank = (x) => RIV.c(x) + RIV.w(x) / 2;
+  const wet = (x, y, pad = 0) => y > nBank(x) - pad && y < sBank(x) + pad;
+
+  /* ── roads: straight runs, in metres, so anything placed can ask whether it stands on one ── */
+  const WR = [];
+  function wroad(ax, ay, bx, by, w, kind = "city") { WR.push(ax === bx ? { x0: ax - w / 2, x1: ax + w / 2, y0: Math.min(ay, by), y1: Math.max(ay, by), w, kind, vert: true } : { x0: Math.min(ax, bx), x1: Math.max(ax, bx), y0: ay - w / 2, y1: ay + w / 2, w, kind, vert: false }); }
+  const onRoad = (x, y, pad = 0) => WR.some((r) => x > r.x0 - pad && x < r.x1 + pad && y > r.y0 - pad && y < r.y1 + pad);
+  const AVX = [-110, -62, 0, 46, 92, 138, 184, 230, 276, 322], STY = [-324, -280, -236, -192, -148, -104, -62, -24];
+  const avW = (x) => (x === 0 ? 9 : 6), stW = (y) => (y === -62 ? 8 : y === -24 ? 7 : 6);
+  const cblock = (i, j) => ({ x0: AVX[i] + avW(AVX[i]) / 2 + 1.2, x1: AVX[i + 1] - avW(AVX[i + 1]) / 2 - 1.2, y0: STY[j] + stW(STY[j]) / 2 + 1.2, y1: STY[j + 1] - stW(STY[j + 1]) / 2 - 1.2 });
+  function worldRoads() {
+    WR.length = 0;
+    for (const x of AVX) {
+      if (x === 0) { wroad(0, -380, 0, nBank(0) - 0.3, 9); wroad(0, sBank(0) + 0.3, 0, 380, 7, "rural"); continue; }
+      if (x === -62) { wroad(x, -380, x, -192, 6); wroad(x, -104, x, -24, 6); continue; }
+      wroad(x, -380, x, -24, avW(x));
+    }
+    for (const y of STY) {
+      if (y === -148) { wroad(0, y, 380, y, 6); continue; }
+      if (y === -62) { wroad(-110, y, 380, y, 8); wroad(-420, y, -110, y, 5, "rural"); continue; }
+      wroad(-110, y, 380, y, stW(y));
+    }
+    wroad(-176, -300, -176, -62, 4.5, "rural"); wroad(-420, -150, -110, -150, 4, "rural"); wroad(-246, -62, -246, -26, 3.4, "lane");
+    wroad(-420, 44, 380, 44, 5, "rural"); wroad(-50, 44, -50, 142, 3.4, "lane"); wroad(-96, 100, -4, 100, 3, "lane");
+    wroad(-420, 152, 380, 152, 3, "lane"); wroad(124, 44, 124, 380, 3, "lane"); wroad(-160, 44, -160, 380, 3, "lane");
+  }
+  function paintRoads() {
+    const q = (r) => [P(r.x0, r.y0), P(r.x1, r.y0), P(r.x1, r.y1), P(r.x0, r.y1)], city = (r) => r.kind === "city";
+    for (const r of WR) lift(poly(q(r), city(r) ? 1.4 : 2), city(r) ? 0.86 : r.kind === "lane" ? 0.45 : 0.7, 1.2);
+    for (const r of WR) wash(poly(q(r), city(r) ? 1.4 : 2.2), city(r) ? C.road : r.kind === "lane" ? hex("#d8c49a") : hex("#d9cbb0"), { d: city(r) ? 0.36 : r.kind === "lane" ? 0.3 : 0.34, edge: 0.35, rim: 3, vary: 0.6, gran: 0.6, reg: true, dry: 0.14 });
+    for (const r of WR) {                     /* kerbs in the city, in short strokes that stop and start */
+      if (!city(r)) continue;
+      const L = r.vert ? r.y1 - r.y0 : r.x1 - r.x0, n = Math.ceil(L / 4.5);
+      for (const side of [0, 1]) for (let k = 0; k < n; k++) {
+        if (chance(0.3)) continue;
+        const t0 = k / n, t1 = (k + 0.8) / n, p0 = r.vert ? [side ? r.x1 : r.x0, lerp(r.y0, r.y1, t0)] : [lerp(r.x0, r.x1, t0), side ? r.y1 : r.y0], p1 = r.vert ? [p0[0], lerp(r.y0, r.y1, t1)] : [lerp(r.x0, r.x1, t1), p0[1]];
+        const mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2;
+        if (WR.some((o) => o !== r && mx > o.x0 - 1.5 && mx < o.x1 + 1.5 && my > o.y0 - 1.5 && my < o.y1 + 1.5)) continue;
+        const A = P(p0[0], p0[1]), B2 = P(p1[0], p1[1]); if (regAt(A[0], A[1]) < 0.64 || regAt(B2[0], B2[1]) < 0.64) continue;
+        line(A[0], A[1], B2[0], B2[1], { w: 0.7, a: 0.4, jit: 0.8 });
+      }
+    }
+    /* the main road's centre line */
+    for (let y = -380; y < 380; y += 7) { if (wet(0, y, 2) || WR.some((o) => !o.vert && y + 1.7 > o.y0 - 1 && y < o.y1 + 1)) continue; const q2 = [P(-0.2, y), P(0.2, y), P(0.2, y + 3.2), P(-0.2, y + 3.2)]; lift(poly(q2, 0.3), 0.7, 0.4, false); }
+  }
+
+  /* ── the land: fields in strips, each its own crop ───────────────── */
+  const CROP = {
+    paddy: { c: hex("#93ba58"), r: "#4f7c42", sp: 1.7 }, young: { c: hex("#b9d07c"), r: "#6c9548", sp: 1.7 }, wheat: { c: hex("#d9bf68"), r: "#a07a32", sp: 1.5 },
+    mustard: { c: hex("#eccb3c"), r: "#b48a1e", sp: 1.9 }, ploughed: { c: hex("#c79b6b"), r: "#7d5a3c", sp: 1.15 }, fallow: { c: hex("#d6c795"), r: "#a3926a", sp: 0 }, fodder: { c: hex("#73a04a"), r: "#3f6b3f", sp: 1.3 },
+  };
+  const CROPS = ["paddy", "paddy", "paddy", "young", "young", "wheat", "wheat", "mustard", "ploughed", "ploughed", "fallow", "fodder"];
+  const FIELDS = [];
+  /* cut a block of land into strips, and the strips into fields; `along` is the way the rows run */
+  function strips(x0, y0, x1, y1, along, k, keep) {
+    reseed(k);
+    const X = along === "x", a0 = X ? y0 : x0, a1 = X ? y1 : x1, b0 = X ? x0 : y0, b1 = X ? x1 : y1;
+    for (let a = a0; a < a1 - 3; ) {
+      const wdt = Math.min(rnd(8, 17), a1 - a);
+      for (let b = b0; b < b1 - 3; ) { const l = Math.min(rnd(26, 66), b1 - b), crop = pick(CROPS), f = X ? [b, a, b + l, a + wdt] : [a, b, a + wdt, b + l]; if (!keep || keep((f[0] + f[2]) / 2, (f[1] + f[3]) / 2)) FIELDS.push({ q: f, crop, along }); b += l; }
+      a += wdt;
+    }
+  }
+  function field(fd) {
+    const [x0, y0, x1, y1] = fd.q, k = CROP[fd.crop], g = 0.75;
+    if (Math.max(seen(x0, y0), seen(x1, y0), seen(x1, y1), seen(x0, y1), seen((x0 + x1) / 2, (y0 + y1) / 2)) < 0.25) return;
+    const q = [P(x0 + g, y0 + g), P(x1 - g, y0 + g), P(x1 - g, y1 - g), P(x0 + g, y1 - g)];
+    lift(poly(q, 1), 0.3, 1.2, false);
+    wash(poly(q, 1.4), k.c, { d: rnd(0.36, 0.52), edge: 0.55, rim: 3.4, vary: 0.7, gran: 0.6, reg: true, dry: 0.15, bloom: 0.5 });
+    if (!k.sp) { for (let i = 0; i < 6; i++) { const p = P(rnd(x0 + 2, x1 - 2), rnd(y0 + 2, y1 - 2)); wash(blob(p[0], p[1], rnd(6, 16) * (S / 12), rnd(3, 6) * (S / 12), 0.4, 8), chance(0.6) ? C.grass : C.grass2, { d: rnd(0.25, 0.45), edge: 0.5, rim: 2, reg: true, dry: 0.25, soft: 1.1 }); } return; }
+    const X = fd.along === "x", a0 = (X ? y0 : x0) + g + k.sp * 0.6, a1 = (X ? y1 : x1) - g, b0 = (X ? x0 : y0) + g + 0.6, b1 = (X ? x1 : y1) - g - 0.6;
+    for (let a = a0; a < a1; a += k.sp * rnd(0.9, 1.1)) {
+      if (chance(0.12)) continue;
+      const A = X ? P(b0, a) : P(a, b0), B2 = X ? P(b1, a) : P(a, b1);
+      if (regAt(A[0], A[1]) < 0.6 && regAt(B2[0], B2[1]) < 0.6) continue;
+      line(A[0], A[1], B2[0], B2[1], { w: 0.55, a: rnd(0.16, 0.28), col: k.r, over: 0, jit: 0.5, flat: true });
+    }
+  }
+
+  /* ── the river, the bank on the far side, and light on the water ── */
+  function paintRiver() {
+    const xs = []; for (let x = -440; x <= 420; x += 4) xs.push(x);
+    const nTop = xs.map((x) => P(x, nBank(x), 0)), nLow = xs.map((x) => P(x, nBank(x), -RIV.z)), sTop = xs.map((x) => P(x, sBank(x), 0));
+    const bank = poly(nTop.concat(nLow.slice().reverse()), 0.6), water = poly(nLow.concat(sTop.slice().reverse()), 1);
+    lift(many([bank, water]), 0.92, 1.4);
+    wash(bank, C.earth2, { d: 0.5, edge: 0.6, rim: 2.4, vary: 0.6, gran: 0.6, reg: true });
+    const gx = xs.filter((x) => x > -112 && x < 330), ghat = poly(gx.map((x) => P(x, nBank(x), 0)).concat(gx.slice().reverse().map((x) => P(x, nBank(x), -RIV.z))), 0.5);
+    wash(ghat, C.stone, { d: 0.5, edge: 0.5, rim: 2, vary: 0.5, gran: 0.5, reg: true });
+    wash(bank, C.shade, { d: 0.28, edge: 0.3, rim: 2, reg: true });
+    wash(water, C.water, { d: 0.62, edge: 0.75, rim: 6, vary: 0.7, gran: 0.4, grad: [0, 1, 0.5], reg: true, bloom: 1, ro: 0 });
+    const ch = xs.map((x) => P(x, RIV.c(x) - RIV.w(x) * 0.1, -RIV.z * 0.55)).concat(xs.slice().reverse().map((x) => P(x, RIV.c(x) + RIV.w(x) * 0.18, -RIV.z * 0.35)));
+    wash(poly(ch, 3), C.water2, { d: 0.26, edge: 0.2, rim: 8, soft: 3, vary: 0.8, reg: true, ro: 0 });
+    const sh = nLow.concat(xs.slice().reverse().map((x) => P(x, nBank(x) + 2.6, -RIV.z)));
+    wash(poly(sh, 1), C.water2, { d: 0.3, edge: 0.3, rim: 3, soft: 1.5, reg: true, ro: 0 });
+    /* a sandbar where the river bends */
+    for (let i = 0; i < 90; i++) { const x = rnd(-380, 360), c = P(x, RIV.c(x) + rnd(-0.34, 0.36) * RIV.w(x), -RIV.z * 0.5), l = rnd(10, 30) * (S / 12); if (regAt(c[0], c[1]) < 0.5) continue; lift(poly([[c[0] - l, c[1]], [c[0] + l, c[1] + l * 0.39], [c[0] + l, c[1] + l * 0.39 + 1.4], [c[0] - l, c[1] + 1.4]], 0.4), 0.5, 0.8, false); }
+    /* the lip of each bank, and reeds where nobody has built */
+    for (let i = 0; i < xs.length - 1; i++) {
+      for (const [row, a0] of [[nTop, 0.5], [nLow, 0.36], [sTop, 0.5]]) { const a = row[i], b = row[i + 1]; if (chance(0.3) || regAt(a[0], a[1]) < 0.66 || regAt(b[0], b[1]) < 0.66) continue; line(a[0], a[1], b[0], b[1], { w: 0.8, a: a0, jit: 1, flat: true }); }
+      const x = xs[i]; if ((x > -116 && x < 330) || chance(0.45)) continue;
+      for (const [row, up] of [[sTop, 1], [nLow, 1]]) { const q = row[i]; if (regAt(q[0], q[1]) < 0.62) continue; for (let k = 0; k < 3; k++) line(q[0] + rnd(-3, 3), q[1] + 2, q[0] + rnd(-5, 5), q[1] - up * rnd(5, 12) * (S / 8), { w: 0.6, a: 0.45, col: "#4f6b3a", over: 0, flat: true }); }
+    }
+    /* steps down to the water along the city */
+    for (let k = 1; k <= 3; k++) { const z = (-RIV.z * k) / 4; for (let x = -108; x < 326; x += 6) { if (chance(0.35)) continue; const a = P(x, nBank(x), z), b = P(x + 5, nBank(x + 5), z); if (regAt(a[0], a[1]) < 0.66) continue; line(a[0], a[1], b[0], b[1], { w: 0.55, a: 0.3, over: 0, flat: true }); } }
+  }
+
+  /* ── things only the world holds ─────────────────────────────────── */
+  function bridge(x, y0, y1, w) {
+    const yc = (y0 + y1) / 2, len = y1 - y0;
+    shadows.push(hull([P(x - w / 2, y0), P(x + w / 2, y0), P(x + w / 2 + 2.2, y1), P(x - w / 2 + 2.2, y1), P(x + w / 2 + 2.2, y0 + 3)].map((p) => [p[0], p[1] + RIV.z * S * HZ * 0.6])));
+    objs.push({ d: depth(x, y0) - 2, force: true, draw() {
+      for (const t of [0.22, 0.5, 0.78]) box(x, lerp(y0, y1, t), w * 0.62, 1.8, 0, -RIV.z - 0.4, -1.1, C.stone, hex("#c9bfac"), { dl: 0.45, ds: 0.7, dt: 0.3 });
+      const deck = box(x, yc, w, len, 0, -1.1, 0, C.road, hex("#d3cab8"), { dl: 0.5, ds: 0.78, dt: 0.42 });
+      for (let y = y0 + 1; y < y1 - 2; y += 6) { const q = [P(x - 0.2, y), P(x + 0.2, y), P(x + 0.2, y + 3), P(x - 0.2, y + 3)]; lift(poly(q, 0.2), 0.7, 0.4, false); }
+      for (const s of [-1, 1]) box(x + s * (w / 2 - 0.3), yc, 0.6, len, 0, 0, 1.05, C.lime, C.lime, { dl: 0.25, ds: 0.55, dt: 0.3 });
+      for (let y = y0 + 3; y < y1; y += 9) { const a = P(x + w / 2 - 0.3, y, 1), t = P(x + w / 2 - 0.3, y, 6); line(a[0], a[1], t[0], t[1], { w: 1, a: 0.7, over: 0, jit: 0.2 }); line(t[0], t[1], t[0] - 6 * (S / 12), t[1] + 3 * (S / 12), { w: 0.8, a: 0.6, over: 0 }); }
+      void deck;
+    } });
+  }
+  function wtower(tx, ty, zt = 12.5, rr = 4) {
+    if (gone(tx, ty)) return;
+    shadowOf(rect(tx, ty, 6, 6), zt + 4.5, 0.8);
+    objs.push({ d: depth(tx, ty), draw() {
+      const legs = rect(tx, ty, rr * 1.05, rr * 1.05), r = rr * S;
+      legs.forEach((c) => { const a = P(c[0], c[1], 0), t = P(c[0], c[1], zt); line(a[0], a[1], t[0], t[1], { w: 1.4, a: 0.75, over: 0 }); });
+      for (const z of [zt * 0.28, zt * 0.6, zt * 0.88]) outline(legs.map((c) => P(c[0], c[1], z)), { w: 0.7, a: 0.5 });
+      for (let i = 0; i < 4; i++) { const a = P(legs[i][0], legs[i][1], zt * 0.28), b2 = P(legs[(i + 1) % 4][0], legs[(i + 1) % 4][1], zt * 0.6); line(a[0], a[1], b2[0], b2[1], { w: 0.5, a: 0.35 }); }
+      const a = P(tx, ty, zt), t = P(tx, ty, zt + 4.6);
+      const body = { bb: [a[0] - r, t[1] - r * K, a[0] + r, a[1] + r * K], fn: (c) => { c.moveTo(a[0] - r, a[1]); c.lineTo(t[0] - r, t[1]); c.ellipse(t[0], t[1], r, r * K, 0, Math.PI, 0); c.lineTo(a[0] + r, a[1]); c.ellipse(a[0], a[1], r, r * K, 0, 0, Math.PI); c.closePath(); } };
+      lift(body, 1, 0.6); wash(body, hex("#d9dcd6"), { d: 0.5, edge: 0.6, rim: 4, grad: [1, 0, 0.9] });
+      wash({ bb: body.bb, fn: (c) => { c.moveTo(a[0] + r * 0.25, a[1] + r * K); c.lineTo(t[0] + r * 0.25, t[1] - r * K * 0.2); c.lineTo(t[0] + r, t[1]); c.lineTo(a[0] + r, a[1]); c.closePath(); } }, C.shade, { d: 0.3, soft: 3 });
+      ix.strokeStyle = INK; ix.globalAlpha = 0.7; ix.lineWidth = inkScale; ix.beginPath(); ix.ellipse(t[0], t[1], r, r * K, 0, 0, TAU); ix.stroke(); ix.beginPath(); ix.ellipse(a[0], a[1], r, r * K, 0, 0, Math.PI); ix.stroke(); ix.globalAlpha = 1;
+      line(a[0] - r, a[1], t[0] - r, t[1], { w: 1, a: 0.7, over: 0 }); line(a[0] + r, a[1], t[0] + r, t[1], { w: 1, a: 0.7, over: 0 });
+      const band = P(tx, ty, zt + 2.3); ix.strokeStyle = "#2457ce"; ix.globalAlpha = 0.6; ix.lineWidth = 2.4 * inkScale; ix.beginPath(); ix.ellipse(band[0], band[1], r, r * K, 0, 0.1, Math.PI - 0.1); ix.stroke(); ix.globalAlpha = 1;
+    } });
+  }
+  /* an open cattle shed: a floor in shadow, a back wall with its trough, posts, and a sheet roof */
+  function shed(x, y, w, d, h) {
+    if (gone(x, y)) return;
+    const x0 = x - w / 2, x1 = x + w / 2, y0 = y - d / 2, y1 = y + d / 2;
+    shadowOf(rect(x, y, w, d), h, 0.75);
+    objs.push({ d: depth(x, y0) - 0.5, draw() {
+      const fl = [P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)];
+      lift(poly(fl, 0.4), 0.85, 0.6); wash(poly(fl, 0.5), C.cement, { d: 0.42, edge: 0.4, rim: 2 }); wash(poly(fl, 0.5), C.shade, { d: 0.34, edge: 0.3 });
+      const bw = [P(x0, y0, 0), P(x1, y0, 0), P(x1, y0, 1.7), P(x0, y0, 1.7)]; wash(poly(bw, 0.4), C.lime, { d: 0.5, edge: 0.5, rim: 1.6 }); wash(poly(bw, 0.4), C.shade, { d: 0.3 }); outline(bw, { w: 0.7, a: 0.5, skip: 0.2 });
+      box(x, y0 + 1, w - 1.2, 0.9, 0, 0, 0.6, hex("#bdb6a6"), C.stone, { dl: 0.4, ds: 0.6, dt: 0.5 });
+      const ew = [P(x1, y0, 0), P(x1, y1, 0), P(x1, y1, 1.2), P(x1, y0, 1.7)]; lift(poly(ew, 0.3), 1, 0.4); wash(poly(ew, 0.4), C.lime, { d: 0.55, edge: 0.5, rim: 1.6 }); wash(poly(ew, 0.4), C.shade, { d: 0.3 }); outline(ew, { w: 0.7, a: 0.55 });
+      for (let i = 0; i <= Math.round(w / 4.5); i++) { const px = lerp(x0 + 0.3, x1 - 0.3, i / Math.round(w / 4.5)), a = P(px, y0 + 0.3, 0), t = P(px, y0 + 0.3, h); line(a[0], a[1], t[0], t[1], { w: 0.9, a: 0.55, over: 0, jit: 0.2 }); }
+      newRoof({ x, y, w, d, roofC: hex("#a9b6bd"), wall: C.lime, eave: 0.7, rise: 1.4 }, h, "gable");
+    } });
+    objs.push({ d: depth(x, y1) + 0.8, draw() { for (let i = 0; i <= Math.round(w / 4.5); i++) { const px = lerp(x0 + 0.3, x1 - 0.3, i / Math.round(w / 4.5)), a = P(px, y1 - 0.2, 0), t = P(px, y1 - 0.2, h); lift(poly([[a[0] - 1.2, a[1]], [a[0] + 1.2, a[1]], [t[0] + 1.2, t[1]], [t[0] - 1.2, t[1]]], 0), 0.9, 0.3, false); line(a[0], a[1], t[0], t[1], { w: 1.1, a: 0.7, over: 0, jit: 0.2 }); } } });
+  }
+  function stack(x, y, r = 2.2, h = 3.4) {
+    if (gone(x, y)) return;
+    shadows.push({ ell: P(x + SUN[0] * h * 0.6, y + SUN[1] * h * 0.6, 0), rx: r * S * 1.1, ry: r * S * K * 1.05 });
+    objs.push({ d: depth(x, y) + 0.2, draw() {
+      const b = P(x, y, 0), t = P(x, y, h), R0 = r * S, ry = R0 * K, mid = b[1] - (b[1] - t[1]) * 0.5;
+      const p = { bb: [b[0] - R0 - 2, t[1] - 2, b[0] + R0 + 2, b[1] + ry + 2], fn: (c) => { c.moveTo(b[0] - R0, b[1]); c.bezierCurveTo(b[0] - R0 * 1.04, mid, t[0] - R0 * 0.5, t[1], t[0], t[1]); c.bezierCurveTo(t[0] + R0 * 0.5, t[1], b[0] + R0 * 1.04, mid, b[0] + R0, b[1]); c.ellipse(b[0], b[1], R0, ry, 0, 0, Math.PI); c.closePath(); } };
+      lift(p, 1, 0.5); wash(p, hex("#e3bd5e"), { d: 0.74, edge: 0.6, rim: 2, gran: 0.5, vary: 0.4, grad: [1, 0.3, 0.6] });
+      wash({ bb: p.bb, fn: (c) => { c.moveTo(t[0] + R0 * 0.1, t[1] + 2); c.bezierCurveTo(t[0] + R0 * 0.2, mid, b[0] + R0 * 0.3, b[1], b[0] + R0 * 0.4, b[1] + ry); c.lineTo(b[0] + R0 * 1.1, b[1]); c.bezierCurveTo(b[0] + R0, mid, t[0] + R0 * 0.5, t[1], t[0] + R0 * 0.1, t[1] + 2); c.closePath(); } }, C.shade, { d: 0.26, soft: 1.5, edge: 0.2 });
+      for (let i = 0; i < 7; i++) { const u = rnd(-0.85, 0.85); curve([[t[0] + u * R0 * 0.1, t[1] + 2], [b[0] + u * R0 * 0.75, mid], [b[0] + u * R0 * 0.95, b[1] + ry * 0.5 * Math.sqrt(1 - u * u)]], { w: 0.5, a: 0.3, col: "#8a6a2a" }); }
+      ix.save(); ix.strokeStyle = INK; ix.globalAlpha = 0.55; ix.lineWidth = 0.75 * inkScale; ix.beginPath(); p.fn(ix); ix.stroke(); ix.restore();
+    } });
+  }
+  /* cattle and goats standing in profile, the way the ward's dogs are drawn: a little larger than life */
+  const COW = [[0.08, 0.6], [0.2, 0.63], [0.45, 0.62], [0.6, 0.64], [0.66, 0.73], [0.73, 0.66], [0.8, 0.64], [0.86, 0.69], [0.92, 0.65], [0.995, 0.48], [0.94, 0.43], [0.86, 0.5], [0.78, 0.42], [0.74, 0.34], [0.745, 0.0], [0.69, 0.0], [0.68, 0.29], [0.645, 0.0], [0.6, 0.0], [0.6, 0.32], [0.3, 0.32], [0.285, 0.0], [0.235, 0.0], [0.21, 0.26], [0.18, 0.0], [0.13, 0.0], [0.12, 0.34], [0.06, 0.46]];
+  const GOAT = [[0.1, 0.62], [0.5, 0.63], [0.68, 0.66], [0.77, 0.8], [0.84, 0.9], [0.97, 0.8], [0.93, 0.74], [0.84, 0.76], [0.76, 0.6], [0.72, 0.44], [0.72, 0.0], [0.67, 0.0], [0.66, 0.36], [0.62, 0.0], [0.58, 0.0], [0.58, 0.4], [0.28, 0.4], [0.26, 0.0], [0.21, 0.0], [0.2, 0.36], [0.17, 0.0], [0.12, 0.0], [0.1, 0.42]];
+  function beast(x, y, o = {}) {
+    if (gone(x, y)) return;
+    const goat = !!o.goat, len = (goat ? 1.3 : 2.3) * S * (o.scale || 1) * Math.max(1, 8 / S), f = o.flip ? -1 : 1, b = P(x, y, 0), col = o.col || hex("#efe8da");
+    if (o.id) man.animals.push({ id: o.id, kind: goat ? "goat" : "cow", pose: "stand", at: [b[0], b[1] - len * 0.62], base: b, tag: "", map: [x, y] });
+    shadows.push({ ell: [b[0] + len * 0.14, b[1] + 1], rx: len * 0.52, ry: len * 0.15 });
+    objs.push({ d: depth(x, y) + 0.5 + (o.bias || 0), draw() {
+      const q = (u, v) => [b[0] + f * (u - 0.5) * len, b[1] - v * len], pts = (goat ? GOAT : COW).map(([u, v]) => q(u, v));
+      const body = { bb: [b[0] - len * 0.62, b[1] - len * 1.0, b[0] + len * 0.62, b[1] + 2], fn: (c) => { c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]); c.closePath(); } };
+      lift(body, 1, 0.45); wash(body, col, { d: 0.78, edge: 0.55, rim: 1.6, soft: 0.45, gran: 0.25, rough: 0.2, grad: [0, 1, 0.5] });
+      if (o.patch) { const pp = q(0.36, 0.5); wash(blob(pp[0], pp[1], len * 0.12, len * 0.08, 0.3, 7), o.patch, { d: 0.8, soft: 0.4, rim: 1 }); }
+      ix.save(); ix.strokeStyle = INK; ix.globalAlpha = 0.62; ix.lineWidth = 0.75 * inkScale; ix.beginPath(); body.fn(ix); ix.stroke(); ix.restore();
+      const e = q(goat ? 0.9 : 0.92, goat ? 0.82 : 0.6); dot(e[0], e[1], 0.8, { a: 0.85 });
+      if (goat) { const h0 = q(0.83, 0.9), h1 = q(0.76, 0.99); curve([h0, q(0.78, 0.96), h1], { w: 0.8, a: 0.7 }); const t0 = q(0.1, 0.62), t1 = q(0.04, 0.72); line(t0[0], t0[1], t1[0], t1[1], { w: 0.9, a: 0.7, over: 0 }); const ea = q(0.83, 0.84), eb = q(0.79, 0.76); line(ea[0], ea[1], eb[0], eb[1], { w: 1.2, a: 0.6, over: 0 }); }
+      else { const h0 = q(0.855, 0.69), h1 = q(0.84, 0.79), h2 = q(0.885, 0.68), h3 = q(0.91, 0.78); curve([h0, q(0.83, 0.75), h1], { w: 0.9, a: 0.75 }); curve([h2, q(0.9, 0.74), h3], { w: 0.9, a: 0.75 }); const ea = q(0.86, 0.62), eb = q(0.79, 0.6); line(ea[0], ea[1], eb[0], eb[1], { w: 1.4, a: 0.55, over: 0 }); curve([q(0.075, 0.58), q(0.03, 0.42), q(0.045, 0.2)], { w: 0.8, a: 0.7 }); dot(q(0.045, 0.19)[0], q(0.045, 0.19)[1], 1.1, { a: 0.7 }); }
+    } });
+  }
+  function hens(x, y, n, spread = 4) { if (gone(x, y)) return; const list = []; for (let i = 0; i < n; i++) list.push([x + rnd(-spread, spread), y + rnd(-spread, spread) * 0.8]); objs.push({ d: depth(x, y) + 0.3, draw() { for (const [hx, hy] of list) { const p = P(hx, hy, 0), r = Math.max(1.4, 0.34 * S); wash(blob(p[0], p[1] - r * 0.7, r * 1.1, r * 0.8, 0.2, 7), hex("#f7f3ea"), { d: 0.25, soft: 0.3, rim: 1, edge: 0.6 }); ix.strokeStyle = INK; ix.globalAlpha = 0.5; ix.lineWidth = 0.6 * inkScale; ix.beginPath(); ix.ellipse(p[0], p[1] - r * 0.7, r * 1.1, r * 0.8, 0, 0, TAU); ix.stroke(); ix.globalAlpha = 1; dot(p[0] + r * 0.9, p[1] - r * 1.3, 0.55, { col: "#d9453a", a: 0.9 }); } } }); }
+  function tractor(x, y, rot) {
+    if (gone(x, y)) return;
+    shadowOf(rect(x - Math.cos(rot) * 2, y - Math.sin(rot) * 2, 7.5, 2.2, rot), 1.8, 0.9);
+    objs.push({ d: depth(x, y) + 0.4, draw() {
+      const c = Math.cos(rot), s = Math.sin(rot);
+      box(x - c * 4.6, y - s * 4.6, 3.6, 2.1, rot, 0.7, 1.5, hex("#d8b45a"), hex("#a87a3f"));
+      const t = P(x - c * 4.6, y - s * 4.6, 1.8); for (let i = 0; i < 7; i++) wash(blob(t[0] + rnd(-1.4, 1.4) * S, t[1] + rnd(-0.6, 0.6) * S * K, rnd(0.6, 1.1) * S, rnd(0.4, 0.7) * S, 0.25, 6), pick([hex("#e3bd5e"), hex("#cfa64a"), hex("#86a956")]), { d: 0.8, soft: 0.4, rim: 1, edge: 0.4 });
+      box(x + c * 0.5, y + s * 0.5, 1.8, 1.1, rot, 0.7, 1.6, hex("#c9453a"), hex("#b13a30"));
+      box(x - c * 0.7, y - s * 0.7, 0.8, 1.2, rot, 0.7, 2.3, hex("#2f3a34"), hex("#c9453a"), { dl: 0.7, ds: 0.9, dt: 0.8 });
+      for (const [l, rr] of [[-0.8, 0.75], [1.0, 0.42]]) { const p = P(x + c * l + s * 1.0, y + s * l - c * 1.0, rr); wash(blob(p[0], p[1], rr * S * 1.05, rr * S * 1.05, 0.05, 9), hex("#2a2a30"), { d: 0.95, soft: 0.4, rim: 1 }); }
+    } });
+  }
+  function boat(x, y, rot, len = 7) {
+    objs.push({ d: depth(x, y) - 3, force: true, draw() {
+      const c = Math.cos(rot), s = Math.sin(rot), z = -RIV.z * 0.6, at = (l, wd, zz = z) => P(x + c * l - s * wd, y + s * l + c * wd, zz);
+      const rim = [at(-len / 2, 0), at(-len * 0.3, -0.75), at(len * 0.3, -0.75), at(len / 2, 0), at(len * 0.3, 0.75), at(-len * 0.3, 0.75)], side = [at(-len / 2, 0), at(-len * 0.3, 0.75), at(len * 0.3, 0.75), at(len / 2, 0), at(len * 0.3, 0.6, z - 0.5), at(-len * 0.3, 0.6, z - 0.5)];
+      lift(poly(hull(rim.concat(side)), 0.2), 1, 0.4); wash(poly(side, 0.3), hex("#6a4a3a"), { d: 0.85, rim: 1.2, edge: 0.4 }); wash(poly(rim, 0.3), hex("#b98a62"), { d: 0.7, rim: 1.2, edge: 0.4 }); outline(rim, { w: 0.7, a: 0.6 });
+      const p = at(-len * 0.32, 0, z), tp = P(x - c * len * 0.32 + 1.5, y - s * len * 0.32, z + 4.5); line(p[0], p[1], tp[0], tp[1], { w: 0.8, a: 0.7, over: 0 });
+      lift(poly([[rim[0][0] - 10 * (S / 12), rim[0][1] + 3], [rim[3][0] + 14 * (S / 12), rim[3][1] + 3], [rim[3][0] + 14 * (S / 12), rim[3][1] + 4.4], [rim[0][0] - 10 * (S / 12), rim[0][1] + 4.4]], 0.4), 0.5, 0.6, false);
+    } });
+  }
+  function dish(x, y, r = 3.2) {
+    if (gone(x, y)) return;
+    shadowOf(rect(x, y, r * 1.3, r * 1.3), 4, 0.8);
+    objs.push({ d: depth(x, y) + 0.3, draw() {
+      box(x, y, 1.8, 1.8, 0, 0, 1.4, C.cement, C.lime, { dl: 0.3, ds: 0.6, dt: 0.4 });
+      const a = P(x, y, 1.4), b = P(x, y, 2.8 + r * 0.3); lift(poly([[a[0] - 0.4 * S, a[1]], [a[0] + 0.4 * S, a[1]], [b[0] + 0.25 * S, b[1]], [b[0] - 0.25 * S, b[1]]], 0.2), 1, 0.3); wash(poly([[a[0] - 0.4 * S, a[1]], [a[0] + 0.4 * S, a[1]], [b[0] + 0.25 * S, b[1]], [b[0] - 0.25 * S, b[1]]], 0.2), C.stone, { d: 0.6, rim: 1 }); line(a[0] + 0.4 * S, a[1], b[0] + 0.25 * S, b[1], { w: 0.8, a: 0.6, over: 0 });
+      const c = P(x - 0.4, y + 0.3, 2.8 + r * 0.62), R0 = r * S, tilt = -0.5, ry = R0 * 0.5;
+      const back = { bb: [c[0] - R0 - 3, c[1] - R0 - 3, c[0] + R0 + 3, c[1] + R0 + 3], fn: (k) => k.ellipse(c[0] + R0 * 0.08, c[1] + R0 * 0.12, R0, ry * 1.05, tilt, 0, TAU) }, face = { bb: back.bb, fn: (k) => k.ellipse(c[0], c[1], R0, ry, tilt, 0, TAU) };
+      lift(many([back, face]), 1, 0.4); wash(back, hex("#b9bcb6"), { d: 0.7, rim: 1.4, edge: 0.4 }); wash(face, hex("#f2f2ec"), { d: 0.28, rim: 2.4, edge: 0.8, grad: [-1, -1, 0.8] });
+      wash({ bb: back.bb, fn: (k) => k.ellipse(c[0] - R0 * 0.12, c[1] - R0 * 0.1, R0 * 0.72, ry * 0.6, tilt, 0, TAU) }, C.shade, { d: 0.14, soft: 3, edge: 0 });
+      ix.strokeStyle = INK; ix.globalAlpha = 0.7; ix.lineWidth = 0.9 * inkScale; ix.beginPath(); ix.ellipse(c[0], c[1], R0, ry, tilt, 0, TAU); ix.stroke(); ix.globalAlpha = 1;
+      const fz = [c[0] - R0 * 0.18, c[1] - R0 * 0.48]; for (const t of [0.4, 2.3, 4.2]) { const rp = [c[0] + Math.cos(t) * R0 * Math.cos(tilt) - Math.sin(t) * ry * Math.sin(tilt), c[1] + Math.cos(t) * R0 * Math.sin(tilt) + Math.sin(t) * ry * Math.cos(tilt)]; line(rp[0], rp[1], fz[0], fz[1], { w: 0.6, a: 0.6, over: 0 }); } dot(fz[0], fz[1], 1.3, { a: 0.8 });
+    } });
+  }
+  function mast(x, y, h = 16) {
+    if (gone(x, y)) return;
+    objs.push({ d: depth(x, y) + 0.3, draw() {
+      const a = P(x, y, 0), t = P(x, y, h), wb = 0.6 * S, wt = 0.12 * S, n = Math.round(h / 1.4);
+      for (const g of [[-1, -0.6], [1, -0.5], [0.3, 0.9]]) { const gp = P(x + g[0] * h * 0.42, y + g[1] * h * 0.42, 0), gt = P(x, y, h * 0.8); line(gp[0], gp[1], gt[0], gt[1], { w: 0.4, a: 0.26, over: 0, flat: true }); }
+      line(a[0] - wb, a[1], t[0] - wt, t[1], { w: 0.85, a: 0.75, over: 0, jit: 0.15 }); line(a[0] + wb, a[1], t[0] + wt, t[1], { w: 0.85, a: 0.75, over: 0, jit: 0.15 });
+      for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + 1) / n, l0 = [lerp(a[0] - wb, t[0] - wt, u0), lerp(a[1], t[1], u0)], r1 = [lerp(a[0] + wb, t[0] + wt, u1), lerp(a[1], t[1], u1)], l1 = [lerp(a[0] - wb, t[0] - wt, u1), lerp(a[1], t[1], u1)]; line(l0[0], l0[1], r1[0], r1[1], { w: 0.4, a: 0.4, over: 0, flat: true }); line(r1[0], r1[1], l1[0], l1[1], { w: 0.4, a: 0.32, over: 0, flat: true }); }
+      const cb = 1.6 * S; line(t[0] - cb, t[1] + 1.5, t[0] + cb, t[1] - 0.5, { w: 0.8, a: 0.7, over: 0 }); for (const sd of [-1, 1]) { const p = [t[0] + sd * cb, t[1] + (sd < 0 ? 1.5 : -0.5)]; line(p[0], p[1], p[0], p[1] - 0.5 * S, { w: 0.6, a: 0.6, over: 0 }); dot(p[0] - 1, p[1] - 0.5 * S, 0.9, { a: 0.7 }); dot(p[0] + 1.2, p[1] - 0.5 * S + 0.5, 0.9, { a: 0.7 }); }
+      const bx = P(x, y, h * 0.55); lift(poly([[bx[0] - 0.6 * S, bx[1]], [bx[0] + 0.6 * S, bx[1]], [bx[0] + 0.6 * S, bx[1] - 0.9 * S], [bx[0] - 0.6 * S, bx[1] - 0.9 * S]], 0.1), 1, 0.3); wash(poly([[bx[0] - 0.6 * S, bx[1]], [bx[0] + 0.6 * S, bx[1]], [bx[0] + 0.6 * S, bx[1] - 0.9 * S], [bx[0] - 0.6 * S, bx[1] - 0.9 * S]], 0.1), C.lime, { d: 0.4, rim: 1 }); outline([[bx[0] - 0.6 * S, bx[1]], [bx[0] + 0.6 * S, bx[1]], [bx[0] + 0.6 * S, bx[1] - 0.9 * S], [bx[0] - 0.6 * S, bx[1] - 0.9 * S]], { w: 0.6, a: 0.6 });
+      dot(t[0], t[1] - 2, 1.4, { col: "#d9453a", a: 0.9 });
+    } });
+  }
+  /* a ground of its own inside a compound: paving, a lawn, a yard */
+  const patch = (pts, col, o = {}) => objs.push({ d: -1e6 + (o.k || 5), draw() { const q = pts.map((p) => P(p[0], p[1])); if (o.lift) lift(poly(q, 0.6), o.lift, 1, false); wash(poly(q, o.wob ?? 1.2, o.spill ?? 0.5), col, { d: o.d ?? 0.4, edge: 0.55, rim: o.rim ?? 3, vary: 0.7, gran: 0.6, reg: true, dry: o.dry ?? 0.12, bloom: 0.5 }); if (o.line) outline(q, { w: 0.7, a: 0.4, skip: 0.15 }); } });
+  const sq = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  function lawn(x0, y0, x1, y1) { patch(sq(x0, y0, x1, y1), C.grass, { d: 0.5, k: 8, lift: 0.5 }); objs.push({ d: -1e6 + 9, draw() { for (let i = 0; i < (x1 - x0) * (y1 - y0) / 60; i++) { const p = P(rnd(x0 + 1, x1 - 1), rnd(y0 + 1, y1 - 1)); wash(blob(p[0], p[1], rnd(4, 12) * (S / 12), rnd(2, 5) * (S / 12), 0.4, 7), C.grass2, { d: rnd(0.2, 0.4), edge: 0.5, rim: 2, reg: true, dry: 0.25, soft: 1 }); } } }); }
+  const ppl = () => Math.max(1.7, 13 / S);
+  /* rough grass and scrub on open ground, so nothing is left as bare wash */
+  function scrub(x0, y0, x1, y1, n) { const list = []; for (let i = 0; i < n; i++) { const x = rnd(x0, x1), y = rnd(y0, y1), a = rnd(10, 34), b = a * rnd(0.3, 0.45), g = chance(0.6), dd = rnd(0.2, 0.42); if (!onRoad(x, y, 3) && !wet(x, y, 3)) list.push([x, y, a, b, g, dd]); } objs.push({ d: -1e6 + 4, draw() { for (const [x, y, a, b, g, dd] of list) { const p = P(x, y); wash(blob(p[0], p[1], a, b, 0.4, 8), g ? C.grass : C.grass2, { d: dd, edge: 0.5, rim: 2.4, reg: true, dry: 0.25, soft: 1.2 }); } } }); }
+
+  /* ── the world, part by part ─────────────────────────────────────── */
+  function world() {
+    FIELDS.length = 0; worldRoads();
+    /* the ground: the same two washes as the ward, then the city's blocks, then the farmland's strips */
+    const full = { bb: [0, 0, W, H], fn: (c) => c.rect(0, 0, W, H) };
+    wash(full, C.dust, { d: 0.55, edge: 0, vary: 0.6, gran: 0.6, reg: true, soft: 0 });
+    wash(full, C.earth, { d: 0.42, edge: 0, vary: 0.95, gran: 0.7, reg: true, soft: 0, dry: 0.2 });
+    reseed(1);
+    for (let i = 0; i < AVX.length - 1; i++) for (let j = 0; j < STY.length - 1; j++) { const b = cblock(i, j), t = chance(0.5), dd = rnd(0.14, 0.3); if (!inView((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, 300)) continue; wash(poly([P(b.x0, b.y0), P(b.x1, b.y0), P(b.x1, b.y1), P(b.x0, b.y1)], 2.2, 1), t ? C.earth2 : C.earth, { d: dd, edge: 0.5, rim: 5, vary: 0.7, gran: 0.6, reg: true, dry: 0.18 }); }
+    /* farmland: by the river the strips run down to the water; beyond the road they lie along it */
+    const busy = [[-94, 46, -4, 146], [4, 46, 120, 94], [4, 94, 36, 150]];
+    const free = (x, y) => !busy.some((b) => x > b[0] && x < b[2] && y > b[1] && y < b[3]) && !onRoad(x, y, 1);
+    for (const [x0, x1, k] of [[-430, -8, 11], [8, 400, 12]]) { reseed(k); for (let x = x0; x < x1 - 4; ) { const wd = Math.min(rnd(9, 18), x1 - x), y0 = Math.max(sBank(x), sBank(x + wd)) + 3.5, crop = pick(["paddy", "paddy", "young", "fodder", "mustard", "ploughed", "wheat"]); FIELDS.push({ q: [x, y0, x + wd, 41.4], crop, along: "y" }); x += wd; } }
+    strips(-430, 46.6, -96, 150, "x", 13, free); strips(-430, 153.6, -2, 420, "y", 14, free); strips(38, 96, 122, 150, "y", 15, free); strips(126, 46.6, 400, 150, "y", 16, free); strips(2, 153.6, 400, 420, "x", 17, free);
+    reseed(18); for (let i = 0; i < 44; i++) { const x = rnd(-400, -126), y = rnd(-300, -74); if (!onRoad(x, y, 6)) FIELDS.push({ q: [x, y, x + rnd(14, 26), y + rnd(10, 18)], crop: pick(["young", "fallow", "ploughed", "paddy", "fallow"]), along: chance(0.5) ? "x" : "y" }); }
+    for (const fd of FIELDS) field(fd);
+    paintRiver();
+    paintRoads();
+
+    /* ── the bridge, and what is crossing it ── */
+    reseed(20);
+    const by0 = nBank(0) - 0.6, by1 = sBank(0) + 0.6;
+    bridge(0, by0, by1, 9.6);
+    place("bridge", "The bridge", "bridge", 0, 0, 2, null);
+    place("river", "The river", "water", -150, RIV.c(-150), 0, null);
+    vehicle("van", 2.3, -4, Math.PI / 2, { stripe: hex("#3f8f6a") }); vehicle("auto", -2.3, 6, -Math.PI / 2); scooter(2.4, 7.5, Math.PI / 2); person(-3.9, -8, { scale: ppl() }); person(3.9, 2.5, { scale: ppl(), sari: true });
+    boat(-60, RIV.c(-60) + 3, 0.05, 7); boat(140, RIV.c(140) - 2, -0.1, 6);
+
+    /* ── the research campus: glass roofs, a dish, a weather mast, courtyards between ── */
+    {
+      reseed(30);
+      const x0 = -106.5, x1 = -3.9, y0 = -188.8, y1 = -107.2;
+      patch(sq(x0, y0, x1, y1), hex("#e2ddcf"), { d: 0.34, k: 6, lift: 0.4 });
+      lawn(-64, -158, -40, -118); patch(sq(-55, -158, -50, -118), hex("#e9e3d4"), { d: 0.3, k: 10, lift: 0.7 }); patch(sq(-64, -140.5, -40, -136), hex("#e9e3d4"), { d: 0.3, k: 10, lift: 0.7 });
+      lawn(-100, -116, -68, -110); lawn(-36, -122, -8, -110);
+      building({ x: -82, y: -172, w: 38, d: 18, h: 7.6, wall: hex("#eef1ec"), roof: "saw", teeth: 4, rise: 1.9, ribbon: true, glass: hex("#5f84a8"), door: hex("#3a6f8f"), bias: -0.3, kind: "lab" });
+      building({ x: -29, y: -173, w: 28, d: 15, h: 14.2, wall: hex("#e3ebee"), roofC: hex("#d0d6d6"), roofD: 0.42, ribbon: true, glass: hex("#4f6f93"), labRoof: true, door: hex("#3a6f8f"), bias: -0.3, kind: "lab" });
+      building({ x: -26, y: -138, w: 22, d: 15, h: 7.4, wall: hex("#f0ede4"), roof: "glass", rise: 3.2, ribbon: true, glass: hex("#5f84a8"), doorWall: 2, bias: -0.2, kind: "lab" });
+      for (const gy of [-140, -127.5]) building({ x: -86, y: gy, w: 30, d: 8.6, h: 3.4, wall: hex("#cfe2e4"), roof: "glass", rise: 2.2, glazed: true, glass: hex("#a9cbd4"), bias: -0.1, kind: "glasshouse" });
+      dish(-84, -113, 4.4); mast(-12, -152, 17);
+      place("lab", "Research laboratory", "lab", -55, -150, 15, rect(-55, -148, 102, 81));
+      place("greenhouse", "Research glasshouses", "lab", -86, -134, 4, null);
+      place("dish", "Receiving dish", "lab", -84, -113, 9, null);
+      fence([[x0, y1], [-60, y1]], 1.3, hex("#e9e3d4")); fence([[-50, y1], [x1, y1]], 1.3, hex("#e9e3d4")); fence([[x1, y0], [x1, y1]], 1.3, hex("#e9e3d4"));
+      for (let x = x0 + 3; x < x1 - 2; x += 9.5) if (Math.abs(x + 55) > 7) tree(x, y1 - 2.4, { r: 2.6, h: 5.4, kind: "round" });
+      for (let y = y0 + 4; y < y1 - 18; y += 9) tree(x0 + 2.6, y, { r: 2.8, h: 6, kind: "umbrella" });
+      for (const [tx, ty] of [[-60, -152], [-44, -152], [-60, -124], [-44, -124], [-60, -131], [-44, -145]]) tree(tx, ty, { r: 2.2, h: 4.8, kind: "round", bloom: chance(0.3) ? C.pinkT : null });
+      for (let i = 0; i < 5; i++) vehicle("car", -10.5 + (i % 2) * 0, -128 + i * 4.2, 0, {});
+      person(-48, -133, { scale: ppl(), id: "researcher", role: "Researcher", top: hex("#f3f0e8") }); person(-45.5, -131.5, { scale: ppl(), top: hex("#f3f0e8") }); person(-62, -114, { scale: ppl(), top: hex("#2f6fb0") });
+    }
+
+    /* ── the hospital ── */
+    {
+      reseed(40);
+      const b = cblock(1, 5), hx = -31, hy = -87;
+      building({ x: hx, y: hy, w: 40, d: 13, h: 13.6, wall: hex("#f1ead8"), roofC: hex("#d6d1c6"), roofD: 0.44, bay: 4.2, doorAt: 4, door: hex("#3a7f8f"), balcony: true, blank: 0, bias: -0.3 });
+      building({ x: hx - 15, y: hy - 9.5, w: 14, d: 6, h: 10.4, wall: hex("#efe6d2"), roofC: hex("#d6d1c6"), roofD: 0.44, bay: 4, blank: 0.05, bias: -0.6 });
+      objs.push({ d: depth(hx, hy + 6.6) + 0.3, draw() {
+        const q = rect(hx - 1, hy + 8.8, 10, 4).map((c) => P(c[0], c[1], 3.6)); for (const c of rect(hx - 1, hy + 8.8, 9, 3.4).slice(2)) { const a = P(c[0], c[1], 0), t = P(c[0], c[1], 3.6); line(a[0], a[1], t[0], t[1], { w: 1, a: 0.7, over: 0 }); } lift(poly(q, 0.3), 1, 0.4); wash(poly(q, 0.5), hex("#3a7f8f"), { d: 0.7, edge: 0.5, rim: 2.4 }); outline(q, { w: 0.9, a: 0.7 });
+        const B = wallBasis([hx + 8, hy + 6.5], [hx + 11.4, hy + 6.5], 9.2, 12.6), sg = B.q(0, 0, 1, 1); lift(poly(sg, 0.2), 1, 0.3); wash(poly(sg, 0.3), hex("#2f6f8f"), { d: 0.85, rim: 1.6 }); outline(sg, { w: 0.7, a: 0.6 });
+        for (const p of [B.q(0.4, 0.15, 0.6, 0.85), B.q(0.15, 0.4, 0.85, 0.6)]) lift(poly(p, 0), 0.95, 0.2, false);
+      } });
+      place("hospital", "District hospital", "health", hx, hy, 15, rect(hx, hy, 40, 13));
+      vehicle("van", hx + 14, hy + 16, 0.02, { stripe: hex("#d9453a") });
+      patch(sq(b.x0, hy + 7, b.x1, b.y1), hex("#d9d3c6"), { d: 0.3, k: 6 });
+      for (const [px, py, sari, id] of [[hx - 2, hy + 12.4, false, "patient"], [hx + 1.5, hy + 12, true, "nurse"], [hx + 4.4, hy + 13.2, false], [hx - 5, hy + 13, true]]) person(px, py, { scale: ppl(), sari, id: id || null, role: id === "nurse" ? "Hospital" : "A patient", top: id === "nurse" ? hex("#efe9dc") : null });
+      tree(b.x0 + 3, b.y1 - 3, { r: 3.4, kind: "umbrella" }); tree(b.x1 - 3, b.y1 - 4, { r: 3, bloom: C.pinkT }); tree(b.x0 + 3, b.y0 + 3, { r: 3.4 });
+    }
+
+    /* ── the government office: sandstone, a portico, a small dome and a flag ── */
+    {
+      reseed(50);
+      const b = cblock(2, 5), ox = (b.x0 + b.x1) / 2, oy = b.y0 + 7.4;
+      building({ x: ox, y: oy, w: 36, d: 11, h: 10.6, wall: hex("#ecd8ad"), roofC: hex("#d9cdb2"), roofD: 0.46, bay: 3.3, doorAt: 5, door: hex("#6a4a3a"), balcony: true, blank: 0, bias: -0.3 });
+      building({ x: ox, y: oy + 6.8, w: 11, d: 2.8, h: 8.2, wall: hex("#efdfba"), roofC: hex("#d9cdb2"), roofD: 0.4, bay: 2.2, doorAt: 1, door: hex("#6a4a3a"), blank: 1, bias: 0.1 });
+      objs.push({ d: depth(ox, oy + 8.4) + 0.2, draw() {
+        for (let i = 0; i < 6; i++) { const cx = ox - 5 + i * 2, a = P(cx, oy + 8.25, 0), t = P(cx, oy + 8.25, 7.6); lift(poly([[a[0] - 0.35 * S, a[1]], [a[0] + 0.35 * S, a[1]], [t[0] + 0.35 * S, t[1]], [t[0] - 0.35 * S, t[1]]], 0), 1, 0.2, false); line(a[0] + 0.35 * S, a[1], t[0] + 0.35 * S, t[1], { w: 0.6, a: 0.5, over: 0 }); }
+        for (let i = 0; i < 3; i++) { const q = rect(ox, oy + 8.8 + i * 0.6, 12 - i * 1.4, 0.6).map((c) => P(c[0], c[1], 0.6 - i * 0.2)); lift(poly(q, 0.2), 1, 0.3); wash(poly(q, 0.3), C.stone, { d: 0.3, edge: 0.4, rim: 1.4 }); outline(q, { w: 0.6, a: 0.45 }); }
+        const a = P(ox, oy, 10.6), r = 3.4 * S, dr = { bb: [a[0] - r, a[1] - r * 1.6, a[0] + r, a[1] + r], fn: (c) => { c.moveTo(a[0] - r, a[1]); c.lineTo(a[0] - r, a[1] - 1.2 * S); c.ellipse(a[0], a[1] - 1.2 * S, r, r * 0.95, 0, Math.PI, 0); c.lineTo(a[0] + r, a[1]); c.ellipse(a[0], a[1], r, r * K, 0, 0, Math.PI); c.closePath(); } };
+        lift(dr, 1, 0.5); wash(dr, hex("#e6c47c"), { d: 0.62, edge: 0.65, rim: 2.4, grad: [1, 0.2, 0.8] }); wash({ bb: dr.bb, fn: (c) => { c.moveTo(a[0] + r * 0.2, a[1] + r * K); c.lineTo(a[0] + r * 0.3, a[1] - r * 1.1); c.lineTo(a[0] + r, a[1] - 1.2 * S); c.lineTo(a[0] + r, a[1]); c.closePath(); } }, C.shade, { d: 0.4, soft: 2.5 });
+        ix.save(); ix.strokeStyle = INK; ix.globalAlpha = 0.75; ix.lineWidth = 0.9 * inkScale; ix.beginPath(); dr.fn(ix); ix.stroke(); ix.restore(); line(a[0], a[1] - 1.2 * S - r * 0.95, a[0], a[1] - 1.2 * S - r * 0.95 - 1.6 * S, { w: 0.9, a: 0.7, over: 0 });
+        const fa = P(ox - 13, oy + 13, 0), ft = P(ox - 13, oy + 13, 12); line(fa[0], fa[1], ft[0], ft[1], { w: 1.1, a: 0.75, over: 0, jit: 0.2 }); const fl = [[ft[0], ft[1] + 1.5], [ft[0] + 2.4 * S, ft[1] + 0.8 * S], [ft[0] + 2.3 * S, ft[1] + 2.1 * S], [ft[0], ft[1] + 1.8 * S]]; wash(poly(fl, 0.6), hex("#2457ce"), { d: 0.8, edge: 0.5, rim: 1.6 }); outline(fl, { w: 0.6, a: 0.5 });
+      } });
+      lawn(b.x0 + 2, oy + 11, ox - 4, b.y1 - 2); lawn(ox + 4, oy + 11, b.x1 - 9, b.y1 - 2);
+      place("office", "Government office", "municipal", ox, oy, 15, rect(ox, oy, 36, 11));
+      person(ox + 1, oy + 12.5, { scale: ppl(), id: "officer", role: "Programme officer", top: hex("#efe9dc") }); person(ox - 2, oy + 13.2, { scale: ppl() });
+      vehicle("car", b.x1 - 4, oy + 12.5, Math.PI / 2, { col: hex("#efe9dc") }); vehicle("car", b.x1 - 4, oy + 18.5, Math.PI / 2, { col: hex("#3a5f8a") });
+      tree(b.x0 + 3, b.y0 + 2.5, { r: 3.2, kind: "umbrella" }); tree(b.x1 - 3, b.y0 + 2.5, { r: 2.8 });
+    }
+
+    /* ── the veterinary centre: animal birth control and vaccination ── */
+    {
+      reseed(60);
+      const b = cblock(2, 6), x0 = b.x0, x1 = b.x1, y0 = b.y0, y1 = b.y1;
+      patch(sq(x0 + 1, y0 + 1, x1 - 1, y1 - 1), hex("#dcc7a0"), { d: 0.3, k: 6 });
+      fence([[x0 + 1, y0 + 1], [x1 - 1, y0 + 1]], 1.8, hex("#e9dcc0")); fence([[x0 + 1, y0 + 1], [x0 + 1, y1 - 1]], 1.8, hex("#e9dcc0"));
+      building({ x: x0 + 12, y: y0 + 8, w: 20, d: 10, h: 4.4, wall: hex("#e6efe2"), roofC: hex("#d6d9cc"), roofD: 0.46, bay: 3.6, doorAt: 3, door: hex("#3f8f6a"), blank: 0, bias: -0.2 });
+      for (const k of [0, 1]) building({ x: x1 - 10, y: y0 + 6 + k * 9.5, w: 15, d: 4.8, h: 2.7, wall: hex("#e3d9c4"), roof: "sheet", roofC: k ? hex("#8fb0a0") : C.tin, bay: 2.2, blank: 0.02 });
+      objs.push({ d: depth(x1 - 10, y0 + 14) + 0.1, draw() { for (const k of [0, 1]) for (let i = 0; i < 6; i++) { const px = x1 - 17 + i * 2.8, py = y0 + 9.6 + k * 9.5, a = P(px, py, 0), t = P(px, py, 1.6); line(a[0], a[1], t[0], t[1], { w: 0.6, a: 0.5, over: 0 }); if (i < 5) { const a2 = P(px + 2.8, py, 1.6); line(t[0], t[1], a2[0], a2[1], { w: 0.6, a: 0.45, over: 0 }); } } } });
+      fence([[x1 - 1, y0 + 1], [x1 - 1, y1 - 1]], 1.8, hex("#e9dcc0")); fence([[x0 + 1, y1 - 1], [x0 + 5, y1 - 1]], 1.8, hex("#e9dcc0")); fence([[x0 + 15, y1 - 1], [x1 - 1, y1 - 1]], 1.8, hex("#e9dcc0"));
+      place("vetcentre", "Veterinary centre", "vet", x0 + 12, y0 + 8, 6, rect((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0));
+      vehicle("van", x0 + 10, y1 - 5, 0.02, { stripe: hex("#2457ce") }); place("van", "Dog van", "vehicle", x0 + 10, y1 - 5, 3.6, null);
+      person(x0 + 12, y0 + 17, { scale: ppl(), id: "vet", role: "Veterinary surgeon", top: hex("#7fc0b0") }); person(x0 + 14.5, y0 + 17.7, { scale: ppl(), top: hex("#2457ce") });
+      dog(x0 + 22, y0 + 22, { id: "d-vet-1", pose: "stand", col: C.dog[5], tag: "notch", flip: true, scale: 2.6 }); dog(x1 - 6, y1 - 3, { id: "d-vet-2", pose: "lie", col: C.dog[1], scale: 2.6 });
+      tree(x0 + 4, y1 - 4, { r: 3, kind: "umbrella" }); tree(x0 + 30, y1 - 3, { r: 2.6, bloom: C.gul });
+    }
+
+    /* ── the city: the ward's own kind of houses, block after block, and the market street ── */
+    const special = new Set(["0,3", "0,4", "1,3", "1,4", "1,5", "2,5", "2,6"]);
+    for (let i = 0; i < AVX.length - 1; i++) for (let j = 0; j < STY.length - 1; j++) {
+      if (special.has(`${i},${j}`)) continue;
+      const b = cblock(i, j); if (!inView((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, 260)) continue;
+      reseed(100 + i * 17 + j);
+      const outer = i === 0 || (i === 1 && j >= 5);
+      if (j === 5 && i >= 2) {                 /* shops along the market street, their fronts to the south */
+        let x = b.x0 + 0.5; while (x < b.x1 - 6) { const w = Math.min(rnd(7.5, 11), b.x1 - x), fl = pick([2, 2, 3, 3, 4]); building({ x: x + w / 2, y: b.y1 - 5.2, w: w - 0.6, d: 9.6, h: fl * 3.2 + 0.9, wall: pick(C.walls), shop: { wall: 2 }, bay: 3.2, balcony: chance(0.5), blank: 0.2 }); x += w; }
+        residential({ ...b, y1: b.y1 - 11 }, { gap: 0.08 });
+        continue;
+      }
+      if (!outer && j <= 4 && chance(0.6)) {   /* further in, a few blocks of flats */
+        const fx = b.x0 + rnd(4, 14), fy = b.y0 + 7; building({ x: fx + 9, y: fy, w: 18, d: 11, h: pick([4, 5]) * 3.2 + 0.9, wall: pick(C.walls), balcony: true, bay: 3.3, blank: 0.05 });
+        residential({ ...b, x0: fx + 20, y1: b.y0 + 15 }, { gap: 0.1 }); residential({ ...b, y0: b.y0 + 15 }, { gap: 0.1 });
+        continue;
+      }
+      residential(b, { gap: outer ? 0.34 : 0.1, house: outer ? { floors: pick([1, 1, 2]) } : {} });
+    }
+    place("city", "The city", "city", 118, -126, 12, null);
+    place("market", "Market street", "street", 120, -62, 0, null);
+
+    /* ── the waterfront: a promenade of trees between the road and the steps ── */
+    reseed(70);
+    for (let x = -106; x < 330; x += rnd(9, 14)) { if (Math.abs(x) < 16) continue; const y = (STY[7] + stW(STY[7]) / 2 + nBank(x)) / 2 + 0.6; tree(x, y, { r: rnd(2.8, 3.8), h: rnd(5.5, 7), kind: chance(0.6) ? "umbrella" : "round", bloom: chance(0.2) ? pick([C.gul, C.copper]) : null }); }
+    for (let y = -340; y < -30; y += rnd(10, 15)) { if (STY.some((s) => Math.abs(y - s) < 6)) continue; for (const sd of [-1, 1]) if (chance(0.7) && !(sd < 0 && y > -192 && y < -104) && y < -104) tree(sd * 7.4, y, { r: rnd(2.6, 3.6), h: rnd(5, 6.5), kind: "umbrella" }); }
+    vehicle("bus", -2.6, -205, Math.PI / 2); vehicle("auto", 2.4, -118, -Math.PI / 2); vehicle("car", -2.4, -60, Math.PI / 2); vehicle("auto", 66, -60.5, 0); vehicle("car", 150, -63.6, Math.PI); vehicle("auto", 120, -22.5, 0); vehicle("car", 60, -25.6, Math.PI, { col: hex("#8a2f2a") }); vehicle("auto", 92, -150, Math.PI / 2);
+    scooter(30, -60, 0); scooter(100, -63.5, Math.PI); scooter(-30, -25.5, Math.PI); scooter(180, -22.6, 0); scooter(-1.8, -160, Math.PI / 2);
+    for (let i = 0; i < 30; i++) { const x = rnd(46, 260), y = -62 + rnd(-3.2, 3.2); if (seen(x, y) > 0.5) person(x, y, { scale: ppl(), sari: chance(0.4) }); }
+    for (let i = 0; i < 16; i++) { const x = rnd(-100, 320), y = (-24 + 3.5 + nBank(x)) / 2 + rnd(-1.5, 1.5); if (seen(x, y) > 0.5 && Math.abs(x) > 12) person(x, y, { scale: ppl(), sari: chance(0.4) }); }
+    dog(150, -58, { id: "d-market-1", pose: "stand", col: C.dog[1], scale: 2.6 }); dog(-40, -19, { id: "d-river-1", pose: "lie", col: C.dog[0], scale: 2.6 }); dog(6.8, 16.5, { id: "d-bridge-1", pose: "sit", col: C.dog[3], tag: "notch", scale: 2.6 });
+    const poles = []; for (let x = -100; x <= 320; x += 30) poles.push(pole(x + 4, -67.2, 8)); wires(poles);
+
+    /* ── the edge of the city: a few houses on their own plots, workshops, gardens, open ground ── */
+    reseed(80);
+    for (let x = -410; x < -116; x += rnd(13, 24)) for (const sd of [-1, 1]) {
+      const y = -62 + sd * rnd(8, 12); if (chance(0.3) || wet(x, y, 8)) { if (chance(0.6)) tree(x, y + sd * 3, { r: rnd(3, 4.6) }); continue; }
+      const k = chance(0.22);
+      building({ x, y, w: k ? rnd(10, 14) : rnd(7, 10), d: k ? rnd(7, 9) : rnd(7, 9), h: k ? 3.6 : pick([1, 1, 2]) * 3.2 + 0.4, rot: rnd(-0.04, 0.04), wall: k ? hex("#d9d3c6") : pick(C.walls), roof: k ? "sheet" : chance(0.5) ? "tile" : "flat", roofC: k ? C.tin : null, bay: 3.4, blank: 0.2 });
+      if (chance(0.5)) tree(x + rnd(-6, 6), y + sd * rnd(6, 10), { r: rnd(2.6, 4), kind: chance(0.4) ? "umbrella" : "round" }); else if (chance(0.4)) palm(x + rnd(-4, 4), y + sd * 7);
+    }
+    for (let y = -296; y < -66; y += rnd(16, 26)) for (const sd of [-1, 1]) { if (chance(0.45)) continue; const x = -176 + sd * rnd(8, 11); building({ x, y, w: rnd(7, 10), d: rnd(7, 10), h: pick([1, 2]) * 3.2 + 0.4, rot: rnd(-0.04, 0.04), wall: pick(C.walls), roof: chance(0.5) ? "tile" : "flat", bay: 3.4, blank: 0.2 }); if (chance(0.5)) tree(x + sd * 7, y + rnd(-3, 3), { r: rnd(2.6, 4) }); }
+    for (let i = 0; i < 70; i++) { const x = rnd(-420, -112), y = rnd(-320, -20); if (onRoad(x, y, 5) || wet(x, y, 5) || seen(x, y) < 0.4) continue; if (chance(0.82)) tree(x, y, { r: rnd(2.8, 5), kind: chance(0.3) ? "umbrella" : "round", bloom: chance(0.06) ? C.gul : null }); else palm(x, y); }
+    place("edge", "Edge of the city", "ground", -200, -90, 0, null);
+    reseed(81); scrub(-430, -340, -112, -16, 150); scrub(-94, 46, -4, 146, 26); scrub(4, 46, 34, 94, 6);
+
+    /* ── across the river: trees along the bank, the farm road, the village ── */
+    reseed(90);
+    for (let x = -420; x < 400; x += rnd(7, 16)) { if (Math.abs(x) < 16) continue; const y = sBank(x) + rnd(1.6, 3); if (chance(0.5)) continue; if (chance(0.78)) tree(x, y, { r: rnd(2.8, 4.6), kind: chance(0.35) ? "umbrella" : "round" }); else palm(x, y); }
+    for (let x = -420; x < 400; x += rnd(18, 34)) { if (Math.abs(x) < 10 || Math.abs(x + 50) < 8) continue; tree(x, 44 + pick([-4.2, 4.2]), { r: rnd(3.6, 5.6), kind: chance(0.5) ? "umbrella" : "round" }); }
+    for (let y = 50; y < 420; y += rnd(14, 24)) for (const sd of [-1, 1]) if (chance(0.55) && !(sd > 0 && y < 150)) tree(sd * 6.6, y, { r: rnd(3, 4.6), kind: "umbrella" });
+    {
+      reseed(91);
+      const cx = -68, cy = 101;
+      objs.push({ d: depth(cx, cy) - 6, draw() { const c = P(cx + 8, cy - 8, 0), t = P(cx + 8, cy - 8, 0.6), r = 4.4 * S; const body = { bb: [c[0] - r, t[1] - r * K, c[0] + r, c[1] + r * K], fn: (k) => { k.moveTo(c[0] - r, c[1]); k.lineTo(t[0] - r, t[1]); k.ellipse(t[0], t[1], r, r * K, 0, Math.PI, 0); k.lineTo(c[0] + r, c[1]); k.ellipse(c[0], c[1], r, r * K, 0, 0, Math.PI); k.closePath(); } }; lift(body, 1, 0.5); wash(body, C.stone, { d: 0.34, edge: 0.6, rim: 3, vary: 0.5, grad: [1, 0, 0.6] }); ix.strokeStyle = INK; ix.globalAlpha = 0.6; ix.lineWidth = 0.9 * inkScale; ix.beginPath(); ix.ellipse(t[0], t[1], r, r * K, 0, 0, TAU); ix.stroke(); ix.globalAlpha = 1; } });
+      tree(cx + 8, cy - 8, { kind: "banyan", r: 8.5, h: 11, dabs: 12 });
+      /* the village tank */
+      const pc = [-82, 128]; objs.push({ d: -1e6 + 7, draw() { const pts = []; for (let i = 0; i < 18; i++) { const a = (i / 18) * TAU, k = 1 + (mid(i * 41, 9) - 0.5) * 0.3; pts.push(P(pc[0] + Math.cos(a) * 11 * k, pc[1] + Math.sin(a) * 8 * k)); } const p = poly(pts, 1.2); lift(p, 0.9, 1.2); wash(p, C.water, { d: 0.6, edge: 0.75, rim: 4, vary: 0.6, grad: [0.4, 1, 0.6], reg: true, bloom: 1 }); outline(pts, { w: 0.7, a: 0.4, skip: 0.3 }); } });
+      const lots = [[-80, 52], [-70, 54], [-60, 52], [-40, 54], [-30, 52], [-20, 54], [-12, 56], [-84, 66], [-72, 68], [-38, 66], [-26, 68], [-14, 70], [-84, 80], [-36, 82], [-24, 86], [-12, 84], [-80, 108], [-66, 112], [-34, 112], [-22, 110], [-10, 114], [-58, 126], [-40, 128], [-26, 126]];
+      for (const [lx, ly] of lots) { const w = rnd(6.5, 9.5), d = rnd(6, 8), two = chance(0.2); building({ x: lx + rnd(-1, 1), y: ly + rnd(-1, 1), w, d, h: two ? 6.8 : 3.3, rot: rnd(-0.05, 0.05), wall: pick([C.lime, C.lime, hex("#efdca8"), hex("#e9c46e"), hex("#a3bfdf"), hex("#e2a48c"), hex("#f1e9d6")]), roof: two ? "flat" : "tile", roofC: two ? null : chance(0.7) ? C.tile : C.tile2, bay: 3.2, blank: 0.3, balcony: false }); if (chance(0.35)) stack(lx + rnd(-6, 6), ly + 6.5, rnd(1.4, 2), rnd(2.2, 3)); }
+      for (const [tx, ty] of [[-90, 60], [-46, 60], [-6, 64], [-92, 96], [-16, 98], [-70, 138], [-30, 140], [-6, 124]]) tree(tx, ty, { r: rnd(3.2, 4.8), kind: chance(0.4) ? "umbrella" : "round" }); palm(-92, 74); palm(-88, 118);
+      place("village", "Village", "village", -46, 96, 6, null);
+      for (const [gx, gy, c] of [[-26, 37, hex("#2f2b2e")], [-22.5, 38.8, hex("#8a5a34")], [-29, 39.5, hex("#efe9dc")], [-19.5, 36.4, hex("#2f2b2e")], [-25, 40.6, hex("#c69558")]]) beast(gx, gy, { goat: true, col: c, flip: chance(0.5), id: gx === -26 ? "goat-1" : null });
+      person(-16, 39.5, { scale: ppl(), id: "herder", role: "A goat herder", lean: 0.1, arm: [0.5, 0.6] });
+      dog(-44, 107, { id: "d-village-1", pose: "lie", col: C.dog[0], scale: 2.6 }); dog(-28, 92, { id: "d-village-2", pose: "stand", col: C.dog[2], tag: "notch", scale: 2.6, flip: true });
+      cow(-74, 96, { id: "cow-village", flip: true }); person(-54, 112, { scale: ppl(), sari: true }); person(-36, 98, { scale: ppl() }); person(-48, 70, { scale: ppl(), sari: true });
+    }
+
+    /* ── the water tower, the orchard, the dairy, the poultry house ── */
+    {
+      reseed(95);
+      wtower(18, 60, 12.5, 3.6); place("watertower", "Water tower", "landmark", 18, 60, 18, null);
+      for (let x = 10; x < 36; x += 6.4) for (let y = 98; y < 148; y += 6.4) tree(x + rnd(-0.6, 0.6), y + rnd(-0.6, 0.6), { r: rnd(2.3, 2.9), h: rnd(4, 5), kind: "round", dabs: 8 });
+      place("orchard", "Orchard", "farm", 22, 122, 5, null);
+      const dx = 62, dy = 59;
+      patch(sq(36, 66, 86, 91), hex("#cdb07e"), { d: 0.4, k: 6 });
+      shed(dx, dy, 34, 10, 4.2);
+      place("farm-dairy", "Dairy farm", "farm", dx, dy, 7, rect(dx, dy + 10, 50, 40));
+      const herd = [[50, 62, hex("#efe8da"), false], [56, 62.4, hex("#b98a62"), true], [62.5, 61.8, hex("#efe8da"), false], [69, 62.3, hex("#3a3230"), true], [75, 61.9, hex("#e9e2d2"), false]];
+      herd.forEach(([cx, cy, col, fl], i) => beast(cx, cy, { col, flip: fl, id: `cow-${i + 1}`, patch: i === 0 ? hex("#3a3230") : null }));
+      fence([[40, 68], [84, 68]], 1.1, hex("#c9a878")); fence([[40, 68], [40, 89]], 1.1, hex("#c9a878")); fence([[84, 68], [84, 89]], 1.1, hex("#c9a878")); fence([[40, 89], [56, 89]], 1.1, hex("#c9a878")); fence([[62, 89], [84, 89]], 1.1, hex("#c9a878"));
+      for (const [cx, cy, col, fl] of [[48, 76, hex("#efe8da"), true], [60, 80, hex("#a8703c"), false], [70, 74, hex("#e9e2d2"), true], [76, 83, hex("#3a3230"), false]]) beast(cx, cy, { col, flip: fl });
+      beast(55, 84, { col: hex("#d9b07a"), scale: 0.62, flip: true, id: "calf" }); cow(66, 85, { flip: false });
+      person(64, 77, { scale: ppl(), id: "farmer", role: "Dairy farmer", top: hex("#f0c23a") });
+      building({ x: 94, y: 72, w: 9, d: 8, h: 3.4, wall: hex("#efdca8"), roof: "tile", roofC: C.tile, bay: 3, doorAt: 1, blank: 0.2 });
+      stack(90, 53, 2.2, 3.4); stack(95.5, 56.5, 1.9, 3); stack(89, 60, 1.7, 2.6);
+      tree(38, 52, { r: 4.6, kind: "round" }); tree(98, 86, { r: 3.6, kind: "umbrella" });
+      building({ x: 110.5, y: 68, w: 8, d: 30, h: 2.4, wall: hex("#e3d9c4"), roof: "gable", roofC: hex("#a9b6bd"), rise: 1.3, mesh: true, glazed: true });
+      place("poultry", "Poultry house", "farm", 110.5, 68, 4, null);
+      hens(117, 60, 8, 3); hens(117, 76, 7, 3);
+      reseed(96);
+      const fw = FIELDS.find((f) => f.q[0] <= 70 && f.q[2] >= 70 && f.q[1] < 30 && f.q[3] > 30) || { q: [60, 14, 80, 41] };
+      place("farm-fields", "Fields", "farm", (fw.q[0] + fw.q[2]) / 2, 28, 0, null);
+      person(70, 28, { scale: ppl(), id: "worker", role: "Field worker", top: hex("#d9453a"), lean: 0.18, arm: [0.42, -0.95] }); person(76, 31, { scale: ppl(), sari: true, top: hex("#f0c23a"), lean: 0.15 });
+      tractor(150, 44, Math.PI);
+      for (const [cx, cy, col, fl] of [[-120, 30, hex("#efe8da"), false], [-112, 33, hex("#a8703c"), true]]) beast(cx, cy, { col, flip: fl });
+    }
+
+    /* beyond the last houses the painting thins into trees */
+    reseed(99);
+    for (let i = 0; i < (cfg.fringe ?? 220); i++) { const px = rnd(0, W), py = rnd(0, H), rv = regAt(px, py); if (rv > 0.64 || rv < 0.42) continue; const [x, y] = [((px - OX) / S) * CS + ((py - OY) / (S * K)) * SN, -((px - OX) / S) * SN + ((py - OY) / (S * K)) * CS]; if (onRoad(x, y, 1) || wet(x, y, 3)) continue; tree(x, y, { force: true, r: rnd(2.6, 4.6), dabs: 7, bloom: chance(0.06) ? pick([C.gul, C.copper]) : null }); }
+  }
+
   /* loose paint at the edge of the sheet */
   function spatter() { for (let i = 0; i < 520; i++) { const x = rnd(0, W), y = rnd(0, H), rv = regAt(x, y); if (rv > 0.52 || rv < 0.3) continue; wash(blob(x, y, rnd(1, 5) * (S / 12), rnd(1, 4) * (S / 12), 0.4, 6), pick([C.leaf[0], C.leaf[3], C.earth2, C.leaf[1]]), { d: rnd(0.3, 0.7), edge: 0.6, rim: 1.4, soft: 0.5 }); } }
 
@@ -671,7 +1208,7 @@
     const out = document.createElement("canvas"); out.width = W; out.height = H; const o = out.getContext("2d"), id = o.createImageData(W, H), px = id.data, ink = ix.getImageData(0, 0, W, H).data;
     for (let i = 0, n = W * H; i < n; i++) {
       let r = 1, g = 1, b = 1; if (mode !== "ink") { r = T[i * 3]; g = T[i * 3 + 1]; b = T[i * 3 + 2]; }
-      const ia = mode === "wash" ? 0 : ink[i * 4 + 3] / 255; if (ia > 0) { r *= 1 - ia * (1 - ink[i * 4] / 255); g *= 1 - ia * (1 - ink[i * 4 + 1] / 255); b *= 1 - ia * (1 - ink[i * 4 + 2] / 255); }
+      const ia = (mode === "wash" ? 0 : ink[i * 4 + 3] / 255) * (CALMX ? CALMX[i % W] : 1); if (ia > 0) { r *= 1 - ia * (1 - ink[i * 4] / 255); g *= 1 - ia * (1 - ink[i * 4 + 1] / 255); b *= 1 - ia * (1 - ink[i * 4 + 2] / 255); }
       const mn = Math.min(r, g, b), al = 1 - mn; if (al < 0.004) { px[i * 4 + 3] = 0; continue; }
       const a = Math.min(1, Math.pow(al, 0.72)); px[i * 4] = clamp(1 - (1 - r) / a) * 255; px[i * 4 + 1] = clamp(1 - (1 - g) / a) * 255; px[i * 4 + 2] = clamp(1 - (1 - b) / a) * 255; px[i * 4 + 3] = a * 255;
     }
@@ -683,7 +1220,7 @@
   /* ── one painting ─────────────────────────────────────────────────── */
   async function paint(o) {
     cfg = o; R = mulberry32(o.seed || 7); objs.length = 0; shadows.length = 0; man.places = []; man.animals = []; man.people = []; man.roads = []; man.blocks = []; man.buildings = []; delete man.plate;
-    sheet(o.w, o.h); S = o.s || 12; RICH = o.rich ?? 1; inkScale = (S / 12) * (o.ink || 1); K = 0.62; HZ = 0.92; CS = Math.cos(TH); SN = Math.sin(TH);
+    sheet(o.w, o.h); CALMX = null; if (o.calm) { const [lo, a, b] = o.calm; CALMX = new Float32Array(o.w); for (let x = 0; x < o.w; x++) CALMX[x] = lerp(lo, 1, smooth(a * o.w, b * o.w, x)); } S = o.s || 12; RICH = o.rich ?? 1; inkScale = (S / 12) * (o.ink || 1); K = 0.62; HZ = 0.92; CS = Math.cos(TH); SN = Math.sin(TH);
     const f = P(o.focus ? o.focus[0] : 0, o.focus ? o.focus[1] : 0, 0); OX += o.w * (o.ax ?? 0.5) - f[0]; OY += o.h * (o.ay ?? 0.58) - f[1];
     if (o.plate) {                             /* a clean sheet of ground, cut to a block of map */
       const [x0, y0, x1, y1] = o.plate, q = [P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)], pc = document.createElement("canvas"); pc.width = Math.ceil(W / 4); pc.height = Math.ceil(H / 4); const k = pc.getContext("2d"); k.scale(0.25, 0.25); k.fillStyle = "#fff"; k.beginPath(); q.forEach((p, i) => (i ? k.lineTo(p[0], p[1]) : k.moveTo(p[0], p[1]))); k.closePath(); k.fill(); const d = k.getImageData(0, 0, pc.width, pc.height).data; regionFn = (x, y) => d[((y >> 2) * pc.width + (x >> 2)) * 4 + 3] / 255; man.plate = q;
@@ -697,7 +1234,8 @@
       };
     }
     buildRegion();
-    ground(); roadsPaint();
+    if (o.model === "world") world();
+    else { ground(); roadsPaint(); }
     if (o.plate) {
       const [x0, y0, x1, y1] = o.plate, t = o.slab ?? 2.6, f1 = [P(x0, y1, 0), P(x1, y1, 0), P(x1, y1, -t), P(x0, y1, -t)], f2 = [P(x1, y1, 0), P(x1, y0, 0), P(x1, y0, -t), P(x1, y1, -t)];
       wash(poly(f1, 0.8), hex("#c59a6a"), { d: 0.62, edge: 0.6, rim: 3, vary: 0.6, gran: 0.6, bloom: 0.8, grad: [0, 1, 0.6] });
@@ -705,7 +1243,7 @@
       outline([P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)], { w: 0.9, a: 0.5, skip: 0.06 }); line(f1[3][0], f1[3][1], f1[2][0], f1[2][1], { w: 1, a: 0.6 }); line(f2[2][0], f2[2][1], f2[3][0], f2[3][1], { w: 1, a: 0.6 }); line(f1[0][0], f1[0][1], f1[3][0], f1[3][1], { w: 1, a: 0.6 }); line(f1[1][0], f1[1][1], f1[2][0], f1[2][1], { w: 1, a: 0.6 }); line(f2[1][0], f2[1][1], f2[2][0], f2[2][1], { w: 1, a: 0.6 });
       man.slab = t;
     }
-    ward();
+    if (o.model !== "world") ward();
     /* things low on the ground first, then shadows, then everything standing, far to near */
     objs.sort((a, b) => a.d - b.d);
     let i = 0; for (; i < objs.length && objs[i].d < -1e5; i++) objs[i].draw();

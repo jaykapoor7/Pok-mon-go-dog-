@@ -11,6 +11,7 @@
 
 import { PageView } from "@/components/analytics/PageView";
 import { fieldPartnerStrip } from "@/sp3/customers";
+import { ExplorerBlock } from "./ExplorerSection";
 import { FieldSheet } from "./FieldSheet";
 import { SV_FONTS } from "./fonts";
 import { Btn, FxCta, FxDark, FxPoints, FxSec, Go } from "./fx/parts";
@@ -75,6 +76,11 @@ export default function SurveyHome() {
         <Flywheel />
 
         {/* 6. scientific and commercial intelligence */}
+        <FxSec name="Explore" eyebrow="Scientific intelligence" title="Bring your own data. See what it knows."
+          lede="Switch datasets, filter by place and time, build a cohort. Or read your own spreadsheet, here in your browser. This is how researchers and vaccine teams would explore records in Drishti."
+          more={<Go href="/applications/life-sciences">Life sciences</Go>}>
+          <ExplorerBlock />
+        </FxSec>
 
         {/* 7. applications */}
         <AppSwitch />

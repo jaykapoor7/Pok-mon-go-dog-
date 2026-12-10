@@ -201,7 +201,6 @@ function Stage({ level }: { level: number }) {
         <p className="is-0"><i className="zo-key-dog" />Recorded animal</p>
         <p className="is-1"><span className="zo-key-ramp"><i /><i /><i /><i /></span>Coverage, low to high<i className="zo-key-hatch" />Not recorded</p>
         <p className="is-2"><i className="zo-key-home" />Today<i className="zo-key-other" />Where this goes</p>
-        <p className="is-3"><i className="zo-key-kind" />Kind of institution</p>
       </div>
     </div>
   );
@@ -212,12 +211,12 @@ const Now = ({ l }: { l: Level }) => <>
   <p className="zo-now-p">{l.line}</p>
 </>;
 
-/** Whether the camera follows the page: scroll timelines, the maths the camera needs, and motion welcome. Mirrors the @supports and @media in zoomout.css. */
+/** Whether the camera follows the page: scroll timelines, the maths the camera needs, motion welcome and a screen tall enough to hold the stage. Mirrors the @supports and @media in zoomout.css. */
 function useCamera() {
   const [on, setOn] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const read = () => setOn(!mq.matches && CSS.supports("animation-timeline: view()") && CSS.supports("scale: exp(1)"));
+    const mq = window.matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 600px)");
+    const read = () => setOn(mq.matches && CSS.supports("animation-timeline: view()") && CSS.supports("scale: exp(1)"));
     read();
     mq.addEventListener("change", read);
     return () => mq.removeEventListener("change", read);
@@ -293,7 +292,7 @@ export function ZoomOut({
                 <div aria-live="polite"><Now l={L} /></div>
               </div>
               <div className="zo-read">
-                <p className="zo-read-h">What the record holds<span className="sy-st is-demo">Illustrative</span></p>
+                <p className="zo-read-h">The record<span className="sy-st is-demo">Illustrative</span></p>
                 <dl>
                   {READ.map((r, i) => (
                     <div key={r.label} style={{ "--v0": r.v[0], "--v1": r.v[1], "--v2": r.v[2], "--v3": r.v[3] } as CSSProperties}>
