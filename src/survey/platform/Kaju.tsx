@@ -1,17 +1,18 @@
 /* /platforms/kaju. Artificial intelligence, with people in control.
 
-   The page lets a visitor do what Kaju is for: ask the painted ward a
-   question and watch what it reads, run a job and check each step,
-   follow a request through the tools to a draft, see it at work in the
-   other three platforms, and confirm, edit or discard a change it has
-   prepared. How Kaju runs today is stated once, in the trust card. */
+   Told as infrastructure first: what Kaju does on any authorised data
+   (understand, retrieve and reason, prepare, hand to a person), shown as
+   one working bench that changes at each step; then the one place it is
+   at work today, a question answered with its evidence in animal
+   health; then where the same pattern could go next, marked as not
+   built; then the stage of every application, read from platforms.ts. */
 
-import { FxCta, FxHero, FxPage, FxSec, FxShipping, FxWindow, Btn, Go, Wrap } from "../fx/parts";
+import { FxCta, FxHero, FxPage, FxSec, FxShipping, Btn, Wrap } from "../fx/parts";
 import { KajuDemo } from "../KajuDemo";
 import { platform } from "../platforms";
-import { DOG } from "../story";
-import { KjApprove } from "./kj-approve";
 import { KjHero } from "./kj-hero";
+import { KjWork } from "./kj-work";
+import { NEXT_NOTE, PfNext, PfToday, ShownHere } from "./pf-shared";
 import "../kaju-demo.css";
 import "./kaju.css";
 
@@ -20,33 +21,41 @@ export function KajuPage() {
   return (
     <FxPage id="kaju" pf="kaju">
       <FxHero name={p.name} glyph="kaju" eyebrow={<>Kaju &middot; {p.role}</>}
-        title="AI that shows its work."
-        lede="Kaju investigates, checks and drafts across your data, maps and operations. It reads with your permissions, cites every record, and waits for a person before anything changes."
-        actions={<><Btn href="/demo">Request a demo</Btn><Btn href="#ask" line>Try a question</Btn></>}
-        visual={<KjHero />} />
+        title={p.verb}
+        lede={p.line}
+        actions={<><Btn href="/demo">Request a demo</Btn><Btn href="#does" line>See it work</Btn></>}
+        visual={<><KjHero /><ShownHere>Shown here: three questions in animal health, our first deployment.</ShownHere></>} />
 
-      <FxSec name="Ask" id="ask" eyebrow="Try it" title="Ask for the job. Check every step." flip
-        lede="Pick a question. Kaju lists what it read and what it checked, then answers with the records behind it. Anything it prepares waits for you."
-        more={<Go href="/demo">See it on your own programme</Go>}
-        side={<div className="kj-demo"><KajuDemo /></div>} />
-
-
-
-      <FxSec name="People decide" tone="tint" center eyebrow="Human approval" title="Nothing is saved until you confirm."
-        lede="Every change Kaju prepares arrives as a preview. Confirm it, edit it first, or discard it. Try all three.">
-        <Wrap><FxWindow className="kj-ap-win" title={<>Animal record &middot; {DOG.id}</>}><KjApprove /></FxWindow></Wrap>
+      <FxSec name="What it does" id="does" eyebrow="What it does" title="From a question to work a person confirms."
+        lede="Four capabilities, the same on any authorised data. Step through them and watch one question change the bench.">
+        <KjWork />
+        <div className="sy-wrap"><ShownHere /></div>
       </FxSec>
 
-      <FxSec name="Applications" eyebrow="The platform" title="What Kaju ships today, and what is next."
-        lede="Twelve applications, each marked with the stage it has really reached.">
+      <FxSec name="In use today" id="ask" tone="tint" eyebrow="In use today" title="At work today: animal health." flip
+        lede="Pick a question a programme coordinator would ask. Kaju lists what it read and what it checked, then answers with the records behind it."
+        more={<PfToday pf="kaju" apps={["Kaju Workspace", "Tool Integrations", "Human Approval", "Execution History"]} />}
+        side={<div className="kj-demo"><KajuDemo /></div>} />
+
+      <FxSec name="Where it goes next" eyebrow="Where it goes next" title="The same pattern, on other records."
+        lede="Read with permission, show the evidence, prepare the work, wait for a person. Wherever Sangam, Drishti and Chakra go, Kaju could work the same way.">
+        <Wrap>
+          <PfNext items={[
+            { tag: "Emerging", field: "With Sangam", glyph: "kj-read", title: "Reading two sources into one draft record", line: "A herd register and a laboratory export could be read together into draft records, each value citing its line, for a person to accept." },
+            { tag: "Research", field: "With Drishti", glyph: "kj-brief", title: "A surveillance brief with its evidence", line: "A weekly summary could be drafted from the signals on the map, with every statement opening the reports it rests on." },
+            { tag: "Research", field: "With Chakra", glyph: "kj-plan", title: "A site plan prepared for a coordinator", line: "A study site's next visits could be prepared from its protocol and its records, and wait for a coordinator to confirm." },
+          ]} />
+          <p className="pf-next-note">{NEXT_NOTE}</p>
+        </Wrap>
+      </FxSec>
+
+      <FxSec name="Applications" tone="tint" eyebrow="The platform" title="What ships today, and what comes next."
+        lede={`${p.apps.length} applications, each marked with the stage it has really reached.`}>
         <Wrap><FxShipping pf="kaju" /></Wrap>
       </FxSec>
 
-
-
-
       <FxCta title="Ask your own record a question." lede="Start with one programme and the people who already run it.">
-        <Btn href="/demo">Request a demo</Btn><Btn href="/platforms/sangam" line>Start with the data</Btn>
+        <Btn href="/demo">Request a demo</Btn><Btn href="/contact" line>Work with us</Btn>
       </FxCta>
     </FxPage>
   );

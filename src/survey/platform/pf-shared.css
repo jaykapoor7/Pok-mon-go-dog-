@@ -1,0 +1,47 @@
+/* Parts shared by the four platform pages (pf-shared.tsx). */
+
+.pf-shown { display: flex; align-items: center; gap: 9px; margin: 14px 0 0; font: 500 0.6875rem/1.4 var(--sy-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sy-ink-3); }
+.pf-shown i { flex: none; width: 14px; height: 1.5px; background: var(--fx-accent, var(--sy-blue)); }
+.pf-shown.is-center { justify-content: center; text-align: center; }
+.sy-night .pf-shown { color: var(--sy-on-night-2); }
+.fx-spine + .sy-wrap > .pf-shown, .sy-wrap > .pf-shown { margin-top: 22px; }
+
+/* the applications a demonstration uses, each with its stage */
+.pf-today { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.pf-today li { display: inline-flex; align-items: center; gap: 9px; font: 500 0.875rem/1.3 var(--sy-sans); color: var(--sy-ink-2); }
+.sy-night .pf-today li { color: var(--sy-on-night-2); }
+.fx-head.is-center .pf-today { justify-content: center; }
+
+/* where it goes next: three slim rows, each with its own small diagram */
+.pf-next { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sy-line); }
+.pf-next li { display: grid; grid-template-columns: 176px minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(20px, 3.4vw, 56px); align-items: center; padding: 22px 0; border-bottom: 1px solid var(--sy-line); }
+.pf-next-fig { padding: 10px 8px; border-radius: 8px; background: var(--sy-card); box-shadow: inset 0 0 0 1px var(--sy-line); }
+.is-tint .pf-next-fig { background: var(--sy-paper); }
+.pf-glyph { display: block; width: 100%; height: auto; color: var(--sy-ink-2); }
+.pf-glyph * { vector-effect: non-scaling-stroke; }
+.pf-glyph .g-l { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.pf-glyph .g-l.is-thin { stroke-width: 1; opacity: 0.62; }
+.pf-glyph .is-dash { stroke-dasharray: 3 3; }
+.pf-glyph .g-on { fill: none; stroke: var(--fx-accent, var(--sy-blue)); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pf-glyph .g-dot, .pf-glyph .g-fill { fill: var(--fx-accent, var(--sy-blue)); stroke: none; }
+.pf-glyph .g-soft { fill: color-mix(in srgb, var(--fx-accent, var(--sy-blue)) 13%, transparent); stroke: var(--fx-accent, var(--sy-blue)); stroke-width: 1.2; }
+.pf-glyph .g-band { fill: color-mix(in srgb, var(--fx-accent, var(--sy-blue)) 13%, transparent); stroke: none; }
+.pf-glyph .g-card { fill: var(--sy-paper); stroke: currentColor; stroke-width: 1.4; }
+.pf-glyph .g-ring { fill: none; stroke: var(--fx-accent, var(--sy-blue)); stroke-width: 1.2; opacity: 0.6; }
+.pf-glyph .g-ring.is-far { opacity: 0.28; }
+.pf-glyph .g-inv { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pf-next-k { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 10px; }
+.pf-next-k em { font: 500 0.6875rem/1.2 var(--sy-mono); letter-spacing: 0.08em; text-transform: uppercase; font-style: normal; color: var(--sy-ink-3); }
+.pf-next h3 { margin: 0; font: 600 clamp(1.15rem, 1rem + 0.5vw, 1.4rem)/1.2 var(--sy-serif); letter-spacing: -0.018em; color: var(--sy-ink); text-wrap: balance; }
+.pf-next-l { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--sy-ink-2); max-width: 34em; }
+.pf-next-note { margin: 18px 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--sy-ink-3); }
+
+@media (max-width: 860px) {
+  .pf-next li { grid-template-columns: 112px minmax(0, 1fr); gap: 6px 16px; align-items: start; padding: 18px 0; }
+  .pf-next-fig { grid-row: 1 / span 2; padding: 7px 5px; margin-top: 2px; }
+  .pf-next-l { grid-column: 2; font-size: 0.9375rem; }
+  .pf-next-k { margin-bottom: 7px; gap: 8px; }
+}
+@media (max-width: 380px) {
+  .pf-next li { grid-template-columns: 84px minmax(0, 1fr); gap: 6px 12px; }
+}

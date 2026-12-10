@@ -213,3 +213,7 @@
   .dr-rs-m li { grid-template-columns: 62px minmax(0, 1fr); }
   .dr-rs-foot { padding-left: 16px; }
 }
+
+/* the stage of the application behind each capability, in the stepper's text */
+.dr-stage { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; font-size: 0.875rem; line-height: 1.35; color: var(--sy-ink-3); }
+.dr-stage + .dr-stage { margin-top: -4px; }

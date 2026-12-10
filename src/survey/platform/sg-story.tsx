@@ -2,6 +2,8 @@
 
 /* From raw source to governed record, in four pictures on one stage.
 
+   The four capabilities are the same in any field; the pictures use the
+   first deployment, animal health, and the page says so once.
    Ingest: a paper register read row by row into structured fields.
    Resolve: two entries recognised as one animal, with the reasons shown,
    and a person who confirms. Link: the record's graph growing outward.
@@ -30,7 +32,7 @@ const REG: { date: string; hand: string; what: string; vet: string | null; out: 
 ];
 function Ingest() {
   return (
-    <FxWindow title="Read a register" className="sg-in">
+    <FxWindow title="Field register, read into records" className="sg-in">
       <div className="sg-in-grid">
         <div className="sg-in-paper" aria-hidden>
           <p>Surgery register, Sept.</p>
@@ -116,7 +118,7 @@ const EDGES: [NodeId, NodeId, string, number][] = [
 const NP = Object.fromEntries(NODES.map((n) => [n.id, n.p])) as Record<NodeId, readonly [number, number]>;
 function Graph() {
   return (
-    <FxWindow title="Linked records" className="sg-lk">
+    <FxWindow title="Linked records, one graph" className="sg-lk">
       <div className="sg-lk-box" style={{ aspectRatio: `${GW} / ${GH}` }}>
         <svg viewBox={`0 0 ${GW} ${GH}`} preserveAspectRatio="none" aria-hidden focusable="false">
           {EDGES.map(([a, b, verb, n]) => { const A = NP[a], B = NP[b], mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2; return (
@@ -184,11 +186,11 @@ function Govern() {
 
 export function SgStory() {
   return (
-    <Spine label="From raw source to governed record" steps={[
-      { name: "Ingest", title: "Bring in what already exists", body: "Registers, spreadsheets and field captures come in as they are. Every row becomes structured fields, and every value keeps the line it came from.", visual: <Ingest /> },
-      { name: "Resolve", title: "Recognise the same animal twice", body: "Sangam sets two entries side by side and shows why they may be one animal. A coordinator confirms, and both histories are kept. Suggested matching is in research. Merging by a coordinator works today.", visual: <Resolve /> },
-      { name: "Link", title: "Connect it to everything it touches", body: "An animal joins its visits, procedures, places, institutions and contracts. Follow any link, in either direction, to the record at its other end.", visual: <Graph /> },
-      { name: "Govern", title: "Deliver it under each institution's rules", body: "Every organisation and role opens only what it is allowed to. Switch the reader and watch the same record answer differently.", visual: <Govern /> },
+    <Spine label="From scattered sources to one governed record" steps={[
+      { name: "Ingest", title: "Bring in what already exists", body: "Registers, spreadsheets, documents, field captures and laboratory exports come in as they are. Every row becomes structured fields, and every value keeps the line it came from.", visual: <Ingest /> },
+      { name: "Resolve", title: "Recognise the same thing twice", body: "Sangam sets two entries side by side and shows why they may describe one real-world thing. A person confirms, and both histories are kept. Suggested matching is in research. Merging by a person works today.", visual: <Resolve /> },
+      { name: "Link", title: "Connect it to everything it touches", body: "Entities, events, places and institutions become one graph with its history. Follow any link, in either direction, to the record at its other end.", visual: <Graph /> },
+      { name: "Govern", title: "Deliver it under each institution's rules", body: "Access is scoped by institution and by role, and every value carries its provenance. Switch the reader and watch the same record answer differently.", visual: <Govern /> },
     ]} />
   );
 }

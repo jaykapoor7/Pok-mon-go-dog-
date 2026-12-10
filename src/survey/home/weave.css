@@ -1,0 +1,177 @@
+/* ════════════════════════════════════════════════════════════════════
+   Weave: fragmented data in, intelligence out (home/Weave.tsx).
+
+   One drawing in two arrangements. `.is-w` runs across the page and is
+   shown from 1140px up, where its smallest lettering is still about
+   11px; below that `.is-t` runs down the page. Everything is drawn
+   finished. The last block ties the drawing to the scroll where the
+   browser can, and is skipped for anyone who asks for less motion.
+   ════════════════════════════════════════════════════════════════════ */
+
+.wv { --wv-bg: var(--sy-paper); --wv-sangam: #0756d6; --wv-drishti: #007c78; --wv-chakra: #314b84; --wv-kaju: #00728c; }
+.fx-sec.is-tint .wv { --wv-bg: var(--sy-paper-2); }
+.fx-sec.is-deep .wv { --wv-bg: #e6e0cf; }
+.wv-fig { position: relative; }
+.wv-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.wv-svg.is-t { display: none; }
+.wv-demo { position: absolute; right: 0; top: -6px; z-index: 1; }
+
+/* lettering: nothing in the drawing is set smaller than 12.5 units */
+.wv-svg text { font-family: var(--sy-sans); font-size: 12.5px; font-weight: 500; fill: var(--sy-ink-2); }
+.wv-svg .wv-m { font-family: var(--sy-mono); letter-spacing: -0.01em; }
+.wv-svg .wv-s { font-family: var(--sy-script); font-style: italic; font-size: 14.5px; fill: var(--sy-ink); }
+.wv-svg .wv-s.is-title { font-size: 15px; font-weight: 600; }
+.wv-svg .is-cap { font-weight: 600; fill: var(--sy-ink); }
+.wv-svg .is-dim { fill: var(--sy-ink-3); }
+.wv-svg .is-hit { fill: #063f9e; font-weight: 600; }
+.wv-svg .is-on-ink { fill: var(--sy-on-night); }
+.wv-svg .is-on-flame { fill: #fff; font-weight: 600; }
+.wv-svg .is-rel { fill: var(--sy-ink-3); font-style: italic; font-family: var(--sy-script); font-size: 14px; paint-order: stroke; stroke: var(--wv-bg); stroke-width: 7px; stroke-linejoin: round; }
+.wv-svg .is-ev { font-weight: 600; fill: var(--sy-ink); }
+.wv-svg .is-key { fill: var(--sy-ink-3); text-anchor: end; }
+.wv-svg .is-act { font-size: 15.5px; font-weight: 600; fill: var(--sy-ink); letter-spacing: -0.01em; }
+.wv-svg .is-chip { fill: var(--wv-chakra); font-weight: 600; }
+
+/* the papers */
+.wv-shade { fill: rgba(17, 36, 63, 0.1); }
+.wv-paper { fill: var(--sy-card); stroke: rgba(17, 36, 63, 0.34); stroke-width: 1; stroke-linejoin: round; }
+.wv-head { fill: var(--sy-paper-2); }
+.wv-rule { fill: none; stroke: rgba(17, 36, 63, 0.15); stroke-width: 1; }
+.wv-bar { fill: rgba(17, 36, 63, 0.2); }
+.wv-bar.is-strong { fill: rgba(17, 36, 63, 0.5); }
+.wv-bar.is-hit { fill: var(--wv-sangam); opacity: 0.75; }
+.wv-hit { fill: rgba(7, 86, 214, 0.11); stroke: var(--wv-sangam); stroke-width: 1.2; }
+.wv-margin { fill: none; stroke: rgba(240, 91, 64, 0.5); stroke-width: 1; }
+.wv-hand { fill: none; stroke: rgba(17, 36, 63, 0.5); stroke-width: 1.1; stroke-linecap: round; }
+.wv-phone { fill: var(--sy-card); stroke: var(--sy-ink); stroke-width: 1.6; }
+.wv-photo { fill: #d6e5da; }
+.wv-photo-hill { fill: #86b3a2; }
+.wv-photo-sun { fill: #f0b65a; }
+.wv-pin { fill: var(--sy-flame); }
+.wv-pin-eye { fill: var(--sy-card); }
+.wv-perf { fill: none; stroke: rgba(17, 36, 63, 0.4); stroke-width: 1; stroke-dasharray: 2 3; }
+.wv-box { fill: none; stroke: var(--sy-ink-3); stroke-width: 1; }
+.wv-box.is-on { fill: var(--sy-ink); stroke: var(--sy-ink); }
+.wv-dbhead { fill: var(--sy-ink); }
+.wv-cyl { fill: none; stroke: var(--sy-on-night); stroke-width: 1.1; }
+.wv-fold { fill: var(--sy-paper-3); stroke: rgba(17, 36, 63, 0.34); stroke-width: 1; stroke-linejoin: round; }
+.wv-pdftag { fill: var(--sy-flame-ink); }
+.wv-map-land { fill: rgba(0, 124, 120, 0.13); }
+.wv-map-water { fill: none; stroke: rgba(7, 86, 214, 0.32); stroke-width: 5; stroke-linecap: round; }
+.wv-contour { fill: none; stroke: rgba(0, 124, 120, 0.42); stroke-width: 1; }
+.wv-crease { fill: none; stroke: rgba(17, 36, 63, 0.13); stroke-width: 1; }
+
+/* threads, relations, things */
+.wv-th { fill: none; stroke-width: 1.35; stroke-linecap: round; opacity: 0.78; }
+.wv-threads.is-a .wv-th { stroke: var(--wv-sangam); }
+.wv-threads.is-b .wv-th { stroke: var(--wv-drishti); }
+.wv-threads.is-c .wv-th { stroke: var(--wv-chakra); }
+.wv-th-end { fill: var(--wv-sangam); }
+.wv-edge { fill: none; stroke: rgba(17, 36, 63, 0.42); stroke-width: 1.2; }
+.wv-node rect { fill: var(--sy-card); stroke: rgba(17, 36, 63, 0.55); stroke-width: 1.2; }
+.wv-svg .wv-node .is-node { font-weight: 600; fill: var(--sy-ink); }
+.wv-node.is-subject rect { fill: var(--sy-ink); stroke: var(--sy-ink); }
+.wv-svg .wv-node.is-subject text { fill: var(--sy-on-night); }
+.wv-svg .wv-node.is-subject .wv-m { fill: #a9c1ff; font-weight: 500; }
+.wv-node.is-place .wv-glyph { fill: var(--wv-drishti); }
+.wv-node.is-event .wv-glyph { fill: #b9770b; }
+.wv-node.is-sample .wv-glyph { fill: var(--sy-flame); }
+.wv-node.is-inst .wv-glyph { fill: var(--wv-chakra); }
+.wv-hist-drop { fill: none; stroke: rgba(17, 36, 63, 0.4); stroke-width: 1.1; stroke-dasharray: 0.012 0.02; }
+.wv-hist-line { fill: none; stroke: var(--sy-ink); stroke-width: 1.4; }
+.wv-hist-ev circle { fill: var(--sy-ink); stroke: var(--wv-bg); stroke-width: 2.5; }
+.wv-hist-ev circle.is-open { fill: var(--wv-bg); stroke: var(--sy-flame-ink); stroke-width: 1.6; stroke-dasharray: 2.4 2; }
+
+/* the outputs */
+.wv-hex { stroke: var(--wv-bg); stroke-width: 1; }
+.wv-hex.is-n0 { fill: rgba(0, 124, 120, 0.09); }
+.wv-hex.is-n1 { fill: rgba(0, 124, 120, 0.2); }
+.wv-hex.is-n2 { fill: rgba(0, 124, 120, 0.34); }
+.wv-hex.is-n3 { fill: rgba(0, 124, 120, 0.5); }
+.wv-hex.is-lit { fill: var(--wv-drishti); }
+.wv-hex-ring { fill: none; stroke: var(--wv-drishti); stroke-width: 1.5; }
+.wv-axis { fill: none; stroke: rgba(17, 36, 63, 0.5); stroke-width: 1.1; }
+.wv-goal { fill: none; stroke: rgba(17, 36, 63, 0.4); stroke-width: 1; stroke-dasharray: 3 3; }
+.wv-col { fill: rgba(0, 124, 120, 0.34); }
+.wv-col.is-now { fill: var(--wv-drishti); }
+.wv-act-card { fill: var(--sy-card); stroke: rgba(49, 75, 132, 0.7); stroke-width: 1.2; }
+.wv-act-top { fill: var(--wv-chakra); }
+.wv-chip { fill: rgba(49, 75, 132, 0.1); stroke: rgba(49, 75, 132, 0.55); stroke-width: 1; }
+.wv-chip-mark { fill: none; stroke: var(--wv-chakra); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wv-crew circle { fill: var(--sy-paper-3); stroke: var(--sy-card); stroke-width: 2; }
+
+/* ── the key: which platform does which part. Across: under its own zone, with Kaju a line beneath all of it. ── */
+.wv-key { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 65.8% 3.9% 14.8% 2.2% 13.3%; row-gap: 16px; }
+.wv-key li { min-width: 0; }
+.wv-key .is-a { grid-column: 1; } .wv-key .is-b { grid-column: 3; } .wv-key .is-c { grid-column: 5; }
+.wv-key .is-k { grid-column: 1 / -1; }
+.sy .wv-key a { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 11px 0 6px; border-top: 1.5px solid var(--pf); color: var(--sy-ink-2); font: 400 0.875rem/1.25 var(--sy-sans); transition: color 0.2s; }
+.wv-key a::before, .wv-key a::after { content: ""; position: absolute; top: -5px; width: 1.5px; height: 5px; background: var(--pf); }
+.wv-key a::before { left: 0; } .wv-key a::after { right: 0; }
+.wv-key b { font: 600 0.9375rem/1.25 var(--sy-sans); letter-spacing: -0.005em; color: var(--pf); }
+.sy .wv-key a:hover { color: var(--sy-ink); }
+.wv-key a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.sy .wv-key .is-k a { border-top: 0; padding: 0; justify-content: center; flex-wrap: nowrap; align-items: center; gap: 12px; white-space: nowrap; }
+.wv-key .is-k a::before, .wv-key .is-k a::after { position: static; flex: 1; width: auto; height: 1px; background: var(--pf); opacity: 0.6; }
+.wv-key .is-k b { margin-left: 4px; }
+.wv-key .is-k span { margin-right: 4px; }
+
+/* ── down the page ── */
+@media (max-width: 1139px) {
+  .wv-svg.is-w { display: none; }
+  .wv-svg.is-t { display: block; }
+  .wv-fig { max-width: 520px; margin-inline: auto; padding-bottom: 4px; }
+  .wv-demo { right: 3.4%; top: 0; }
+  /* Kaju runs the whole height as a rule down the left edge, and is named where it ends */
+  .wv-fig::before { content: ""; position: absolute; left: 1.2%; top: 4px; bottom: 15px; width: 1.5px; background: var(--wv-kaju); opacity: 0.6; }
+  .wv-key { display: block; margin: 0; }
+  .wv-key li:not(.is-k) { position: absolute; left: 3.4%; }
+  .wv-key .is-a { top: 0; } .wv-key .is-b { top: 72.3%; } .wv-key .is-c { top: 85.9%; }
+  .sy .wv-key a { display: inline-flex; padding: 0 0 0 16px; border-top: 0; min-height: 24px; align-items: center; }
+  .wv-key a::before { top: 50%; left: 0; width: 10px; height: 1.5px; }
+  .wv-key a::after { content: none; }
+  .wv-key .is-k { margin: 6px 0 0 1.2%; }
+  .sy .wv-key .is-k a { justify-content: flex-start; padding-left: 0; gap: 8px; white-space: normal; flex-wrap: wrap; }
+  .wv-key .is-k a::before { flex: none; width: 14px; height: 1.5px; opacity: 0.6; }
+  .wv-key .is-k b, .wv-key .is-k span { margin: 0; }
+}
+/* a phone: the drawing takes the full width of the screen, so its lettering stays at reading size */
+@media (max-width: 480px) {
+  .wv.sy-wrap { padding-inline: 0; }
+}
+
+/* ════════ tied to the scroll: cells light, threads draw, things assemble, outputs arrive in turn ════════ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wv-fig {
+      view-timeline: --wv block;
+      --r0: cover 8% cover 17%; --r1: cover 13% cover 31%; --r2: cover 26% cover 36%; --r3: cover 32% cover 41%;
+      --r4: cover 36% cover 44%; --r5: cover 40% cover 48%; --r6: cover 45% cover 51%; --r7: cover 48% cover 55%;
+    }
+    .wv-hit, .wv-th-end, .wv-svg .is-hit { animation: wv-fade linear both; animation-timeline: --wv; animation-range: var(--r0); }
+    .wv-th, .wv-edge, .wv-hist-line { stroke-dasharray: 1; animation: wv-draw linear both; animation-timeline: --wv; }
+    .wv-threads.is-a .wv-th { animation-range: var(--r1); }
+    .wv-edge { animation-range: var(--r2); }
+    .wv-node { transform-box: fill-box; transform-origin: center; animation: wv-pop linear both; animation-timeline: --wv; animation-range: var(--r2); }
+    .wv-svg .is-rel { animation: wv-fade linear both; animation-timeline: --wv; animation-range: var(--r2); }
+    .wv-hist-drop, .wv-hist > text, .wv-hist-ev { animation: wv-fade linear both; animation-timeline: --wv; animation-range: var(--r3); }
+    .wv-hist-line { animation-range: var(--r3); }
+    .wv-threads.is-b .wv-th { animation-range: var(--r4); }
+    .wv-out { animation: wv-rise linear both; animation-timeline: --wv; }
+    .wv-out.is-map, .wv-out.is-chart { animation-range: var(--r5); }
+    .wv-col { transform-box: fill-box; transform-origin: 50% 100%; animation: wv-grow linear both; animation-timeline: --wv; animation-range: var(--r5); }
+    .wv-threads.is-c .wv-th { animation-range: var(--r6); }
+    .wv-out.is-act { animation-range: var(--r7); }
+    @media (max-width: 1139px) {
+      .wv-fig {
+        --r0: cover 10% cover 20%; --r1: cover 18% cover 39%; --r2: cover 36% cover 45%; --r3: cover 46% cover 53%;
+        --r4: cover 51% cover 57%; --r5: cover 55% cover 62%; --r6: cover 61% cover 66%; --r7: cover 64% cover 70%;
+      }
+    }
+    @keyframes wv-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes wv-fade { from { opacity: 0; } }
+    @keyframes wv-pop { from { opacity: 0; scale: 0.82; } }
+    @keyframes wv-rise { from { opacity: 0; translate: 0 12px; } }
+    @keyframes wv-grow { from { scale: 1 0; } }
+  }
+}

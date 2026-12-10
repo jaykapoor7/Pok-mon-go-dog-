@@ -52,7 +52,7 @@ const ROUTES: { path: string; priority: number; freq: MetadataRoute.Sitemap[numb
 ];
 
 /** Pages that exist only in the Junewell marketing experience. */
-const SURVEY_ROUTES: typeof ROUTES = ["/platforms/sangam", "/platforms/drishti", "/platforms/chakra", "/platforms/kaju", "/platform", "/developers", "/solutions/procurement", "/solutions/enterprise", "/abc-operations", "/research"].map((path) => ({ path, priority: 0.8, freq: "monthly" as const }));
+const SURVEY_ROUTES: typeof ROUTES = ["/platforms/sangam", "/platforms/drishti", "/platforms/chakra", "/platforms/kaju", "/platform", "/developers", "/solutions/procurement", "/solutions/enterprise", "/abc-operations", "/research", "/our-work", "/vision", "/applications/life-sciences", "/applications/livestock", "/customers"].map((path) => ({ path, priority: 0.8, freq: "monthly" as const }));
 
 /* Animal records are the atomic unit of this product and the thing worth
    citing, so each one belongs in the sitemap rather than being reachable

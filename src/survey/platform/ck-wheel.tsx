@@ -2,7 +2,7 @@
 
 /* The wheel, as a diagram that works.
 
-   Five segments of one ring, in the order work moves through Chakra.
+   Four segments of one ring, in the order work moves through Chakra.
    Point at a segment (or use the buttons) and it lights, the hand turns
    to it, and the panel says what Chakra does there and which of its
    applications do it. On arrival the wheel turns once on its own. */
@@ -11,11 +11,10 @@ import { useRef } from "react";
 import { useSteps } from "./ck-steps";
 
 const STEPS: { name: string; title: string; line: string; apps: string[] }[] = [
-  { name: "Plan", title: "Set the work and the proof.", line: "A programme is set up step by step: what is to be done, at what rate, and which evidence every unit must carry.", apps: ["Programme Management", "Contract Management", "Tenders", "Resource Allocation and Budget Tracking"] },
-  { name: "Dispatch", title: "Send the right team.", line: "Visits, rescues and follow-ups reach a team's phones as assignments, with the place and the animal attached.", apps: ["Field Operations", "Work Orders and Contractor Management"] },
-  { name: "Capture", title: "Record it where it happens.", line: "Photographs, places and sign-offs are captured as the work is done, with or without signal.", apps: ["Field Operations", "Evidence Verification"] },
-  { name: "Verify", title: "Check every unit, every time.", line: "Eight checks run on each claim before a person sees it. Problems arrive listed, each with its reason.", apps: ["Evidence Verification", "Compliance and Auditing"] },
-  { name: "Decide", title: "Accept or return, by name.", line: "An officer decides each line. Returned work goes round again with its reason. What was learned shapes the next plan.", apps: ["Government Procurement", "Approvals", "Command Centre", "Decision Rooms and Outcome Monitoring"] },
+  { name: "Plan", title: "Set the work and the proof.", line: "The terms are agreed once: what is to be done, on what basis, and which evidence every unit of work must carry.", apps: ["Programme Management", "Contract Management", "Tenders", "Resource Allocation and Budget Tracking"] },
+  { name: "Coordinate", title: "Send the right team.", line: "Work reaches a team as assignments with the place and the subject attached, and its evidence is recorded where the work happens.", apps: ["Field Operations", "Work Orders and Contractor Management"] },
+  { name: "Verify", title: "Check every unit, every time.", line: "Each unit of work is tested against its evidence and its terms before a person sees it. Problems arrive listed, each with its reason.", apps: ["Evidence Verification", "Compliance and Auditing"] },
+  { name: "Decide", title: "Accept or return, by name.", line: "A named person decides each line. Returned work goes round again with its reason, and what was learned shapes the next plan.", apps: ["Government Procurement", "Approvals", "Command Centre", "Decision Rooms and Outcome Monitoring"] },
 ];
 
 const C = 220, R = 204, r = 122, GAP = 1.6, N = STEPS.length;
