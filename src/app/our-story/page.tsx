@@ -6,7 +6,7 @@ export const revalidate = 300;
 /* The survey site has its own page here (bundled only in that build, see next.config.mjs). */
 const Survey: typeof import("@/survey/pages/Company").CompanyPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/Company").CompanyPage : null;
 
-export const metadata = Survey ? { title: "Company and mission · Junewell", description: "Junewell connects data, operations and artificial intelligence so institutions can understand the world and act on it." } : { title: "Our Story, Junewell", description: "Why Junewell exists, what we are building and how to get involved." };
+export const metadata = Survey ? { title: "About Junewell", description: "Junewell builds data and intelligence infrastructure. Animal health is where we put it to work first." } : { title: "Our Story, Junewell", description: "Why Junewell exists, what we are building and how to get involved." };
 export default async function StoryPage() {
   if (Survey) return <Survey />;
   const partners = await getFieldPartners().catch(() => []);

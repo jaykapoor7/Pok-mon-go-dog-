@@ -3,7 +3,9 @@ import { ProductPage, Status } from "@/sp4/site/ProductPage";
 import { AskUi, AuditUi, HeroWindow, ListUi, QueueUi, MiniWindow, ReportUi } from "@/sp4/home/ui";
 import { fieldPartnerStrip } from "@/sp3/customers";
 
-export const metadata = { title: "Platform, Junewell", description: "One operating record for street-animal programmes: operations, Kaju and field intake, on the same data." };
+export const metadata = process.env.MARKETING_EXPERIENCE === "survey"
+  ? { title: "Platform architecture · Junewell", description: "Sangam, Drishti, Chakra and Kaju: four platforms on one foundation of identity, history and permissions." }
+  : { title: "Platform, Junewell", description: "One operating record for street-animal programmes: operations, Kaju and field intake, on the same data." };
 
 /* The survey site has its own page here: the four platforms and their shared foundation (bundled only in that build, see next.config.mjs). */
 const Technology: typeof import("@/survey/pages/Technology").TechnologyPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/Technology").TechnologyPage : null;

@@ -41,7 +41,7 @@ function Runs() {
 export function TechnologyPage() {
   return (
     <FxPage id="technology">
-      <FxHero name="Technology" eyebrow="Technology and architecture"
+      <FxHero name="Technology" eyebrow="Platform architecture"
         title="Four platforms. One foundation."
         lede="Sangam, Drishti, Chakra and Kaju are four ways of working on one record. Data, operations and AI share the same identity, history and permissions, so nothing is copied and nothing drifts."
         actions={<><Btn href="/demo">Book a demo</Btn><a href="#ontology" className="sy-btn is-line">Walk the ontology</a></>}

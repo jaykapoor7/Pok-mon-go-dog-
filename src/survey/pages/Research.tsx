@@ -49,9 +49,9 @@ export function ResearchPage() {
   const count = (s: Status) => PROJECTS.filter((p) => p.status === s).length;
   return (
     <FxPage id="research" pf="sangam">
-      <FxHero name="Research" eyebrow="Junewell for research"
+      <FxHero name="Research" eyebrow="Research and partnerships"
         title="Data you can cite."
-        lede="Every dataset arrives with where it came from, what it covers and what it does not. Study animal populations, rabies and the programmes that address them on records you can defend."
+        lede="Every dataset arrives with where it came from, what it covers and what it does not. Today that means animal populations, rabies and the programmes that address them. We partner with research groups on what comes next."
         actions={<><Btn href="/research/access">Request data access</Btn><Btn href="/research/catalogue" line>Browse the catalogue</Btn></>}
         visual={
           <Scene art="tank" eager sizes="(max-width: 960px) 110vw, 62vw" className="rs-hero" card={<DatasetCard />}

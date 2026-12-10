@@ -35,7 +35,7 @@ export function DevelopersPage() {
     <FxPage id="developers" pf="sangam">
       <FxHero name="Developers" eyebrow="Developers"
         title="Build on the record the platforms use."
-        lede="Animals, places, programmes and claims as one governed record, with the source of every value and the permissions of whoever is asking. Take it out as open files today. Governed APIs are being built."
+        lede="Entities, places, events and claims as one governed record, with the source of every value and the permissions of whoever is asking. Take it out as open files today. Governed APIs are being built."
         actions={<><a href="#today" className="sy-btn is-ink">What works today</a></>}
         visual={<DvHero />} />
 

@@ -111,9 +111,9 @@ export function CompanyPage() {
   const all = PLATFORMS.flatMap((p) => p.apps);
   return (
     <FxPage id="company">
-      <FxHero name="Company" wide eyebrow="Company and mission"
-        title="See the world you answer for."
-        lede="Junewell connects data, operations and artificial intelligence so institutions can understand the world and act on it."
+      <FxHero name="Company" wide eyebrow="About Junewell"
+        title="We build data and intelligence infrastructure."
+        lede="Junewell connects real-world data, finds the intelligence in it and turns it into institutional action. Animal health is where we put it to work first."
         actions={<><Btn href="/contact">Get in touch</Btn><Btn href="/platform" line>How it is built</Btn></>}
         visual={<CoPano />} />
 

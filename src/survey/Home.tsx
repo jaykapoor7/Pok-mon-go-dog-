@@ -14,7 +14,8 @@ import { fieldPartnerStrip } from "@/sp3/customers";
 import { FieldSheet } from "./FieldSheet";
 import { SV_FONTS } from "./fonts";
 import { Btn, FxCta, FxDark, FxPoints, FxSec, Go } from "./fx/parts";
-import { Flywheel, Applications } from "./Flywheel";
+import { AppSwitch } from "./AppSwitch";
+import { Flywheel } from "./Flywheel";
 import { CityStory, Hero } from "./Hero";
 import { Stack } from "./Stack";
 import { SurveyFooter } from "./SurveyFooter";
@@ -76,7 +77,7 @@ export default function SurveyHome() {
         {/* 6. scientific and commercial intelligence */}
 
         {/* 7. applications */}
-        <Applications />
+        <AppSwitch />
 
         <FxDark name="Your data" eyebrow="Governance" title="Your data stays yours."
           lede="The institution that records it owns it."

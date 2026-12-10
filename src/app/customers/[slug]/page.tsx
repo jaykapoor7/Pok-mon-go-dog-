@@ -6,10 +6,13 @@ import { S4Page, TwoTone } from "@/sp4/site/kit";
 import { Grain } from "@/sp4/site/Grain";
 import "@/sp4/home/home4.css";
 
+/* The Junewell site has its own case study page here (bundled only in that build, see next.config.mjs). */
+const Survey: typeof import("@/survey/pages/CaseStudies").CaseStudyPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/CaseStudies").CaseStudyPage : null;
+
 export function generateStaticParams() { return STORIES.map((s) => ({ slug: s.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const s = storyBySlug((await params).slug);
-  return s ? { title: `${s.name} customer story, Junewell`, description: s.summary } : {};
+  return s ? { title: Survey ? `${s.name} · Case study · Junewell` : `${s.name} customer story, Junewell`, description: s.summary } : {};
 }
 
 const month = (iso: string | null) => (iso ? new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" }) : "—");
@@ -17,6 +20,7 @@ const month = (iso: string | null) => (iso ? new Date(`${iso}T00:00:00Z`).toLoca
 export default async function StoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const s = storyBySlug((await params).slug);
   if (!s) notFound();
+  if (Survey) return <Survey s={s} />;
   return (
     <S4Page close={undefined}>
       <article>

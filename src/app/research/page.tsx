@@ -8,7 +8,7 @@ import "@/sp4/research/research.css";
 /* The survey site has its own page here (bundled only in that build, see next.config.mjs). */
 const Survey: typeof import("@/survey/pages/Research").ResearchPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/Research").ResearchPage : null;
 
-export const metadata = Survey ? { title: "Research institutions · Junewell", description: "Governed datasets with their provenance and limits, a path to restricted data, and a research workspace in development." } : {
+export const metadata = Survey ? { title: "Research and partnerships · Junewell", description: "Governed datasets with their provenance and limits, a path to restricted data, and a research workspace in development." } : {
   title: "Research, Junewell",
   description: "Junewell Research: a dataset catalogue with provenance and limits, methods for animal-level programme records, research in progress and controlled access to partner data.",
 };
