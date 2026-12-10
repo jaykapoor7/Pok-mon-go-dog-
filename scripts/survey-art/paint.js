@@ -224,8 +224,10 @@
         else { wash(poly(q, 0.7, -0.3), wallC, { d: 0.84, edge: 0.45, mis: 1.2, bloom: 0.5 }); wash(poly(q, 0.9, 0.2), C.shade, { d: 0.36, edge: 0.5, vary: 0.45, grad: [0, -1, 0.5] }); }
         const floors = Math.max(1, Math.round((h - z0) / 3.2)), shop = o.shop && wl.i === o.shop.wall;
         for (let f = 0; f < floors; f++) {
+          if (o.glazed) break;
           const t0 = (f * 3.2 + 1.0) / (h - z0), t1 = (f * 3.2 + 2.35) / (h - z0);
           if (t1 > 0.98) continue;
+          if (o.ribbon) { ribbon(B, wl, f, t0, t1, h - z0, o); continue; }
           const n = Math.max(1, Math.round(B.len / (o.bay || 3.4)));
           for (let k = 0; k < n; k++) {
             const s0 = (k + 0.28) / n, s1 = (k + 0.72) / n;
@@ -245,6 +247,7 @@
           }
           if (f > 0 && o.balcony && wl.lit) { const bq = B.q(0.04, (f * 3.2) / (h - z0), 0.96, (f * 3.2 + 0.9) / (h - z0)); line(bq[0][0], bq[0][1], bq[1][0], bq[1][1], { w: 1, a: 0.6 }); line(bq[3][0], bq[3][1], bq[2][0], bq[2][1], { w: 0.7, a: 0.45 }); for (let s = 0.06; s < 0.96; s += 0.07) { const v = B.q(s, (f * 3.2) / (h - z0), s, (f * 3.2 + 0.9) / (h - z0)); line(v[0][0], v[0][1], v[3][0], v[3][1], { w: 0.5, a: 0.35, over: 0 }); } }
         }
+        if (o.glazed) glazedWall(B, wl, o);
         if (shop) {                            /* awning and signboard */
           const nx = wl.b[1] - wl.a[1], ny = -(wl.b[0] - wl.a[0]), nl = Math.hypot(nx, ny), ox = (nx / nl) * 1.7, oy = (ny / nl) * 1.7, n = Math.max(1, Math.round(B.len / 3.4));
           for (let k = 0; k < n; k++) { if (chance(0.18)) continue; const s0 = (k + 0.06) / n, s1 = (k + 0.94) / n, a0 = [lerp(wl.a[0], wl.b[0], s0), lerp(wl.a[1], wl.b[1], s0)], a1 = [lerp(wl.a[0], wl.b[0], s1), lerp(wl.a[1], wl.b[1], s1)];
@@ -261,7 +264,9 @@
         outline(top, { w: 1.15, a: 0.8 });
         const cx = (top[0][0] + top[2][0]) / 2, cy = (top[0][1] + top[2][1]) / 2, ins = top.map((p) => [lerp(p[0], cx, 0.11), lerp(p[1], cy, 0.11)]); outline(ins, { w: 0.6, a: 0.4, skip: 0.15, over: 0.5 });
         for (const w of walls) { const a = P(w.a[0], w.a[1], h), b = P(w.b[0], w.b[1], h); line(a[0], a[1] + 2.2 * inkScale, b[0], b[1] + 2.2 * inkScale, { w: 0.6, a: 0.35 }); }
-        if (o.w > 6 && o.d > 6) roofStuff(o, h);
+        if (o.labRoof) labRoof(o, h); else if (o.w > 6 && o.d > 6) roofStuff(o, h);
+      } else if (roofT === "saw" || roofT === "glass" || roofT === "gable") {
+        newRoof(o, h, roofT);
       } else if (roofT === "tile") {
         const rise = o.rise || 2.2, e = 0.55, f2 = rect(o.x, o.y, o.w + e * 2, o.d + e * 2, o.rot || 0), long = o.w >= o.d, hs = Math.min(o.w, o.d) / 2 * 0.85;
         const cs = Math.cos(o.rot || 0), sn = Math.sin(o.rot || 0), rp = (lx, ly) => P(o.x + lx * cs - ly * sn, o.y + lx * sn + ly * cs, h + rise);

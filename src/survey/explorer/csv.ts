@@ -2,7 +2,7 @@
    is read with FileReader, parsed, typed and held in memory. There is no
    request, no storage, and it is gone when the page closes. */
 
-import { HEX_W, HEX_R, hexCentre, type AreaDef, type Cell, type Dataset, type Field, type FieldType, type Measure, type Row } from "./data";
+import { HEX_W, HEX_R, hexCentre, ticks, type AreaDef, type Cell, type Dataset, type Field, type FieldType, type Measure, type Row } from "./data";
 
 export const MAX_BYTES = 2 * 1024 * 1024;
 export const MAX_ROWS = 5000;
@@ -51,6 +51,11 @@ const LAT_NAME = /^(lat|latitude|y)$/i;
 const LNG_NAME = /^(lng|lon|long|longitude|x)$/i;
 const CODE_NAME = /(^|[_\s-])(id|code|pin|pincode|phone|zip)$/i;
 
+/** A short mark for a cell: a trailing number or letter ("Ward 12", "Zone A"), else the first letters. */
+function shortName(id: string): string {
+  const tail = /(?:^|[\s_-])([A-Za-z]{1,2}|\d{1,4})\s*$/.exec(id)?.[1];
+  return (tail ?? id.replace(/[^A-Za-z0-9]/g, "").slice(0, 3)) || "?";
+}
 const title = (k: string) => { const s = k.replace(/[_-]+/g, " ").trim(); return s ? s[0].toUpperCase() + s.slice(1) : k; };
 const natural = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 
@@ -68,12 +73,13 @@ export function datasetFromCsv(text: string, fileName: string): CsvResult {
 
   // type each column from its values, with the header as a tiebreak
   const types: FieldType[] = header.map((name, c) => {
-    let filled = 0, nums = 0, dates = 0;
+    let filled = 0, nums = 0, dates = 0, spaced = 0;
     const vals = new Set<string>();
     for (const r of body) {
       const v = (r[c] ?? "").trim();
       if (!v) continue;
       filled++; vals.add(v);
+      if (/\s/.test(v)) spaced++;
       if (!Number.isNaN(toNum(v))) nums++;
       else if (toMonth(v) >= 0) dates++;
     }
@@ -88,7 +94,8 @@ export function datasetFromCsv(text: string, fileName: string): CsvResult {
     }
     if (AREA_NAME.test(name) && vals.size <= 60) return "area";
     if (vals.size <= 24 && (vals.size <= filled * 0.6 || filled < 10)) return "category";
-    return vals.size === filled ? "id" : "text";
+    // a unique value with no spaces reads as a code; anything else is free text
+    return vals.size === filled && spaced <= filled * 0.1 ? "id" : "text";
   });
   // one area, one date, one coordinate pair: later candidates fall back to plain columns
   const firstOf = (t: FieldType) => types.indexOf(t);
@@ -122,7 +129,7 @@ export function datasetFromCsv(text: string, fileName: string): CsvResult {
     if (over) ids = ids.sort((a, b) => counts.get(b)! - counts.get(a)!).slice(0, 35);
     ids.sort(natural.compare);
     const cols = Math.min(7, Math.max(2, Math.ceil(Math.sqrt(ids.length * 1.5))));
-    areas = ids.map((id, i) => ({ id, short: (/(\d+)\s*$/.exec(id)?.[1] ?? id.replace(/[^A-Za-z0-9]/g, "").slice(0, 3)) || "?", col: i % cols, row: Math.floor(i / cols) }));
+    areas = ids.map((id, i) => ({ id, short: shortName(id), col: i % cols, row: Math.floor(i / cols) }));
     noun = header[ai].replace(/[_-]+/g, " ").toLowerCase(); nouns = /s$/.test(noun) ? noun : `${noun}s`;
     mapNote = `Each ${noun} is one cell, set out in order. The file has no geometry, so this is a grid, not geography.${over ? " The 35 largest are shown." : ""}`;
   } else if (lati >= 0 && lngi >= 0) {
@@ -166,9 +173,25 @@ export function datasetFromCsv(text: string, fileName: string): CsvResult {
     { id: "n", label: "Rows", unit: "rows", axis: "Number of rows", kind: "count" },
     ...numFields.slice(0, 4).map((f): Measure => ({ id: `mean:${f.key}`, label: `Mean ${f.label.toLowerCase()}`, unit: "", axis: `Mean of ${f.key}`, kind: "mean", field: f.key })),
   ];
+  // with nothing to group by, the first number columns are cut into ranges so the chart still has a shape
+  const groups: NonNullable<Dataset["groups"]> = [];
+  if (!catFields.length && ai < 0) for (const f of numFields.slice(0, 2)) {
+    const vs = rows.map((r) => r[f.key]).filter((v): v is number => typeof v === "number");
+    if (vs.length < 5) continue;
+    const lo = Math.min(...vs), hi = Math.max(...vs);
+    if (!(hi > lo)) continue;
+    const t = ticks(hi - lo, 8);
+    const step = t[1] - t[0] || 1, start = Math.floor(lo / step) * step;
+    const fmt = (v: number) => new Intl.NumberFormat("en-GB", { maximumFractionDigits: 3 }).format(v);
+    const key = `__range:${f.key}`, order: string[] = [];
+    for (let a = start; a <= hi; a += step) order.push(`${fmt(a)} to ${fmt(a + step)}`);
+    for (const r of rows) { const v = r[f.key]; r[key] = typeof v === "number" ? order[Math.min(order.length - 1, Math.floor((v - start) / step))] : null; }
+    groups.push({ key, label: `${f.label}, in ranges`, order });
+  }
+
   const tally = (t: FieldType[]) => fields.filter((f) => t.includes(f.type)).length;
-  const parts = [[tally(["date"]), "date"], [tally(["number"]), "number"], [tally(["category"]), "category"], [tally(["area"]), "area"], [Math.min(tally(["lat"]), tally(["lng"])), "lat/lng pair"], [tally(["id", "text"]), "text"]].filter(([n]) => n) as [number, string][];
-  const note = `${capped ? `This file has more than ${MAX_ROWS.toLocaleString("en-GB")} rows. Showing the first ${MAX_ROWS.toLocaleString("en-GB")}. ` : ""}${fields.length} columns read: ${parts.map(([n, l]) => `${n} ${l}`).join(", ")}.`;
+  const parts = ([[tally(["date"]), "date", "dates"], [tally(["number"]), "number", "numbers"], [tally(["category"]), "category", "categories"], [tally(["area"]), "area", "areas"], [Math.min(tally(["lat"]), tally(["lng"])), "latitude and longitude pair", "latitude and longitude pairs"], [tally(["id"]), "code", "codes"], [tally(["text"]), "free text", "free text"]] as [number, string, string][]).filter(([n]) => n);
+  const note = `${capped ? `This file has more than ${MAX_ROWS.toLocaleString("en-GB")} rows. Showing the first ${MAX_ROWS.toLocaleString("en-GB")}. ` : ""}${fields.length} columns read as ${parts.map(([n, one, many]) => `${n} ${n === 1 ? one : many}`).join(", ")}.`;
 
   return {
     ok: true, note,
@@ -176,7 +199,7 @@ export function datasetFromCsv(text: string, fileName: string): CsvResult {
       id: `file:${fileName}:${rows.length}`, name: fileName, short: "Your file", kind: "file", stage: "file",
       noun, nouns, records: "rows", fields, rows, areas, areaField, dateField: di >= 0 && months.length ? header[di] : null, months,
       filters: catFields.slice(0, 3).map((f) => f.key), measures, defaultMeasure: "n", ground: false, mapNote,
-      about: "One row is one line of your file.",
+      about: "One row is one line of your file.", groups,
     },
   };
 }

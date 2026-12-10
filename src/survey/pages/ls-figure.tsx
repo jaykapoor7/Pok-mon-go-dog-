@@ -6,7 +6,7 @@
    given. Pointing at a lane (or moving to it with the keyboard) finds it
    on the map; pressing keeps it. Every value is invented for the page. */
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { useInView } from "../fx/useInView";
 import { LS_AREAS } from "./ls-data";
 
@@ -39,6 +39,16 @@ function say(r: Rec) {
   return parts;
 }
 
+/* up and down arrows move between records, as well as Tab */
+function step(e: KeyboardEvent<HTMLOListElement>) {
+  if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+  const all = Array.from(e.currentTarget.querySelectorAll("button"));
+  const k = all.indexOf(document.activeElement as HTMLButtonElement);
+  if (k < 0) return;
+  e.preventDefault();
+  all[Math.min(all.length - 1, Math.max(0, k + (e.key === "ArrowDown" ? 1 : -1)))].focus();
+}
+
 export function LsFigure() {
   const root = useRef<HTMLDivElement>(null);
   const seen = useInView(root, "0px");
@@ -51,7 +61,7 @@ export function LsFigure() {
       <figcaption className="ls-fig-top"><b>Twelve records, eighteen months</b><span className="ls-demo">Demo data</span></figcaption>
       <div className="ls-fig-body">
         <div className="ls-sw">
-          <ol className="ls-sw-rows" aria-label="Records. Choose one to find it on the map.">
+          <ol className="ls-sw-rows" aria-label="Records. Choose one to find it on the map." onKeyDown={step}>
             {RECS.map((x, k) => {
               const due = x.dose + 12;
               return (

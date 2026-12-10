@@ -69,7 +69,7 @@ export function LvSignal() {
               </svg>
               <em className="lv-sg-lab is-band" style={{ left: "2%", top: `${y(hi(b, 1))}%` }}>Expected range</em>
               {n ? <em className="lv-sg-lab is-first" style={{ left: `${x(at)}%` }}>Week {first}: first above range</em> : null}
-              {n ? <em className="lv-sg-lab is-over" style={{ right: "3%", top: `${y(b.cases[last])}%` }}>{b.cases[last]} cases, week {WEEKS}</em> : null}
+              <em className={`lv-sg-lab is-end${n ? " is-over" : ""}`} style={{ top: `${y(b.cases[last])}%` }}>{b.cases[last]}</em>
             </span>
             <span />
             <span className="lv-sg-x" aria-hidden>{[1, 5, 10, 15, 20].map((t) => <i key={t} style={{ left: `${x(t - 1)}%` }}>{t}</i>)}</span>

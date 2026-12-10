@@ -4,9 +4,8 @@
    where the need is concrete, and the horizon, a strip of paper painted
    in from the left, says honestly what is live today, what comes next
    and what is later. Solid is in place, dashed is being readied, dotted
-   is not begun. /our-story tells
-   how the company began and where it stands; this page does not repeat
-   it. */
+   is not begun. /our-story tells how the company began and where it
+   stands; this page does not repeat it. */
 
 import type { CSSProperties } from "react";
 import { fieldPartnerStrip } from "@/sp3/customers";

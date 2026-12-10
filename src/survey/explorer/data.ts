@@ -42,6 +42,8 @@ export type Dataset = {
   mapNote?: string;
   /** One sentence: what one row is. */
   about: string;
+  /** Extra ways to group bars, kept in their own order (a file's number columns, cut into ranges). */
+  groups?: { key: string; label: string; order: string[] }[];
 };
 
 export type Filters = { cats: Record<string, string>; range: [number, number] | null; area: string | null };

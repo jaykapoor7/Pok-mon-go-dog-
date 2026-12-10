@@ -32,7 +32,7 @@ const xy = (rad: number, deg: number) => { const a = (deg * Math.PI) / 180; retu
 const pt = (rad: number, deg: number) => xy(rad, deg).join(" ");
 const seg = (k: number) => { const a0 = -90 + k * (360 / N) + GAP, a1 = -90 + (k + 1) * (360 / N) - GAP; return `M${pt(R, a0)} A${R} ${R} 0 0 1 ${pt(R, a1)} L${pt(r, a1)} A${r} ${r} 0 0 0 ${pt(r, a0)} Z`; };
 const mid = (k: number) => -90 + (k + 0.5) * (360 / N);
-const at = (k: number): CSSProperties => { const [x, y] = xy((R + r) / 2, mid(k)); return { left: `${(x / (2 * C)) * 100}%`, top: `${(y / (2 * C)) * 100}%` }; };
+const at = (k: number): CSSProperties => { const [x, y] = xy((R + r) / 2 - 6, mid(k)); return { left: `${(x / (2 * C)) * 100}%`, top: `${(y / (2 * C)) * 100}%` }; };
 
 export function CkDoes() {
   const [step, setStep] = useState(0);

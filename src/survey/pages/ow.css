@@ -2,8 +2,9 @@
    product screens with their stages, and the drawing of what a
    deployment leaves behind. */
 
-/* the shared Live tag's green falls just under 4.5:1 on tinted paper and on the card's wash; a deeper shade of the same green passes */
+/* the shared Live and In staging tags fall just under 4.5:1 on tinted paper; a deeper shade of the same colour passes */
 [data-page="our-work"] .sy-st.is-live { color: color-mix(in srgb, var(--sy-neem) 78%, #000); }
+[data-page="our-work"] .sy-st.is-demo { color: color-mix(in srgb, var(--sy-blue) 85%, #000); }
 
 /* hero */
 .ow-hero .fx-scene-card { left: 2%; bottom: 3%; width: min(310px, 46%); }

@@ -76,7 +76,7 @@ export function SgRegister() {
               : l.tag
                 ? <>The tag cannot be read for certain. A coordinator checks it against the animals on record before anything is linked.</>
                 : <>No tag is written on this line. A coordinator links it to an animal on record, or opens a new one. Suggested matching is research.</>}</p>
-            <p className="sg-rg-src">Every value keeps its source: surgery register, Sept., line {n + 1}</p>
+            <p className="sg-rg-src">Source of each value: surgery register, Sept., line {n + 1}</p>
           </div>
         </div>
         <p className="sg-foot"><span><b>{LINES.length}</b> lines read</span><span><b>{LINKED}</b> linked by the tag on the line</span><span><b>{WAITING}</b> waiting for a coordinator</span><span><b>{GAPS}</b> {GAPS === 1 ? "value" : "values"} left as not recorded</span></p>

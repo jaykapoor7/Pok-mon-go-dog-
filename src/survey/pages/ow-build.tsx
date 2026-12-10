@@ -67,7 +67,7 @@ function Drawing({ l, id }: { l: Lay; id: string }) {
 
       {/* many animals, many places */}
       <text className="ow-bd-h" x={l.many[0]} y={l.many[1]} textAnchor={l.many[2]}>Governed dataset</text>
-      <text className="ow-bd-s" x={l.many[0] + (tall ? 132 : 0)} y={l.many[1] + (tall ? 0 : 17)} textAnchor={l.many[2]}>many animals, many places</text>
+      <text className="ow-bd-s" x={l.many[0] + (tall ? 142 : 0)} y={l.many[1] + (tall ? 0 : 17)} textAnchor={l.many[2]}>many animals, many places</text>
       {l.stackLabels ? <text className="ow-bd-s" x={l.many[0]} y={l.many[1] + 34}>source kept on every row</text> : null}
       {ROWS.map((r, i) => {
         const y = l.rows + i * l.gap;

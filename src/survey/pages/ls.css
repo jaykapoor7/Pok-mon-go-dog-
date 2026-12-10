@@ -151,12 +151,12 @@
 .ls-strip li:not(:last-child)::after { content: ""; position: absolute; right: calc(clamp(18px, 2.6vw, 40px) * -1 + 2px); top: 20.5px; border-left: 8px solid var(--pf); border-block: 5.5px solid transparent; opacity: 0.7; }
 .ls-strip-node { position: relative; z-index: 1; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--pf); background: var(--sy-card); margin-bottom: 8px; }
 .ls-strip-node .sy-glyph { color: var(--pf); }
-.ls-strip-n { margin: 0; font: 500 0.6875rem/1 var(--sy-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--pf); }
+.ls-strip-n { margin: 0; font: 500 0.6875rem/1 var(--sy-mono); letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, var(--pf) 80%, var(--sy-ink)); }
 .ls-strip h3 { margin: 0; font: 600 1.625rem/1.1 var(--sy-serif); letter-spacing: -0.014em; }
 .ls-strip-l { margin: 0; font: 400 0.9375rem/1.5 var(--sy-sans); color: var(--sy-ink-2); max-width: 24em; }
 .ls-strip-out { margin: 4px 0 0; padding: 7px 10px 8px; border-left: 2px solid var(--pf); background: var(--sy-card); border-radius: 0 4px 4px 0; display: grid; gap: 3px; font: 500 0.875rem/1.3 var(--sy-ui); color: var(--sy-ink); }
 .ls-strip-out span { font: 500 0.625rem/1.2 var(--sy-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sy-ink-3); }
-.ls-strip a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 600 0.9375rem/1 var(--sy-sans); color: var(--pf); }
+.ls-strip a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 600 0.9375rem/1 var(--sy-sans); color: color-mix(in srgb, var(--pf) 80%, var(--sy-ink)); }
 .ls-strip a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .ls-strip a svg { transition: translate 0.2s; } .ls-strip a:hover svg { translate: 3px 0; }
 

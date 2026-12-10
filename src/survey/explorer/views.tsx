@@ -106,6 +106,9 @@ export function MapView({ ds, rows, m, area, onArea, period, compact }: { ds: Da
   const focus = tip ?? area;
   const fAgg = focus ? aggs.get(focus) : null;
   const fRank = focus ? ranked.findIndex((g) => g.key === focus) + 1 : 0;
+  const additive = m.kind === "count" || m.kind === "sum";
+  const avg = ranked.length ? ranked.reduce((t, g) => t + g.v!, 0) / ranked.length : null;
+  const mark = additive ? avg : all.v;
   const span = cls.edges[5] - cls.edges[0] || 1;
   const at = (v: number) => `${Math.max(0, Math.min(100, ((v - cls.edges[0]) / span) * 100))}%`;
 
@@ -192,19 +195,21 @@ export function MapView({ ds, rows, m, area, onArea, period, compact }: { ds: Da
                 {(() => { const v = focus ? fAgg?.v ?? null : all.v; const n = focus ? fAgg?.n ?? 0 : all.n; return n === 0 ? `No ${ds.records}` : v == null ? "Too few to show" : <>{fmt(v, m)}{m.kind === "count" || m.kind === "sum" ? <i>{m.kind === "count" ? ds.records : m.unit}</i> : null}</>; })()}
               </p>
               <p className="xp-read-n">
-                {focus ? <>n = {int(fAgg?.n ?? 0)}{fRank ? <> · {ord(fRank)} of {ranked.length}</> : null}</> : <>n = {int(all.n)} {ds.records}</>}
+                {additive
+                  ? <>{focus && fRank ? `${ord(fRank)} of ${ranked.length} · ` : ""}{avg != null ? `average ${fmt(avg, m)} per ${ds.noun}` : null}</>
+                  : focus ? <>n = {int(fAgg?.n ?? 0)}{fRank ? <> · {ord(fRank)} of {ranked.length}</> : null}</> : <>n = {int(all.n)} {ds.records}</>}
               </p>
               {ranked.length > 1 ? (
                 <div className="xp-strip" aria-hidden>
                   <span className="xp-strip-l" />
                   {ranked.map((g) => <i key={g.key} style={{ left: at(g.v!) }} data-on={g.key === focus || undefined} />)}
-                  {all.v != null ? <b style={{ left: at(all.v) }}><em>All</em></b> : null}
+                  {mark != null ? <b style={{ left: at(mark) }}><em>{additive ? "Average" : "All"}</em></b> : null}
                 </div>
               ) : null}
               {area ? (
                 <button type="button" className="xp-chip is-on" onClick={() => onArea(null)}><X size={13} aria-hidden />Clear {area}</button>
               ) : (
-                <p className="xp-read-hint">{focus ? `${focus} against all ${ds.nouns}. Select it to filter the chart, timeline and table.` : `Hover or select a ${ds.noun} to compare it. Selecting one filters the chart, timeline and table.`}</p>
+                <p className="xp-read-hint">{focus ? `${focus} against all ${ds.nouns}. Select it to filter the chart, timeline and table.` : `Point to a ${ds.noun} to compare it with the rest. Selecting one filters the chart, timeline and table.`}</p>
               )}
             </div>
             <p className="xp-map-note">{ds.mapNote ?? "Invented geography. No real place is shown."}</p>
@@ -217,23 +222,24 @@ export function MapView({ ds, rows, m, area, onArea, period, compact }: { ds: Da
 
 /* ── Chart ───────────────────────────────────────────────────────────── */
 
-export type ByOption = { key: string; label: string };
+export type ByOption = { key: string; label: string; order?: string[] };
 
 export function ChartView({ ds, rows, m, by, bys, setBy, selected, onPick, period, compact, narrow }: { ds: Dataset; rows: Row[]; m: Measure; by: ByOption | null; bys: ByOption[]; setBy: (k: string) => void; selected: string | null; onPick: (key: string) => void; period: string; compact?: boolean; narrow?: boolean }) {
   const [ref, size] = useSize<HTMLDivElement>(600, 320);
   const [more, setMore] = useState(false);
   const data = useMemo(() => {
     if (!by) return [];
+    if (by.order) return groupBy(rows, by.key, m, by.order);
     const keys = by.key === "_a" && ds.areas.length ? ds.areas.map((a) => a.id) : undefined;
     return groupBy(rows, by.key, m, keys).sort((a, b) => (b.v ?? -1) - (a.v ?? -1) || b.n - a.n || a.key.localeCompare(b.key, "en", { numeric: true }));
   }, [rows, by, m, ds.areas]);
   if (!by) return <Calm>This file has no column of categories or areas to group by. The table shows every row.</Calm>;
 
-  const cap = compact ? 8 : narrow ? (more ? 30 : 10) : 20;
+  const cap = by.order ? 30 : compact ? 8 : narrow ? (more ? 30 : 10) : 20;
   const shown = data.slice(0, cap);
   // on a fixed stage the rows share the height; in a flowing column each row is a full touch target
-  const fixed = !narrow && !compact;
-  const rowH = fixed ? Math.max(15, Math.min(40, size.h / Math.max(1, shown.length))) : compact ? 32 : 44;
+  const fixed = !narrow || !!compact;
+  const rowH = fixed ? Math.max(15, Math.min(40, size.h / Math.max(1, shown.length))) : 44;
   const top = Math.max(0, ...shown.map((d) => d.v ?? 0));
   const max = m.kind === "share" ? Math.min(100, niceMax(top)) : niceMax(top);
   const tk = ticks(max, narrow || compact ? 3 : 5);
@@ -249,7 +255,7 @@ export function ChartView({ ds, rows, m, by, bys, setBy, selected, onPick, perio
           {bys.map((b) => <button key={b.key} type="button" aria-pressed={b.key === by.key} onClick={() => setBy(b.key)}>{b.label}</button>)}
         </div>
       ) : null}
-      note={<>n = {int(n)} {ds.records}{data.length > shown.length ? `. ${shown.length} of ${data.length} shown, highest first` : ""}{m.kind === "share" || m.kind === "mean" ? `. Groups under ${MIN_N} are not drawn` : ""}. {source(ds)}</>}>
+      note={<>n = {int(n)} {ds.records}{data.length > shown.length ? `. ${shown.length} of ${data.length} shown, highest first` : ""}{by.order ? ". Ranges include their lower end" : ""}{m.kind === "share" || m.kind === "mean" ? `. Groups under ${MIN_N} are not drawn` : ""}. {source(ds)}</>}>
       <div className="xp-bars" style={style} data-fixed={fixed || undefined}>
         <div className="xp-plot" ref={ref}>
           <div className="xp-grid" aria-hidden>
@@ -276,7 +282,7 @@ export function ChartView({ ds, rows, m, by, bys, setBy, selected, onPick, perio
           <p className="xp-axis-t">{m.axis}</p>
         </div>
       </div>
-      {narrow && !compact && data.length > 10 ? (
+      {narrow && !compact && !by.order && data.length > 10 ? (
         <button type="button" className="xp-more" aria-expanded={more} onClick={() => setMore((v) => !v)}>{more ? "Show the top 10" : `Show all ${Math.min(30, data.length)}`}</button>
       ) : null}
     </Fig>
@@ -317,10 +323,11 @@ export function TimelineView({ ds, rows, m, range, setRange, narrow }: { ds: Dat
   const inside = rows.reduce((k, r) => k + (r._m >= ds.months[a] && r._m <= ds.months[b] ? 1 : 0), 0);
   const thumb = narrow ? 28 : 22;
   const hp = hover != null ? series[hover] : null;
+  const thin = line && series.filter((p) => p.v != null).length < 2;
 
   return (
     <Fig className="xp-fig-time" title={`${subject(m, ds)} by month`} sub={<>{m.axis}<span aria-hidden> · </span>{rangeLabel(ds.months[0], ds.months[N - 1])}</>}
-      tools={<button type="button" className="xp-chip" disabled={!range} onClick={() => setRange(null)}>Whole period</button>}
+      tools={range ? <button type="button" className="xp-chip is-on" onClick={() => setRange(null)}><X size={13} aria-hidden />Whole period</button> : null}
       note={<>n = {int(inside)} of {int(rows.length)} {ds.records} in the window{line ? `. Months under ${MIN_N} are not drawn` : ""}. {source(ds)}</>}>
       <div className="xp-time">
         <div className="xp-time-plot" ref={ref}>
@@ -344,6 +351,7 @@ export function TimelineView({ ds, rows, m, range, setRange, narrow }: { ds: Dat
               <line className="xp-edge" x1={ml + band * (b + 1)} x2={ml + band * (b + 1)} y1={mt - 6} y2={H - mb} />
             </> : null}
           </svg>
+          {thin ? <p className="xp-time-thin">{`Too few ${ds.records} in each month to show ${m.kind === "share" ? "a share" : "a mean"} (at least ${MIN_N} are needed). Widen the filters, or choose ${ds.measures.find((x) => x.kind === "count")?.label ?? "a count"} as the measure.`}</p> : null}
           {hover != null && size.ready ? (
             <div className="xp-tip" role="presentation" data-flip={(hp?.v != null ? y(hp.v) : H) < 70 || undefined} style={{ left: Math.max(70, Math.min(W - 70, x(hover))), top: hp?.v != null && y(hp.v) >= 70 ? y(hp.v) - 10 : mt + 4 }}>
               <b>{monthLabel(ds.months[hover])}</b>

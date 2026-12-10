@@ -12,10 +12,14 @@ import { LV_POST, LvBlock, lvHerd } from "./lv-block";
 const H = lvHerd("041").at;
 const i = (n: number) => ({ "--i": n } as CSSProperties);
 
-function Fig({ view, name, draw, children }: { view: [number, number, number, number]; name: string; draw?: ReactNode; children: ReactNode }) {
+/* `label` names a place on the map, at a point in the block's own units */
+function Fig({ view, name, draw, label, children }: { view: [number, number, number, number]; name: string; draw?: ReactNode; label?: { at: [number, number]; text: string }; children: ReactNode }) {
   return (
     <Reveal className={`lv-fig is-${name}`}>
-      <div className="lv-fig-map"><LvBlock view={view} grain={false}>{draw}</LvBlock></div>
+      <div className="lv-fig-map">
+        <LvBlock view={view} grain={false}>{draw}</LvBlock>
+        {label ? <span className="lv-fig-lab" style={{ left: `${Math.round(((label.at[0] - view[0]) / view[2]) * 1000) / 10}%`, top: `${Math.round(((label.at[1] - view[1]) / view[3]) * 1000) / 10}%` }}>{label.text}</span> : null}
+      </div>
       {children}
     </Reveal>
   );
@@ -62,7 +66,7 @@ export function LvAnimals() {
 const CHAIN: [string, string][] = [["Taken", "12 Mar, 10:25 am"], ["Sealed", "12 Mar, 10:27 am"], ["Received", "13 Mar, Laboratory 2"]];
 export function LvSample() {
   return (
-    <Fig name="sample" view={[480, 200, 620, 388]} draw={<><path className="lv-route is-in" d={`M${H[0]} ${H[1]} Q880 590 ${LV_POST.at[0] + 6} ${LV_POST.at[1] + 16}`} /><ellipse className="lv-halo is-in" cx={LV_POST.at[0]} cy={LV_POST.at[1]} rx="34" ry="28" /><ellipse className="lv-halo is-in is-thin" cx={H[0]} cy={H[1]} rx="40" ry="34" /></>}>
+    <Fig name="sample" view={[480, 200, 620, 388]} label={{ at: [LV_POST.at[0], LV_POST.at[1] - 40], text: "Veterinary post" }} draw={<><path className="lv-route is-in" d={`M${H[0]} ${H[1]} Q880 590 ${LV_POST.at[0] + 6} ${LV_POST.at[1] + 16}`} /><ellipse className="lv-halo is-in" cx={LV_POST.at[0]} cy={LV_POST.at[1]} rx="34" ry="28" /><ellipse className="lv-halo is-in is-thin" cx={H[0]} cy={H[1]} rx="40" ry="34" /></>}>
       <div className="lv-over lv-paper">
         <p className="lv-paper-h">Sample<em className="sy-code">S-2231</em></p>
         <svg className="lv-code" viewBox="0 0 120 26" preserveAspectRatio="none" aria-hidden focusable="false">{[2, 3, 1, 4, 2, 1, 3, 2, 4, 1, 2, 3, 1, 2, 4, 3, 1, 2, 2, 3, 1, 4, 2, 1].reduce<{ x: number; out: ReactNode[] }>((s, w, k) => ({ x: s.x + w + 2, out: k % 2 === 0 || w > 2 ? [...s.out, <rect key={k} x={s.x} y="0" width={w} height="26" />] : s.out }), { x: 0, out: [] }).out}</svg>

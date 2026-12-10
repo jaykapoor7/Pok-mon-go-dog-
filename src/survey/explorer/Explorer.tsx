@@ -38,10 +38,11 @@ const cap1 = (s: string) => s[0].toUpperCase() + s.slice(1);
 const soft = (v: string) => (/^[A-Z][a-z]/.test(v) && !/^(Ward|Block|Site|Cell)\b/.test(v) ? v[0].toLowerCase() + v.slice(1) : v);
 
 function Pick({ label, value, onChange, options, on }: { label: string; value: string; onChange: (v: string) => void; options: { value: string; label: string }[]; on?: boolean }) {
+  const id = useId();
   return (
     <label className="xp-pick" data-on={on || undefined}>
-      <span className="xp-pick-l">{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)}>
+      <span className="xp-pick-l" id={id}>{label}</span>
+      <select value={value} onChange={(e) => onChange(e.target.value)} aria-labelledby={id}>
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
       <ChevronDown size={14} aria-hidden />
@@ -185,6 +186,7 @@ function Session({ ds, view: wanted, setView, compact, narrow, uid, announce }: 
     ...(ds.areaField ? [{ key: "_a", label: cap1(ds.noun) }] : []),
     ...ds.filters.map((k) => ({ key: k, label: ds.fields.find((x) => x.key === k)?.label ?? k })),
     ...(ds.kind === "file" && !ds.filters.length ? ds.fields.filter((x) => x.type === "text").slice(0, 2).map((x) => ({ key: x.key, label: x.label })) : []),
+    ...(ds.groups ?? []),
   ], [ds]);
   const by = bys.find((b) => b.key === byKey) ?? bys[0] ?? null;
 
@@ -207,7 +209,7 @@ function Session({ ds, view: wanted, setView, compact, narrow, uid, announce }: 
   const areaCount = useMemo(() => new Set(rows.map((r) => r._a).filter(Boolean)).size, [rows]);
   const cats = Object.values(f.cats).filter(Boolean).map(soft);
   const cohort = [
-    `${int(n)} ${n === 1 ? ds.records.replace(/s$/, "") : ds.records}`,
+    compact ? `${int(n)} of ${int(N)} ${ds.records}` : `${int(n)} ${n === 1 ? ds.records.replace(/s$/, "") : ds.records}`,
     ds.areaField ? (f.area ?? `${areaCount} ${areaCount === 1 ? ds.noun : ds.nouns}`) : null,
     ds.months.length > 1 ? period : null,
     ...cats,
@@ -219,16 +221,18 @@ function Session({ ds, view: wanted, setView, compact, narrow, uid, announce }: 
         <div className="xp-seg" role="group" aria-label="View">
           {(compact ? VIEWS.slice(0, 2) : VIEWS).map((v) => <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => setView(v.id)}>{v.icon}<span>{v.label}</span></button>)}
         </div>
-        <div className="xp-count-row">
-          <p className="xp-count"><b>{int(n)}</b> of {int(N)} {ds.records}</p>
-          {!compact ? <button type="button" className="xp-chip is-reset" disabled={!active} onClick={() => setF(NO_FILTERS)}><RotateCcw size={13} aria-hidden />Reset</button> : null}
-        </div>
+        {!compact ? (
+          <div className="xp-count-row">
+            <p className="xp-count"><b>{int(n)}</b> of {int(N)} {ds.records}</p>
+            <button type="button" className="xp-chip is-reset" disabled={!active} onClick={() => setF(NO_FILTERS)}><RotateCcw size={13} aria-hidden />Reset</button>
+          </div>
+        ) : null}
       </div>
 
       {!compact ? (
         <div className="xp-filters" role="group" aria-label="Measure and filters">
           <Pick label="Measure" value={m.id} onChange={setMid} options={ds.measures.map((x) => ({ value: x.id, label: x.label }))} />
-          <span className="xp-sep" aria-hidden />
+          {ds.filters.length || ds.areas.length || presets.length ? <span className="xp-sep" aria-hidden /> : null}
           {ds.filters.map((k) => (
             <Pick key={k} label={ds.fields.find((x) => x.key === k)?.label ?? k} value={f.cats[k] ?? ""} on={!!f.cats[k]} onChange={(v) => setCat(k, v)} options={[{ value: "", label: "All" }, ...options[k].map((v) => ({ value: v, label: v }))]} />
           ))}
