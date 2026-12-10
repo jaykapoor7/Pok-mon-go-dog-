@@ -28,7 +28,7 @@
 .wv-svg .is-on-flame { fill: #fff; font-weight: 600; }
 .wv-svg .is-rel { fill: var(--sy-ink-3); font-style: italic; font-family: var(--sy-script); font-size: 14px; paint-order: stroke; stroke: var(--wv-bg); stroke-width: 7px; stroke-linejoin: round; }
 .wv-svg .is-ev { font-weight: 600; fill: var(--sy-ink); }
-.wv-svg .is-key { fill: var(--sy-ink-3); text-anchor: end; }
+.wv-svg .is-key { fill: var(--sy-ink-2); }
 .wv-svg .is-act { font-size: 15.5px; font-weight: 600; fill: var(--sy-ink); letter-spacing: -0.01em; }
 .wv-svg .is-chip { fill: var(--wv-chakra); font-weight: 600; }
 
@@ -90,6 +90,7 @@
 .wv-hex.is-n3 { fill: rgba(0, 124, 120, 0.5); }
 .wv-hex.is-lit { fill: var(--wv-drishti); }
 .wv-hex-ring { fill: none; stroke: var(--wv-drishti); stroke-width: 1.5; }
+.wv-hex-edge { fill: none; stroke: rgba(17, 36, 63, 0.4); stroke-width: 1; }
 .wv-axis { fill: none; stroke: rgba(17, 36, 63, 0.5); stroke-width: 1.1; }
 .wv-goal { fill: none; stroke: rgba(17, 36, 63, 0.4); stroke-width: 1; stroke-dasharray: 3 3; }
 .wv-col { fill: rgba(0, 124, 120, 0.34); }
@@ -101,7 +102,8 @@
 .wv-crew circle { fill: var(--sy-paper-3); stroke: var(--sy-card); stroke-width: 2; }
 
 /* ── the key: which platform does which part. Across: under its own zone, with Kaju a line beneath all of it. ── */
-.wv-key { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 65.8% 3.9% 14.8% 2.2% 13.3%; row-gap: 16px; }
+/* columns follow the drawing: papers and graph to 790 of 1200, map and chart from 846 to 996, the action from 1016 */
+.wv-key { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 65.8% 4.7% 12.5% 1.67% 15.33%; row-gap: 16px; }
 .wv-key li { min-width: 0; }
 .wv-key .is-a { grid-column: 1; } .wv-key .is-b { grid-column: 3; } .wv-key .is-c { grid-column: 5; }
 .wv-key .is-k { grid-column: 1 / -1; }
@@ -116,28 +118,23 @@
 .wv-key .is-k b { margin-left: 4px; }
 .wv-key .is-k span { margin-right: 4px; }
 
-/* ── down the page ── */
+/* ── down the page: the threads carry each platform's colour, and the key under the drawing names them ── */
 @media (max-width: 1139px) {
   .wv-svg.is-w { display: none; }
   .wv-svg.is-t { display: block; }
-  .wv-fig { max-width: 520px; margin-inline: auto; padding-bottom: 4px; }
+  .wv-fig { max-width: 520px; margin-inline: auto; }
   .wv-demo { right: 3.4%; top: 0; }
-  /* Kaju runs the whole height as a rule down the left edge, and is named where it ends */
-  .wv-fig::before { content: ""; position: absolute; left: 1.2%; top: 4px; bottom: 15px; width: 1.5px; background: var(--wv-kaju); opacity: 0.6; }
-  .wv-key { display: block; margin: 0; }
-  .wv-key li:not(.is-k) { position: absolute; left: 3.4%; }
-  .wv-key .is-a { top: 0; } .wv-key .is-b { top: 72.3%; } .wv-key .is-c { top: 85.9%; }
-  .sy .wv-key a { display: inline-flex; padding: 0 0 0 16px; border-top: 0; min-height: 24px; align-items: center; }
-  .wv-key a::before { top: 50%; left: 0; width: 10px; height: 1.5px; }
-  .wv-key a::after { content: none; }
-  .wv-key .is-k { margin: 6px 0 0 1.2%; }
-  .sy .wv-key .is-k a { justify-content: flex-start; padding-left: 0; gap: 8px; white-space: normal; flex-wrap: wrap; }
-  .wv-key .is-k a::before { flex: none; width: 14px; height: 1.5px; opacity: 0.6; }
+  .wv-key { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; margin: 22px 3.4% 0; }
+  .wv-key .is-a, .wv-key .is-b, .wv-key .is-c, .wv-key .is-k { grid-column: auto; }
+  .sy .wv-key a { min-height: 44px; align-content: flex-start; padding-top: 10px; }
+  .sy .wv-key .is-k a { border-top: 1.5px solid var(--pf); padding: 10px 0 6px; justify-content: flex-start; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; white-space: normal; }
+  .wv-key .is-k a::before, .wv-key .is-k a::after { position: absolute; flex: none; width: 1.5px; height: 5px; opacity: 1; }
   .wv-key .is-k b, .wv-key .is-k span { margin: 0; }
 }
 /* a phone: the drawing takes the full width of the screen, so its lettering stays at reading size */
 @media (max-width: 480px) {
   .wv.sy-wrap { padding-inline: 0; }
+  .wv-key { margin-inline: var(--sy-gut); }
 }
 
 /* ════════ tied to the scroll: cells light, threads draw, things assemble, outputs arrive in turn ════════ */

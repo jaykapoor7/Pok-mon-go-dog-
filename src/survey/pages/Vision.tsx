@@ -62,9 +62,9 @@ const HORIZON: { when: string; title: string; items: Item[] }[] = [
 /* The paint on each stretch of the strip, in a 400 by 300 box stretched to the panel.
    Today is painted in; next is a first, lighter wash; later is only ruled in pencil. */
 const WASH = [
-  "M-2 300 V34 C60 14 130 40 200 22 S330 34 414 16 V300 Z",
-  "M-10 300 V96 C64 74 150 110 232 88 S352 100 408 82 V300 Z",
-  "M-10 300 V156 C76 138 164 166 244 150 S352 160 404 144 V300 Z",
+  "M-14 324 V34 C60 14 130 40 200 22 S330 34 398 16 V324 Z",
+  "M-14 324 V96 C64 74 150 110 232 88 S352 100 408 82 V324 Z",
+  "M-14 324 V156 C76 138 164 166 244 150 S352 160 414 144 V324 Z",
 ];
 function Wash({ i }: { i: number }) {
   const id = `vs-w${i}`;
@@ -74,7 +74,10 @@ function Wash({ i }: { i: number }) {
         <filter id={`${id}-f`} x="-6%" y="-10%" width="112%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.022 0.06" numOctaves="2" seed={7 + i * 5} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="14" /></filter>
         <pattern id={`${id}-h`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="8" /></pattern>
       </defs>
-      <path d={WASH[i]} filter={`url(#${id}-f)`} fill={i === 2 ? `url(#${id}-h)` : undefined} />
+      <g filter={`url(#${id}-f)`}>
+        <path d={WASH[i]} fill={i === 2 ? `url(#${id}-h)` : undefined} />
+        {i < 2 ? <path className="vs-rim" d={WASH[i]} vectorEffect="non-scaling-stroke" /> : null}
+      </g>
     </svg>
   );
 }

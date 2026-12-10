@@ -22,7 +22,7 @@ export const LV_HERDS: LvPlace[] = [
   { id: "039", name: "Herd 039", at: [125, 420] },
   { id: "041", name: "Herd 041", at: [625, 615] },
   { id: "044", name: "Herd 044", at: [1015, 410] },
-  { id: "047", name: "Herd 047", at: [395, 770] },
+  { id: "047", name: "Herd 047", at: [478, 792] },
   { id: "049", name: "Herd 049", at: [735, 790] },
 ];
 export const lvHerd = (id: string) => LV_HERDS.find((h) => h.id === id) as LvPlace;
@@ -33,7 +33,7 @@ const r1 = (v: number) => Math.round(v * 10) / 10;
 
 const RIVER = "M-30 235 C150 290 250 415 420 440 S640 385 760 500 S930 725 1230 765";
 const ROAD = "M-30 665 C160 640 300 600 430 540 S600 365 770 300 S1040 220 1230 175";
-const TRACKS = ["M300 -30 C320 110 360 215 335 330", "M770 300 C815 420 900 520 930 640 S880 820 890 930", "M215 650 C290 700 340 740 395 770", "M625 615 C560 590 480 570 430 540"];
+const TRACKS = ["M300 -30 C320 110 360 215 335 330", "M770 300 C815 420 900 520 930 640 S880 820 890 930", "M215 650 C300 700 390 770 478 792", "M625 615 C560 590 480 570 430 540"];
 
 const TONES = ["#c6d0a2", "#b4bf8b", "#e2d49b", "#d6bd7d", "#d3dcb6", "#dbcfb1", "#bfcb98", "#e6dcae", "#c9c08a"];
 type Field = { d: string; fill: string; strips: string[] };

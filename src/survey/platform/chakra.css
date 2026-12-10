@@ -189,39 +189,46 @@
 .sy .ck-cmd-go { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 2px; font: 600 0.8125rem/1 var(--sy-ui); color: #ffd466; }
 .sy .ck-cmd-go:hover { color: #fff; } .sy .ck-cmd-go:focus-visible { outline-color: #c9d8ff; }
 
-/* ── the wheel ─────────────────────────────────────────────────────── */
-.ck-wheel { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: clamp(28px, 6vw, 96px); align-items: center; }
-.ck-wheel-fig { position: relative; }
+/* ── the wheel: what Chakra does (ck-wheel.tsx) ────────────────────── */
+.ck-does { display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 1fr); gap: clamp(32px, 5.5vw, 88px); align-items: center; margin-top: clamp(32px, 4vw, 56px); }
+.ck-does-nav { display: grid; gap: clamp(22px, 2.4vw, 32px); align-content: start; min-width: 0; }
+.ck-wheel-fig { position: relative; width: 100%; max-width: 390px; }
 .ck-wheel-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
 .ck-wheel-rim { fill: none; stroke: var(--sy-line-2); stroke-width: 1px; stroke-dasharray: 2 6; }
-.ck-seg { cursor: pointer; }
-.ck-seg path { fill: var(--sy-card); stroke: rgba(17, 36, 63, 0.16); stroke-width: 1px; transition: fill 0.35s, stroke 0.35s; }
-.ck-seg:hover path { fill: #fff6dc; }
+.ck-seg { fill: var(--sy-card); stroke: rgba(17, 36, 63, 0.16); stroke-width: 1px; cursor: pointer; transition: fill 0.35s, stroke 0.35s; }
+.ck-seg:hover, .ck-seg.is-hover { fill: color-mix(in srgb, var(--fx-accent) 9%, var(--sy-card)); }
+.ck-seg.is-on, .ck-seg.is-on:hover { fill: var(--fx-accent); stroke: var(--fx-accent); }
 .ck-wheel-arrow { fill: var(--sy-ink-3); }
-.ck-seg.is-on path { fill: #835a00; stroke: #835a00; }
-.ck-seg text { font: 600 17px var(--sy-sans); fill: var(--sy-ink); transition: fill 0.35s; pointer-events: none; }
-.ck-seg text.ck-seg-n { font: 500 11px var(--sy-mono); letter-spacing: 0.08em; fill: var(--sy-ink-3); }
-.ck-seg.is-on text { fill: #fff; } .ck-seg.is-on text.ck-seg-n { fill: #ffdf94; }
 .ck-wheel-hand { transform-origin: 220px 220px; transition: rotate 0.8s var(--sy-ease-out); }
-.ck-wheel-hand path { stroke: var(--sy-ink); stroke-width: 2px; stroke-linecap: round; } .ck-wheel-hand circle { fill: #835a00; }
-.ck-wheel-hub { fill: var(--sy-ink); }
-.ck-wheel-mid { position: absolute; left: 50%; top: 61%; translate: -50% 0; margin: 0; display: grid; gap: 2px; text-align: center; pointer-events: none; }
-.ck-wheel-mid b { font: 600 1.35rem/1 var(--sy-serif); letter-spacing: -0.01em; } .ck-wheel-mid span { font: 500 0.625rem/1.2 var(--sy-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sy-ink-3); }
-.ck-wheel-panel { display: grid; gap: 22px; align-content: center; min-width: 0; }
-.ck-wheel-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-.sy .ck-wheel-tabs button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--sy-line-2); font: 550 0.875rem/1 var(--sy-sans); color: var(--sy-ink-2); transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
-.sy .ck-wheel-tabs button:hover { border-color: var(--sy-ink); color: var(--sy-ink); }
-.sy .ck-wheel-tabs button[aria-pressed="true"] { background: #835a00; border-color: #835a00; color: #fff; }
-.ck-wheel-text { display: grid; gap: 12px; min-height: 13.5em; align-content: start; animation: ck-rise 0.5s var(--sy-ease-out) both; }
-.ck-wheel-apps { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 4px 0 0; }
-.ck-wheel-apps span { font: 500 0.6875rem/1 var(--sy-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sy-ink-3); margin-right: 2px; }
-.ck-wheel-apps b { padding: 6px 10px; border-radius: 4px; background: rgba(131, 90, 0, 0.1); font: 500 0.8125rem/1.1 var(--sy-sans); color: #5d4000; }
+.ck-wheel-hand circle { fill: var(--fx-accent); stroke: var(--sy-paper); stroke-width: 3px; }
+.ck-wheel-mid { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; display: grid; gap: 3px; text-align: center; pointer-events: none; }
+.ck-wheel-mid b { font: 600 1.35rem/1 var(--sy-serif); letter-spacing: -0.01em; color: var(--sy-ink); }
+.ck-wheel-mid span { font: 500 0.625rem/1.2 var(--sy-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sy-ink-3); }
+.ck-wheel-btns { position: absolute; inset: 0; pointer-events: none; }
+.sy .ck-wheel-btns button { position: absolute; translate: -50% -50%; pointer-events: auto; display: grid; justify-items: center; gap: 5px; min-width: 96px; min-height: 52px; padding: 6px 10px; border-radius: 8px; background: none; font: 600 1.0625rem/1.1 var(--sy-sans); color: var(--sy-ink); cursor: pointer; }
+.sy .ck-wheel-btns button b { font: 500 0.6875rem/1 var(--sy-mono); letter-spacing: 0.08em; color: var(--sy-ink-3); }
+.sy .ck-wheel-btns button[aria-pressed="true"] { color: #fff; }
+.sy .ck-wheel-btns button[aria-pressed="true"] b { color: rgba(255, 255, 255, 0.78); }
+.sy .ck-wheel-btns button:focus-visible { outline: 2px solid var(--sy-ink); outline-offset: 2px; }
+.sy .ck-wheel-btns button[aria-pressed="true"]:focus-visible { outline-color: #fff; }
+.ck-does-text { display: grid; gap: 12px; align-content: start; min-height: 17.5em; animation: ck-rise 0.5s var(--sy-ease-out) both; }
+.ck-does-text .fx-h3 { margin: 0; }
+.ck-does-text .fx-p { margin: 0; }
+.ck-does-apps { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--sy-line); }
+.ck-does-apps li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--sy-line); font: 500 0.875rem/1.3 var(--sy-sans); color: var(--sy-ink-2); }
+.ck-does-stage { position: relative; display: grid; align-items: center; min-width: 0; }
+.ck-does-fig { grid-area: 1 / 1; min-width: 0; opacity: 0; translate: 0 24px; visibility: hidden; transition: opacity 0.4s, translate 0.8s var(--sy-ease-out), visibility 0s 0.4s; }
+.ck-does-fig.is-past { translate: 0 -24px; }
+.ck-does-fig.is-on { opacity: 1; translate: 0 0; visibility: visible; transition: opacity 0.6s 0.1s, translate 0.9s var(--sy-ease-out) 0.1s, visibility 0s; }
+.ck-does-fig:not(.is-on) .ck-fig, .ck-does.is-wait .ck-fig { --on: 0; }
+.ck-does-fig:not(.is-on) .ck-scan, .ck-does-fig:not(.is-on) .ck-flash, .ck-does.is-wait .ck-scan { animation: none !important; }
 .ck-ship-h { margin: clamp(48px, 6vw, 88px) 0 0; font: 600 clamp(1.5rem, 1.2rem + 0.9vw, 2rem)/1.12 var(--sy-serif); letter-spacing: -0.014em; }
 
 .ck-cmd-win { box-shadow: 0 1px 0 rgba(17, 36, 63, 0.04), 0 40px 80px -36px rgba(12, 23, 41, 0.7); }
 
 @media (min-width: 1280px) {
   .fx-spine.is-live .ck-fig:not(.ck-dispatch) { scale: 1.14; }
+  .ck-does-fig .ck-fig:not(.ck-dispatch) { scale: 1.08; transform-origin: center; }
 }
 @media (max-width: 960px) {
   .ck-hero-box { width: 100%; margin: 0; }
@@ -229,9 +236,11 @@
   .ck-slip { position: relative; right: auto; margin: 12px 0 0 auto; }
   .ck-plan { padding-bottom: 0; }
   .ck-stamp { right: 16px; top: -12px; scale: 1; }
-  .ck-wheel { grid-template-columns: minmax(0, 1fr); }
-  .ck-wheel-fig { max-width: 420px; margin-inline: auto; width: 100%; }
-  .ck-wheel-text { min-height: 0; }
+  .ck-does { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .ck-does-nav { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: center; gap: 28px 40px; }
+  .ck-does-text { min-height: 0; }
+  .ck-does-stage { align-items: start; }
+  .ck-does-fig:not(.is-on) { position: absolute; inset: 0 0 auto; }
 }
 @media (max-width: 700px) {
   .ck-verify, .ck-decide { grid-template-columns: minmax(0, 1fr); }
@@ -241,7 +250,9 @@
   .ck-wards { grid-template-columns: repeat(2, minmax(0, 1fr)); border-right: 0; border-bottom: 1px solid rgba(241, 238, 228, 0.12); }
   .ck-cmd-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ck-cmd-top > div:nth-child(3) { border-left: 0; } .ck-cmd-top > div:nth-child(n + 3) { border-top: 1px solid rgba(241, 238, 228, 0.12); }
   .ck-ex li { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 24px; }
-  .ck-seg text { font-size: 19px; }
+  .ck-does-nav { grid-template-columns: minmax(0, 1fr); }
+  .ck-wheel-fig { max-width: 320px; margin-inline: auto; }
+  .sy .ck-wheel-btns button { min-width: 84px; font-size: 1rem; }
 }
 @media (max-width: 420px) {
   .sy .ck-wards button { grid-template-columns: minmax(0, 1fr); } .ck-wards button > svg { display: none; }

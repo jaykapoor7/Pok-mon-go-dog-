@@ -34,10 +34,10 @@ export function DrishtiPage() {
       <FxSec name="What it does" id="does" eyebrow="What it does" title="From connected records to findings you can check."
         lede="Four capabilities, the same in any field. Each works on governed records, and each says what it does not know.">
         <Spine label="What Drishti does, in four capabilities" steps={[
-          { name: "Explore", title: "Maps and spatial patterns", body: "Read any record by place. Areas nobody has surveyed are drawn as unknown and kept out of every total, so a gap is never mistaken for a zero.", visual: <DrUnknown />, more: mark("Interactive Maps") },
-          { name: "Analyse", title: "Charts, cohorts and change over time", body: "Measures share one axis of time, so a change in one can be read against the others. Every figure is counted from the records underneath, never typed in.", visual: <DrTrend />, more: mark("Analytics") },
+          { name: "Explore", title: "Maps and spatial patterns", body: "Read any record by place. Areas nobody has surveyed are drawn as unknown and kept out of every total, so a gap is never mistaken for a zero.", visual: <DrUnknown />, more: <>{mark("Interactive Maps")}{mark("Geographic Layers")}</> },
+          { name: "Analyse", title: "Charts, cohorts and change over time", body: "Measures share one axis of time, so a change in one can be read against the others. Every figure is counted from the records underneath, never typed in.", visual: <DrTrend />, more: <>{mark("Population Intelligence")}{mark("Spatial Analysis")}</> },
           { name: "Model", title: "Scenarios and models, with uncertainty", body: "A question, a named method, and a result that states its interval and what it cannot say. Scenario and simulation models are research and carry no date.", visual: <DrResearch />, more: <>{mark("Research Workspace")}{mark("Simulation and Optimization")}</> },
-          { name: "Publish", title: "Findings that open down to the records", body: "A published figure is the sum of its parts. Open the total to its areas, an area to its records, and a record to the one thing it describes.", visual: <DrInvestigate />, more: mark("Analytics") },
+          { name: "Publish", title: "Findings that open down to the records", body: "A published figure is the sum of its parts. Open the total to its areas, an area to its records, and a record to the one thing it describes.", visual: <DrInvestigate />, more: <>{mark("Analytics")}{mark("Visualization Studio and Dashboard Builder")}</> },
         ]} />
         <div className="sy-wrap"><ShownHere /></div>
       </FxSec>

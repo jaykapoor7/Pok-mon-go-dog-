@@ -5,6 +5,15 @@
 .pf-shown.is-center { justify-content: center; text-align: center; }
 .sy-night .pf-shown { color: var(--sy-on-night-2); }
 .fx-spine + .sy-wrap > .pf-shown, .sy-wrap > .pf-shown { margin-top: 22px; }
+/* in a hero whose picture runs to the edge, the line sits under the buttons, where no card can cover it */
+.sy-acts > .pf-shown { flex-basis: 100%; margin-top: 10px; }
+
+/* On a phone the stepper's pictures stack under its rail. Only the open one keeps its height, so a short
+   picture is not followed by the empty height of the tallest. */
+@media (max-width: 960px) {
+  .fx[data-pf] .fx-spine-stage { align-items: start; }
+  .fx[data-pf] .fx-spine-stage > .fx-spine-fig:not(.is-on) { position: absolute; inset: 0 0 auto; }
+}
 
 /* the applications a demonstration uses, each with its stage */
 .pf-today { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }

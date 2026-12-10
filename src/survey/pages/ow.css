@@ -2,6 +2,9 @@
    product screens with their stages, and the drawing of what a
    deployment leaves behind. */
 
+/* the shared Live tag's green falls just under 4.5:1 on tinted paper and on the card's wash; a deeper shade of the same green passes */
+[data-page="our-work"] .sy-st.is-live { color: color-mix(in srgb, var(--sy-neem) 78%, #000); }
+
 /* hero */
 .ow-hero .fx-scene-card { left: 2%; bottom: 3%; width: min(310px, 46%); }
 .ow-card header { margin-bottom: 2px; }
@@ -13,7 +16,7 @@
 
 /* in the field */
 .ow-field { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: clamp(28px, 5vw, 88px); align-items: start; margin-top: clamp(32px, 4vw, 56px); }
-.ow-counts { margin: 0; display: grid; gap: 22px; }
+.ow-counts { margin: 0; display: grid; gap: 22px; position: sticky; top: calc(var(--sy-nav-h) + 28px); }
 .ow-counts > div { display: grid; gap: 4px; padding-top: 14px; border-top: 1px solid var(--sy-line-2); }
 .ow-counts dd { margin: 0; font: 600 clamp(2.4rem, 1.6rem + 2.2vw, 3.5rem)/1 var(--sy-serif); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--sy-ink); }
 .ow-counts dt { font: 400 0.9375rem/1.4 var(--sy-sans); color: var(--sy-ink-2); max-width: 16em; }
@@ -42,6 +45,9 @@
 .ow-phones { display: flex; justify-content: center; align-items: flex-start; gap: clamp(14px, 2.4vw, 32px); padding-block: 8px 24px; }
 .ow-phones > :nth-child(2) { margin-top: 44px; }
 [data-page="our-work"] .fx-spine { padding-bottom: clamp(56px, 7vw, 104px); }
+/* the stage keeps the height of the tallest screen, so the page does not jump; each screen starts at the top, level with the rail */
+[data-page="our-work"] .fx-spine.is-live .fx-spine-grid, [data-page="our-work"] .fx-spine-stage { align-items: start; }
+[data-page="our-work"] .fx-spine.is-live .fx-spine-rail { padding-top: 44px; }
 .ow-shot.is-review .sy-rv { zoom: 0.92; }
 
 /* what deployments build */
@@ -88,7 +94,8 @@
 @media (max-width: 960px) {
   .ow-hero .fx-scene-card { left: auto; bottom: auto; width: auto; }
   .ow-field { grid-template-columns: minmax(0, 1fr); }
-  .ow-counts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .ow-counts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; position: static; }
+  [data-page="our-work"] .fx-spine.is-live .fx-spine-rail { padding-top: 0; }
   .ow-stories { grid-column: 1; }
   .ow-pilots li { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .ow-pilots .sy-st { justify-self: start; }

@@ -17,7 +17,7 @@ function Register() {
   return (
     <div className="sy-card lv-reg">
       <header><b className="sy-code">Herd 041</b><span className="lv-demo">Demo data</span></header>
-      <h2>Village D, east track</h2>
+      <h2>Village D, west fields</h2>
       <p className="sy-card-sub">46 animals: 34 cattle, 12 goats</p>
       <p className="lv-reg-bar" role="img" aria-label="41 of 46 animals vaccinated this round"><i style={{ "--v": 41 / 46 } as CSSProperties} /><span><b>41 of 46</b> vaccinated this round</span></p>
       <dl>

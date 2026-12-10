@@ -97,7 +97,7 @@ function Bench({ phase }: { phase: 0 | 1 | 2 | 3 }) {
             ))}
           </ul>
           <div className={`kj-wb-act${hand ? " is-on" : ""}`} aria-hidden={hand ? undefined : true}>
-            <p role={hand ? "status" : undefined}>{!hand ? "Waiting for a person." : done === "saved" ? <><b>Saved, confirmed by you.</b> Kaju&rsquo;s steps are kept with the record.</> : done === "gone" ? <><b>Discarded.</b> Nothing was changed.</> : <><b>Nothing is saved.</b> A coordinator confirms, edits or discards.</>}</p>
+            <p role={hand ? "status" : undefined}>{!hand ? "Waiting for a person." : done === "saved" ? <><b>Saved, confirmed by you.</b> Kaju&rsquo;s steps are kept with the record.</> : done === "gone" ? <><b>Discarded.</b> Nothing was changed.</> : <><b>Nothing is saved yet.</b> A coordinator confirms or discards it.</>}</p>
             {hand ? (done
               ? <span><button type="button" onClick={() => setDone(null)}><RotateCcw size={13} aria-hidden />Start again</button></span>
               : <span><button type="button" className="is-go" onClick={() => setDone("saved")}><Check size={14} strokeWidth={2.6} aria-hidden />Confirm</button><button type="button" onClick={() => setDone("gone")}><X size={14} aria-hidden />Discard</button></span>) : null}

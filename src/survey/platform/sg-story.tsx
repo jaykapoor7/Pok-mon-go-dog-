@@ -32,7 +32,7 @@ const REG: { date: string; hand: string; what: string; vet: string | null; out: 
 ];
 function Ingest() {
   return (
-    <FxWindow title="Field register, read into records" className="sg-in">
+    <FxWindow title="A paper register, read into records" className="sg-in">
       <div className="sg-in-grid">
         <div className="sg-in-paper" aria-hidden>
           <p>Surgery register, Sept.</p>

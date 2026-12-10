@@ -176,6 +176,7 @@ export function datasetFromCsv(text: string, fileName: string): CsvResult {
       id: `file:${fileName}:${rows.length}`, name: fileName, short: "Your file", kind: "file", stage: "file",
       noun, nouns, records: "rows", fields, rows, areas, areaField, dateField: di >= 0 && months.length ? header[di] : null, months,
       filters: catFields.slice(0, 3).map((f) => f.key), measures, defaultMeasure: "n", ground: false, mapNote,
+      about: "One row is one line of your file.",
     },
   };
 }

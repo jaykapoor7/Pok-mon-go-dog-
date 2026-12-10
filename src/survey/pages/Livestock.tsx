@@ -15,10 +15,10 @@ import { LvStrip, type LvStep } from "./lv-strip";
 import "./lv.css";
 
 const STEPS: LvStep[] = [
-  { pf: "sangam", does: "Connect", line: "Sangam connects herd registers, vaccination records and laboratory results into one record per herd and per animal." },
-  { pf: "drishti", does: "See", line: "Drishti shows coverage and reported cases by block and by week. Surveillance models are at Research stage." },
-  { pf: "chakra", does: "Run", line: "Chakra plans the visits, records them on a phone and verifies the work against its evidence." },
-  { pf: "kaju", does: "Prepare", line: "Kaju prepares the weekly summary under your permissions, cites each record and waits for a person to confirm." },
+  { pf: "sangam", does: "Connect", line: "Sangam connects herd registers, vaccination records and laboratory results into one record per herd and per animal.", out: "One record per herd and animal" },
+  { pf: "drishti", does: "See", line: "Drishti shows coverage and reported cases by block and by week. Surveillance models are at Research stage.", out: "Coverage and cases, by block" },
+  { pf: "chakra", does: "Run", line: "Chakra plans the visits, records them on a phone and verifies the work against its evidence.", out: "Verified visits and samples" },
+  { pf: "kaju", does: "Prepare", line: "Kaju prepares the weekly summary under your permissions, cites each record and waits for a person to confirm.", out: "A cited weekly summary, for review" },
 ];
 
 export function LivestockPage() {
@@ -28,7 +28,7 @@ export function LivestockPage() {
         eyebrow={<>Applications · Livestock health<span className="lv-stage">Emerging application. Not yet deployed.</span></>}
         title="Every herd on one record."
         lede="Herds, visits, vaccinations and laboratory results, kept together from the field to the block office."
-        actions={<><Btn href="/contact?subject=Livestock%20health">Work with us</Btn><Btn href="#lv-visit" line>Follow a visit</Btn></>}
+        actions={<><Btn href="/contact">Work with us</Btn><Btn href="#lv-visit" line>Follow a visit</Btn></>}
         visual={<LvHero />} />
 
       <FxSec name="Visit" id="lv-visit" tone="tint" eyebrow="From visit to record" title="One visit. One record that keeps growing."
@@ -53,7 +53,7 @@ export function LivestockPage() {
       </FxSec>
 
       <FxCta title="Start with one block." lede="We are looking for livestock health programmes and veterinary services to shape this application with. Nothing here is deployed yet.">
-        <Btn href="/contact?subject=Livestock%20health">Work with us</Btn><Btn href="/platform" line>How it is built</Btn>
+        <Btn href="/contact">Work with us</Btn><Btn href="/platform" line>How it is built</Btn>
       </FxCta>
     </FxPage>
   );

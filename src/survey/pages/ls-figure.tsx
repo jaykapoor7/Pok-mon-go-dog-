@@ -79,14 +79,16 @@ export function LsFigure() {
           <p className="ls-sw-unit" aria-hidden>Months since the study began</p>
         </div>
         <div className="ls-map">
-          <p className="ls-map-h">Study areas</p>
-          <svg viewBox="0 0 300 220" role="img" aria-label={`Six study areas, A to F. ${r.id} is in Area ${LS_AREAS[r.area].name}.`}>
-            {LS_AREAS.map((a, k) => <path key={a.name} className={`ls-map-area${k === r.area ? " is-on" : ""}`} d={a.d} />)}
-            {LS_AREAS.map((a, k) => <text key={a.name} className={k === r.area ? "is-on" : undefined} x={a.c[0]} y={a.c[1] + 5} textAnchor="middle">{a.name}</text>)}
-            {RECS.map((x, k) => <circle key={x.id} className={`ls-map-dot${k === on ? " is-on" : ""}`} cx={x.at[0]} cy={x.at[1]} r={k === on ? 6.5 : 3.6} />)}
-            <circle className="ls-map-ring" cx={r.at[0]} cy={r.at[1]} r="13" />
-            <g className="ls-map-scale"><path d="M14 212 h48" /><text x="68" y="215">5 km</text></g>
-          </svg>
+          <div className="ls-map-fig">
+            <p className="ls-map-h">Study areas</p>
+            <svg viewBox="0 0 300 220" role="img" aria-label={`Six study areas, A to F. ${r.id} is in Area ${LS_AREAS[r.area].name}.`}>
+              {LS_AREAS.map((a, k) => <path key={a.name} className={`ls-map-area${k === r.area ? " is-on" : ""}`} d={a.d} />)}
+              {LS_AREAS.map((a, k) => <text key={a.name} className={k === r.area ? "is-on" : undefined} x={a.c[0]} y={a.c[1] + 5} textAnchor="middle">{a.name}</text>)}
+              {RECS.map((x, k) => <circle key={x.id} className={`ls-map-dot${k === on ? " is-on" : ""}`} cx={x.at[0]} cy={x.at[1]} r={k === on ? 6.5 : 3.6} />)}
+              <circle className="ls-map-ring" cx={r.at[0]} cy={r.at[1]} r="13" />
+              <g className="ls-map-scale"><path d="M14 212 h48" /><text x="68" y="215">5 km</text></g>
+            </svg>
+          </div>
           <div className="ls-read" aria-live="polite">
             <p><b className="sy-code">{r.id}</b><span>Area {LS_AREAS[r.area].name}</span></p>
             <ul>{say(r).map((s) => <li key={s}>{s.charAt(0).toUpperCase() + s.slice(1)}</li>)}</ul>

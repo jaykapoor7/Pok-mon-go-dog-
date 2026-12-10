@@ -23,8 +23,8 @@ export function KajuPage() {
       <FxHero name={p.name} glyph="kaju" eyebrow={<>Kaju &middot; {p.role}</>}
         title={p.verb}
         lede={p.line}
-        actions={<><Btn href="/demo">Request a demo</Btn><Btn href="#does" line>See it work</Btn></>}
-        visual={<><KjHero /><ShownHere>Shown here: three questions in animal health, our first deployment.</ShownHere></>} />
+        actions={<><Btn href="/demo">Request a demo</Btn><Btn href="#does" line>See it work</Btn><ShownHere>Shown here: three questions in animal health, our first deployment.</ShownHere></>}
+        visual={<KjHero />} />
 
       <FxSec name="What it does" id="does" eyebrow="What it does" title="From a question to work a person confirms."
         lede="Four capabilities, the same on any authorised data. Step through them and watch one question change the bench.">
@@ -41,9 +41,9 @@ export function KajuPage() {
         lede="Read with permission, show the evidence, prepare the work, wait for a person. Wherever Sangam, Drishti and Chakra go, Kaju could work the same way.">
         <Wrap>
           <PfNext items={[
-            { tag: "Emerging", field: "With Sangam", glyph: "kj-read", title: "Reading two sources into one draft record", line: "A herd register and a laboratory export could be read together into draft records, each value citing its line, for a person to accept." },
-            { tag: "Research", field: "With Drishti", glyph: "kj-brief", title: "A surveillance brief with its evidence", line: "A weekly summary could be drafted from the signals on the map, with every statement opening the reports it rests on." },
-            { tag: "Research", field: "With Chakra", glyph: "kj-plan", title: "A site plan prepared for a coordinator", line: "A study site's next visits could be prepared from its protocol and its records, and wait for a coordinator to confirm." },
+            { tag: "Emerging", field: "Livestock", glyph: "kj-read", title: "Reading two sources into one draft record", line: "A herd register and a laboratory export could be read together into draft records, each value citing its line, for a person to accept." },
+            { tag: "Research", field: "Public health", glyph: "kj-brief", title: "A surveillance brief with its evidence", line: "A weekly summary could be drafted from the signals on the map, with every statement opening the reports it rests on." },
+            { tag: "Research", field: "Life sciences", glyph: "kj-plan", title: "A site plan prepared for a coordinator", line: "A study site's next visits could be prepared from its protocol and its records, and wait for a coordinator to confirm." },
           ]} />
           <p className="pf-next-note">{NEXT_NOTE}</p>
         </Wrap>

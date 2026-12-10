@@ -191,7 +191,7 @@ type Lay = {
   node: Record<NodeId, P2>;
   bend: P2;                                   // where the one curved relation passes
   hist: [x: number, y: number, w: number];
-  hex: P2; chart: [x: number, y: number, w: number, h: number]; act: [x: number, y: number, w: number];
+  hex: P2; key: P2; chart: [x: number, y: number, w: number, h: number]; act: [x: number, y: number, w: number];
 };
 const WIDE: Lay = {
   id: "w", w: 1200, h: 560, down: false,
@@ -199,15 +199,15 @@ const WIDE: Lay = {
   node: { event: [650, 46], place: [490, 118], subject: [612, 202], sample: [484, 286], inst: [668, 356] },
   bend: [772, 204],
   hist: [436, 438, 336],
-  hex: [846, 34], chart: [846, 318, 158, 132], act: [1040, 176, 160],
+  hex: [846, 34], key: [848, 216], chart: [846, 318, 150, 132], act: [1016, 176, 184],
 };
 const TALL: Lay = {
-  id: "t", w: 360, h: 1296, down: true,
+  id: "t", w: 360, h: 1332, down: true,
   frag: { sheet: [10, 62, -4], register: [208, 44, 5], slip: [8, 190, 3], db: [204, 196, -3], map: [14, 296, -4], phone: [150, 290, 4], pdf: [256, 300, 5] },
   node: { place: [96, 540], event: [268, 546], subject: [180, 634], sample: [78, 728], inst: [264, 738] },
   bend: [338, 640],
   hist: [18, 806, 324],
-  hex: [20, 990], chart: [196, 1000, 148, 124], act: [70, 1182, 220],
+  hex: [20, 990], key: [20, 1166], chart: [196, 1000, 148, 124], act: [70, 1210, 220],
 };
 
 const rot = ([x, y, r]: Place, [ax, ay]: P2): P2 => { const t = (r * Math.PI) / 180; return [x + ax * Math.cos(t) - ay * Math.sin(t), y + ax * Math.sin(t) + ay * Math.cos(t)]; };
@@ -283,7 +283,7 @@ function Drawing({ L }: { L: Lay }) {
 
       {/* 3 · what it becomes: a map, a trend, an action */}
       <g className="wv-threads is-b">
-        <path className="wv-th" pathLength={1} d={thread(edgeOut("place"), [lit[0] - (L.down ? 0 : HEX_R), lit[1] - (L.down ? HEX_R : 0)], L.down, L.down ? 0.2 : 0.5)} />
+        {L.down ? null : <path className="wv-th" pathLength={1} d={thread(edgeOut("place"), [lit[0] - HEX_R, lit[1]], false, 0.5)} />}
         <path className="wv-th" pathLength={1} d={thread(L.down ? [hx + hw * 0.3, hy + 98] : edgeOut("subject"), [lit[0] - (L.down ? 4 : HEX_R), lit[1] - (L.down ? HEX_R : -5)], L.down, 0.5)} />
         <path className="wv-th" pathLength={1} d={thread(L.down ? [hx + hw * 0.72, hy + 98] : edgeOut("inst"), L.down ? [cx + cw / 2, cy - 2] : [cx - 2, cy + ch / 2], L.down, 0.5)} />
         {L.down ? null : <path className="wv-th" pathLength={1} d={thread([hx + hw - step / 2 + 14, hy + 50], [cx - 2, cy + ch / 2 + 12], false, 0.5)} />}
@@ -292,7 +292,12 @@ function Drawing({ L }: { L: Lay }) {
         {HEXES.map(([q, r, n]) => { const c = hexAt(q, r), p: P2 = [L.hex[0] + c[0], L.hex[1] + c[1]]; return <polygon key={`${q}-${r}`} className={`wv-hex ${n === 9 ? "is-lit" : n < 0 ? "is-none" : `is-n${n}`}`} style={n < 0 ? { fill: `url(#wv-hatch-${L.id})` } : undefined} points={hexPts(p)} />; })}
         <polygon className="wv-hex-ring" points={hexPts(lit, HEX_R + 3)} />
         <text className="wv-t is-cap" x={L.hex[0]} y={L.hex[1] - 12}>By place</text>
-        <text className="wv-t is-key" x={L.hex[0] + HEX_W * 3 - 4} y={L.hex[1] + HEX_R * 7.5 - 4}>Hatched: not surveyed</text>
+        <g className="wv-mapkey" transform={`translate(${L.key[0]} ${L.key[1]})`}>
+          <polygon className="wv-hex is-lit" points={hexPts([6, -4], 7.5)} /><text className="wv-t is-key" x="18" y="0">Ward 14</text>
+          <g transform="translate(0 20)">
+            <polygon className="wv-hex is-none" style={{ fill: `url(#wv-hatch-${L.id})` }} points={hexPts([6, -4], 7.5)} /><polygon className="wv-hex-edge" points={hexPts([6, -4], 7.5)} /><text className="wv-t is-key" x="18" y="0">Not surveyed</text>
+          </g>
+        </g>
       </g>
       <g className="wv-out is-chart">
         <text className="wv-t is-cap" x={cx} y={cy - 8}>Over time</text>
@@ -303,7 +308,7 @@ function Drawing({ L }: { L: Lay }) {
         <text className="wv-m is-dim" x={cx + cw} y={cy + ch - 2} textAnchor="end">Aug</text>
       </g>
       <g className="wv-threads is-c">
-        <path className="wv-th" pathLength={1} d={L.down ? thread([lit[0], lit[1] + HEX_R], [ax + aw * 0.3, ay], true, 0.5) : thread([lit[0] + HEX_R, lit[1]], [ax, ay + ah * 0.36], false, 0.5)} />
+        <path className="wv-th" pathLength={1} d={L.down ? thread([lit[0] + HEX_W / 2, lit[1] + HEX_R / 2], [ax + aw * 0.42, ay], true, 0.5) : thread([lit[0] + HEX_R, lit[1]], [ax, ay + ah * 0.36], false, 0.5)} />
         <path className="wv-th" pathLength={1} d={L.down ? thread([lastBar[0], cy + ch + 2], [ax + aw * 0.7, ay], true, 0.5) : thread([lastBar[0] + bw / 2, lastBar[1] + 8], [ax, ay + ah * 0.64], false, 0.5)} />
       </g>
       <g className="wv-out is-act" transform={`translate(${ax} ${ay})`}>
@@ -312,7 +317,7 @@ function Drawing({ L }: { L: Lay }) {
         <path className="wv-act-top" d={`M0 6 a6 6 0 0 1 6 -6 H${aw - 6} a6 6 0 0 1 6 6 V8 H0 Z`} />
         <text className="wv-t is-act" x="14" y="36">Team assigned</text>
         <text className="wv-t is-ev" x="14" y="57">Ward 14</text>
-        <rect className="wv-chip" x="13" y="72" width="132" height="26" rx="13" />
+        <rect className="wv-chip" x="13" y="72" width={aw - 26} height="26" rx="13" />
         <path className="wv-chip-mark" d="M25 85 l4 4 l7 -8" />
         <text className="wv-t is-chip" x="42" y="89.5">Evidence required</text>
         {L.down ? <g className="wv-crew" transform={`translate(${aw - 62} 26)`}>{[0, 1, 2].map((i) => <circle key={i} cx={i * 17} cy="8" r="10" />)}</g> : null}
