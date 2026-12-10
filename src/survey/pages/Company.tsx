@@ -94,8 +94,8 @@ function Domains() {
             <li><Crop art="office" focus={[0.52, 0.5]} zoom={1.9} ratio="5 / 4" /><b>Public programmes</b><span>Work funded by the unit, checked before it is accepted.</span><Go href="/solutions/procurement">Procurement and verification</Go></li>
           </ul>
         </div>
-        <div className="co-plot is-next" style={V(1)}><p className="co-plot-h"><i aria-hidden />Next</p><b>Environmental health</b><span>On the same foundation.</span></div>
-        <div className="co-plot is-next" style={V(2)}><p className="co-plot-h"><i aria-hidden />Next</p><b>The rest of One Health</b><span>Not being built or sold today.</span></div>
+        <div className="co-plot is-next" style={V(1)}><p className="co-plot-h"><i aria-hidden />Later</p><b>Livestock and disease surveillance</b><span>An emerging application. Not yet deployed.</span></div>
+        <div className="co-plot is-next" style={V(2)}><p className="co-plot-h"><i aria-hidden />Later</p><b>Vaccine intelligence and wider public health</b><span>Research opportunities. Not built or sold today.</span></div>
       </div>
       <div className="co-base">
         <p>The foundation is general</p>

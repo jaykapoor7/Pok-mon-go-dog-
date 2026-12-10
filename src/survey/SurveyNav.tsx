@@ -117,7 +117,7 @@ export function SurveyNav() {
           </nav>
           <div className="sy-end">
             <Link href={user ? "/app" : "/sign-in"} className="sy-signin">{user ? "Open app" : "Sign in"}</Link>
-            <Link href={CTA.href} className="sy-btn is-ink is-sm">{CTA.label}</Link>
+            <Link href={CTA.href} className="sy-btn is-ink is-sm" aria-label={CTA.label}><span className="sy-cta-long">{CTA.label}</span><span className="sy-cta-short" aria-hidden>Demo</span></Link>
             <button type="button" className="sy-burger" aria-label={sheet ? "Close menu" : "Open menu"} aria-expanded={sheet} aria-controls="sy-sheet" onClick={() => setSheet((v) => !v)}>{sheet ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}</button>
           </div>
         </div>
