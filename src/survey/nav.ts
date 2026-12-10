@@ -1,5 +1,5 @@
-/* The survey site's navigation, as data: Platforms, Solutions, Research,
-   Developers, Company. Three of them open a sheet. Every address in the
+/* The survey site's navigation, as data: Platforms, Applications, Our
+   work, Company. Each opens a sheet. Every address in the
    header's menus is a page built in the survey system (the homepage, the
    four platform pages and src/survey/pages); the footer adds the working
    public tools and the reading pages. A plain module, so the header and
@@ -9,62 +9,76 @@ import { SOLUTIONS } from "./platforms";
 
 export type NavLink = { href: string; label: string; hint?: string };
 export type NavCol = { title: string; links: NavLink[] };
-export type NavMenu = { id: "platform" | "solutions" | "company"; label: string; cols: NavCol[]; aside: { art: string; line: string; href: string; cta: string } };
+export type NavMenu = { id: "platform" | "applications" | "work" | "company"; label: string; cols: NavCol[]; aside: { art: string; line: string; href: string; cta: string } };
 
-const sol = (keys: string[]): NavLink[] => keys.map((k) => { const s = SOLUTIONS.find((x) => x.key === k)!; return { href: s.href, label: s.name, hint: s.line }; });
+const sol = (key: string, label?: string, hint?: string): NavLink => { const s = SOLUTIONS.find((x) => x.key === key)!; return { href: s.href, label: label ?? s.name, hint: hint ?? s.line }; };
 
 export const MENUS: NavMenu[] = [
   {
     id: "platform", label: "Platforms",
     cols: [
       { title: "Data and intelligence", links: [
-        { href: "/platforms/sangam", label: "Sangam", hint: "Data infrastructure" },
-        { href: "/platforms/drishti", label: "Drishti", hint: "Spatial and scientific intelligence" },
+        { href: "/platforms/sangam", label: "Sangam", hint: "Connect data" },
+        { href: "/platforms/drishti", label: "Drishti", hint: "Discover intelligence" },
       ] },
       { title: "Operations and AI", links: [
-        { href: "/platforms/chakra", label: "Chakra", hint: "Institutional operations" },
-        { href: "/platforms/kaju", label: "Kaju", hint: "Artificial intelligence" },
+        { href: "/platforms/chakra", label: "Chakra", hint: "Operationalise intelligence" },
+        { href: "/platforms/kaju", label: "Kaju", hint: "Intelligence across everything" },
       ] },
       { title: "One foundation", links: [
-        { href: "/platform", label: "Technology and architecture", hint: "One ontology, identity and permission model" },
-        { href: "/data-governance", label: "Data governance and security", hint: "Ownership, access and audit" },
+        { href: "/platform", label: "Platform architecture", hint: "One ontology, identity and permission model" },
+        { href: "/developers", label: "Developers", hint: "Records, files and governed access" },
       ] },
     ],
     aside: { art: "banyan", line: "Four platforms. One foundation.", href: "/platform", cta: "See how they fit together" },
   },
   {
-    id: "solutions", label: "Solutions",
+    id: "applications", label: "Applications",
     cols: [
-      { title: "Public institutions", links: sol(["gov", "procurement"]) },
-      { title: "Health", links: sol(["health", "animal"]) },
-      { title: "Organisations", links: sol(["enterprise", "ngo", "research"]) },
+      { title: "Deployed today", links: [sol("animal", "Animal health", "Programmes run animal by animal, ward by ward")] },
+      { title: "Institutions", links: [sol("gov", "Government", "See and verify the programmes a city funds"), sol("health", "Public health", "Trace every case to its place and follow-up")] },
+      { title: "Emerging", links: [
+        { href: "/applications/life-sciences", label: "Life sciences", hint: "Real-world evidence for research and vaccines" },
+        { href: "/applications/livestock", label: "Livestock", hint: "Herd health and disease surveillance" },
+      ] },
     ],
-    aside: { art: "office", line: "One infrastructure. Starting with animal and public health.", href: "/for-governments", cta: "Junewell for government" },
+    aside: { art: "centre", line: "One infrastructure. Animal health is where it works first.", href: "/abc-operations", cta: "See the first application" },
+  },
+  {
+    id: "work", label: "Our work",
+    cols: [
+      { title: "In the field", links: [
+        { href: "/our-work", label: "Current deployments", hint: "Animal health and rabies prevention" },
+        { href: "/customers", label: "Field partners", hint: "The organisations we work with" },
+      ] },
+      { title: "Science", links: [
+        { href: "/research", label: "Research and partnerships", hint: "Governed datasets and a place to work on them" },
+      ] },
+    ],
+    aside: { art: "plot", line: "Our deployments demonstrate the infrastructure. They do not define its limits.", href: "/our-work", cta: "Where we are at work" },
   },
   {
     id: "company", label: "Company",
     cols: [
       { title: "Junewell", links: [
-        { href: "/our-story", label: "Company and mission", hint: "Why we are building Junewell" },
+        { href: "/our-story", label: "About Junewell", hint: "Who we are and how we work" },
+        { href: "/vision", label: "Vision", hint: "Where the infrastructure goes" },
       ] },
       { title: "Trust", links: [
         { href: "/data-governance", label: "Data governance and security", hint: "Your data stays yours" },
       ] },
       { title: "Talk to us", links: [
-        { href: "/demo", label: "Book a demo", hint: "A thirty-minute walkthrough" },
-        { href: "/contact", label: "Contact", hint: "Partnerships, press and questions" },
+        { href: "/contact", label: "Contact", hint: "Partnerships, pilots and questions" },
       ] },
     ],
-    aside: { art: "tank", line: "The intelligence infrastructure for a healthier world.", href: "/our-story", cta: "Company and mission" },
+    aside: { art: "tank", line: "Make the world's data work.", href: "/vision", cta: "Read the vision" },
   },
 ];
 
-/** The two words that are pages, not sheets, and where they sit among the menus. */
-export const SOLO: NavLink[] = [{ href: "/research", label: "Research" }, { href: "/developers", label: "Developers" }];
-
 export const FOOT_COLS: [string, NavLink[]][] = [
-  ["Platforms", [{ href: "/platforms/sangam", label: "Sangam" }, { href: "/platforms/drishti", label: "Drishti" }, { href: "/platforms/chakra", label: "Chakra" }, { href: "/platforms/kaju", label: "Kaju" }, { href: "/platform", label: "Technology and architecture" }, { href: "/data-governance", label: "Data governance and security" }]],
-  ["Solutions", SOLUTIONS.map((s) => ({ href: s.href, label: s.name }))],
-  ["Company", [{ href: "/our-story", label: "Company and mission" }, { href: "/research", label: "Research" }, { href: "/developers", label: "Developers" }, { href: "/demo", label: "Book a demo" }, { href: "/contact", label: "Contact" }]],
-  ["Open to everyone", [{ href: "/explore", label: "The public map" }, { href: "/community/report", label: "Report an animal" }, { href: "/status", label: "Status" }, { href: "/docs", label: "Product guide" }, { href: "/customers", label: "Field partners" }, { href: "/licences", label: "Licences" }]],
+  ["Platforms", [{ href: "/platforms/sangam", label: "Sangam" }, { href: "/platforms/drishti", label: "Drishti" }, { href: "/platforms/chakra", label: "Chakra" }, { href: "/platforms/kaju", label: "Kaju" }, { href: "/platform", label: "Platform architecture" }, { href: "/developers", label: "Developers" }]],
+  ["Applications", [{ href: "/abc-operations", label: "Animal health" }, { href: "/for-governments", label: "Government" }, { href: "/for-hospitals", label: "Public health" }, { href: "/applications/life-sciences", label: "Life sciences" }, { href: "/applications/livestock", label: "Livestock" }, { href: "/solutions/procurement", label: "Verification" }, { href: "/for-ngos", label: "Field operators" }, { href: "/solutions/enterprise", label: "Enterprise" }]],
+  ["Our work", [{ href: "/our-work", label: "Current deployments" }, { href: "/customers", label: "Field partners" }, { href: "/research", label: "Research and partnerships" }]],
+  ["Company", [{ href: "/our-story", label: "About Junewell" }, { href: "/vision", label: "Vision" }, { href: "/data-governance", label: "Data governance" }, { href: "/contact", label: "Contact" }, { href: "/demo", label: "Request a demo" }]],
+  ["Open to everyone", [{ href: "/explore", label: "The public map" }, { href: "/community/report", label: "Report an animal" }, { href: "/status", label: "Status" }, { href: "/docs", label: "Product guide" }, { href: "/licences", label: "Licences" }]],
 ];

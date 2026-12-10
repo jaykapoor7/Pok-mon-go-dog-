@@ -20,12 +20,12 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { DEMO_SITE } from "@/lib/demo-site";
 import { SV_FONTS } from "./fonts";
 import { Lockup } from "./Mark";
-import { MENUS, SOLO, type NavMenu } from "./nav";
+import { MENUS, type NavMenu } from "./nav";
 import "./survey.css";
 
-const CTA = DEMO_SITE ? { href: "/try?go=1", label: "Start the live demo" } : { href: "/demo", label: "Book a demo" };
+const CTA = DEMO_SITE ? { href: "/try?go=1", label: "Start the live demo" } : { href: "/demo", label: "Request a demo" };
 /* the order the five words are read in */
-const ORDER: (NavMenu | (typeof SOLO)[number])[] = [MENUS[0], MENUS[1], SOLO[0], SOLO[1], MENUS[2]];
+const ORDER: (NavMenu | { href: string; label: string })[] = MENUS;
 const isMenu = (x: (typeof ORDER)[number]): x is NavMenu => "cols" in x;
 
 export function SurveyNav() {

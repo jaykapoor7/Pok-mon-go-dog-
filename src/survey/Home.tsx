@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   The Junewell homepage: "Making complex systems work together."
+   The Junewell homepage: "Make the world's data work."
 
    The painted ward, read five ways, opens the page. Under it: who works
    with Junewell today, the four platforms as four painted doors, the
@@ -13,7 +13,7 @@ import { PageView } from "@/components/analytics/PageView";
 import { fieldPartnerStrip } from "@/sp3/customers";
 import { FieldSheet } from "./FieldSheet";
 import { SV_FONTS } from "./fonts";
-import { Btn, FxCta, FxDark, FxPoints } from "./fx/parts";
+import { Btn, FxCta, FxDark, FxPoints, FxSec, Go } from "./fx/parts";
 import { Flywheel, Applications } from "./Flywheel";
 import { CityStory, Hero } from "./Hero";
 import { Stack } from "./Stack";
@@ -23,8 +23,8 @@ import "./survey.css";
 import "./home.css";
 
 export const metadata = {
-  title: "Junewell · The intelligence infrastructure for a healthier world",
-  description: "Junewell is a data and intelligence infrastructure company, starting with animal and public health. Four platforms on one foundation: Sangam for data, Drishti for spatial intelligence, Chakra for operations, and Kaju for AI.",
+  title: "Junewell · Make the world\u2019s data work",
+  description: "Junewell builds infrastructure to connect real-world data, uncover intelligence and turn it into institutional action, starting with animal and public health. Four platforms on one foundation: Sangam for data, Drishti for spatial intelligence, Chakra for operations, and Kaju for AI.",
 };
 
 export default function SurveyHome() {
@@ -37,11 +37,21 @@ export default function SurveyHome() {
       <main id="sy-main">
         <Hero />
 
-        <div className="fx-strip">
-          <div className="sy-wrap fx-strip-in">
-            <p className="fx-eyebrow">In the field with {partners.length} partner organisations across {cities} cities</p>
-          </div>
-          {/* the same row twice, so the belt can run without a seam; the copy is hidden from screen readers */}
+        {/* 2. what Junewell builds */}
+
+        {/* 3. one world, four ways to understand it */}
+        <div className="sy-wrap sy-city-head">
+          <p className="fx-eyebrow">The platforms</p>
+          <h2 id="sy-city-h" className="fx-h2">One world. Four ways to understand it.</h2>
+          <p className="sy-shown"><i aria-hidden />Shown here: animal health, our first deployment</p>
+        </div>
+        <CityStory />
+        <Stack />
+
+        {/* 4. current deployments */}
+        <FxSec name="Our work" tone="tint" eyebrow="Our work" title="Where we&rsquo;re putting intelligence to work."
+          lede={`Our first deployment: animal health and rabies prevention. In the field with ${partners.length} partner organisations across ${cities} cities.`}
+          more={<Go href="/our-work">Current deployments</Go>} flush>
           <div className="sy-belt">
             <div className="sy-belt-run">
               {[0, 1].map((k) => (
@@ -57,12 +67,15 @@ export default function SurveyHome() {
               ))}
             </div>
           </div>
-        </div>
-
-        <CityStory />
-        <Stack />
+        </FxSec>
         <FieldSheet />
+
+        {/* 5. how deployments compound */}
         <Flywheel />
+
+        {/* 6. scientific and commercial intelligence */}
+
+        {/* 7. applications */}
         <Applications />
 
         <FxDark name="Your data" eyebrow="Governance" title="Your data stays yours."
@@ -75,8 +88,8 @@ export default function SurveyHome() {
           ]} />
         </FxDark>
 
-        <FxCta title="See it on your own operation." lede="Thirty minutes, on your programme.">
-          <Btn href="/demo">Request a demo</Btn><Btn href="/platform" line>Explore the platform</Btn>
+        <FxCta title="Work with Junewell." lede="Bring a programme, a dataset or a research question.">
+          <Btn href="/contact">Work with us</Btn><Btn href="/demo" line>Request a demo</Btn>
         </FxCta>
       </main>
       <SurveyFooter />
