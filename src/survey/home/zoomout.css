@@ -1,205 +1,125 @@
 /* ════════════════════════════════════════════════════════════════════
-   ZoomOut: one ward, a city, many cities, the institutions round them
-   (home/ZoomOut.tsx).
-
-   The camera is one number, --zo-z, from 0 (the ward) to 3 (the network).
-   --zo-c turns it into how far the camera has pulled back, as a natural
-   logarithm: each level's layer is 7, 5 and 3 times the size of the one
-   inside it, so pulling back is the same speed in every step. Layer k is
-   scaled by exp(λk − c). Everything else (the ward's iris, labels that
-   belong to one level, the readout's bars) reads --zo-z too.
-
-   With no scroll timeline, or with reduced motion, --zo-z is the level
-   the buttons set, and the stage is simply that picture.
+   How it compounds (home/ZoomOut.tsx): a camera pulling back through
+   three paintings while four steps scroll past. The painting has no box:
+   the stage dries out into the paper through the watercolour shore
+   (.fx-wash), and the names and the record card sit above it, unmasked.
    ════════════════════════════════════════════════════════════════════ */
 
-@property --zo-z { syntax: "<number>"; inherits: true; initial-value: 0; }
+.zo { --zo-bg: var(--sy-paper); --zo-t: 0.9s; --zo-ease: cubic-bezier(0.33, 0, 0.18, 1); }
+.fx-sec.is-tint .zo { --zo-bg: var(--sy-paper-2); }
+.fx-sec.is-deep .zo { --zo-bg: #e6e0cf; }
 
-.zo { margin-top: clamp(28px, 4vw, 56px); }
-.zo-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 25vw, 330px); gap: clamp(28px, 4vw, 64px); align-items: center; }
-.zo-view { min-width: 0; container-type: inline-size; }
+/* words left, painting right and out toward the edge of the screen */
+.zo-scene { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(28px, 4vw, 72px); }
+.zo-stick { grid-column: 2; grid-row: 1; align-self: start; position: sticky; top: calc(var(--sy-nav-h) + 8px); height: min(calc(100svh - var(--sy-nav-h) - 16px), 880px); margin-right: calc(-1 * var(--sy-gut)); }
+.zo-stage { position: relative; height: 100%; container-type: size; }
+.zo-cam { position: absolute; inset: 0; overflow: hidden; }
 
-/* ── the stage ── */
-.zo-stage {
-  position: relative; overflow: hidden; isolation: isolate; container: zo / size;
-  width: 100%; height: min(66.667cqw, calc(100svh - var(--sy-nav-h) - 96px)); min-height: 340px;
-  border-radius: 10px; background: var(--sy-paper); box-shadow: inset 0 0 0 1px var(--sy-line), 0 24px 48px -36px rgba(17, 36, 63, 0.45);
-  --zo-c: calc(1.94591 * clamp(0, var(--zo-z), 1) + 1.60944 * clamp(0, var(--zo-z) - 1, 1) + 1.28093 * clamp(0, var(--zo-z) - 2, 1));
-}
-.zo-stage::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--sy-line-2); pointer-events: none; }
-.zo-l { position: absolute; inset: 0; transform-origin: 50% 50%; scale: calc(var(--zo-fit, 1) * exp(var(--zo-l) - var(--zo-c))); }
-.zo-l.is-0 { --zo-l: 0; } .zo-l.is-1 { --zo-l: 1.94591; } .zo-l.is-2 { --zo-l: 3.55535; } .zo-l.is-3 { --zo-l: 4.83628; }
-.zo-l svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-/* anything placed in stage units: 1200 units is the stage's shorter side */
-.zo-dog, .zo-tag, .zo-note, .zo-kind { position: absolute; left: calc(50% + var(--x) * 1cqmin / 12); top: calc(50% + var(--y) * 1cqmin / 12); }
+/* the paintings: each at its own size, placed by the camera */
+.zo-l { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
+.zo-l picture, .zo-l img { display: block; width: 100%; max-width: none; height: auto; }
+.zo-ov { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
-/* 0 · the ward, painted: it closes to a round area as the camera leaves it, and is let go once it is a speck */
-.zo-l.is-0 {
-  --k: clamp(0, var(--zo-z) / 0.55, 1);
-  clip-path: circle(calc((308 + 1100 * (1 - var(--k)) * (1 - var(--k))) * 1cqmin / 12) at 50% 50%);
-  opacity: clamp(0, (2.6 - var(--zo-z)) * 2, 1);
-}
-/* the painting's grain is in its alpha: paper behind it keeps the city underneath from showing through */
-.zo-ward { position: absolute; left: 50%; top: 50%; width: calc(3600 * 1cqmin / 12); translate: -47% -50%; background: var(--sy-paper); }
-.zo-ward picture, .zo-ward img { display: block; width: 100%; height: auto; }
-.zo-dog { width: clamp(16px, 44 * 1cqmin / 12, 26px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: rgba(7, 86, 214, 0.16); box-shadow: inset 0 0 0 1.8px var(--sy-blue), 0 0 0 1.5px rgba(252, 251, 247, 0.85); }
-.zo-tag { translate: -50% calc(-100% - 20px); white-space: nowrap; font: 500 0.6875rem/1 var(--sy-mono); letter-spacing: 0.04em; color: var(--sy-blue); background: var(--sy-card); border: 1px solid var(--sy-blue); border-radius: 3px; padding: 5px 7px 4px; box-shadow: 0 6px 14px -8px rgba(17, 36, 63, 0.5); }
-.zo-tag::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 8px; background: var(--sy-blue); }
-/* the tag goes as soon as the camera leaves the ward, before it is too small to read */
-.zo-tag { opacity: clamp(0, 1 - var(--zo-z) * 2.5, 1); }
+/* 1 · a ring on every dog the record holds */
+.zo-dot { fill: rgba(7, 86, 214, 0.16); stroke: var(--sy-blue); opacity: 0; }
+.zo-dot.is-subject { fill: rgba(7, 86, 214, 0.34); }
+.zo-dots.is-on .zo-dot { opacity: 1; }
 
-/* 1 · the city: round areas shaded by coverage, the hatched ones not recorded yet */
-.zo-l.is-1 { opacity: clamp(0, var(--zo-z) * 1.6, 1); }
-.zo-cell { stroke: none; }
-.zo-cell.is-n0 { stroke: rgba(17, 36, 63, 0.3); stroke-width: 2; }
-.zo-cell.is-n1 { fill: #d8e7de; } .zo-cell.is-n2 { fill: #a9cfc1; } .zo-cell.is-n3 { fill: #63a897; } .zo-cell.is-n4 { fill: #23857a; } .zo-cell.is-n5 { fill: var(--sy-neem); }
-.zo-limit { fill: rgba(252, 251, 247, 0.5); stroke: rgba(17, 36, 63, 0.34); stroke-width: 2.4; stroke-dasharray: 9 9; }
-.zo-here { fill: none; stroke: var(--sy-ink); stroke-width: 3.4; }
+/* 2 and 3 · round areas, shaded by how much of each is recorded */
+.zo-area { fill: none; stroke: none; opacity: 0; transform-box: fill-box; transform-origin: center; scale: 0.7; }
+.zo-areas.is-on .zo-area { opacity: 1; scale: 1; }
+.zo-area.is-n1 { fill: rgba(0, 124, 120, 0.08); stroke: rgba(0, 124, 120, 0.42); }
+.zo-area.is-n2 { fill: rgba(0, 124, 120, 0.15); stroke: rgba(0, 124, 120, 0.5); }
+.zo-area.is-n3 { fill: rgba(0, 124, 120, 0.24); stroke: rgba(0, 124, 120, 0.62); }
+.zo-area.is-n4 { fill: rgba(0, 124, 120, 0.34); stroke: rgba(0, 110, 106, 0.75); }
+.zo-area.is-n5 { fill: rgba(0, 110, 106, 0.46); stroke: #006a66; }
+.zo-area.is-nx { fill: rgba(252, 251, 247, 0.14); stroke: rgba(17, 36, 63, 0.6); }
 
-/* 2 · a painted region: three washes laid over one another, pooling darker where they overlap */
-.zo-wash { stroke-linejoin: round; }
-.zo-wash.is-0 { fill: #ebe1c9; stroke: rgba(150, 118, 70, 0.3); stroke-width: 3; }
-.zo-wash.is-1 { fill: rgba(206, 184, 140, 0.2); stroke: rgba(150, 118, 70, 0.16); stroke-width: 2; }
-.zo-wash.is-m { fill: url(#zo-mottle); }
-/* the other cities and the ties between them arrive as the region does */
-.zo-link, .zo-other { opacity: clamp(0, (var(--zo-z) - 1.35) * 2.5, 1); }
-.zo-link { fill: none; stroke: rgba(17, 36, 63, 0.42); stroke-width: 2.4; stroke-dasharray: 7 8; stroke-linecap: round; }
-.zo-other { fill: rgba(17, 36, 63, 0.24); }
+/* 4 · the institutions, and the routes between them */
+.zo-route { fill: none; stroke: var(--sy-ink); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0.8; }
+.zo-net.is-on .zo-route { stroke-dashoffset: 0; }
+.zo-inst { fill: rgba(7, 86, 214, 0.2); stroke: var(--sy-blue); stroke-linejoin: round; opacity: 0; }
+.zo-node { fill: var(--sy-card); stroke: var(--sy-ink); opacity: 0; }
+.zo-net.is-on .zo-inst, .zo-net.is-on .zo-node { opacity: 1; }
 
-/* 3 · the ring of institutions round the record, faded in as it comes into place */
-.zo-l.is-3 { opacity: clamp(0, (var(--zo-z) - 2.3) * 2.5, 1); }
-.zo-ring { fill: none; stroke: rgba(17, 36, 63, 0.3); stroke-width: 2.2; }
-.zo-spoke { fill: none; stroke: rgba(17, 36, 63, 0.45); stroke-width: 2.2; stroke-dasharray: 6 8; stroke-linecap: round; }
-.zo-kinds { list-style: none; margin: 0; padding: 0; }
-.zo-kind { translate: -50% -50%; display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 11px; border-radius: 999px; background: var(--sy-card); box-shadow: inset 0 0 0 1.2px rgba(17, 36, 63, 0.55), 0 8px 18px -12px rgba(17, 36, 63, 0.5); white-space: nowrap; font: 600 0.875rem/1.1 var(--sy-sans); letter-spacing: -0.005em; color: var(--sy-ink); }
-.zo-kind i { flex: none; width: 10px; height: 10px; border-radius: 2px; background: #314b84; }
+/* names, pinned to the painting by the camera */
+.zo-pin { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; }
+.zo-pin > span { position: absolute; left: 0; bottom: 10px; translate: -50% 8px; display: flex; align-items: center; gap: 6px; white-space: nowrap; opacity: 0; padding: 5px 8px 4px; border-radius: 3px; background: var(--sy-card); border: 1px solid var(--sy-line-2); box-shadow: 0 6px 16px -8px rgba(17, 36, 63, 0.45); font: 500 0.75rem/1.1 var(--sy-sans); color: var(--sy-ink); }
+.zo-pin.is-on > span { opacity: 1; translate: -50% 0; }
+.zo-pin.is-tag > span { bottom: 18px; font: 500 0.6875rem/1 var(--sy-mono); letter-spacing: 0.04em; color: color-mix(in srgb, var(--sy-blue) 80%, #000); border-color: var(--sy-blue); }
+.zo-pin.is-inst > span { bottom: 12px; }
+/* a name goes to the side of its building that is clear of the others */
+.zo-pin.is-l > span { translate: calc(-100% + 16px) 8px; } .zo-pin.is-l.is-on > span { translate: calc(-100% + 16px) 0; }
+.zo-pin.is-r > span { translate: -16px 8px; } .zo-pin.is-r.is-on > span { translate: -16px 0; }
+.zo-pin i { flex: none; width: 8px; height: 8px; border-radius: 1.5px; background: var(--sy-blue); }
 
-/* labels that belong to one level: there at their own level, gone a quarter-step either side */
-.zo-note { translate: -50% -50%; white-space: nowrap; font: 500 0.6875rem/1 var(--sy-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sy-on-night); padding: 5px 8px 4px; border-radius: 3px; background: var(--sy-ink); box-shadow: 0 6px 14px -8px rgba(17, 36, 63, 0.6); }
-.zo-note.is-1 { opacity: clamp(0, 1.2 - 4.8 * max(var(--zo-z) - 1, 1 - var(--zo-z)), 1); }
-.zo-note.is-2 { opacity: clamp(0, 1.2 - 4.8 * max(var(--zo-z) - 2, 2 - var(--zo-z)), 1); }
-.zo-note.is-3 { opacity: clamp(0, 1.2 - 4.8 * (3 - var(--zo-z)), 1); }
+/* the record so far: one small card on the painting */
+.zo-card { position: absolute; z-index: 3; left: 0; bottom: clamp(12px, 7%, 56px); width: min(268px, 46%); padding: 12px 14px 10px; border-radius: 6px; background: var(--sy-card); border: 1px solid var(--sy-line-2); box-shadow: 0 1px 0 rgba(17, 36, 63, 0.04), 0 18px 36px -22px rgba(17, 36, 63, 0.5); color: var(--sy-ink); font-family: var(--sy-sans); }
+.zo-card-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; font: 500 0.6875rem/1 var(--sy-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sy-ink-2); }
+.zo-card dl { margin: 0; }
+.zo-card dl > div { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 12px; padding: 7px 0 10px; }
+.zo-card dt { font-size: 0.75rem; color: var(--sy-ink-3); }
+.zo-card dd { margin: 0; }
+.zo-v { display: grid; justify-items: end; font-size: 0.8125rem; font-weight: 600; text-align: right; }
+.zo-v > span { grid-area: 1 / 1; opacity: 0; }
+.zo-v > span.is-on { opacity: 1; }
+/* each row is ruled off by its own bar: how far the record has come, of the furthest shown here */
+.zo-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 1px; background: var(--sy-line); }
+.zo-bar > i { display: block; height: 100%; border-radius: inherit; background: var(--sy-ink); }
 
-/* ── fixed to the frame ── */
-.zo-illus { position: absolute; z-index: 2; top: 14px; right: 14px; background: rgba(252, 251, 247, 0.92); }
-.zo-legend { position: absolute; z-index: 2; left: 14px; bottom: 14px; display: grid; }
-.zo-legend p { grid-area: 1 / 1; align-self: end; justify-self: start; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 7px 10px; border-radius: 6px; background: rgba(252, 251, 247, 0.92); box-shadow: 0 0 0 1px var(--sy-line); font: 500 0.75rem/1.2 var(--sy-sans); color: var(--sy-ink-2); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
-.zo-legend[data-level="0"] .is-0, .zo-legend[data-level="1"] .is-1, .zo-legend[data-level="2"] .is-2 { opacity: 1; visibility: visible; transition: opacity 0.3s, visibility 0s; }
-.zo-legend p > i:not(:first-child) { margin-left: 6px; }
-.zo-legend i { flex: none; display: block; }
-.zo-key-dog { width: 13px; height: 13px; border-radius: 50%; background: rgba(7, 86, 214, 0.16); box-shadow: inset 0 0 0 1.6px var(--sy-blue); }
-.zo-key-ramp { display: flex; gap: 2px; }
-.zo-key-ramp i { width: 11px; height: 11px; border-radius: 50%; }
-.zo-key-ramp i:nth-child(1) { background: #d8e7de; } .zo-key-ramp i:nth-child(2) { background: #a9cfc1; } .zo-key-ramp i:nth-child(3) { background: #63a897; } .zo-key-ramp i:nth-child(4) { background: #23857a; }
-.zo-key-hatch { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(17, 36, 63, 0.4); background: repeating-linear-gradient(130deg, #f6f1e4 0 2px, rgba(17, 36, 63, 0.4) 2px 3px); }
-.zo-key-home { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle, #23857a 0 2px, transparent 2.5px) 0 0 / 6px 6px; box-shadow: 0 0 0 1px rgba(17, 36, 63, 0.3); }
-.zo-key-other { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle, rgba(17, 36, 63, 0.4) 0 2px, transparent 2.5px) 0 0 / 6px 6px; box-shadow: 0 0 0 1px rgba(17, 36, 63, 0.2); }
+/* the steps */
+.zo-steps { grid-column: 1; grid-row: 1; list-style: none; margin: 0; padding: 0 0 22svh; }
+.zo-step { min-height: 74svh; display: flex; flex-direction: column; justify-content: center; gap: 12px; max-width: 30rem; padding-left: 22px; border-left: 2px solid var(--sy-line); }
+.zo-step.is-on { border-left-color: var(--sy-ink); }
+.zo-step-n { display: flex; align-items: center; gap: 12px; margin: 0; font: 500 0.75rem/1 var(--sy-mono); letter-spacing: 0.08em; color: var(--sy-ink-3); }
+.zo-step-h { margin: 0; font: 600 clamp(1.5rem, 2.3vw, 2rem)/1.12 var(--sy-sans); letter-spacing: -0.015em; color: var(--sy-ink-3); }
+.zo-step-p { margin: 0; font-size: 1.125rem; line-height: 1.5; color: var(--sy-ink-3); }
+.zo-step.is-on .zo-step-h { color: var(--sy-ink); }
+.zo-step.is-on .zo-step-p { color: var(--sy-ink-2); }
+.zo-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 4px 0 0; font-size: 0.75rem; color: var(--sy-ink-3); }
+.zo-key-sw { display: inline-flex; gap: 3px; }
+.zo-key i { display: inline-block; width: 14px; height: 9px; border-radius: 50%; }
+.zo-key-sw .is-n2 { background: rgba(0, 124, 120, 0.3); } .zo-key-sw .is-n3 { background: rgba(0, 124, 120, 0.5); } .zo-key-sw .is-n5 { background: rgba(0, 110, 106, 0.8); }
+.zo-key .zo-key-none { margin-left: 8px; border: 1.3px dashed rgba(17, 36, 63, 0.6); }
 
-/* ── the controls, the level in words, and what the record holds ── */
-.zo-panel { display: grid; gap: 26px; align-content: center; min-width: 0; }
-.zo-steps { display: grid; gap: 18px; }
-.zo-group { display: grid; }
-.zo-group-h { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 500 0.6875rem/1.2 var(--sy-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sy-ink-2); }
-.zo-group-h::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sy-neem); }
-.zo-group.is-ahead .zo-group-h::before { background: none; box-shadow: inset 0 0 0 1.5px var(--sy-ink-3); }
-.sy .zo-step { display: flex; align-items: baseline; gap: 12px; width: 100%; min-height: 46px; padding: 9px 0 9px 16px; text-align: left; border-left: 2px solid var(--sy-line); font: 600 1.25rem/1.2 var(--sy-sans); letter-spacing: -0.012em; color: var(--sy-ink-3); transition: color 0.2s, border-color 0.2s; }
-.zo-step b { font: 500 0.6875rem/1 var(--sy-mono); letter-spacing: 0.06em; color: inherit; }
-.sy .zo-step:hover { color: var(--sy-ink-2); }
-.sy .zo-step[aria-pressed="true"] { color: var(--sy-ink); border-left-color: var(--sy-ink); }
-.zo-group.is-ahead .zo-step { border-left-style: dashed; }
-.zo-group.is-ahead .zo-step[aria-pressed="true"] { border-left-style: solid; }
-
-.zo-stack { display: grid; }
-.zo-stack > * { grid-area: 1 / 1; min-width: 0; }
-.zo-size { visibility: hidden; }
-.zo-now > div { display: grid; gap: 8px; align-content: start; }
-.zo-now-h { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; }
-.zo-now-h b { font: 600 1.125rem/1.2 var(--sy-sans); letter-spacing: -0.01em; color: var(--sy-ink); }
-.zo-now-p { margin: 0; font: 400 1rem/1.5 var(--sy-sans); color: var(--sy-ink-2); text-wrap: pretty; }
-
-.zo-read { display: grid; gap: 14px; padding-top: 18px; border-top: 1px solid var(--sy-line); }
-.zo-read-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; font: 500 0.6875rem/1.2 var(--sy-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sy-ink-2); }
-.zo-read dl { margin: 0; display: grid; gap: 14px; }
-/* a row: the measure and its word on one line, the bar under both */
-.zo-read dl > div { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 13px; }
-.zo-read dt { flex: none; font: 500 0.8125rem/1.3 var(--sy-sans); color: var(--sy-ink-3); }
-.zo-read dd { margin: 0; min-width: 0; text-align: right; }
-.zo-read dd > span { justify-items: end; font: 600 0.9375rem/1.25 var(--sy-sans); color: var(--sy-ink); }
-.zo-bar { position: absolute; left: 0; right: 0; bottom: 0; display: block; height: 5px; border-radius: 3px; background: rgba(17, 36, 63, 0.1); }
-.zo-bar > i {
-  position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; background: var(--sy-ink);
-  width: calc(100% * (var(--v0) + (var(--v1) - var(--v0)) * clamp(0, var(--zo-z), 1) + (var(--v2) - var(--v1)) * clamp(0, var(--zo-z) - 1, 1) + (var(--v3) - var(--v2)) * clamp(0, var(--zo-z) - 2, 1)));
+/* ── a phone or a narrow window: the painting holds at the top, full width, and the steps pass under it ── */
+@media (max-width: 899px) {
+  .zo-scene { display: block; }
+  .zo-stick { position: sticky; top: 0; z-index: 4; height: min(56svh, 100vw); margin-inline: calc(-1 * var(--sy-gut)); background: var(--zo-bg); }
+  .zo-steps { padding-bottom: 34svh; }
+  .zo-step { min-height: 44svh; justify-content: flex-start; padding: 26px 0 0 16px; max-width: 36rem; }
+  .zo-step-p { font-size: 1rem; }
+  .zo-step { border-left: 0; padding-left: 0; }
+  /* the card becomes a strip along the foot of the painting */
+  .zo-card { left: var(--sy-gut); right: var(--sy-gut); bottom: 6px; width: auto; padding: 6px 10px 2px; }
+  .zo-card-h { justify-content: flex-start; margin-bottom: 4px; }
+  .zo-card-h .sy-st { padding: 3px 6px 2px; }
+  .zo-card dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
+  .zo-card dl > div { display: flex; flex-direction: column; align-items: stretch; gap: 1px; padding: 0 0 6px; }
+  .zo-v { justify-items: start; text-align: left; font-size: 0.75rem; line-height: 1.2; }
+  .zo-card dt { font-size: 0.6875rem; }
+  .zo-pin > span { font-size: 0.6875rem; padding: 4px 6px 3px; }
+  .zo-pin.is-inst i { display: none; }
 }
 
-/* ── tablet and phone: the stage across the screen, the four levels as one segmented control beneath it ── */
-@media (max-width: 999px) {
-  .zo-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .zo-stage { height: min(66.667cqw, calc(100svh - 160px)); }
-  .zo-panel { gap: 16px; }
-  .zo-steps { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .zo-group { grid-template-columns: 1fr 1fr; gap: 0 4px; }
-  .zo-group-h { grid-column: 1 / -1; margin-bottom: 4px; }
-  .sy .zo-step { flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; padding: 8px 2px 6px; text-align: center; border-left: 0; border-top: 2px solid var(--sy-line); font-size: 0.9375rem; }
-  .zo-group.is-ahead .zo-step { border-top-style: dashed; }
-  .zo-group.is-ahead .zo-step[aria-pressed="true"] { border-top-style: solid; }
-  .sy .zo-step[aria-pressed="true"] { border-top-color: var(--sy-ink); }
-  .zo-now-p { font-size: 0.9375rem; }
-  .zo-read { padding-top: 12px; gap: 10px; }
-  .zo-read dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .zo-read dl > div { position: static; display: grid; grid-template-rows: auto 1fr; align-items: stretch; gap: 3px; padding: 0; }
-  .zo-read dd { display: grid; grid-template-rows: 1fr auto; gap: 6px; text-align: left; }
-  .zo-read dd > span { justify-items: start; font-size: 0.875rem; }
-  .zo-bar { position: relative; }
-  .zo-read dt { font-size: 0.75rem; }
-}
-@media (max-width: 640px) {
-  .zo-view { margin-inline: calc(var(--sy-gut) * -1); }
-  .zo-stage { height: min(100cqw, calc(100svh - 160px)); min-height: 250px; border-radius: 0; box-shadow: none; }
-  .zo-now-h { display: none; }                   /* the segmented control already names the level and whether it is today */
-  .zo-stage::after { border-radius: 0; box-shadow: inset 0 1px 0 var(--sy-line-2), inset 0 -1px 0 var(--sy-line-2); }
-  .zo-illus { top: 10px; right: 10px; }
-  .zo-legend { left: 10px; bottom: 10px; right: 10px; }
-  .zo-legend p { font-size: 0.6875rem; padding: 6px 8px; }
-}
-/* a narrow stage: the institutions stack their names under a mark, and the ring draws in a little, so five fit round it */
-@container zo (max-width: 600px) {
-  .zo-l.is-3 { --zo-fit: 0.84; }
-  .zo-kind { translate: -50% -12px; flex-direction: column; gap: 5px; padding: 0; background: none; box-shadow: none; white-space: normal; width: 6.8em; text-align: center; font-size: calc(0.6875rem / var(--zo-fit, 1)); line-height: 1.15; }
-  /* the ring is drawn in, so its lettering is set larger by the same amount and still reads at 11px */
-  .zo-l.is-3 .zo-note { font-size: calc(0.6875rem / var(--zo-fit, 1)); }
-  .zo-kind i { width: 24px; height: 24px; border-radius: 50%; background: var(--sy-card); box-shadow: inset 0 0 0 1.2px rgba(17, 36, 63, 0.55); display: grid; place-items: center; }
-  .zo-kind i::after { content: ""; width: 8px; height: 8px; border-radius: 1.5px; background: #314b84; }
-  .zo-kind.is-0 { translate: -50% calc(-100% + 12px); flex-direction: column-reverse; }
-  .zo-kind { text-shadow: 0 0 3px var(--sy-paper), 0 0 6px var(--sy-paper), 0 0 10px var(--sy-paper); }
-}
-
-/* ════════ the camera follows the page: the section holds while it pulls back ════════ */
+/* ── the camera moves, and what is drawn arrives once it has ── */
 @media (prefers-reduced-motion: no-preference) {
-  .zo-bar > i { transition: width 0.6s var(--sy-ease-out); }
-}
-/* only where the held stage, its controls and its words fit on one screen */
-@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
-  @supports (animation-timeline: view()) and (scale: exp(1)) {
-    .zo { view-timeline: --zo block; height: 250svh; }
-    .zo-pin {
-      position: sticky; top: 0; height: 100svh; display: flex; align-items: center; padding: var(--sy-nav-h) 0 12px;
-      animation: zo-cam linear both; animation-timeline: --zo; animation-range: contain 0% contain 100%; animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
-    }
-    .zo-pin > .zo-grid { width: 100%; }
-    /* held, the stage gives up height to whatever must share the screen with it */
-    @media (max-width: 999px) { .zo-stage { height: min(66.667cqw, calc(100svh - var(--sy-nav-h) - 300px)); } }
-    @media (max-width: 640px) { .zo-stage { height: min(100cqw, calc(100svh - var(--sy-nav-h) - 330px)); } }
-    .zo-bar > i { transition: none; }
-    @keyframes zo-cam { 0%, 4% { --zo-z: 0; } 30%, 40% { --zo-z: 1; } 62%, 70% { --zo-z: 2; } 94%, 100% { --zo-z: 3; } }
-  }
-}
-/* the buttons' crossfade (a view transition, started in ZoomOut.tsx) */
-.zo.is-fading .zo-stage { view-transition-name: zo-stage; }
-::view-transition-old(zo-stage), ::view-transition-new(zo-stage) { animation-duration: 0.36s; }
-
-/* a browser without the camera's maths shows each level's own layer alone */
-@supports not (scale: exp(1)) {
-  .zo-l { display: none; scale: 1; clip-path: none; opacity: 1; }
-  .zo-stage[data-level="0"] .zo-l.is-0, .zo-stage[data-level="1"] .zo-l.is-1, .zo-stage[data-level="2"] .zo-l.is-2, .zo-stage[data-level="3"] .zo-l.is-3 { display: block; }
-  .zo-note { opacity: 1; }
+  .zo-l { transition: transform var(--zo-t) var(--zo-ease), opacity 0.28s linear calc(var(--zo-t) * 0.34); }
+  .zo-pin { transition: transform var(--zo-t) var(--zo-ease); }
+  .zo-pin > span { transition: opacity 0.2s, translate 0.2s; }
+  .zo-pin.is-on > span { transition: opacity 0.45s ease-out calc(0.6s + var(--d, 0ms)), translate 0.7s var(--sy-ease-out) calc(0.6s + var(--d, 0ms)); }
+  .zo-dot { transition: opacity 0.2s; }
+  .zo-dots.is-on .zo-dot { animation: zo-drop 0.7s var(--sy-ease-out) calc(0.45s + var(--d)) both; }
+  .zo-area { transition: opacity 0.25s, scale 0.25s; }
+  .zo-areas.is-on .zo-area { transition: opacity 0.5s ease-out calc(0.6s + var(--d)), scale 0.7s var(--sy-ease-out) calc(0.6s + var(--d)); }
+  .zo-route { transition: stroke-dashoffset 0.25s; }
+  .zo-net.is-on .zo-route { transition: stroke-dashoffset 0.9s var(--sy-ease-out) calc(0.8s + var(--d)); }
+  .zo-inst, .zo-node { transition: opacity 0.25s; }
+  .zo-net.is-on .zo-inst { transition: opacity 0.5s ease-out calc(0.6s + var(--d)); }
+  .zo-net.is-on .zo-node { transition: opacity 0.4s ease-out 0.7s; }
+  .zo-v > span { transition: opacity 0.14s; }
+  .zo-v > span.is-on { transition: opacity 0.3s 0.14s; }
+  .zo-bar > i { transition: width 0.8s var(--sy-ease-out) 0.3s; }
+  .zo-step, .zo-step-h, .zo-step-p { transition: color 0.35s, border-color 0.35s; }
+  @keyframes zo-drop { from { opacity: 0; translate: 0 calc(var(--u) * -6px); } }
 }

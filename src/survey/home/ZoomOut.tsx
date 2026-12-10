@@ -1,305 +1,256 @@
 "use client";
 
 /* ════════════════════════════════════════════════════════════════════
-   How deployments compound: one ward, then a city, then many, then the
-   institutions around them.
+   How it compounds: one ward, then the city around it, then the region
+   around the city, then the institutions that share the record.
 
-   One framed stage and a camera that pulls back. Each level is a layer
-   drawn at the stage's own size, centred on the same point, and each sits
-   inside the next exactly where the next one draws its centre: the
-   painted ward is the middle cell of the city, the city is the middle of
-   the region, the region is the middle of the ring. So a single number,
-   the camera's level (--zo-z, 0 to 3), places every layer: layer k is
-   scaled by exp(λk − c), where c is how far the camera has pulled back
-   (zoomout.css).
+   One camera pulls back through three paintings. The ward and the
+   panorama are the same streets painted at two scales, so the move from
+   one to the other is a true pull-back; the world painting is the region
+   around them, met at the same scale with its hospital where the
+   panorama's hospital was, and the two crossfade at that cut. Every
+   painting is placed in one frame (the panorama's pixels), so a single
+   camera (a centre and a scale) places all three and everything drawn on
+   them: the record dots, the round areas, the institutions and the
+   routes between them.
 
-   Where the browser has scroll timelines and motion is welcome, the
-   section holds still while the page scrolls and the camera pulls back
-   continuously; the four buttons scroll to their level. Everywhere else
-   the buttons switch level, and the stage crossfades.
-
-   Geometry is in stage units: 1200 units is the stage's shorter side, the
-   origin is its centre. Everything here is illustrative and says so.
+   The words are four steps that scroll past the held painting (on a
+   phone the painting holds at the top and the steps pass under it). The
+   step that is reading sets the level; the camera moves there in 0.9s.
+   With reduced motion the levels swap at once.
    ════════════════════════════════════════════════════════════════════ */
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { flushSync } from "react-dom";
 import { FxSec } from "../fx/parts";
 import { Painting } from "../Painting";
+import { ART } from "../art";
+import { arc, lattice, type Area, type Man } from "../geo";
+import wardJson from "../art/ward.json";
+import panoJson from "../art/panorama.json";
+import worldJson from "../art/world.json";
 import "./zoomout.css";
 
-type P2 = [number, number];
+type Pt = [number, number];
+type Pic = "ward" | "panorama" | "world";
+type Thing = { id: string; kind?: string; tag?: string; at: number[]; base: number[]; map: number[]; poly?: number[][] };
+type Sheet = Man & { places: Thing[]; animals?: Thing[] };
+const SHEET: Record<Pic, Sheet> = { ward: wardJson as unknown as Sheet, panorama: panoJson as unknown as Sheet, world: worldJson as unknown as Sheet };
+const PICS: Pic[] = ["ward", "panorama", "world"];
+const by = (n: Pic, id: string) => SHEET[n].places.find((p) => p.id === id) as Thing;
+const r1 = (v: number) => Math.round(v * 10) / 10;
+const r4 = (v: number) => Math.round(v * 10000) / 10000;
 
-/* ── the four levels ── */
-type Level = { name: string; now: boolean; line: string; read: [string, string, string]; aria: string };
+/* ── one frame for all three paintings: the panorama's own pixels ──
+   Every painting is the same projection at its own scale, so a painting's
+   pixel p sits at a·p + o in the frame. The world is a different place: it
+   is shifted on the ground so that its hospital stands where the
+   panorama's does. */
+const P = SHEET.panorama;
+const skew = (m: Man, x: number, y: number): Pt => { const c = Math.cos(m.theta), s = Math.sin(m.theta); return [x * c - y * s, m.k * (x * s + y * c)]; };
+const SHIFT: Pt = [by("world", "hospital").map[0] - by("panorama", "hospital").map[0], by("world", "hospital").map[1] - by("panorama", "hospital").map[1]];
+const AFF = Object.fromEntries(PICS.map((n) => {
+  const m = SHEET[n], a = P.s / m.s, d = n === "world" ? skew(m, SHIFT[0], SHIFT[1]) : [0, 0];
+  return [n, { a, o: [P.ox - a * m.ox - P.s * d[0], P.oy - a * m.oy - P.s * d[1]] as Pt }];
+})) as Record<Pic, { a: number; o: Pt }>;
+const toFrame = (n: Pic, p: number[]): Pt => [AFF[n].a * p[0] + AFF[n].o[0], AFF[n].a * p[1] + AFF[n].o[1]];
+
+/* ── the four places the camera stops: the part of a painting it must hold ── */
+const STOPS: { pic: Pic; rect: [number, number, number, number] }[] = [
+  { pic: "ward", rect: [650, 420, 1800, 1400] },        // the banyan, the market lane, the hospital and the centre
+  { pic: "panorama", rect: [900, 100, 2300, 900] },     // the streets around the ward
+  { pic: "world", rect: [900, 150, 2350, 1250] },       // the city, its hospital and laboratory, the river and the first farms
+  { pic: "world", rect: [60, 40, 2380, 1680] },         // all of it
+];
+type Cam = { c: Pt; z: number };
+const camera = (k: number, W: number, H: number): Cam => {
+  const { pic, rect } = STOPS[k], a = toFrame(pic, [rect[0], rect[1]]), b = toFrame(pic, [rect[2], rect[3]]);
+  return { c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], z: Math.min(W / (b[0] - a[0]), H / (b[1] - a[1])) };
+};
+/** Where a painting's pixel lands, measured from the stage's centre. */
+const seen = (cam: Cam, n: Pic, p: number[]): Pt => { const q = toFrame(n, p); return [cam.z * (q[0] - cam.c[0]), cam.z * (q[1] - cam.c[1])]; };
+const place = (x: number, y: number) => `translate(calc(50cqw + ${r1(x)}px), calc(50cqh + ${r1(y)}px))`;
+/** Which painting each level is of, and how opaque each painting is there: the cut is a crossfade. */
+const SHOWN: Pic[] = ["ward", "panorama", "world", "world"];
+
+/* ── what is drawn on each painting ── */
+/* 1 · the ward: a ring on every dog the record holds */
+const DOGS = (SHEET.ward.animals ?? []).filter((a) => a.kind === "dog");
+const SUBJECT = DOGS.find((d) => d.id === "d-banyan-3") ?? DOGS[0];
+
+/* 2 and 3 · round areas, packed as the product packs them, shaded by how much of each is recorded.
+   The shading is illustrative: it is heaviest where the work began and thins with distance. */
+const wobble = (x: number, y: number) => { const v = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return v - Math.floor(v) - 0.5; };
+const band = (d: number, steps: number[]) => { const i = steps.findIndex((lim) => d < lim); return i < 0 ? 0 : 5 - i; };
+const PANO_GRID = lattice(SHEET.panorama, [], 10.5);
+const PANO_AREAS = PANO_GRID.cover((a) => a.c[0] > 330 && a.c[0] < 2900 && a.c[1] > 170 && a.c[1] < 860 && Math.abs((a.c[0] - 1600) / 1330) + Math.abs((a.c[1] - 515) / 400) * 0.5 < 1.04, 18)
+  .map((a) => ({ a, n: band(Math.hypot(a.map[0] - 8, (a.map[1] + 6) * 1.25) + wobble(a.map[0], a.map[1]) * 16, [16, 30, 46, 62, 80]) }))
+  .filter(({ n }) => n > 0);
+const WORLD_GRID = lattice(SHEET.world, [], 17);
+const WORLD_AREAS = WORLD_GRID.cover((a) => a.c[0] > 360 && a.c[0] < 2290 && a.c[1] > 150 && a.c[1] < 1540 && (a.map[1] < -12 || (a.map[1] > 12 && a.map[1] < 120)), 16)
+  .map((a) => ({ a, n: a.map[1] > 0 ? -1 : band(Math.hypot(a.map[0] + 20, (a.map[1] + 70) * 1.1) + wobble(a.map[0], a.map[1]) * 30, [30, 58, 88, 122, 165]) }))
+  .filter(({ a, n }) => n !== 0 && (n > 0 || (a.map[0] > -95 && a.map[0] < 110 && a.map[1] < 100)));
+const ripple = (list: { a: Area }[], from: Pt) => list.map(({ a }) => Math.hypot(a.map[0] - from[0], a.map[1] - from[1]));
+
+/* 4 · the institutions that share the record, and the routes between them */
+/* `short` is the name on a narrow stage, where the full names would crowd each other (the step's words name each in full) */
+const INSTS: { id: string; name: string; short: string; side: "l" | "c" | "r" }[] = [
+  { id: "hospital", name: "Hospital", short: "Hospital", side: "l" },
+  { id: "lab", name: "Laboratory", short: "Laboratory", side: "c" },
+  { id: "office", name: "Government office", short: "Office", side: "r" },
+  { id: "vetcentre", name: "Veterinary centre", short: "Vet centre", side: "r" },
+  { id: "farm-dairy", name: "Dairy farm", short: "Dairy farm", side: "l" },
+];
+const ROUTES: [string, string][] = [["vetcentre", "hospital"], ["hospital", "lab"], ["hospital", "office"], ["office", "vetcentre"], ["vetcentre", "lab"], ["vetcentre", "farm-dairy"]];
+
+/* ── the words ── */
+type Level = { name: string; now: boolean; line: string; read: [string, string, string]; bar: [number, number, number]; key?: "cover" | "next"; aria: string };
 const LEVELS: Level[] = [
-  {
-    name: "Ward", now: true, line: "Every animal recorded where it was found, and every visit after.",
-    read: ["Hundreds", "Months", "One or two"],
-    aria: "Illustration. One ward, painted, with a dot on each recorded animal.",
-  },
-  {
-    name: "City", now: true, line: "The ward becomes one area of a city, shaded by how much of it the work has reached.",
-    read: ["Thousands", "A year or more", "A handful"],
-    aria: "Illustration. The ward is now one round area among many across a city, each shaded by coverage. Hatched areas are not recorded yet.",
-  },
-  {
-    name: "Cities", now: false, line: "Cities that keep the same record can be compared, and learn from each other.",
-    read: ["Hundreds of thousands", "Several years", "Dozens"],
-    aria: "Illustration. The city is one of several on a painted region. It is shaded; the others are grey, marked as where this goes, and joined to it by dashed lines.",
-  },
-  {
-    name: "Network", now: false, line: "Five kinds of institution work from one record. Each opens only what its role allows.",
-    read: ["Millions", "Many years", "Hundreds"],
-    aria: "Illustration. The region sits inside a ring of five kinds of institution, municipal bodies, veterinary services, laboratories, research groups and public health units, each joined to the record in the middle.",
-  },
+  { name: "Ward", now: true, line: "Every animal is recorded where it was found, and every visit after adds to its history.",
+    read: ["Hundreds", "Months", "One or two"], bar: [0.08, 0.12, 0.06],
+    aria: "A painted ward, close up, with a ring on every dog the record holds." },
+  { name: "City", now: true, line: "Ward by ward, the record covers a city, shaded by how much of each area is recorded.",
+    read: ["Thousands", "A year or more", "A handful"], bar: [0.3, 0.34, 0.18], key: "cover",
+    aria: "The camera pulls back to the streets around the ward, covered in round areas shaded by how much of each is recorded." },
+  { name: "Region", now: false, line: "The same record can reach past the city, to the river, the farms and the villages around it.",
+    read: ["Hundreds of thousands", "Several years", "Dozens"], bar: [0.62, 0.66, 0.55], key: "next",
+    aria: "Further back: the city, its hospital and laboratory, the river and the farms. The city is shaded by coverage; the farms and villages are outlined, not yet recorded." },
+  { name: "Network", now: false, line: "Hospitals, laboratories, veterinary services, farms and government offices work from one record, each seeing only what its role allows.",
+    read: ["Millions", "Many years", "Hundreds"], bar: [1, 1, 1],
+    aria: "The whole region, with a hospital, a laboratory, a government office, a veterinary centre and a dairy farm marked and joined by routes." },
 ];
-/* the readout: each row grows along its own curve, written as the bar's length at each level */
-const READ: { label: string; v: [number, number, number, number] }[] = [
-  { label: "Records", v: [0.08, 0.28, 0.64, 1] },
-  { label: "History", v: [0.14, 0.38, 0.7, 1] },
-  { label: "Institutions", v: [0.05, 0.2, 0.55, 1] },
-];
-/* where each level is held, as a share of the pinned scroll (matches the keyframes in zoomout.css) */
-const STOPS = [0.02, 0.35, 0.66, 0.97];
-const levelAt = (p: number) => (p < 0.17 ? 0 : p < 0.51 ? 1 : p < 0.82 ? 2 : 3);
+const READ = ["Records", "History", "Institutions"];
 
-/* ── shapes: a seeded wobble round an ellipse, the way a brush leaves an edge ── */
-const rand = (seed: number) => {
-  let s = seed >>> 0;
-  return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-};
-const HARM = [2, 3, 4, 5, 7, 11, 13];
-type Blob = { c: P2; rx: number; ry: number; h: [number, number][] };
-const blob = (c: P2, rx: number, ry: number, seed: number, amp = 0.1): Blob => { const r = rand(seed); return { c, rx, ry, h: HARM.map((n) => [((r() * 2 - 1) * amp * 2) / n, r() * Math.PI * 2]) }; };
-const rho = (b: Blob, a: number, upTo = 5) => 1 + b.h.reduce((s, [m, p], i) => (HARM[i] <= upTo ? s + m * Math.sin(HARM[i] * a + p) : s), 0);
-/** how far a point is from the blob's centre, as a share of the way to its edge */
-const reach = (b: Blob, x: number, y: number) => { const dx = (x - b.c[0]) / b.rx, dy = (y - b.c[1]) / b.ry; return Math.hypot(dx, dy) / rho(b, Math.atan2(dy, dx)); };
-const f1 = (v: number) => Math.round(v * 10) / 10;
-function outline(b: Blob, k = 1, n = 96) {
-  const p: P2[] = Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2, r = rho(b, a, 13) * k; return [b.c[0] + b.rx * r * Math.cos(a), b.c[1] + b.ry * r * Math.sin(a)]; });
-  const at = (i: number) => p[(i + n) % n];
-  let d = `M${f1(p[0][0])} ${f1(p[0][1])}`;
-  for (let i = 0; i < n; i++) {
-    const [a, b0, c, e] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
-    d += `C${f1(b0[0] + (c[0] - a[0]) / 6)} ${f1(b0[1] + (c[1] - a[1]) / 6)} ${f1(c[0] - (e[0] - b0[0]) / 6)} ${f1(c[1] - (e[1] - b0[1]) / 6)} ${f1(c[0])} ${f1(c[1])}`;
-  }
-  return `${d}Z`;
-}
-/** round areas packed in rows, kept to those that sit wholly inside a blob */
-function pack(b: Blob, pitch: number, r: number) {
-  const row = (pitch * Math.sqrt(3)) / 2, out: P2[] = [];
-  const nx = Math.ceil(b.rx * 1.3 / pitch) + 1, ny = Math.ceil(b.ry * 1.3 / row) + 1;
-  for (let j = -ny; j <= ny; j++) for (let i = -nx; i <= nx; i++) {
-    const x = b.c[0] + (i + (j & 1 ? 0.5 : 0)) * pitch, y = b.c[1] + j * row;
-    const edge = Math.min(b.rx, b.ry);
-    if (reach(b, x, y) <= 1 - (r * 0.7) / edge) out.push([x, y]);
-  }
-  return out;
-}
-const dots = (pts: P2[], r: number) => pts.map(([x, y]) => `M${f1(x - r)} ${f1(y)}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0`).join("");
-
-/* ── level 1: a city of round areas, shaded by coverage; the middle one is the ward ── */
-const CELL = 44, PITCH = 96;
-const CITY = blob([0, 0], 520, 420, 11, 0.09);
-const CELLS = (() => {
-  const r = rand(5);
-  return pack(CITY, PITCH, CELL).map(([x, y]) => {
-    const d = reach(CITY, x, y), v = 1.06 - 1.12 * d + (r() - 0.5) * 0.36;
-    const n = x === 0 && y === 0 ? 5 : Math.hypot(x, y) < PITCH * 1.1 ? Math.max(3, v > 0.72 ? 4 : 3) : v > 0.72 ? 4 : v > 0.5 ? 3 : v > 0.3 ? 2 : v > 0.12 ? 1 : 0;
-    return { x, y, n };
-  });
-})();
-
-/* ── level 2: the city on a painted region, among others that could keep the same record ── */
-const S_CITY = 5;                                  // the city is a fifth of its own size here
-const REGION = [blob([0, 0], 820, 520, 3, 0.11), blob([-22, 14], 790, 494, 8, 0.12)];
-/* the pigment's mottle: paper-grain noise, drawn once as an image so it costs nothing to scale */
-const MOTTLE = `data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.007 .011' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .43 0 0 0 0 .25 0 0 0 .9 -.36'/></filter><rect width='420' height='420' filter='url(#n)'/></svg>")}`;
-const OTHERS: Blob[] = [
-  blob([-430, -250], 92, 66, 31, 0.16), blob([-520, 110], 66, 50, 32, 0.16), blob([-230, 290], 80, 56, 33, 0.16), blob([250, -300], 72, 54, 34, 0.16),
-  blob([500, -70], 96, 70, 35, 0.16), blob([360, 280], 66, 50, 36, 0.16), blob([-110, -340], 50, 40, 37, 0.16), blob([110, 360], 48, 36, 38, 0.16),
-];
-const OTHER_DOTS = dots(OTHERS.flatMap((b) => pack(b, PITCH / S_CITY, CELL / S_CITY)), f1(CELL / S_CITY));
-const edgeToward = (b: Blob, to: P2, pad: number): P2 => { const a = Math.atan2((to[1] - b.c[1]) / b.ry, (to[0] - b.c[0]) / b.rx), r = rho(b, a); return [b.c[0] + (b.rx * r + pad) * Math.cos(a), b.c[1] + (b.ry * r + pad) * Math.sin(a)]; };
-const HOME: Blob = { ...CITY, rx: CITY.rx / S_CITY, ry: CITY.ry / S_CITY };
-const LINKS: [Blob, Blob][] = [[HOME, OTHERS[0]], [HOME, OTHERS[2]], [HOME, OTHERS[3]], [HOME, OTHERS[4]], [HOME, OTHERS[5]], [OTHERS[0], OTHERS[6]], [OTHERS[1], OTHERS[2]], [OTHERS[4], OTHERS[5]], [OTHERS[3], OTHERS[6]], [OTHERS[2], OTHERS[7]]];
-const link = ([a, b]: [Blob, Blob]) => {
-  const p = edgeToward(a, b.c, 14), q = edgeToward(b, a.c, 14), m: P2 = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
-  const n: P2 = [-(q[1] - p[1]) * 0.12, (q[0] - p[0]) * 0.12];
-  return `M${f1(p[0])} ${f1(p[1])}Q${f1(m[0] + n[0])} ${f1(m[1] + n[1])} ${f1(q[0])} ${f1(q[1])}`;
-};
-
-/* ── level 3: five kinds of institution round the record ── */
-const S_REGION = 3.6;
-const RING = 430;
-const KINDS = ["Municipal bodies", "Veterinary services", "Laboratories", "Research groups", "Public health units"];
-const KIND_AT: P2[] = KINDS.map((_, i) => { const a = ((-90 + i * 72) * Math.PI) / 180; return [f1(RING * Math.cos(a)), f1(RING * Math.sin(a))]; });
-const CORE: Blob = { ...REGION[0], rx: REGION[0].rx / S_REGION, ry: REGION[0].ry / S_REGION };
-
-/* ── level 0: the painted ward, and a few of the animals on its record ── */
-const WARD_FOCUS: P2 = [1128, 850];               // the painting's own pixels, set at the stage's centre
-const WARD_K = 1.5;                                // stage units per painting pixel
-const WARD_DOGS: P2[] = [[1112.5, 774.6], [1049, 777.2], [1162.8, 766.9], [1250.7, 759.7], [1437.8, 963], [1334.2, 1241.3], [869.5, 942.8], [864, 995.9], [1356.3, 594.5]];
-const toStage = ([x, y]: P2): P2 => [f1((x - WARD_FOCUS[0]) * WARD_K), f1((y - WARD_FOCUS[1]) * WARD_K)];
-
-const at = ([x, y]: P2) => ({ "--x": x, "--y": y }) as CSSProperties;
-const VB = "-600 -600 1200 1200";
-
-function Stage({ level }: { level: number }) {
+function Key({ kind }: { kind: "cover" | "next" }) {
   return (
-    <div className="zo-stage" role="img" aria-label={LEVELS[level].aria} data-level={level}>
-      {/* 3 · the network: drawn first, so it sits furthest back */}
-      <div className="zo-l is-3">
-        <svg viewBox={VB} preserveAspectRatio="xMidYMid meet" aria-hidden focusable="false">
-          <circle className="zo-ring" r={RING} />
-          {KIND_AT.map((p, i) => { const q = edgeToward(CORE, p, 16), e: P2 = [p[0] * (1 - 34 / RING), p[1] * (1 - 34 / RING)]; return <path key={i} className="zo-spoke" d={`M${f1(q[0])} ${f1(q[1])}L${f1(e[0])} ${f1(e[1])}`} />; })}
-        </svg>
-      </div>
-
-      {/* 2 · the region, and the other cities on it */}
-      <div className="zo-l is-2">
-        <svg viewBox={VB} preserveAspectRatio="xMidYMid meet" aria-hidden focusable="false">
-          <defs><pattern id="zo-mottle" patternUnits="userSpaceOnUse" width="420" height="420"><image href={MOTTLE} width="420" height="420" /></pattern></defs>
-          {REGION.map((b, i) => <path key={i} className={`zo-wash is-${i}`} d={outline(b)} />)}
-          <path className="zo-wash is-m" d={outline(REGION[0])} />
-          {LINKS.map((l, i) => <path key={i} className="zo-link" d={link(l)} />)}
-          <path className="zo-other" d={OTHER_DOTS} />
-        </svg>
-        <span className="zo-note is-2" style={at([0, HOME.ry + 34])}>This city</span>
-      </div>
-
-      {/* 1 · the city */}
-      <div className="zo-l is-1">
-        <svg viewBox={VB} preserveAspectRatio="xMidYMid meet" aria-hidden focusable="false">
-          <defs>
-            <pattern id="zo-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="9" height="9" fill="#f6f1e4" /><line x1="0" y1="0" x2="0" y2="9" stroke="#11243f" strokeWidth="2.2" opacity="0.34" /></pattern>
-          </defs>
-          <path className="zo-limit" d={outline({ ...CITY, rx: CITY.rx + 46, ry: CITY.ry + 46 })} />
-          {CELLS.map((c) => <circle key={`${c.x}-${c.y}`} className={`zo-cell is-n${c.n}`} cx={f1(c.x)} cy={f1(c.y)} r={CELL} style={c.n === 0 ? { fill: "url(#zo-hatch)" } : undefined} />)}
-          <circle className="zo-here" r={CELL + 9} />
-        </svg>
-        <span className="zo-note is-1" style={at([0, -CELL - 36])}>This ward</span>
-      </div>
-
-      {/* 0 · the ward, painted */}
-      <div className="zo-l is-0">
-        <div className="zo-ward"><Painting name="ward" sizes="(max-width: 760px) 300vw, 1850px" scale={false} /></div>
-        {WARD_DOGS.map((d, i) => <span key={i} className="zo-dog" style={at(toStage(d))} />)}
-        <span className="zo-tag" style={at(toStage(WARD_DOGS[2]))}>Subject 0417</span>
-      </div>
-
-      {/* 3 again · the institutions' names ride with the ring, above everything they surround */}
-      <div className="zo-l is-3">
-        <ul className="zo-kinds">{KINDS.map((k, i) => <li key={k} className={`zo-kind is-${i}`} style={at(KIND_AT[i])}><i />{k}</li>)}</ul>
-        <span className="zo-note is-3" style={at([0, CORE.ry + 40])}>One record</span>
-      </div>
-
-      {/* what is fixed to the frame, not the ground */}
-      <span className="sy-st is-demo zo-illus">Illustrative</span>
-      <div className="zo-legend" data-level={level}>
-        <p className="is-0"><i className="zo-key-dog" />Recorded animal</p>
-        <p className="is-1"><span className="zo-key-ramp"><i /><i /><i /><i /></span>Coverage, low to high<i className="zo-key-hatch" />Not recorded</p>
-        <p className="is-2"><i className="zo-key-home" />Today<i className="zo-key-other" />Where this goes</p>
-      </div>
-    </div>
+    <p className="zo-key" aria-hidden>
+      <span className="zo-key-sw">{[2, 3, 5].map((n) => <i key={n} className={`is-n${n}`} />)}</span>Less to more recorded
+      {kind === "next" ? <><i className="zo-key-none" />Not yet recorded</> : null}
+    </p>
   );
 }
 
-const Now = ({ l }: { l: Level }) => <>
-  <p className="zo-now-h"><b>{l.name}</b><span className={`sy-st ${l.now ? "is-live" : "is-ahead"}`}>{l.now ? "Today" : "Where this goes"}</span></p>
-  <p className="zo-now-p">{l.line}</p>
-</>;
-
-/** Whether the camera follows the page: scroll timelines, the maths the camera needs, motion welcome and a screen tall enough to hold the stage. Mirrors the @supports and @media in zoomout.css. */
-function useCamera() {
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 600px)");
-    const read = () => setOn(mq.matches && CSS.supports("animation-timeline: view()") && CSS.supports("scale: exp(1)"));
-    read();
-    mq.addEventListener("change", read);
-    return () => mq.removeEventListener("change", read);
-  }, []);
-  return on;
-}
-
 export function ZoomOut({
-  name = "How it compounds", eyebrow = "How it compounds", title = "Every deployment makes the next one smarter.",
-  lede = "One ward becomes a city, then many. The record deepens with every visit, and the intelligence compounds.", tone, id = "zoom-out", more,
+  name = "How it compounds", eyebrow = "How it compounds", title = "Every deployment makes the next smarter.",
+  lede = "One ward becomes a city, then a region, and the record deepens with every visit.", tone, id = "zoom-out", more,
 }: { name?: string; eyebrow?: ReactNode; title?: ReactNode; lede?: ReactNode; tone?: "tint" | "deep"; id?: string; more?: ReactNode }) {
-  const track = useRef<HTMLDivElement>(null);
+  const scene = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const [level, setLevel] = useState(0);
-  const camera = useCamera();
+  const [size, setSize] = useState<{ W: number; H: number }>({ W: 800, H: 720 });
 
-  /* with the camera on, the level shown in the controls is read from the scroll */
+  /* the stage's size sets the camera */
   useEffect(() => {
-    const el = track.current;
-    if (!camera || !el) return;
-    let raf = 0, live = false;
+    const el = stage.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => { const r = el.getBoundingClientRect(); if (r.width > 0 && r.height > 0) setSize({ W: r.width, H: r.height }); });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  /* the step that is reading sets the level: past the middle of the screen, or on a phone, past the middle of what the held painting leaves */
+  useEffect(() => {
+    const root = scene.current, st = stage.current;
+    if (!root || !st) return;
+    const steps = Array.from(root.querySelectorAll<HTMLElement>(".zo-step"));
+    const stacked = window.matchMedia("(max-width: 899px)");
+    let raf = 0;
     const read = () => {
       raf = 0;
-      const r = el.getBoundingClientRect(), span = r.height - window.innerHeight;
-      setLevel(levelAt(span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0));
+      const vh = window.innerHeight, top = stacked.matches ? Math.max(0, st.getBoundingClientRect().bottom) : 0;
+      const line = top + (vh - top) * (stacked.matches ? 0.42 : 0.58);
+      let k = 0;
+      steps.forEach((s, i) => { const r = s.getBoundingClientRect(); if ((stacked.matches ? r.top + 24 : r.top + r.height / 2) < line) k = i; });
+      setLevel(k);
     };
-    const on = () => { if (live && !raf) raf = window.requestAnimationFrame(read); };
-    const io = new IntersectionObserver(([e]) => { live = e.isIntersecting; on(); });
-    io.observe(el);
+    const on = () => { if (!raf) raf = requestAnimationFrame(read); };
+    read();
     window.addEventListener("scroll", on, { passive: true });
     window.addEventListener("resize", on);
-    read();
-    return () => { io.disconnect(); window.removeEventListener("scroll", on); window.removeEventListener("resize", on); if (raf) window.cancelAnimationFrame(raf); };
-  }, [camera]);
+    stacked.addEventListener("change", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); stacked.removeEventListener("change", on); if (raf) cancelAnimationFrame(raf); };
+  }, []);
 
-  const go = (k: number) => {
-    const el = track.current;
-    if (!el) return;
-    if (camera) {
-      const top = el.getBoundingClientRect().top + window.scrollY, span = el.offsetHeight - window.innerHeight;
-      window.scrollTo({ top: top + STOPS[k] * span, behavior: "smooth" });
-      return;
-    }
-    if (k === level) return;
-    const doc = document as Document & { startViewTransition?: (update: () => void) => { finished: Promise<void> } };
-    if (!doc.startViewTransition) { setLevel(k); return; }
-    el.classList.add("is-fading");
-    doc.startViewTransition(() => flushSync(() => setLevel(k))).finished.finally(() => el.classList.remove("is-fading"));
-  };
-
+  const { W, H } = size;
+  const cam = camera(level, W, H);
+  /* stroke widths and radii are set in screen pixels at the level each drawing belongs to */
+  const unit = (n: Pic, k: number) => 1 / (camera(k, W, H).z * AFF[n].a);
+  const uWard = unit("ward", 0), uPano = unit("panorama", 1), uArea = unit("world", 2), uNet = unit("world", 3);
   const L = LEVELS[level];
+
+  const layer = (n: Pic): CSSProperties => {
+    const o = seen(cam, n, [0, 0]);
+    return { width: ART[n].w, height: ART[n].h, transform: `${place(o[0], o[1])} scale(${r4(cam.z * AFF[n].a)})`, opacity: SHOWN[level] === n ? 1 : 0 };
+  };
+  const pin = (n: Pic, p: number[]): CSSProperties => { const q = seen(cam, n, p); return { transform: place(q[0], q[1]) }; };
+  const panoFrom = ripple(PANO_AREAS, [8, -6]), worldFrom = ripple(WORLD_AREAS, [-20, -70]);
+  /* a name that would run off the stage goes to the other side of its building */
+  const net = camera(3, W, H);
+  const label = (t: (typeof INSTS)[number]) => (W < 500 ? t.short : t.name);
+  const side = (t: (typeof INSTS)[number]) => {
+    const x = seen(net, "world", by("world", t.id).at)[0], w = label(t).length * 6.8 + 34;
+    if (t.side !== "l" && x + (t.side === "r" ? w : w / 2) > W / 2 - 6) return "l";
+    if (t.side !== "r" && x - (t.side === "l" ? w : w / 2) < -W / 2 + 6) return "r";
+    return t.side;
+  };
+  const on = (k: number) => (level === k ? " is-on" : "");
+
   return (
     <FxSec name={name} id={id} eyebrow={eyebrow} title={title} lede={lede} tone={tone} more={more}>
-      <div ref={track} className="zo" style={{ "--zo-z": level } as CSSProperties}>
-        <div className="zo-pin">
-          <div className="sy-wrap zo-grid">
-            <div className="zo-view"><Stage level={level} /></div>
-            <div className="zo-panel">
-              <div className="zo-steps">
-                {[0, 2].map((g) => (
-                  <div key={g} className={`zo-group${g ? " is-ahead" : ""}`} role="group" aria-labelledby={`${id}-g${g}`}>
-                    <p id={`${id}-g${g}`} className="zo-group-h">{g ? "Where this goes" : "Today"}</p>
-                    {[g, g + 1].map((k) => (
-                      <button key={k} type="button" className="zo-step" aria-pressed={level === k} onClick={() => go(k)}>
-                        <b>{String(k + 1).padStart(2, "0")}</b>{LEVELS[k].name}
-                      </button>
-                    ))}
-                  </div>
-                ))}
+      <div className="sy-wrap fx-body zo" ref={scene}>
+        <div className="zo-scene">
+          <div className="zo-stick">
+            <div className="zo-stage" ref={stage} data-level={level} role="img" aria-label={`Illustration, ${L.name.toLowerCase()}. ${L.aria} The record, illustrative: records ${L.read[0].toLowerCase()}, history ${L.read[1].toLowerCase()}, institutions ${L.read[2].toLowerCase()}.`}>
+              <div className="zo-cam fx-wash is-square">
+                {/* 2 · the streets around the ward */}
+                <div className="zo-l is-panorama" style={layer("panorama")}>
+                  <Painting name="panorama" sizes="(max-width: 899px) 900px, 1900px" scale={false} />
+                  <svg className="zo-ov" viewBox={`0 0 ${ART.panorama.w} ${ART.panorama.h}`} aria-hidden>
+                    <g className={`zo-areas${on(1)}`}>
+                      {PANO_AREAS.map(({ a, n }, i) => <ellipse key={a.key} className={`zo-area is-n${n}`} style={{ "--d": `${Math.round(panoFrom[i] * 7)}ms`, strokeWidth: 1.4 * uPano } as CSSProperties} cx={a.c[0]} cy={a.c[1]} rx={PANO_GRID.rx * 0.9} ry={PANO_GRID.ry * 0.9} />)}
+                    </g>
+                  </svg>
+                </div>
+                {/* 1 · the ward, close */}
+                <div className="zo-l is-ward" style={layer("ward")}>
+                  <Painting name="ward" sizes="(max-width: 899px) 820px, 1700px" scale={false} />
+                  <svg className="zo-ov" viewBox={`0 0 ${ART.ward.w} ${ART.ward.h}`} aria-hidden>
+                    <g className={`zo-dots${on(0)}`}>
+                      {DOGS.map((d, i) => <circle key={d.id} className={`zo-dot${d === SUBJECT ? " is-subject" : ""}`} style={{ "--d": `${i * 45}ms`, "--u": uWard, strokeWidth: 2 * uWard } as CSSProperties} cx={d.at[0]} cy={d.at[1] - 4} r={11 * uWard} />)}
+                    </g>
+                  </svg>
+                </div>
+                {/* 3 and 4 · the region: the city, the river, the farms */}
+                <div className="zo-l is-world" style={layer("world")}>
+                  <Painting name="world" sizes="(max-width: 899px) 700px, 1400px" scale={false} />
+                  <svg className="zo-ov" viewBox={`0 0 ${ART.world.w} ${ART.world.h}`} aria-hidden>
+                    <g className={`zo-areas${on(2)}`}>
+                      {WORLD_AREAS.map(({ a, n }, i) => <ellipse key={a.key} className={`zo-area is-n${n < 0 ? "x" : n}`} style={{ "--d": `${Math.round(worldFrom[i] * 3)}ms`, strokeWidth: 1.4 * uArea, strokeDasharray: n < 0 ? `${4 * uArea} ${4 * uArea}` : undefined } as CSSProperties} cx={a.c[0]} cy={a.c[1]} rx={WORLD_GRID.rx * 0.9} ry={WORLD_GRID.ry * 0.9} />)}
+                    </g>
+                    <g className={`zo-net${on(3)}`}>
+                      {ROUTES.map(([a, b], i) => <path key={`${a}-${b}`} className="zo-route" pathLength={1} style={{ "--d": `${i * 110}ms`, strokeWidth: 2 * uNet } as CSSProperties} d={arc(by("world", a).base, by("world", b).base, 0.32)} />)}
+                      {INSTS.map((t, i) => { const p = by("world", t.id); return p.poly
+                        ? <polygon key={t.id} className="zo-inst" style={{ "--d": `${i * 90}ms`, strokeWidth: 2 * uNet } as CSSProperties} points={p.poly.map((q) => `${q[0]},${q[1]}`).join(" ")} />
+                        : <ellipse key={t.id} className="zo-inst" style={{ "--d": `${i * 90}ms`, strokeWidth: 2 * uNet } as CSSProperties} cx={p.base[0]} cy={p.base[1]} rx={22 * SHEET.world.s} ry={22 * SHEET.world.s * SHEET.world.k} />; })}
+                      {INSTS.map((t) => { const p = by("world", t.id); return <circle key={t.id} className="zo-node" style={{ strokeWidth: 2 * uNet } as CSSProperties} cx={p.base[0]} cy={p.base[1]} r={4.5 * uNet} />; })}
+                    </g>
+                  </svg>
+                </div>
               </div>
-              {/* every level's words are laid in the same place, unseen, so the panel keeps one height while the camera moves */}
-              <div className="zo-now zo-stack">
-                {LEVELS.map((l) => <div key={l.name} className="zo-size" aria-hidden><Now l={l} /></div>)}
-                <div aria-live="polite"><Now l={L} /></div>
-              </div>
-              <div className="zo-read">
-                <p className="zo-read-h">The record<span className="sy-st is-demo">Illustrative</span></p>
+
+              {/* names on the painting, outside its shore so they stay sharp */}
+              <div className={`zo-pin is-tag${on(0)}`} style={pin("ward", SUBJECT.at)}><span>Subject 0417</span></div>
+              {INSTS.map((t, i) => <div key={t.id} className={`zo-pin is-inst is-${side(t)}${on(3)}`} style={{ ...pin("world", by("world", t.id).at), "--d": `${i * 90}ms` } as CSSProperties}><span><i aria-hidden />{label(t)}</span></div>)}
+
+              {/* the record so far */}
+              <div className="zo-card">
+                <p className="zo-card-h">The record<span className="sy-st is-demo">Illustrative</span></p>
                 <dl>
-                  {READ.map((r, i) => (
-                    <div key={r.label} style={{ "--v0": r.v[0], "--v1": r.v[1], "--v2": r.v[2], "--v3": r.v[3] } as CSSProperties}>
-                      <dt>{r.label}</dt>
+                  {READ.map((r, j) => (
+                    <div key={r}>
+                      <dt>{r}</dt>
                       <dd>
-                        <span className="zo-stack">{LEVELS.map((l) => <span key={l.name} className="zo-size" aria-hidden>{l.read[i]}</span>)}<span>{L.read[i]}</span></span>
-                        <i className="zo-bar" aria-hidden><i /></i>
+                        <span className="zo-v">{LEVELS.map((l, k) => <span key={k} className={k === level ? "is-on" : undefined}>{l.read[j]}</span>)}</span>
+                        <span className="zo-bar"><i style={{ width: `${L.bar[j] * 100}%` }} /></span>
                       </dd>
                     </div>
                   ))}
@@ -307,6 +258,17 @@ export function ZoomOut({
               </div>
             </div>
           </div>
+
+          <ol className="zo-steps">
+            {LEVELS.map((l, k) => (
+              <li key={l.name} className={`zo-step${k === level ? " is-on" : ""}`} aria-current={k === level ? "step" : undefined}>
+                <p className="zo-step-n"><span>{String(k + 1).padStart(2, "0")}</span>{l.now ? <span className="sy-st is-live">Today</span> : <span className="sy-st is-ahead">Where this goes</span>}</p>
+                <h3 className="zo-step-h">{l.name}</h3>
+                <p className="zo-step-p">{l.line}</p>
+                {l.key ? <Key kind={l.key} /> : null}
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </FxSec>

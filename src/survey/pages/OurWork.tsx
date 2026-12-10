@@ -1,147 +1,116 @@
-/* /our-work: where the infrastructure is in use. Animal health and
-   rabies prevention is the first deployment, and this page is the
-   evidence for it: the ward with the work drawn on it, the partner
-   organisations exactly as the record lists them, three product screens
-   with their stages, what a deployment leaves behind, and an invitation
-   to pilot. Every count comes from the partner list, and the two case
-   studies are linked with only what STORIES says of them (name, city,
-   relationship, summary); nothing is written about a partner that the
-   record does not say. */
+/* /our-work: the proof. Animal health and rabies prevention is the
+   first deployment, and the page shows it in use: the painted ward with
+   three applications working on it, each at its stage; the partner
+   organisations exactly as the record lists them, with the two published
+   case studies; one animal's record on the painting, the longitudinal
+   kind of record a deployment leaves, and what it could later support
+   (clearly not yet); and the institutional pilots we are looking for.
+   Every count comes from the partner list; nothing is said of a partner
+   that customers.ts does not say. */
 
 import { RELATIONSHIP_LABEL, STORIES, fieldPartnerStrip } from "@/sp3/customers";
 import { arc } from "../geo";
-import { FxCta, FxHero, FxPage, FxSec, Btn, Go, Wrap } from "../fx/parts";
-import { Scene, dogs, thing } from "../fx/Scene";
-import { Spine } from "../fx/Spine";
-import { OwBuild } from "./ow-build";
-import { OwCoverage, OwField, OwReview, StageTag, app } from "./ow-running";
+import { Btn, FxCta, FxPage, Go } from "../fx/parts";
+import { dogs, manifest, thing } from "../fx/Scene";
+import { STAGE_LABEL, platform } from "../platforms";
+import { DOG } from "../story";
+import type { CSSProperties } from "react";
+import { Cam, Demo, Pin, Rows, Sec } from "./cw";
+import { OwHero } from "./ow-hero";
 import "./ow.css";
 
-const V = (i: number) => ({ ["--i" as string]: i });
-
-/* what the deployment runs on, by stage, read from platforms.ts */
-const RUNNING = [app("sangam", "Field Capture"), app("chakra", "Programme Management"), app("chakra", "Evidence Verification"), app("chakra", "Government Procurement")];
-
-function DeployCard() {
-  return (
-    <div className="sy-card ow-card">
-      <header><b>Animal health and rabies prevention</b></header>
-      <p className="ow-card-sub">First deployment</p>
-      <ul>{RUNNING.map((a, i) => <li key={a.name} style={V(i)}><span>{a.name}</span><StageTag stage={a.stage} /></li>)}</ul>
-    </div>
-  );
-}
-
-function Ledger() {
+function Partners() {
   const partners = fieldPartnerStrip();
   const cities = new Set(partners.map((p) => p.city)).size;
-  const operational = partners.filter((p) => p.relationship === "operational").length;
   return (
-    <div className="ow-field">
-      <dl className="ow-counts">
-        <div><dd>{partners.length}</dd><dt>partner organisations</dt></div>
-        <div><dd>{cities}</dd><dt>cities</dt></div>
-        <div><dd>{operational}</dd><dt>with a workspace and register on Junewell</dt></div>
-      </dl>
-      <ol className="ow-ledger">
-        {partners.map((p, i) => (
+    <Sec name="In the field" id="partners" tone="tint" eyebrow="In the field" title={`${partners.length} partners in ${cities} cities.`}
+      lede="Animal welfare organisations, each listed with its relationship to Junewell exactly as our records state it.">
+      {/* on a phone the strip scrolls sideways, so the region takes focus for the keyboard */}
+      <div className="ow-partners-row" role="region" aria-label="Field partners" tabIndex={0}>
+      <ul className="ow-partners">
+        {partners.map((p) => (
           <li key={p.name}>
-            <i aria-hidden>{String(i + 1).padStart(2, "0")}</i>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <span className="ow-logo" aria-hidden>{p.logo ? <img src={p.logo} alt="" loading="lazy" decoding="async" /> : p.name.replace(/^The /, "").charAt(0)}</span>
+            <span className="ow-logo" aria-hidden>{p.logo ? <img src={p.logo} alt="" loading="lazy" decoding="async" /> : <i>{p.name.charAt(0)}</i>}</span>
             <b>{p.name}</b>
-            <span className="ow-city">{p.city}</span>
-            <em>{RELATIONSHIP_LABEL[p.relationship]}</em>
-          </li>
-        ))}
-      </ol>
-      <Stories />
-    </div>
-  );
-}
-
-/* the two partners whose programmes are published as case studies, said only as customers.ts says them */
-function Stories() {
-  return (
-    <section className="ow-stories" aria-labelledby="ow-stories-h">
-      <header><h3 id="ow-stories-h">Case studies</h3><Go href="/customers">All case studies</Go></header>
-      <ul>
-        {STORIES.map((s) => (
-          <li key={s.slug}>
-            <b>{s.name}</b>
-            <span className="ow-stories-m">{s.city} · {RELATIONSHIP_LABEL[s.relationship]}</span>
-            <p>{s.summary}</p>
-            <Go href={`/customers/${s.slug}`}>Read the case study<span className="ow-sr">: {s.name}</span></Go>
+            <span>{p.city} · {RELATIONSHIP_LABEL[p.relationship].split(" · ")[0]}</span>
           </li>
         ))}
       </ul>
-    </section>
+      </div>
+      <p className="ow-stories">
+        <span>Case studies</span>
+        {STORIES.map((s, i) => <span key={s.slug}>{i ? <i aria-hidden> · </i> : null}<a className="sy-link" href={`/customers/${s.slug}`}>{s.name}, {s.city}</a></span>)}
+        <Go href="/customers">All case studies</Go>
+      </p>
+    </Sec>
   );
 }
 
-const PILOTS: [string, string, string][] = [
-  ["Municipal bodies", "Verify the work a funded programme claims, unit by unit, before it is accepted. Review by a paying office is ready for its first pilot office.", "Pilot"],
-  ["Research groups", "Help define the governed datasets and methods that field records can support, with the agreement of the organisations that own them.", "Research opportunity"],
-  ["Veterinary pharmaceutical teams", "Explore what longitudinal vaccination records could show about vaccines in the field. This is a research opportunity, not a product.", "Research opportunity"],
-];
+/* cw.tsx is a client module, so this server page keeps its own stagger helper */
+const V = (i: number) => ({ "--i": i }) as CSSProperties;
+
+/* the banyan, where DOG lives: one animal's record on the painting */
+const B = manifest("banyan");
+const her = thing(B, "d-banyan-3"), tree = thing(B, "banyan"), team = thing(B, "team-1");
+const research = platform("drishti").apps.find((a) => a.name === "Research Workspace")!;
+
+function Record() {
+  return (
+    <Sec name="What deployments build" id="record" eyebrow="What deployments build" title="Every visit adds to the record."
+      lede="The same animals in the same places, followed over months, held by the organisations that recorded them."
+      art={
+        <Cam art="banyan" w={B.w} h={B.h} view={[0.5, 0.5, 1]} sizes="(max-width: 960px) 110vw, 58vw" className="ow-rec fx-scene"
+          svg={<>
+            <ellipse className="fx-area is-hatch" cx={tree.base[0] + 40} cy={tree.base[1] + 70} rx="330" ry="205" />
+            {dogs(B).map((d, k) => <ellipse key={d.id} className={`fx-ring${d.tag === "notch" ? " is-neem" : ""}`} style={V(k + 2)} cx={d.base[0]} cy={d.base[1]} rx={d.id === her.id ? 40 : 26} ry={d.id === her.id ? 25 : 16} />)}
+            {[0, 1, 2].map((k) => <ellipse key={k} className="fx-ring ow-rec-visit" style={V(12 + k * 3)} cx={her.base[0]} cy={her.base[1]} rx={58 + k * 26} ry={36 + k * 16} />)}
+            <path className="fx-route is-blue" style={V(2)} pathLength={1} d={arc(team.base, her.base, 0.3)} />
+          </>}
+          pins={<>
+            <Pin at={[tree.at[0] - 40, tree.at[1] + 30]} w={B.w} h={B.h} name i={1}>The banyan</Pin>
+            <Pin at={[her.base[0] + 40, her.base[1] - 44]} w={B.w} h={B.h} tone="id" i={3}>{DOG.id}</Pin>
+          </>}
+          cards={
+            <div className="sy-card cw-card ow-rec-card">
+              <header><b className="sy-code">{DOG.id}</b><Demo /></header>
+              <p>{DOG.what}, {DOG.place.toLowerCase()}</p>
+              <ol className="ow-time">
+                <li style={V(1)}><time>{DOG.sterilised}</time><span>Sterilised and vaccinated</span></li>
+                <li style={V(2)}><time>{DOG.released}</time><span>Released</span></li>
+                <li style={V(3)} className="is-due"><time>{DOG.due}</time><span>Booster due</span></li>
+              </ol>
+            </div>
+          } />
+      }>
+      <Rows className="ow-next" items={[
+        { key: "research", name: "Scientific research", tag: <span className="sy-st is-ahead">{STAGE_LABEL[research.stage]}</span>, line: "Governed datasets with provenance, studied with the agreement of the organisations that hold them." },
+        { key: "pharma", name: "Vaccine and pharmaceutical intelligence", tag: <span className="sy-st is-research">Research opportunity</span>, line: "What years of vaccination records could show about vaccines in the field. Not a product today." },
+      ]} />
+    </Sec>
+  );
+}
 
 export function OurWorkPage() {
-  const review = app("chakra", "Government Procurement"), approvals = app("chakra", "Approvals");
+  const review = platform("chakra").apps.find((a) => a.name === "Government Procurement")!;
   return (
     <FxPage id="our-work">
-      <FxHero name="Our work" eyebrow="Our first deployment: animal health and rabies prevention"
-        title="Where we're putting intelligence to work."
-        lede="Junewell's infrastructure is in the field today with partner organisations. Animal health is where it started."
-        actions={<><Btn href="/contact">Work with us</Btn><Btn href="/demo" line>Request a demo</Btn></>}
-        visual={
-          <Scene art="ward" eager sizes="(max-width: 960px) 110vw, 62vw" className="ow-hero" card={<DeployCard />}
-            pins={(m) => [
-              { at: [thing(m, "d-plot-1").at[0] - 30, thing(m, "d-plot-1").at[1] - 40], text: "Recorded on a phone", tone: "id", i: 3 },
-              { at: [thing(m, "abc").at[0] + 150, thing(m, "abc").at[1] - 30], text: "Birth control centre", tone: "name", i: 5 },
-              { at: [thing(m, "d-market-3").at[0], thing(m, "d-market-3").at[1] - 40], text: "Sterilised and vaccinated", i: 8 },
-            ]}>
-            {(m) => { const t = thing(m, "team-1"), d = thing(m, "d-plot-1"), a = thing(m, "abc"), v = thing(m, "van"); return <>
-              <path className="fx-route is-blue" pathLength={1} d={arc(t.base, d.base, 0.4)} />
-              <ellipse className="fx-ring" style={V(3)} cx={d.base[0]} cy={d.base[1]} rx="72" ry="44" />
-              <path className="fx-route is-blue" style={V(4)} pathLength={1} d={arc(d.base, v.base, -0.22)} />
-              <ellipse className="fx-ring is-neem" style={V(12)} cx={a.base[0]} cy={a.base[1]} rx="120" ry="74" />
-              {dogs(m).filter((x) => x.tag === "notch").map((x, i) => <ellipse key={x.id} className="fx-ring is-neem" style={V(16 + i * 2)} cx={x.base[0]} cy={x.base[1]} rx="46" ry="28" />)}
-              {dogs(m).filter((x) => x.tag !== "notch" && x.id !== "d-plot-1").map((x, i) => <ellipse key={x.id} className="fx-ring" style={V(18 + i * 2)} cx={x.base[0]} cy={x.base[1]} rx="30" ry="18.5" />)}
-            </>; }}
-          </Scene>
-        } />
-
-      <FxSec name="In the field" eyebrow="In the field" title="The organisations we work with."
-        lede="Animal welfare organisations, each shown with its relationship to Junewell exactly as our records state it.">
-        <Wrap><Ledger /></Wrap>
-      </FxSec>
-
-      <FxSec name="What is running" tone="tint" eyebrow="What is running" title="Three applications, each at its stage."
-        lede="These are the product's own screens, shown with sample records. Live means it runs on real records today. In staging means no institution uses it yet." flush>
-        <Spine label="What is running in the animal health deployment" steps={[
-          { name: "Field capture", title: "Field capture", body: "Animals, visits and evidence are recorded on a phone where the work happens, with or without signal. This is live with partner organisations.", visual: <OwField />, more: <Go href="/for-ngos">For field operators</Go> },
-          { name: "Verification of claimed work", title: "Verification of claimed work", body: `A paying office reviews each claimed unit against its evidence and contract rate, and accepts or returns it with a reason. ${review.name} and ${approvals.name} run on the demonstration site. No municipal office uses them yet, and Junewell does not process payments.`, visual: <OwReview />, more: <Go href="/solutions/procurement">How work is verified</Go> },
-          { name: "Vaccination and coverage intelligence", title: "Vaccination and coverage intelligence", body: "Every recorded sterilisation and vaccination counts toward its ward. Counts by area and over time are live. A count is never presented as an estimate.", visual: <OwCoverage />, more: <Go href="/abc-operations">Animal health</Go> },
-        ]} />
-      </FxSec>
-
-      <FxSec name="What deployments build" eyebrow="What deployments build" title="Each deployment leaves a longitudinal record."
-        lede="The same animal, in the same place, followed over months. Records gathered this way, under governance, are what scientific research and vaccine intelligence could later draw on.">
-        <Wrap><OwBuild /></Wrap>
-      </FxSec>
-
-      <FxSec name="Pilot with us" tone="tint" id="pilot" eyebrow="Pilot with us" title="Bring an institution, and a question."
-        lede="We are looking for a small number of institutional pilots. Each starts with one programme and its existing records.">
-        <Wrap>
-          <ul className="ow-pilots">
-            {PILOTS.map(([who, what, tag]) => <li key={who}><b>{who}</b><p>{what}</p><span className={`sy-st ${tag === "Pilot" ? "is-demo" : "is-research"}`}>{tag === "Pilot" ? "Ready for a first pilot" : tag}</span></li>)}
-          </ul>
-        </Wrap>
-      </FxSec>
-
-      <FxCta title="Put it to work with us." lede="Tell us what you run, fund or study, and how its records are kept today.">
-        <Btn href="/contact">Work with us</Btn><Btn href="/demo" line>Request a demo</Btn>
-      </FxCta>
+      <div className="cw-page">
+        <OwHero />
+        <Partners />
+        <Record />
+        <Sec name="Pilot with us" id="pilot" eyebrow="Pilot with us" title="Bring an institution and a question."
+          lede="We are looking for a few institutional pilots, each starting with one programme and its existing records.">
+          <Rows cols={3} className="ow-pilots" items={[
+            { key: "city", name: "Municipal bodies", tag: <span className="sy-st is-demo">{STAGE_LABEL[review.stage]}</span>, line: "Check the work a programme claims, unit by unit, before accepting it. No office uses this yet." },
+            { key: "lab", name: "Research groups", tag: <span className="sy-st is-research">Research opportunity</span>, line: "Shape the governed datasets and methods that field records can support." },
+            { key: "vet", name: "Veterinary pharmaceutical teams", tag: <span className="sy-st is-research">Research opportunity</span>, line: "Explore what longitudinal vaccination records could show. A research question, not a product." },
+          ]} />
+        </Sec>
+        <FxCta title="Put it to work with us." lede="Tell us what you run, fund or study, and how its records are kept today.">
+          <Btn href="/contact">Work with us</Btn><Btn href="/demo" line>Request a demo</Btn>
+        </FxCta>
+      </div>
     </FxPage>
   );
 }

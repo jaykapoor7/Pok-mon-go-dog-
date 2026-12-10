@@ -5,8 +5,10 @@
    kind an institution already keeps (a spreadsheet corner, a handwritten
    register, a phone capture, a lab slip, a database table, a PDF, a map
    sheet) each give up one cell or line. The threads meet in a small graph
-   of typed things and one subject's history, and from there become a
-   map with one area lit, a trend, and an action somebody is assigned.
+   of typed things and one subject's history, and from there land on the
+   place itself: the painted ward, with its round areas shaded by the
+   animals counted in each, one area lit, and the action somebody is
+   assigned there.
 
    The same parts are laid out twice: across the page on a wide screen,
    and down it on a phone, with the threads running downward. Where the
@@ -17,6 +19,10 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { FxSec } from "../fx/parts";
+import { Painting } from "../Painting";
+import { ART } from "../art";
+import wardJson from "../art/ward.json";
+import { lattice, type Man } from "../geo";
 import { platform, type PlatformId } from "../platforms";
 import "./weave.css";
 
@@ -170,19 +176,13 @@ const HISTORY: { t: string; d: string; open?: boolean }[] = [
   { t: "Registered", d: "Mar 2025" }, { t: "Vaccinated", d: "Sep 2025" }, { t: "Sampled", d: "Jan 2026" }, { t: "Visit due", d: "Sep 2026", open: true },
 ];
 
-/* the map: pointy hexagons, shaded by how much is recorded; -1 is not surveyed, 9 is the one that is lit */
-const HEX_R = 19, HEX_W = HEX_R * Math.sqrt(3);
-const HEXES: [q: number, r: number, n: number][] = [
-  [1, 0, 1], [2, 0, 2], [3, 0, -1],
-  [0, 1, 1], [1, 1, 2], [2, 1, 3], [3, 1, 1],
-  [0, 2, 2], [1, 2, 9], [2, 2, 2], [3, 2, 1],
-  [0, 3, 0], [1, 3, 1], [2, 3, 2],
-  [1, 4, 0], [2, 4, -1],
-];
-const hexAt = (q: number, r: number): P2 => [HEX_W * (q + (r % 2 ? 0.5 : 0)) + HEX_W / 2, HEX_R * 1.5 * r + HEX_R];
-const hexPts = (c: P2, R = HEX_R - 1.2) => [0, 1, 2, 3, 4, 5].map((i) => { const a = (Math.PI / 3) * i - Math.PI / 2; return `${(c[0] + R * Math.cos(a)).toFixed(1)},${(c[1] + R * Math.sin(a)).toFixed(1)}`; }).join(" ");
-const LIT = hexAt(1, 2);
-const BARS = [22, 30, 26, 38, 44, 41, 56, 68];
+/* the place: the painted ward, in round areas packed as the product packs them. Each is shaded by the
+   dogs painted inside it, counted from the painting's own manifest; the lit one holds the most. */
+const WARD = wardJson as unknown as Man & { animals: { kind: string; tag?: string; map: number[] }[] };
+const GRID = lattice(WARD, WARD.animals.filter((a) => a.kind === "dog"), 11, [-6, -14]);
+const CELLS = GRID.cover(() => true, 8);
+const LIT_CELL = CELLS.reduce((a, b) => (b.n > a.n ? b : a));
+const unsurveyed = (a: (typeof CELLS)[number]) => a.map[0] > 26 && a.map[1] < -30;
 
 /* ── two arrangements of the same parts ── */
 type Lay = {
@@ -191,7 +191,9 @@ type Lay = {
   node: Record<NodeId, P2>;
   bend: P2;                                   // where the one curved relation passes
   hist: [x: number, y: number, w: number];
-  hex: P2; key: P2; chart: [x: number, y: number, w: number, h: number]; act: [x: number, y: number, w: number];
+  place: [x: number, y: number, w: number, h: number];   // where the painting sits in the drawing
+  crop: [x: number, y: number, w: number];                // the part of the ward it shows, in the painting's pixels
+  wash: "tall" | "square"; key: P2; act: [x: number, y: number, w: number];
 };
 const WIDE: Lay = {
   id: "w", w: 1200, h: 560, down: false,
@@ -199,15 +201,15 @@ const WIDE: Lay = {
   node: { event: [650, 46], place: [490, 118], subject: [612, 202], sample: [484, 286], inst: [668, 356] },
   bend: [772, 204],
   hist: [436, 438, 336],
-  hex: [846, 34], key: [848, 216], chart: [846, 318, 150, 132], act: [1016, 176, 184],
+  place: [800, 8, 400, 500], crop: [690, 330, 900], wash: "tall", key: [836, 536], act: [1012, 296, 184],
 };
 const TALL: Lay = {
-  id: "t", w: 360, h: 1332, down: true,
+  id: "t", w: 360, h: 1342, down: true,
   frag: { sheet: [10, 62, -4], register: [208, 44, 5], slip: [8, 190, 3], db: [204, 196, -3], map: [14, 296, -4], phone: [150, 290, 4], pdf: [256, 300, 5] },
   node: { place: [96, 540], event: [268, 546], subject: [180, 634], sample: [78, 728], inst: [264, 738] },
   bend: [338, 640],
   hist: [18, 806, 324],
-  hex: [20, 990], key: [20, 1166], chart: [196, 1000, 148, 124], act: [70, 1210, 220],
+  place: [0, 966, 360, 360], crop: [680, 420, 900], wash: "square", key: [20, 950], act: [128, 1214, 216],
 };
 
 const rot = ([x, y, r]: Place, [ax, ay]: P2): P2 => { const t = (r * Math.PI) / 180; return [x + ax * Math.cos(t) - ay * Math.sin(t), y + ax * Math.sin(t) + ay * Math.cos(t)]; };
@@ -225,16 +227,24 @@ function Drawing({ L }: { L: Lay }) {
   const edgeOut = (id: NodeId, dy = 0): P2 => { const [cx, cy] = L.node[id], { w, h } = NODES[id]; return L.down ? [cx + dy, cy + h / 2] : [cx + w / 2, cy + dy]; };
   const seen: Partial<Record<NodeId, number>> = {};
   const count = (id: NodeId) => THREADS.filter((t) => t[1] === id).length;
-  const lit: P2 = [L.hex[0] + LIT[0], L.hex[1] + LIT[1]];
-  const [cx, cy, cw, ch] = L.chart, bw = (cw - 8) / BARS.length;
-  const lastBar: P2 = [cx + 4 + bw * (BARS.length - 0.5), cy + ch - 18 - BARS[BARS.length - 1]];
+  const [bx, by, bw] = L.place, [cx0, cy0, cw] = L.crop, k = bw / cw;
+  const onPlace = (p: number[]): P2 => [n1(bx + (p[0] - cx0) * k), n1(by + (p[1] - cy0) * k)];
+  const rx = n1(GRID.rx * k * 0.92), ry = n1(GRID.ry * k * 0.92);
+  const cells = CELLS.filter((a) => { const [x, y] = onPlace(a.c); return x > bx + rx * 0.7 && x < bx + bw - rx * 0.7 && y > by + ry * 1.4 && y < by + L.place[3] - ry * 1.4; });
+  const lit = onPlace(LIT_CELL.c);
   const [ax, ay, aw] = L.act, ah = 112;
   const [hx, hy, hw] = L.hist, step = hw / HISTORY.length;
   const sub = L.node.subject;
 
+  const ph = L.place[3], placeBox = { left: `${(bx / L.w) * 100}%`, top: `${(by / L.h) * 100}%`, width: `${(bw / L.w) * 100}%`, height: `${(ph / L.h) * 100}%`,
+    "--pw": `${(ART.ward.w / cw) * 100}%`, "--pl": `${(-cx0 / cw) * 100}%`, "--pt": `${(-cy0 / (cw * ph / bw)) * 100}%` } as CSSProperties;
+
   return (
+    <div className={`wv-lay is-${L.id}`}>
+    {/* the painted ward, under the drawing: it dries out into the paper, and the areas and the card are drawn over it */}
+    <div className={`wv-place fx-wash is-${L.wash}`} style={placeBox}><Painting name="ward" sizes={L.down ? "(max-width: 600px) 1100px, 1400px" : "1300px"} scale={false} /></div>
     <svg className={`wv-svg is-${L.id}`} viewBox={`0 0 ${L.w} ${L.h}`} role="img"
-      aria-label="Illustration. Seven kinds of source, a spreadsheet, a handwritten register, a phone capture, a lab slip, a database table, a PDF and a map sheet, each give one line to a connected graph of a subject, a place, an event, a sample and an institution, with the subject's history underneath. From the graph come a map with one area lit, a trend chart, and an action card: team assigned, Ward 14, evidence required.">
+      aria-label="Illustration. Seven kinds of source, a spreadsheet, a handwritten register, a phone capture, a lab slip, a database table, a PDF and a map sheet, each give one line to a connected graph of a subject, a place, an event, a sample and an institution, with the subject's history underneath. From the graph the threads land on a painted ward, divided into round areas shaded by the animals recorded in each, with the busiest area lit and an action card on it: team assigned, Ward 14, evidence required.">
       <defs>
         <pattern id={`wv-hatch-${L.id}`} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="5" stroke="#11243f" strokeWidth="1.3" opacity="0.42" /></pattern>
       </defs>
@@ -248,7 +258,7 @@ function Drawing({ L }: { L: Lay }) {
       <g className="wv-edges">
         {EDGES.map((e) => {
           const a = L.node[e.a], b = L.node[e.b], curved = e.a === "event" && e.b === "inst";
-          const mid: P2 = curved ? [(a[0] + b[0]) / 4 + L.bend[0] / 2, (a[1] + b[1]) / 4 + L.bend[1] / 2] : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+          const t = L.down ? 0.5 : 0.3, mid: P2 = curved ? [(1 - t) ** 2 * a[0] + 2 * t * (1 - t) * L.bend[0] + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * t * (1 - t) * L.bend[1] + t * t * b[1]] : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
           return <g key={e.label}>
             <path className="wv-edge" pathLength={1} d={curved ? `M${a[0]} ${a[1]} Q${L.bend[0]} ${L.bend[1]} ${b[0]} ${b[1]}` : `M${a[0]} ${a[1]} L${b[0]} ${b[1]}`} />
             <text className="wv-t is-rel" x={mid[0]} y={mid[1] + 4} textAnchor="middle">{e.label}</text>
@@ -281,35 +291,24 @@ function Drawing({ L }: { L: Lay }) {
         </g>)}
       </g>
 
-      {/* 3 · what it becomes: a map, a trend, an action */}
+      {/* 3 · what it becomes: the place itself, read by area, and an action there */}
       <g className="wv-threads is-b">
-        {L.down ? null : <path className="wv-th" pathLength={1} d={thread(edgeOut("place"), [lit[0] - HEX_R, lit[1]], false, 0.5)} />}
-        <path className="wv-th" pathLength={1} d={thread(L.down ? [hx + hw * 0.3, hy + 98] : edgeOut("subject"), [lit[0] - (L.down ? 4 : HEX_R), lit[1] - (L.down ? HEX_R : -5)], L.down, 0.5)} />
-        <path className="wv-th" pathLength={1} d={thread(L.down ? [hx + hw * 0.72, hy + 98] : edgeOut("inst"), L.down ? [cx + cw / 2, cy - 2] : [cx - 2, cy + ch / 2], L.down, 0.5)} />
-        {L.down ? null : <path className="wv-th" pathLength={1} d={thread([hx + hw - step / 2 + 14, hy + 50], [cx - 2, cy + ch / 2 + 12], false, 0.5)} />}
+        <path className="wv-th" pathLength={1} d={thread(L.down ? [hx + hw * 0.3, hy + 98] : edgeOut("subject"), L.down ? [lit[0] - 10, lit[1] - ry] : [lit[0] - rx, lit[1] + 6], L.down, 0.5)} />
+        <path className="wv-th" pathLength={1} d={thread(L.down ? [hx + hw * 0.72, hy + 98] : edgeOut("inst"), L.down ? [ax + aw * 0.74, ay] : [ax, ay + ah * 0.6], L.down, 0.5)} />
+        {L.down ? null : <path className="wv-th" pathLength={1} d={thread([hx + hw - step / 2 + 14, hy + 50], [ax, ay + ah * 0.8], false, 0.5)} />}
       </g>
-      <g className="wv-out is-map">
-        {HEXES.map(([q, r, n]) => { const c = hexAt(q, r), p: P2 = [L.hex[0] + c[0], L.hex[1] + c[1]]; return <polygon key={`${q}-${r}`} className={`wv-hex ${n === 9 ? "is-lit" : n < 0 ? "is-none" : `is-n${n}`}`} style={n < 0 ? { fill: `url(#wv-hatch-${L.id})` } : undefined} points={hexPts(p)} />; })}
-        <polygon className="wv-hex-ring" points={hexPts(lit, HEX_R + 3)} />
-        <text className="wv-t is-cap" x={L.hex[0]} y={L.hex[1] - 12}>By place</text>
-        <g className="wv-mapkey" transform={`translate(${L.key[0]} ${L.key[1]})`}>
-          <polygon className="wv-hex is-lit" points={hexPts([6, -4], 7.5)} /><text className="wv-t is-key" x="18" y="0">Ward 14</text>
-          <g transform="translate(0 20)">
-            <polygon className="wv-hex is-none" style={{ fill: `url(#wv-hatch-${L.id})` }} points={hexPts([6, -4], 7.5)} /><polygon className="wv-hex-edge" points={hexPts([6, -4], 7.5)} /><text className="wv-t is-key" x="18" y="0">Not surveyed</text>
-          </g>
+      <g className="wv-out is-areas">
+        {cells.map((a) => { const [x, y] = onPlace(a.c); const cls = a === LIT_CELL ? "is-lit" : unsurveyed(a) ? "is-none" : `is-n${Math.min(a.n, 2)}`; return <ellipse key={a.key} className={`wv-area ${cls}`} style={cls === "is-none" ? { fill: `url(#wv-hatch-${L.id})` } : undefined} cx={x} cy={y} rx={rx} ry={ry} />; })}
+        <ellipse className="wv-area-ring" cx={lit[0]} cy={lit[1]} rx={rx + 5} ry={ry + 5} />
+      </g>
+      <g className="wv-mapkey" transform={`translate(${L.key[0]} ${L.key[1]})`}>
+        <ellipse className="wv-area is-lit" cx="7" cy="-4.5" rx="8" ry="5" /><text className="wv-t is-key" x="21" y="0">Most animals recorded</text>
+        <g transform={L.down ? "translate(170 0)" : "translate(176 0)"}>
+          <ellipse className="wv-area is-none" style={{ fill: `url(#wv-hatch-${L.id})` }} cx="7" cy="-4.5" rx="8" ry="5" /><text className="wv-t is-key" x="21" y="0">Not surveyed</text>
         </g>
       </g>
-      <g className="wv-out is-chart">
-        <text className="wv-t is-cap" x={cx} y={cy - 8}>Over time</text>
-        <path className="wv-axis" d={`M${cx} ${cy + 4} V${cy + ch - 18} H${cx + cw}`} />
-        <path className="wv-goal" d={`M${cx} ${cy + ch - 18 - 50} H${cx + cw}`} />
-        {BARS.map((b, i) => <rect key={i} className={`wv-col${i === BARS.length - 1 ? " is-now" : ""}`} style={{ "--i": i } as CSSProperties} x={n1(cx + 4 + bw * i + 2)} y={cy + ch - 18 - b} width={n1(bw - 4)} height={b} rx="1.5" />)}
-        <text className="wv-m is-dim" x={cx} y={cy + ch - 2}>Jan</text>
-        <text className="wv-m is-dim" x={cx + cw} y={cy + ch - 2} textAnchor="end">Aug</text>
-      </g>
       <g className="wv-threads is-c">
-        <path className="wv-th" pathLength={1} d={L.down ? thread([lit[0] + HEX_W / 2, lit[1] + HEX_R / 2], [ax + aw * 0.42, ay], true, 0.5) : thread([lit[0] + HEX_R, lit[1]], [ax, ay + ah * 0.36], false, 0.5)} />
-        <path className="wv-th" pathLength={1} d={L.down ? thread([lastBar[0], cy + ch + 2], [ax + aw * 0.7, ay], true, 0.5) : thread([lastBar[0] + bw / 2, lastBar[1] + 8], [ax, ay + ah * 0.64], false, 0.5)} />
+        <path className="wv-th" pathLength={1} d={L.down ? thread([lit[0] + rx * 0.5, lit[1] + ry * 0.8], [ax + aw * 0.3, ay], true, 0.5) : thread([lit[0] + rx, lit[1]], [ax + aw * 0.36, ay], true, 0.55)} />
       </g>
       <g className="wv-out is-act" transform={`translate(${ax} ${ay})`}>
         <rect className="wv-shade" x="2" y="4" width={aw} height={ah} rx="6" />
@@ -323,6 +322,7 @@ function Drawing({ L }: { L: Lay }) {
         {L.down ? <g className="wv-crew" transform={`translate(${aw - 62} 26)`}>{[0, 1, 2].map((i) => <circle key={i} cx={i * 17} cy="8" r="10" />)}</g> : null}
       </g>
     </svg>
+    </div>
   );
 }
 

@@ -12,8 +12,13 @@
 .fx-sec.is-tint .wv { --wv-bg: var(--sy-paper-2); }
 .fx-sec.is-deep .wv { --wv-bg: #e6e0cf; }
 .wv-fig { position: relative; }
-.wv-svg { display: block; width: 100%; height: auto; overflow: visible; }
-.wv-svg.is-t { display: none; }
+.wv-lay { position: relative; }
+.wv-lay.is-t { display: none; }
+.wv-svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; overflow: visible; }
+/* the painted place: no box, it dries out into the paper (.fx-wash) */
+.wv-place { position: absolute; overflow: hidden; }
+.wv-place picture { position: absolute; left: var(--pl); top: var(--pt); width: var(--pw); max-width: none; }
+.wv-place img { display: block; width: 100%; max-width: none; height: auto; }
 .wv-demo { position: absolute; right: 0; top: -6px; z-index: 1; }
 
 /* lettering: nothing in the drawing is set smaller than 12.5 units */
@@ -82,19 +87,15 @@
 .wv-hist-ev circle { fill: var(--sy-ink); stroke: var(--wv-bg); stroke-width: 2.5; }
 .wv-hist-ev circle.is-open { fill: var(--wv-bg); stroke: var(--sy-flame-ink); stroke-width: 1.6; stroke-dasharray: 2.4 2; }
 
-/* the outputs */
-.wv-hex { stroke: var(--wv-bg); stroke-width: 1; }
-.wv-hex.is-n0 { fill: rgba(0, 124, 120, 0.09); }
-.wv-hex.is-n1 { fill: rgba(0, 124, 120, 0.2); }
-.wv-hex.is-n2 { fill: rgba(0, 124, 120, 0.34); }
-.wv-hex.is-n3 { fill: rgba(0, 124, 120, 0.5); }
-.wv-hex.is-lit { fill: var(--wv-drishti); }
-.wv-hex-ring { fill: none; stroke: var(--wv-drishti); stroke-width: 1.5; }
-.wv-hex-edge { fill: none; stroke: rgba(17, 36, 63, 0.4); stroke-width: 1; }
-.wv-axis { fill: none; stroke: rgba(17, 36, 63, 0.5); stroke-width: 1.1; }
-.wv-goal { fill: none; stroke: rgba(17, 36, 63, 0.4); stroke-width: 1; stroke-dasharray: 3 3; }
-.wv-col { fill: rgba(0, 124, 120, 0.34); }
-.wv-col.is-now { fill: var(--wv-drishti); }
+/* the outputs: round areas on the painted ward, shaded by the animals counted in each */
+.wv-area { stroke: rgba(0, 100, 96, 0.55); stroke-width: 1; }
+.wv-area.is-n0 { fill: rgba(0, 124, 120, 0.1); }
+.wv-area.is-n1 { fill: rgba(0, 124, 120, 0.26); }
+.wv-area.is-n2 { fill: rgba(0, 124, 120, 0.42); }
+.wv-area.is-lit { fill: rgba(0, 124, 120, 0.78); stroke: #005e5a; stroke-width: 1.4; }
+.wv-area.is-none { stroke: rgba(17, 36, 63, 0.55); stroke-dasharray: 3 2.5; }
+.wv-area-ring { fill: none; stroke: var(--wv-drishti); stroke-width: 1.6; }
+.wv-mapkey .wv-area { stroke-width: 1; }
 .wv-act-card { fill: var(--sy-card); stroke: rgba(49, 75, 132, 0.7); stroke-width: 1.2; }
 .wv-act-top { fill: var(--wv-chakra); }
 .wv-chip { fill: rgba(49, 75, 132, 0.1); stroke: rgba(49, 75, 132, 0.55); stroke-width: 1; }
@@ -102,8 +103,8 @@
 .wv-crew circle { fill: var(--sy-paper-3); stroke: var(--sy-card); stroke-width: 2; }
 
 /* ── the key: which platform does which part. Across: under its own zone, with Kaju a line beneath all of it. ── */
-/* columns follow the drawing: papers and graph to 790 of 1200, map and chart from 846 to 996, the action from 1016 */
-.wv-key { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 65.8% 4.7% 12.5% 1.67% 15.33%; row-gap: 16px; }
+/* columns follow the drawing: papers and graph to 790 of 1200, the areas on the painting from 846 to 996, the action from 1016 */
+.wv-key { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: 65.8% 4.7% 12.5% 1.67% 15.33%; row-gap: 16px; }
 .wv-key li { min-width: 0; }
 .wv-key .is-a { grid-column: 1; } .wv-key .is-b { grid-column: 3; } .wv-key .is-c { grid-column: 5; }
 .wv-key .is-k { grid-column: 1 / -1; }
@@ -121,8 +122,8 @@
 
 /* ── down the page: the threads carry each platform's colour, and the key under the drawing names them ── */
 @media (max-width: 1139px) {
-  .wv-svg.is-w { display: none; }
-  .wv-svg.is-t { display: block; }
+  .wv-lay.is-w { display: none; }
+  .wv-lay.is-t { display: block; }
   .wv-fig { max-width: 520px; margin-inline: auto; }
   .wv-demo { right: 3.4%; top: 0; }
   .wv-key { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; margin: 22px 3.4% 0; }
@@ -157,8 +158,8 @@
     .wv-hist-line { animation-range: var(--r3); }
     .wv-threads.is-b .wv-th { animation-range: var(--r4); }
     .wv-out { animation: wv-rise linear both; animation-timeline: --wv; }
-    .wv-out.is-map, .wv-out.is-chart { animation-range: var(--r5); }
-    .wv-col { transform-box: fill-box; transform-origin: 50% 100%; animation: wv-grow linear both; animation-timeline: --wv; animation-range: var(--r5); }
+    .wv-out.is-areas { animation-range: var(--r5); }
+    .wv-mapkey { animation: wv-fade linear both; animation-timeline: --wv; animation-range: var(--r5); }
     .wv-threads.is-c .wv-th { animation-range: var(--r6); }
     .wv-out.is-act { animation-range: var(--r7); }
     @media (max-width: 1139px) {
@@ -171,6 +172,5 @@
     @keyframes wv-fade { from { opacity: 0; } }
     @keyframes wv-pop { from { opacity: 0; scale: 0.82; } }
     @keyframes wv-rise { from { opacity: 0; translate: 0 12px; } }
-    @keyframes wv-grow { from { scale: 1 0; } }
   }
 }

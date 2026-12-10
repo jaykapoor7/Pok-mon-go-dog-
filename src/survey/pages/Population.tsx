@@ -1,112 +1,137 @@
-/* /abc-operations: animal health. One animal's life on the record, then
-   a whole population: the journey through the centre drawn on the
-   painting, the same journey as a step story with the evidence each step
-   leaves, coverage building ward by ward toward the programme's target,
-   and one record read by the three people who work on it. What is live
-   and what is research is said once, in the dark card. */
+/* /abc-operations: animal health, the one application live with partners.
 
-import { Check, TriangleAlert } from "lucide-react";
-import { FxCta, FxDark, FxHero, FxPage, FxPoints, FxSec, Btn, Go, Wrap } from "../fx/parts";
-import { Scene, thing } from "../fx/Scene";
-import { Spine } from "../fx/Spine";
-import { STAGES, platform, type PlatformId } from "../platforms";
-import { DOG } from "../story";
-import { AhCoverage } from "./ah-Coverage";
-import { AhCatch, AhRecovery, AhRelease, AhSurgery, AhVaccine } from "./ah-Steps";
-import { bend } from "./ph-bend";
-import "./ah.css";
+   What the field needs, said once over the birth control centre with one
+   animal's journey drawn on it. Then the four platforms on the same town
+   in the connected world, each adding its layer and each carrying the
+   product's own screen as a card: field capture (Sangam), coverage by
+   ward (Drishti), the claims check (Chakra) and Kaju's answer. Then how
+   far it has got, with the proof on /our-work and /customers, and one
+   thing to do. Every value on a card is demonstration data from story.ts
+   and says so; each card names the application and its stage as
+   platforms.ts states it. */
+
+import { Btn, FxCta, FxPage, Go } from "../fx/parts";
+import { CLAIMS, DOG, PASSING } from "../story";
+import { ApCard, ApHero, ApWhere, Area, Bars, Big, KajuCard, Line, Made, Ring, Rows, Spark, Tick, Zone, man, thing } from "./ap-kit";
+import { ApLayers, type ApStep } from "./ap-layers";
+import "./ap.css";
 
 const short = (d: string) => d.replace(" 2026", "");
-const LIFE: [string, string][] = [["Caught", "1 Sep"], ["Sterilised", short(DOG.sterilised)], ["Vaccinated", short(DOG.vaccinated)], ["Released", short(DOG.released)]];
+const W = man("world");
+const T = (id: string) => thing(W, id);
+const u = (z: number) => 3 / z; // painting pixels per screen pixel, for a frame about 800px wide
 
-/* What this solution is made of, by maturity, read from platforms.ts so it moves when the product does. */
-const USES: [PlatformId, string][] = [
-  ["sangam", "Field Capture"], ["chakra", "Programme Management"], ["chakra", "Evidence Verification"], ["drishti", "Interactive Maps"], ["drishti", "Population Intelligence"],
-  ["sangam", "Data Quality and Validation"], ["drishti", "Geographic Layers"],
-  ["sangam", "Identity Studio"], ["drishti", "Intervention Planning and Scenario Comparison"], ["drishti", "Simulation and Optimization"],
+const vet = T("vetcentre"), office = T("office");
+const WARDS: { at: number[]; ward: string; v: number | null }[] = [
+  { at: [1960, 880], ward: "Ward 12", v: 76 },
+  { at: [1200, 880], ward: "Ward 14", v: 53 },
+  { at: [1450, 650], ward: "Ward 17", v: 82 },
+  { at: [1680, 1010], ward: "Ward 21", v: 33 },
+  { at: [2160, 1130], ward: "Ward 23", v: null },
 ];
-function Stages() {
-  const apps = USES.flatMap(([pf, name]) => { const a = platform(pf).apps.find((x) => x.name === name); return a ? [{ ...a, pf: platform(pf).name }] : []; });
-  return (
-    <div className="ah-stages">
-      {STAGES.map((s) => { const here = apps.filter((a) => a.stage === s.id); return here.length ? (
-        <div key={s.id} className={`is-${s.id}`} style={{ ["--n" as string]: here.length }}>
-          <p><i aria-hidden />{s.label}</p>
-          <ul>{here.map((a) => <li key={a.name}><b>{a.name}</b><span>{a.pf}</span></li>)}</ul>
-        </div>
-      ) : null; })}
-    </div>
-  );
-}
+const level = (v: number | null) => (v === null ? 0 : v >= 70 ? 3 : v >= 50 ? 2 : 1) as 0 | 1 | 2 | 3;
+const FIELD = ["d-river-1", "d-bridge-1", "d-vet-2", "d-market-1", "d-village-1", "d-village-2"];
+const flagged = CLAIMS.filter((c) => c.issue);
 
-function IdentityCard() {
-  return (
-    <div className="sy-card ah-card">
-      <header><b className="sy-code">{DOG.id}</b><span className="ah-card-what">{DOG.what}</span></header>
-      <ol>{LIFE.map(([t, d], i) => <li key={t} style={{ ["--i" as string]: i }}><i aria-hidden><Check size={11} strokeWidth={3} /></i><span>{t}</span><b>{d}</b></li>)}</ol>
-      <p><TriangleAlert size={13} aria-hidden />4 of 5 pieces of evidence on record</p>
-    </div>
-  );
-}
+const STEPS: ApStep[] = [
+  {
+    pf: "sangam", cam: [1500, 1000, 1.4],
+    line: "Field teams record each animal on a phone, with photo, place and time, even without signal.",
+    layer: <>
+      <Zone pts={vet.poly as number[][]} />
+      {FIELD.map((id, i) => <Line key={id} a={T(id).base} b={vet.base} bow={0.07} i={i} />)}
+      {FIELD.map((id, i) => <Ring key={id} m={W} at={T(id).base} r={4.5} i={i + 4} />)}
+    </>,
+    pins: [{ at: [vet.at[0], vet.at[1] - 40], text: "Animal birth control centre", tone: "name" }, { at: [T("d-river-1").at[0], T("d-river-1").at[1] - 18], text: "SP-D-9T3HXA", tone: "id" }],
+    card: (
+      <ApCard title="New visit">
+        <Rows rows={[["Photo taken", undefined, "ok"], ["Place fixed", "River road, Ward 14", "ok"], ["Status", "Sterilised, ear notched", "ok"]]} />
+        <Big label="Saved as" value={<span className="sy-code ap-code-big">SP-D-9T3HXA</span>} />
+        <Made pf="sangam" name="Field Capture" />
+      </ApCard>
+    ),
+  },
+  {
+    pf: "drishti", cam: [1600, 860, 1.5], corner: "top",
+    line: "Every record adds to its ward, so coverage builds on the map toward the programme's target.",
+    layer: <>{WARDS.map((w, i) => <Area key={w.ward} m={W} at={w.at} r={27} level={level(w.v)} i={i} />)}</>,
+    pins: WARDS.filter((w) => w.v === null || w.v < 50).map((w) => ({ at: [w.at[0], w.at[1] - 56], text: w.v === null ? `${w.ward}, not surveyed` : `${w.ward}, ${w.v}%` })),
+    card: (
+      <ApCard title="Sterilised, by ward">
+        <Bars rows={WARDS.map((w) => [w.ward, w.v])} target={70} />
+        <p className="ap-bars-k">Programme target, 70%</p>
+        <Made pf="drishti" name="Population Intelligence" />
+      </ApCard>
+    ),
+  },
+  {
+    pf: "chakra", cam: [1560, 800, 2.25],
+    line: "Each claim is checked against its evidence and the contract before the paying office decides.",
+    layer: <>
+      <Zone pts={office.poly as number[][]} />
+      <Line a={vet.base} b={office.base} bow={0.3} />
+      {["d-vet-2", "d-bridge-1", "d-river-1"].map((id, i) => <Tick key={id} at={[T(id).at[0], T(id).at[1] - 22]} u={u(2.25)} i={i + 3} />)}
+      <Tick at={[T("d-vet-1").at[0], T("d-vet-1").at[1] - 22]} u={u(2.25)} i={6} bad />
+    </>,
+    pins: [{ at: [office.at[0], office.at[1] - 40], text: "Ward office", tone: "name" }, { at: [T("d-vet-1").at[0] + 4, T("d-vet-1").at[1] - 50], text: "ABC-0924", tone: "flame" }],
+    card: (
+      <ApCard title="Package review">
+        <Rows rows={flagged.slice(0, 2).map((c) => [<span key={c.ref} className="sy-code">{c.ref}</span>, c.fails === 0 ? "Release photo missing" : "Amount above rate", "warn"])} />
+        <Big label="Claims passing all eight checks" value={`${PASSING} of ${CLAIMS.length}`} note="Accepted is not paid." />
+        <Made pf="chakra" name="Government Procurement" />
+      </ApCard>
+    ),
+  },
+  {
+    pf: "kaju", cam: [1545, 880, 3.1],
+    line: "Kaju answers in plain language, cites every record, and drafts the note a person sends.",
+    layer: <>
+      <Ring m={W} at={T("d-vet-1").base} r={5} tone="flame" />
+      <Spark at={[T("d-vet-1").at[0] + 14, T("d-vet-1").at[1] - 20]} u={u(3.1)} i={2} />
+      <Spark at={[vet.at[0] - 10, vet.at[1] - 34]} u={u(3.1)} i={4} />
+    </>,
+    pins: [{ at: [T("d-vet-1").at[0], T("d-vet-1").at[1] - 16], text: DOG.id, tone: "kaju" }],
+    card: <KajuCard ask="Which September claims are missing evidence?" did={[`Read ${CLAIMS.length} claims in PKG-2026-09`, "Checked each against the contract"]}
+      answer={<>One. <span className="sy-code">ABC-0924</span>, for {DOG.id}, has no release photo. A note to the centre is drafted.</>} foot="The draft waits for you to send" />,
+  },
+];
 
 export function PopulationPage() {
   return (
     <FxPage id="animal-health" pf="chakra">
-      <FxHero name="Animal health" eyebrow="Junewell for animal health"
-        title="Every animal on record. Every ward in view."
-        lede="Run birth control and vaccination programmes one animal at a time, and see what they add up to ward by ward. Each record is made in the field, by the person doing the work."
-        actions={<><Btn href="/demo">Request a demo</Btn><Btn href="/for-ngos" line>For field operators</Btn></>}
-        visual={
-          <Scene art="centre" eager sizes="(max-width: 960px) 110vw, 62vw" className="ah-hero" card={<IdentityCard />}
-            pins={(m) => [
-              { at: [thing(m, "d-plot-1").at[0], thing(m, "d-plot-1").at[1] - 14], text: "Caught here", tone: "id" },
-              { at: [thing(m, "abc").at[0], thing(m, "abc").at[1] - 8], text: "Surgery and vaccination", i: 4 },
-              { at: [thing(m, "d-abc-1").at[0], thing(m, "d-abc-1").at[1] - 4], text: "Recovery kennels", i: 7 },
-            ]}>
-            {(m) => { const d = thing(m, "d-plot-1"), a = thing(m, "abc"), k = thing(m, "d-abc-1"); return <>
-              <ellipse className="fx-ring" cx={d.base[0]} cy={d.base[1]} rx="26" ry="16" />
-              <path className="fx-route is-blue" pathLength={1} d={bend(d.base, a.base, -0.2)} />
-              <ellipse className="fx-ring is-neem" style={{ ["--i" as string]: 22 }} cx={a.base[0]} cy={a.base[1]} rx="54" ry="33.5" />
-              <path className="fx-route is-blue" style={{ ["--i" as string]: 4 }} pathLength={1} d={bend(a.base, k.base, -0.3)} />
-              <ellipse className="fx-ring" style={{ ["--i" as string]: 44 }} cx={k.base[0]} cy={k.base[1]} rx="22" ry="13.6" />
-              <path className="fx-route is-flame" style={{ ["--i" as string]: 8 }} pathLength={1} d={bend(k.base, d.base, -0.34)} />
-              <ellipse className="fx-ring is-fill" style={{ ["--i" as string]: 70 }} cx={d.base[0]} cy={d.base[1]} rx="9" ry="5.6" />
-            </>; }}
-          </Scene>
-        } />
-
-      <FxSec name="One animal" eyebrow="One animal" title="Follow one animal from catch to release."
-        lede="Five steps, each leaving its own evidence, recorded as the work is done. A step without its evidence shows as missing. It is never assumed." flush>
-        <Spine label="One animal through a birth control programme" steps={[
-          { name: "Catch", title: "Captured on a phone, where it happens", body: "The handler photographs the animal and the phone records the place and time. It works without signal and sends when it can.", visual: <AhCatch />, more: <Go href="/for-ngos">For field operators</Go> },
-          { name: "Surgery", title: "Signed off by the veterinarian", body: "The procedure goes on the surgery register against the animal's own identifier, with the veterinarian's sign-off by name.", visual: <AhSurgery /> },
-          { name: "Vaccination", title: "Vaccinated, notched and dated", body: "The rabies vaccine and its next due date sit on the same record. The ear-notch photograph shows the work was done on this animal.", visual: <AhVaccine /> },
-          { name: "Recovery", title: "Checked until it is fit to go", body: "Post-operative checks are recorded twice a day. The veterinarian marks the animal fit before it leaves the centre.", visual: <AhRecovery /> },
-          { name: "Release", title: "Returned to the place it was caught", body: "The release point is set against the catch point. Here the photograph is missing, so the record says so and the unit stays flagged.", visual: <AhRelease />, more: <Go href="/solutions/procurement">How each unit is verified</Go> },
+      <ApHero name="Animal health" field="Animal health" stage={["live", "Live with partners"]}
+        title="Every animal on record."
+        lede="Birth control and rabies vaccination, recorded animal by animal in the field and seen ward by ward."
+        actions={<><Btn href="/demo">Request a demo</Btn><Btn href="/our-work" line>See it in use</Btn></>}
+        art="centre" cam={[720, 470, 1.06]}
+        draw={(m) => { const d = thing(m, "d-plot-1"), a = thing(m, "abc"), k = thing(m, "d-abc-1"); return <g data-pf="sangam">
+          <Ring m={m} at={d.base} r={2.2} />
+          <Line a={d.base} b={a.base} bow={0.2} />
+          <Zone pts={a.poly as number[][]} i={2} />
+          <Line a={a.base} b={k.base} bow={0.2} i={3} />
+          <Ring m={m} at={k.base} r={1.8} i={8} />
+          <Line a={k.base} b={d.base} bow={-0.28} i={6} tone="flame" />
+        </g>; }}
+        pins={(m) => [
+          { at: [thing(m, "d-plot-1").at[0], thing(m, "d-plot-1").at[1] - 16], text: "Caught here", tone: "id" },
+          { at: [thing(m, "abc").at[0] + 60, thing(m, "abc").at[1] - 30], text: "Surgery and vaccination" },
+          { at: [thing(m, "d-abc-1").at[0], thing(m, "d-abc-1").at[1] - 12], text: "Recovery" },
+        ]}
+        cards={[
+          <ApCard key="a" title={<span className="sy-code">{DOG.id}</span>}>
+            <Rows rows={[["Caught", "1 Sep", "ok"], ["Sterilised", short(DOG.sterilised), "ok"], ["Vaccinated", short(DOG.vaccinated), "ok"], ["Release photo", "Missing", "warn"]]} />
+          </ApCard>,
         ]} />
-      </FxSec>
 
-      <FxSec name="Every ward" tone="tint" eyebrow="A whole population" title="Watch coverage build, ward by ward."
-        lede="Every sterilisation and vaccination adds to its ward. See which wards have reached the programme's target, which are behind, and which nobody has surveyed yet."
-        more={<Go href="/platforms/drishti">Explore Drishti</Go>}>
-        <Wrap><AhCoverage /></Wrap>
-      </FxSec>
+      <ApLayers eyebrow="Four platforms" title="Four layers on one town." art="world" size={W} steps={STEPS} />
 
+      <ApWhere stage={["live", "Live with partners"]}
+        line="Field capture, evidence checks and maps run with partner organisations on real records."
+        note="Claim review by the office that pays is in staging."
+        more={<><Go href="/our-work">See our work</Go><Go href="/customers">Customers</Go></>} />
 
-      <FxDark name="Where it stands" eyebrow="Where it stands" title="Live in the field today."
-        lede="Field capture, programme steps, evidence checks and maps by area run on real records with partner organisations. Recognising one animal across organisations and planning from models are research."
-        more={<Btn href="/data-governance" night line>Data governance and security</Btn>}>
-        <Stages />
-        <FxPoints cols={2} items={[
-          ["A count is not an estimate", "The charts count animals someone has recorded. Estimating a whole population needs a method and its uncertainty. That research is not done, so no estimate is shown."],
-          ["Your records stay yours", "Past registers are read in as they are and labelled as imported. They are never counted as today's work, and they leave as spreadsheets whenever you ask."],
-        ]} />
-      </FxDark>
-
-
-
-      <FxCta title="Bring one programme, and its old registers." lede="New work goes on phones. Old registers come in as they are.">
-        <Btn href="/demo">Request a demo</Btn><Btn href="/solutions/procurement" line>How work is verified</Btn>
+      <FxCta title="Bring one programme." lede="New work goes on phones. Old registers come in as they are.">
+        <Btn href="/demo">Request a demo</Btn>
       </FxCta>
     </FxPage>
   );

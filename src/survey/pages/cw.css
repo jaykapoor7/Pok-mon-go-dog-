@@ -1,0 +1,128 @@
+/* The furniture of the four company pages (cw.tsx): /platform, /our-work,
+   /vision and /our-story. Words left, painting right and bleeding toward
+   the edge; hairline rules between sections; a camera that moves the
+   painting between states. */
+
+/* the camera, as three numbers that can be eased: how close, and where it stands */
+@property --cw-z { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --cw-x { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --cw-y { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+.cw-page { --cw-bleed: calc(var(--sy-gut) * -1 - max(0px, (100vw - var(--sy-max) - var(--sy-gut) * 2) / 2) * 0.5); }
+
+/* ── the opening ───────────────────────────────────────────────────── */
+.cw-hero { position: relative; overflow: clip; }
+.cw-hero-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "copy art"; column-gap: clamp(24px, 4vw, 64px); align-items: center; min-height: min(800px, calc(100svh - var(--sy-rail-h) - var(--sy-nav-h))); padding-block: clamp(28px, 3.4vw, 56px); }
+.cw-hero-in.has-tabs { grid-template-areas: "copy art" "tabs art"; grid-template-rows: auto auto; align-content: center; }
+.cw-hero-copy { grid-area: copy; display: grid; gap: clamp(18px, 2vw, 24px); justify-items: start; position: relative; z-index: 2; }
+.cw-hero-in.has-tabs .cw-hero-copy { align-self: end; }
+.cw-hero-tabs { grid-area: tabs; align-self: start; min-width: 0; margin-top: clamp(36px, 4.4vw, 64px); position: relative; z-index: 2; }
+.cw-hero-art { grid-area: art; position: relative; min-width: 0; margin-right: var(--cw-bleed); }
+.cw-hero .fx-h1 { font-size: clamp(2.5rem, 1.3rem + 3.4vw, 4.1rem); }
+
+/* ── sections ──────────────────────────────────────────────────────── */
+.cw-sec { position: relative; overflow: clip; padding-block: clamp(80px, 10vw, 148px); border-top: 1px solid var(--sy-line); }
+.cw-sec.is-tint { background: var(--sy-paper-2); border-top-color: transparent; }
+.cw-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 88px); align-items: center; }
+.cw-split.is-flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.cw-split.is-flip > .cw-copy { order: 2; }
+.cw-copy { display: grid; gap: clamp(14px, 1.6vw, 20px); justify-items: start; align-content: center; min-width: 0; }
+.cw-copy > .cw-rows, .cw-copy > .cw-list { margin-top: clamp(14px, 2vw, 26px); justify-self: stretch; }
+.cw-art { position: relative; min-width: 0; margin-right: var(--cw-bleed); }
+.cw-split.is-flip .cw-art { margin-right: 0; margin-left: var(--cw-bleed); }
+.cw-plain .cw-copy { max-width: 760px; }
+.cw-plain > :not(.cw-copy) { margin-top: clamp(32px, 4.4vw, 56px); }
+
+/* ── a painting with a camera ──────────────────────────────────────── */
+.cw-cam { position: relative; }
+.cw-cam-box { position: relative; width: 100%; }
+.cw-cam-ink { position: absolute; inset: 0; overflow: hidden; }
+.cw-cam-move { position: absolute; inset: 0; transform-origin: 0 0; transform: translate(calc(var(--cw-x) * 100%), calc(var(--cw-y) * 100%)) scale(var(--cw-z)); transition: --cw-z 0.9s var(--sy-ease-out), --cw-x 0.9s var(--sy-ease-out), --cw-y 0.9s var(--sy-ease-out); }
+.cw-cam-move picture, .cw-cam-move img { display: block; width: 100%; height: 100%; }
+.cw-cam-move > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.cw-pins { position: absolute; inset: 0; pointer-events: none; }
+/* a pin keeps its size while the camera moves in, drops 6px and settles */
+.cw-pin { scale: calc(1 / var(--cw-z)); transform-origin: 0 0; opacity: 0; translate: 0 -6px; transition: opacity 0.45s, translate 0.7s var(--sy-ease-out); transition-delay: calc(0.3s + var(--i, 0) * 90ms); }
+.cw-cam.is-in .cw-pin:not(.is-off) { opacity: 1; translate: 0 0; }
+.cw-pin.is-off { transition-delay: 0s; }
+.fx .cw-pin.sy-tag.is-neem { color: color-mix(in srgb, var(--sy-neem) 80%, #000); border-color: var(--sy-neem); }
+.fx .cw-pin.sy-tag.is-neem::after { background: var(--sy-neem); opacity: 1; }
+.fx .cw-pin.sy-tag.is-kaju { color: #7d2c19; border-color: rgba(180, 71, 46, 0.55); }
+.fx .cw-pin.sy-tag.is-kaju::after { background: #b4472e; opacity: 1; }
+
+/* the cards: white, a hairline, a soft shadow; each rises 8px and fades in when it changes */
+.cw-card { position: absolute; z-index: 3; width: min(300px, 42%); padding: 12px 14px 13px; font-size: 0.8125rem; }
+.cw-cam:not(.is-in) .cw-card { opacity: 0; }
+.cw-cam.is-in .cw-card { animation: cw-rise 0.7s var(--sy-ease-out) 0.15s both; }
+@keyframes cw-rise { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+.cw-card header { flex-wrap: wrap; row-gap: 6px; }
+.cw-card p { margin: 0; font: 400 0.8125rem/1.45 var(--sy-ui); color: var(--sy-ink-2); }
+.cw-card dd { font-variant-numeric: tabular-nums; }
+.sy-st.cw-demo { font-size: 0.5625rem; padding: 3px 5px 2px; gap: 0.45em; }
+.sy-st.cw-demo::before { width: 5px; height: 5px; }
+.cw-card .sy-st:not(.cw-demo) { font-size: 0.5625rem; padding: 3px 5px 2px; }
+
+/* ── tabs that play by themselves ──────────────────────────────────── */
+.cw-tabs { display: flex; align-items: flex-start; gap: 14px; }
+.cw-tablist { flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(12px, 1.4vw, 20px); }
+.sy .cw-tab { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding-bottom: 0; min-height: 44px; padding: 4px 0 0; text-align: left; color: var(--sy-ink-3); transition: color 0.3s; }
+.cw-tab b { font: 600 1rem/1.2 var(--sy-sans); letter-spacing: -0.006em; }
+.cw-tab small { font: 500 0.625rem/1.35 var(--sy-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sy-ink-3); }
+.sy .cw-tab:hover, .sy .cw-tab.is-on { color: var(--sy-ink); }
+.cw-tab.is-on small { color: var(--sy-ink-2); }
+.cw-tab-bar { display: block; align-self: stretch; height: 2px; margin-top: auto; background: var(--sy-line); overflow: hidden; border-radius: 1px; }
+.cw-tab-bar > i { display: block; height: 100%; background: var(--sy-ink); transform-origin: 0 50%; transform: scaleX(0); }
+.cw-tab.is-on .cw-tab-bar > i { transform: scaleX(1); }
+.cw-tab.is-on .cw-tab-bar > i.is-run { animation: cw-prog var(--dur, 7s) linear both; }
+.cw-tab-bar > i.is-held { animation-play-state: paused !important; }
+@keyframes cw-prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.sy .cw-pause { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin-top: 2px; border-radius: 50%; border: 1px solid var(--sy-line-2); color: var(--sy-ink); transition: border-color 0.2s, background-color 0.2s; position: relative; }
+.sy .cw-pause::after { content: ""; position: absolute; inset: -5px; }
+.sy .cw-pause:hover { border-color: var(--sy-ink); background: rgba(17, 36, 63, 0.04); }
+
+/* ── hairline rows ─────────────────────────────────────────────────── */
+.cw-rows { list-style: none; margin: 0; padding: 0; display: grid; column-gap: clamp(24px, 3vw, 40px); }
+.cw-rows.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cw-rows.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cw-rows.is-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cw-rows > li { display: grid; align-content: start; justify-items: start; gap: 5px; padding: 18px 0 22px; border-top: 1px solid var(--sy-line-2); }
+.cw-rows b { font: 600 1.0625rem/1.3 var(--sy-sans); letter-spacing: -0.006em; color: var(--sy-ink); }
+.cw-rows span:not(.sy-st) { font: 400 0.9375rem/1.5 var(--sy-sans); color: var(--sy-ink-2); max-width: 30em; text-wrap: pretty; }
+.cw-rows em { font-style: normal; margin-top: 6px; }
+/* the shared Live and In staging tags fall just under 4.5:1 on tinted paper; a deeper shade of the same colour passes */
+.cw-page .sy-st.is-live { color: color-mix(in srgb, var(--sy-neem) 74%, #000); }
+.cw-page .sy-st.is-demo { color: color-mix(in srgb, var(--sy-blue) 82%, #000); }
+
+/* a caption under a figure, as a map's margin note */
+.cw-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 14px 0 0; font: 400 0.875rem/1.45 var(--sy-sans); color: var(--sy-ink-2); }
+
+@media (max-width: 1100px) {
+  .cw-rows.is-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .cw-hero-in, .cw-hero-in.has-tabs { grid-template-columns: minmax(0, 1fr); grid-template-areas: "art" "tabs" "copy"; grid-template-rows: none; min-height: 0; row-gap: 22px; padding-block: 4px clamp(40px, 8vw, 64px); }
+  .cw-hero-in .cw-hero-copy { align-self: start; }
+  .cw-hero-art { margin-inline: calc(var(--sy-gut) * -0.5); }
+  .cw-hero-tabs { margin-top: 0; }
+  .cw-split, .cw-split.is-flip { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .cw-split > .cw-copy, .cw-split.is-flip > .cw-copy { order: 2; }
+  .cw-art, .cw-split.is-flip .cw-art { order: 1; margin-inline: calc(var(--sy-gut) * -0.5); }
+  .cw-sec { padding-block: clamp(56px, 12vw, 96px); }
+  /* the tabs become a row to swipe */
+  .cw-tablist { grid-auto-columns: minmax(140px, 44%); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 2px; }
+  .cw-tablist::-webkit-scrollbar { display: none; }
+  .cw-tab { scroll-snap-align: start; }
+  .cw-card { width: min(260px, 58%); padding: 10px 12px 11px; }
+}
+@media (max-width: 560px) {
+  /* on a phone a card sits under the painting, overlapping its shore, so the painting stays whole */
+  .cw-card { position: relative; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; width: auto; margin: -22px calc(var(--sy-gut) * 0.5) 0; }
+}
+@media (max-width: 640px) {
+  .cw-rows.is-2, .cw-rows.is-3, .cw-rows.is-4 { grid-template-columns: minmax(0, 1fr); }
+  .cw-rows > li { padding: 15px 0 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cw-cam-move { transition: none; }
+  .cw-pin { translate: none; }
+}
