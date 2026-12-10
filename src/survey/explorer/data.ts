@@ -168,7 +168,8 @@ export function classes(values: (number | null)[], m: Measure) {
   const vs = values.filter((v): v is number => v != null);
   let lo = vs.length ? Math.min(...vs) : 0;
   let hi = vs.length ? Math.max(...vs) : 1;
-  if (m.kind === "count" || m.kind === "sum") lo = 0;
+  // counts start at zero unless every area sits high, when zero would push them all into the top class
+  if ((m.kind === "count" || m.kind === "sum") && lo < hi * 0.4) lo = 0;
   const unit = m.kind === "share" ? 5 : hi - lo > 40 ? 10 : hi - lo > 8 ? 5 : 1;
   lo = Math.floor(lo / unit) * unit;
   hi = Math.ceil(hi / unit) * unit;

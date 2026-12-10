@@ -55,10 +55,12 @@ export type ExplorerProps = {
   compact?: boolean;
   /** Which demonstration dataset to open on. */
   initial?: "canine" | "livestock" | "coldchain";
+  /** The region's accessible name. Give each explorer on a page its own. */
+  label?: string;
   className?: string;
 };
 
-export function Explorer({ compact = false, initial = "canine", className = "" }: ExplorerProps) {
+export function Explorer({ compact = false, initial = "canine", label, className = "" }: ExplorerProps) {
   const uid = useId();
   const root = useRef<HTMLElement | null>(null);
   const [dsId, setDsId] = useState<string>(initial);
@@ -116,7 +118,7 @@ export function Explorer({ compact = false, initial = "canine", className = "" }
   };
 
   return (
-    <section ref={root} className={`xp ${SV_FONTS}${compact ? " is-compact" : ""} ${className}`} aria-label="Data explorer" data-kind={ds.kind} data-drop={drop || undefined} {...dropProps}>
+    <section ref={root} className={`xp ${SV_FONTS}${compact ? " is-compact" : ""} ${className}`} aria-label={label ?? (compact ? "Data explorer preview" : "Data explorer")} data-kind={ds.kind} {...dropProps}>
       <header className="xp-bar-top">
         <span className="xp-mark" aria-hidden><i /><i /><i /></span>
         <p className="xp-name"><span className="xp-name-k">Explorer</span><span className="xp-name-d">{ds.name}</span></p>
@@ -128,7 +130,7 @@ export function Explorer({ compact = false, initial = "canine", className = "" }
       <p className="xp-vh" aria-live="polite" aria-atomic="true">{said}</p>
 
       <div className="xp-body">
-        <nav className="xp-sets" aria-label="Datasets">
+        <div className="xp-sets" role="group" aria-label="Datasets">
           <p className="xp-cap">Datasets</p>
           <ul>
             {tabs.map((d) => (
@@ -141,7 +143,7 @@ export function Explorer({ compact = false, initial = "canine", className = "" }
               </li>
             ))}
           </ul>
-        </nav>
+        </div>
 
         {!compact ? (
           <div className="xp-cols">

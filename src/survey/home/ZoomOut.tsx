@@ -113,7 +113,9 @@ const CELLS = (() => {
 
 /* ── level 2: the city on a painted region, among others that could keep the same record ── */
 const S_CITY = 5;                                  // the city is a fifth of its own size here
-const REGION = [blob([0, 0], 820, 520, 3, 0.11), blob([-30, 16], 760, 480, 8, 0.12), blob([24, -10], 640, 400, 21, 0.14)];
+const REGION = [blob([0, 0], 820, 520, 3, 0.11), blob([-22, 14], 790, 494, 8, 0.12)];
+/* the pigment's mottle: paper-grain noise, drawn once as an image so it costs nothing to scale */
+const MOTTLE = `data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.007 .011' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .43 0 0 0 0 .25 0 0 0 .9 -.36'/></filter><rect width='420' height='420' filter='url(#n)'/></svg>")}`;
 const OTHERS: Blob[] = [
   blob([-430, -250], 92, 66, 31, 0.16), blob([-520, 110], 66, 50, 32, 0.16), blob([-230, 290], 80, 56, 33, 0.16), blob([250, -300], 72, 54, 34, 0.16),
   blob([500, -70], 96, 70, 35, 0.16), blob([360, 280], 66, 50, 36, 0.16), blob([-110, -340], 50, 40, 37, 0.16), blob([110, 360], 48, 36, 38, 0.16),
@@ -129,8 +131,8 @@ const link = ([a, b]: [Blob, Blob]) => {
 };
 
 /* ── level 3: five kinds of institution round the record ── */
-const S_REGION = 3;
-const RING = 360;
+const S_REGION = 3.6;
+const RING = 430;
 const KINDS = ["Municipal bodies", "Veterinary services", "Laboratories", "Research groups", "Public health units"];
 const KIND_AT: P2[] = KINDS.map((_, i) => { const a = ((-90 + i * 72) * Math.PI) / 180; return [f1(RING * Math.cos(a)), f1(RING * Math.sin(a))]; });
 const CORE: Blob = { ...REGION[0], rx: REGION[0].rx / S_REGION, ry: REGION[0].ry / S_REGION };
@@ -151,16 +153,16 @@ function Stage({ level }: { level: number }) {
       <div className="zo-l is-3">
         <svg viewBox={VB} preserveAspectRatio="xMidYMid meet" aria-hidden focusable="false">
           <circle className="zo-ring" r={RING} />
-          {KIND_AT.map((p, i) => { const q = edgeToward(CORE, p, 16), e: P2 = [p[0] * (1 - 30 / RING), p[1] * (1 - 30 / RING)]; return <path key={i} className="zo-spoke" d={`M${f1(q[0])} ${f1(q[1])}L${f1(e[0])} ${f1(e[1])}`} />; })}
+          {KIND_AT.map((p, i) => { const q = edgeToward(CORE, p, 16), e: P2 = [p[0] * (1 - 34 / RING), p[1] * (1 - 34 / RING)]; return <path key={i} className="zo-spoke" d={`M${f1(q[0])} ${f1(q[1])}L${f1(e[0])} ${f1(e[1])}`} />; })}
         </svg>
-        <ul className="zo-kinds">{KINDS.map((k, i) => <li key={k} className={`zo-kind is-${i}`} style={at(KIND_AT[i])}><i />{k}</li>)}</ul>
-        <span className="zo-note is-3" style={at([0, CORE.ry + 42])}>One record</span>
       </div>
 
       {/* 2 · the region, and the other cities on it */}
       <div className="zo-l is-2">
         <svg viewBox={VB} preserveAspectRatio="xMidYMid meet" aria-hidden focusable="false">
+          <defs><pattern id="zo-mottle" patternUnits="userSpaceOnUse" width="420" height="420"><image href={MOTTLE} width="420" height="420" /></pattern></defs>
           {REGION.map((b, i) => <path key={i} className={`zo-wash is-${i}`} d={outline(b)} />)}
+          <path className="zo-wash is-m" d={outline(REGION[0])} />
           {LINKS.map((l, i) => <path key={i} className="zo-link" d={link(l)} />)}
           <path className="zo-other" d={OTHER_DOTS} />
         </svg>
@@ -187,6 +189,12 @@ function Stage({ level }: { level: number }) {
         <span className="zo-tag" style={at(toStage(WARD_DOGS[2]))}>Subject 0417</span>
       </div>
 
+      {/* 3 again · the institutions' names ride with the ring, above everything they surround */}
+      <div className="zo-l is-3">
+        <ul className="zo-kinds">{KINDS.map((k, i) => <li key={k} className={`zo-kind is-${i}`} style={at(KIND_AT[i])}><i />{k}</li>)}</ul>
+        <span className="zo-note is-3" style={at([0, CORE.ry + 40])}>One record</span>
+      </div>
+
       {/* what is fixed to the frame, not the ground */}
       <span className="sy-st is-demo zo-illus">Illustrative</span>
       <div className="zo-legend" data-level={level}>
@@ -198,6 +206,11 @@ function Stage({ level }: { level: number }) {
     </div>
   );
 }
+
+const Now = ({ l }: { l: Level }) => <>
+  <p className="zo-now-h"><b>{l.name}</b><span className={`sy-st ${l.now ? "is-live" : "is-ahead"}`}>{l.now ? "Today" : "Where this goes"}</span></p>
+  <p className="zo-now-p">{l.line}</p>
+</>;
 
 /** Whether the camera follows the page: scroll timelines, the maths the camera needs, and motion welcome. Mirrors the @supports and @media in zoomout.css. */
 function useCamera() {
@@ -274,9 +287,10 @@ export function ZoomOut({
                   </div>
                 ))}
               </div>
-              <div className="zo-now" aria-live="polite">
-                <p className="zo-now-h"><b>{L.name}</b><span className={`sy-st ${L.now ? "is-live" : "is-ahead"}`}>{L.now ? "Today" : "Where this goes"}</span></p>
-                <p className="zo-now-p">{L.line}</p>
+              {/* every level's words are laid in the same place, unseen, so the panel keeps one height while the camera moves */}
+              <div className="zo-now zo-stack">
+                {LEVELS.map((l) => <div key={l.name} className="zo-size" aria-hidden><Now l={l} /></div>)}
+                <div aria-live="polite"><Now l={L} /></div>
               </div>
               <div className="zo-read">
                 <p className="zo-read-h">What the record holds<span className="sy-st is-demo">Illustrative</span></p>
@@ -284,7 +298,10 @@ export function ZoomOut({
                   {READ.map((r, i) => (
                     <div key={r.label} style={{ "--v0": r.v[0], "--v1": r.v[1], "--v2": r.v[2], "--v3": r.v[3] } as CSSProperties}>
                       <dt>{r.label}</dt>
-                      <dd><span>{L.read[i]}</span><i className="zo-bar" aria-hidden><i /></i></dd>
+                      <dd>
+                        <span className="zo-stack">{LEVELS.map((l) => <span key={l.name} className="zo-size" aria-hidden>{l.read[i]}</span>)}<span>{L.read[i]}</span></span>
+                        <i className="zo-bar" aria-hidden><i /></i>
+                      </dd>
                     </div>
                   ))}
                 </dl>

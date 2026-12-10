@@ -240,7 +240,8 @@ export function ChartView({ ds, rows, m, by, bys, setBy, selected, onPick, perio
   const shown = data.slice(0, cap);
   // on a fixed stage the rows share the height; in a flowing column each row is a full touch target
   const fixed = !narrow || !!compact;
-  const rowH = fixed ? Math.max(15, Math.min(40, size.h / Math.max(1, shown.length))) : 44;
+  // never under 24px, the smallest target WCAG 2.2 allows; past that the bars scroll under a pinned axis
+  const rowH = fixed ? Math.max(24, Math.min(40, (size.h - 42) / Math.max(1, shown.length))) : 44;
   const top = Math.max(0, ...shown.map((d) => d.v ?? 0));
   const max = m.kind === "share" ? Math.min(100, niceMax(top)) : niceMax(top);
   const tk = ticks(max, narrow || compact ? 3 : 5).filter((t) => !additive(m) || Number.isInteger(t));
@@ -259,6 +260,7 @@ export function ChartView({ ds, rows, m, by, bys, setBy, selected, onPick, perio
       note={<>n = {int(n)} {ds.records}{data.length > shown.length ? `. ${shown.length} of ${data.length} shown, highest first` : ""}{by.order ? ". Ranges include their lower end" : ""}{m.kind === "share" || m.kind === "mean" ? `. Groups under ${MIN_N} are not drawn` : ""}. {source(ds)}</>}>
       <div className="xp-bars" style={style} data-fixed={fixed || undefined}>
         <div className="xp-plot" ref={ref}>
+          <div className="xp-plot-in">
           <div className="xp-grid" aria-hidden>
             {tk.map((t) => <span key={t} style={{ left: x(t) }} data-zero={t === 0 || undefined} />)}
           </div>
@@ -277,10 +279,11 @@ export function ChartView({ ds, rows, m, by, bys, setBy, selected, onPick, perio
               );
             })}
           </ol>
-        </div>
-        <div className="xp-xaxis" aria-hidden>
-          <div className="xp-xaxis-ticks">{tk.map((t) => <i key={t} style={{ left: x(t) }}>{fmt(t, m, false)}</i>)}</div>
-          <p className="xp-axis-t">{m.axis}</p>
+          </div>
+          <div className="xp-xaxis" aria-hidden>
+            <div className="xp-xaxis-ticks">{tk.map((t) => <i key={t} style={{ left: x(t) }}>{fmt(t, m, false)}</i>)}</div>
+            <p className="xp-axis-t">{m.axis}</p>
+          </div>
         </div>
       </div>
       {narrow && !compact && !by.order && data.length > 10 ? (
@@ -366,6 +369,11 @@ export function TimelineView({ ds, rows, m, range, setRange, narrow }: { ds: Dat
           <input type="range" min={0} max={N - 1} step={1} value={a} aria-label="Window start" aria-valuetext={monthLabel(ds.months[a])} onChange={(e) => set(Math.min(+e.target.value, b), b)} />
           <input type="range" min={0} max={N - 1} step={1} value={b} aria-label="Window end" aria-valuetext={monthLabel(ds.months[b])} onChange={(e) => set(a, Math.max(+e.target.value, a))} />
         </div>
+        <table className="xp-vh">
+          <caption>{`${m.label} by month`}</caption>
+          <thead><tr><th scope="col">Month</th><th scope="col">{m.label}</th><th scope="col">n</th></tr></thead>
+          <tbody>{series.map((p, i) => <tr key={i}><th scope="row">{monthLabel(ds.months[i])}</th><td>{p.v == null ? (p.n ? "too few to show" : "none") : fmt(p.v, m)}</td><td>{p.n}</td></tr>)}</tbody>
+        </table>
         <p className="xp-range-read"><span>Window</span>{rangeLabel(ds.months[a], ds.months[b])}{range ? null : <em> · whole period</em>}</p>
       </div>
     </Fig>

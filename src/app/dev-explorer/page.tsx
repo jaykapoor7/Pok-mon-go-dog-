@@ -9,6 +9,7 @@ export default function Page() {
         <h1 style={{ font: "600 1.4rem var(--sy-sans)" }}>Explorer (temporary dev route)</h1>
         <Explorer />
         <div style={{ maxWidth: 620 }}><Explorer compact initial="coldchain" /></div>
+        <div style={{ maxWidth: 1000 }}><Explorer compact initial="livestock" label="Data explorer preview, wide" /></div>
       </main>
     </div>
   );

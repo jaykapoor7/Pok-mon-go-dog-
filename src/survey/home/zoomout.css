@@ -24,11 +24,11 @@
   position: relative; overflow: hidden; isolation: isolate; container: zo / size;
   width: 100%; height: min(66.667cqw, calc(100svh - var(--sy-nav-h) - 96px)); min-height: 340px;
   border-radius: 10px; background: var(--sy-paper); box-shadow: inset 0 0 0 1px var(--sy-line), 0 24px 48px -36px rgba(17, 36, 63, 0.45);
-  --zo-c: calc(1.94591 * clamp(0, var(--zo-z), 1) + 1.60944 * clamp(0, var(--zo-z) - 1, 1) + 1.09861 * clamp(0, var(--zo-z) - 2, 1));
+  --zo-c: calc(1.94591 * clamp(0, var(--zo-z), 1) + 1.60944 * clamp(0, var(--zo-z) - 1, 1) + 1.28093 * clamp(0, var(--zo-z) - 2, 1));
 }
 .zo-stage::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--sy-line-2); pointer-events: none; }
 .zo-l { position: absolute; inset: 0; transform-origin: 50% 50%; scale: exp(var(--zo-l) - var(--zo-c)); }
-.zo-l.is-0 { --zo-l: 0; } .zo-l.is-1 { --zo-l: 1.94591; } .zo-l.is-2 { --zo-l: 3.55535; } .zo-l.is-3 { --zo-l: 4.65396; }
+.zo-l.is-0 { --zo-l: 0; } .zo-l.is-1 { --zo-l: 1.94591; } .zo-l.is-2 { --zo-l: 3.55535; } .zo-l.is-3 { --zo-l: 4.83628; }
 .zo-l svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 /* anything placed in stage units: 1200 units is the stage's shorter side */
 .zo-dog, .zo-tag, .zo-note, .zo-kind { position: absolute; left: calc(50% + var(--x) * 1cqmin / 12); top: calc(50% + var(--y) * 1cqmin / 12); }
@@ -39,14 +39,15 @@
   clip-path: circle(calc((308 + 1100 * (1 - var(--k)) * (1 - var(--k))) * 1cqmin / 12) at 50% 50%);
   opacity: clamp(0, (2.6 - var(--zo-z)) * 2, 1);
 }
-.zo-ward { position: absolute; left: 50%; top: 50%; width: calc(3600 * 1cqmin / 12); translate: -47% -50%; }
+/* the painting's grain is in its alpha: paper behind it keeps the city underneath from showing through */
+.zo-ward { position: absolute; left: 50%; top: 50%; width: calc(3600 * 1cqmin / 12); translate: -47% -50%; background: var(--sy-paper); }
 .zo-ward picture, .zo-ward img { display: block; width: 100%; height: auto; }
 .zo-dog { width: clamp(16px, 44 * 1cqmin / 12, 26px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: rgba(7, 86, 214, 0.16); box-shadow: inset 0 0 0 1.8px var(--sy-blue), 0 0 0 1.5px rgba(252, 251, 247, 0.85); }
 .zo-tag { translate: -50% calc(-100% - 20px); white-space: nowrap; font: 500 0.6875rem/1 var(--sy-mono); letter-spacing: 0.04em; color: var(--sy-blue); background: var(--sy-card); border: 1px solid var(--sy-blue); border-radius: 3px; padding: 5px 7px 4px; box-shadow: 0 6px 14px -8px rgba(17, 36, 63, 0.5); }
 .zo-tag::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 8px; background: var(--sy-blue); }
 
 /* 1 · the city: round areas shaded by coverage, the hatched ones not recorded yet */
-.zo-l.is-1 { opacity: clamp(0, var(--zo-z) * 8, 1); }
+.zo-l.is-1 { opacity: clamp(0, var(--zo-z) * 1.6, 1); }
 .zo-cell { stroke: none; }
 .zo-cell.is-n0 { stroke: rgba(17, 36, 63, 0.3); stroke-width: 2; }
 .zo-cell.is-n1 { fill: #d8e7de; } .zo-cell.is-n2 { fill: #a9cfc1; } .zo-cell.is-n3 { fill: #63a897; } .zo-cell.is-n4 { fill: #23857a; } .zo-cell.is-n5 { fill: var(--sy-neem); }
@@ -55,13 +56,16 @@
 
 /* 2 · a painted region: three washes laid over one another, pooling darker where they overlap */
 .zo-wash { stroke-linejoin: round; }
-.zo-wash.is-0 { fill: #e7d9bb; stroke: rgba(150, 118, 70, 0.22); stroke-width: 4; }
-.zo-wash.is-1 { fill: rgba(214, 192, 150, 0.32); }
-.zo-wash.is-2 { fill: rgba(205, 180, 134, 0.22); }
+.zo-wash.is-0 { fill: #ebe1c9; stroke: rgba(150, 118, 70, 0.3); stroke-width: 3; }
+.zo-wash.is-1 { fill: rgba(206, 184, 140, 0.2); stroke: rgba(150, 118, 70, 0.16); stroke-width: 2; }
+.zo-wash.is-m { fill: url(#zo-mottle); }
+/* the other cities and the ties between them arrive as the region does */
+.zo-link, .zo-other { opacity: clamp(0, (var(--zo-z) - 1.35) * 2.5, 1); }
 .zo-link { fill: none; stroke: rgba(17, 36, 63, 0.42); stroke-width: 2.4; stroke-dasharray: 7 8; stroke-linecap: round; }
 .zo-other { fill: rgba(17, 36, 63, 0.24); }
 
-/* 3 · the ring of institutions round the record */
+/* 3 · the ring of institutions round the record, faded in as it comes into place */
+.zo-l.is-3 { opacity: clamp(0, (var(--zo-z) - 2.3) * 2.5, 1); }
 .zo-ring { fill: none; stroke: rgba(17, 36, 63, 0.3); stroke-width: 2.2; }
 .zo-spoke { fill: none; stroke: rgba(17, 36, 63, 0.45); stroke-width: 2.2; stroke-dasharray: 6 8; stroke-linecap: round; }
 .zo-kinds { list-style: none; margin: 0; padding: 0; }
@@ -69,7 +73,7 @@
 .zo-kind i { flex: none; width: 10px; height: 10px; border-radius: 2px; background: #314b84; }
 
 /* labels that belong to one level: there at their own level, gone a quarter-step either side */
-.zo-note { translate: -50% -50%; white-space: nowrap; font: 500 0.6875rem/1 var(--sy-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sy-ink); padding: 4px 7px 3px; border-radius: 3px; background: rgba(252, 251, 247, 0.92); }
+.zo-note { translate: -50% -50%; white-space: nowrap; font: 500 0.6875rem/1 var(--sy-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sy-on-night); padding: 5px 8px 4px; border-radius: 3px; background: var(--sy-ink); box-shadow: 0 6px 14px -8px rgba(17, 36, 63, 0.6); }
 .zo-note.is-1 { opacity: clamp(0, 1.2 - 4.8 * max(var(--zo-z) - 1, 1 - var(--zo-z)), 1); }
 .zo-note.is-2 { opacity: clamp(0, 1.2 - 4.8 * max(var(--zo-z) - 2, 2 - var(--zo-z)), 1); }
 .zo-note.is-3 { opacity: clamp(0, 1.2 - 4.8 * (3 - var(--zo-z)), 1); }
@@ -104,10 +108,13 @@
 .zo-group.is-ahead .zo-step { border-left-style: dashed; }
 .zo-group.is-ahead .zo-step[aria-pressed="true"] { border-left-style: solid; }
 
-.zo-now { display: grid; gap: 8px; }
+.zo-stack { display: grid; }
+.zo-stack > * { grid-area: 1 / 1; min-width: 0; }
+.zo-size { visibility: hidden; }
+.zo-now > div { display: grid; gap: 8px; align-content: start; }
 .zo-now-h { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; }
 .zo-now-h b { font: 600 1.125rem/1.2 var(--sy-sans); letter-spacing: -0.01em; color: var(--sy-ink); }
-.zo-now-p { margin: 0; min-height: 4.5em; font: 400 1rem/1.5 var(--sy-sans); color: var(--sy-ink-2); text-wrap: pretty; }
+.zo-now-p { margin: 0; font: 400 1rem/1.5 var(--sy-sans); color: var(--sy-ink-2); text-wrap: pretty; }
 
 .zo-read { display: grid; gap: 14px; padding-top: 18px; border-top: 1px solid var(--sy-line); }
 .zo-read-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; font: 500 0.6875rem/1.2 var(--sy-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sy-ink-2); }
@@ -134,11 +141,11 @@
   .zo-group.is-ahead .zo-step { border-top-style: dashed; }
   .zo-group.is-ahead .zo-step[aria-pressed="true"] { border-top-style: solid; }
   .sy .zo-step[aria-pressed="true"] { border-top-color: var(--sy-ink); }
-  .zo-now-p { min-height: 3em; font-size: 0.9375rem; }
+  .zo-now-p { font-size: 0.9375rem; }
   .zo-read { padding-top: 12px; gap: 10px; }
   .zo-read dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .zo-read dl > div { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 3px; }
-  .zo-read dd { grid-template-rows: 1fr auto; }
+  .zo-read dl > div { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 3px; align-items: stretch; }
+  .zo-read dd { grid-template-rows: 1fr auto; gap: 6px; }
   .zo-read dd > span { font-size: 0.875rem; }
   .zo-read dt { font-size: 0.75rem; }
 }
