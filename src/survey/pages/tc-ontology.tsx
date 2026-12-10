@@ -62,7 +62,17 @@ export function TcOntology() {
               <header>{s.card.head}<Demo /></header>
               <dl>{s.card.rows.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
             </div>
-          ) : null} />
+          ) : null}
+          below={
+            /* on a phone the five kinds are a swipe row right under the painting, so the camera stays in view */
+            <div className="tc-kinds-row" role="group" aria-label="The five kinds of thing">
+              {KINDS.map((x) => (
+                <button key={x.k} type="button" aria-pressed={sel === x.k} onClick={() => setSel(sel === x.k ? null : x.k)}>
+                  <b>{x.name}</b><span>{x.line}</span>
+                </button>
+              ))}
+            </div>
+          } />
       }>
       <ul className="cw-rows tc-kinds" aria-label="The five kinds of thing">
         {KINDS.map((x) => (

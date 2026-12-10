@@ -23,7 +23,7 @@ import { StageMark } from "../PlatformBits";
 import { CLAIMS, DOG, RATE, rupees } from "../story";
 import { Dot, Flow, Line, Poly, Ring, arc, at, base, man, polyOf, top } from "./pf-marks";
 import { PfNext, PfScene, PfStory, useOnScreen, type NextItem } from "./pf-scene";
-import { NEXT_NOTE, PfCard, PfRows, ShownHere } from "./pf-shared";
+import { PfCard, PfRows, ShownHere } from "./pf-shared";
 
 /* ── Hero: four sources, one record ─────────────────────────────────── */
 const W = man("world");
@@ -34,14 +34,13 @@ const SRC: { id: string; name: string; tip: [number, number] }[] = [
   { id: "office", name: "Claim sheet", tip: top(W, "office", 10) },
   { id: "market", name: "Field photo", tip: top(W, "market", 6) },
 ];
-const HERO_CLAIM = CLAIMS[0];
 
 export function SgHero() {
   const paths = SRC.map((s) => arc(base(W, s.id), SUBJ, s.id === "market" ? 0.16 : 0.24));
   return (
-    <PfScene art="world" eager ratio={[1.1, 0.98]} zoomPhone={0.78} cardAt="br" sizes="(max-width: 960px) 200vw, 1500px"
+    <PfScene art="world" eager ratio={[1.1, 0.98]} cardAt="br" sizes="(max-width: 960px) 200vw, 1500px"
       label="A painted city, its hospital, government office, veterinary centre and market street. A line runs from each to one animal by the bridge, where four sources join one record."
-      cams={[[1720, 880, 1420]]}
+      cams={[[1720, 880, 1420]]} camsPhone={[[1682, 840, 1300]]}
       layers={[<>
         {SRC.map((s, k) => <Ring key={s.id} c={base(W, s.id)} r={30} i={k} />)}
         {paths.map((d, k) => <Line key={k} d={d} i={k} />)}
@@ -49,14 +48,14 @@ export function SgHero() {
         <Ring c={SUBJ} r={70} i={6} />
         <Ring c={SUBJ} r={26} i={7} fill />
       </>]}
-      pins={[...SRC.map((s, k) => ({ at: s.tip, text: s.name, i: k })), { at: [SUBJ[0], SUBJ[1] - 30], text: HERO_CLAIM.animal, tone: "pf" as const, i: 5 }]}
+      pins={[...SRC.map((s, k) => ({ at: s.tip, text: s.name, i: k })), { at: [SUBJ[0], SUBJ[1] - 30], text: DOG.id, tone: "pf" as const, i: 5 }]}
       card={
-        <PfCard title={<span className="sy-code">{HERO_CLAIM.animal}</span>} className="sg-rec" sub="One record, four sources">
+        <PfCard title={<span className="sy-code">{DOG.id}</span>} className="sg-rec" sub="One record, four sources">
           <PfRows rows={[
-            ["Surgery register", "Sterilised 1 Sep"],
-            ["Field photo", "Seen 3 Sep, 6:58 am"],
+            ["Field photo", "Seen 28 Aug, 6:58 am"],
             ["Hospital register", "Bite report, to confirm", "warn"],
-            ["Claim sheet", `${HERO_CLAIM.ref}, ${rupees(RATE)}`],
+            ["Surgery register", "Sterilised 2 Sep"],
+            ["Claim sheet", `${CLAIMS[3].ref}, ${rupees(RATE)}`],
           ]} />
           <p className="pf-card-foot"><span>Each value names its source</span></p>
         </PfCard>
@@ -97,14 +96,15 @@ export function SgStory() {
           </PfCard>) },
         { name: "Govern", line: "Each institution opens only what it is allowed to, and every value keeps its source.", card: (
           <PfCard title="Viewing as the hospital" sub="The same record, opened by one institution">
-            <PfRows rows={[["Animal", "Dog, female, adult", "ok"], ["Rabies vaccine", `${DOG.vaccinated}`, "ok"], ["Bite report", "30 Aug, to confirm", "ok"], ["Where", "The banyan", "ok"], ["Field visit", <><Lock size={11} aria-hidden />Not open</>, "shut"], ["Claim", <><Lock size={11} aria-hidden />Not open</>, "shut"]]} />
-            <p className="pf-card-foot"><span><b>4 of 6</b> fields open. The record does not change.</span></p>
+            <PfRows rows={[["Animal", "Dog, female, adult", "ok"], ["Rabies vaccine", DOG.vaccinated, "ok"], ["Bite report", "30 Aug, to confirm", "ok"], ["Field visit", <><Lock size={11} aria-hidden />Not open</>, "shut"], ["Claim", <><Lock size={11} aria-hidden />Not open</>, "shut"]]} />
+            <p className="pf-card-foot"><span><b>3 of 5</b> fields open. The record does not change.</span></p>
           </PfCard>) },
       ]}
       scene={{
-        art: "ward", ratio: [1.28, 1.02], zoomPhone: 0.74, sizes: "(max-width: 960px) 220vw, 1600px", cardAt: "br",
+        art: "ward", ratio: [1.28, 1.02], sizes: "(max-width: 960px) 220vw, 1600px", cardAt: "br",
         label: "The painted ward. Each capability adds its own layer: the places where sources are kept, a suggested match, the links of one animal's history, and what the hospital may open.",
-        cams: [[1240, 930, 1900], [1240, 980, 1150], [1200, 880, 1500], [1240, 860, 1750]],
+        cams: [[1240, 930, 1900], [1240, 980, 1150], [1160, 900, 1500], [1300, 980, 1900]],
+        camsPhone: [[1160, 820, 1700], [1140, 950, 900], [1158, 860, 1300], [1290, 860, 1600]],
         layers: [
           <>{["abc", "hospital", "office"].map((id, k) => <Poly key={id} pts={polyOf(V, id)} i={k} />)}<Ring c={base(V, "team-1")} r={34} i={3} /></>,
           <><Ring c={base(V, "abc")} r={40} /><Ring c={DOGP} r={30} i={1} /><Line d={arc(base(V, "abc"), DOGP, 0.32)} dash /></>,
@@ -116,7 +116,7 @@ export function SgStory() {
           { at: top(V, "office", 20), text: "Claim sheets", l: 0 }, { at: top(V, "team-1", 10), text: "Field photos", l: 0 },
           { at: [reg[0] - 120, reg[1] + 70], text: "Register, line 3", tone: "pf", l: 1, below: true }, { at: [DOGP[0], DOGP[1] - 26], text: "Field record, 28 Aug", tone: "pf", l: 1 }, { at: mid, text: "Same animal?", tone: "pf", l: 1, below: true },
           { at: [DOGP[0], DOGP[1] - 22], text: DOG.id, tone: "pf", l: 2 },
-          { at: top(V, "hospital", 40), text: "Viewing as: the hospital", tone: "pf", l: 3 }, { at: top(V, "office", 20), text: <><Lock size={10} aria-hidden />Claims: closed</>, l: 3 },
+          { at: top(V, "hospital", 40), text: "Viewing as: the hospital", tone: "pf", l: 3 }, { at: [base(V, "office")[0] + 130, top(V, "office", 10)[1]], text: <><Lock size={10} aria-hidden />Claims: closed</>, l: 3 },
         ],
       }} />
   );
@@ -170,9 +170,9 @@ function Register() {
 export function SgToday() {
   const yard = ["d-abc-1", "d-abc-2", "d-abc-3"];
   return (
-    <PfScene art="centre" ratio={[1.16, 1.02]} zoomPhone={0.86} cardAt="br" className="sg-today"
+    <PfScene art="centre" ratio={[1.16, 1.02]} cardAt="br" className="sg-today"
       label="The animal birth control centre, painted. Its building is outlined and the dogs in its yard are ringed. Its paper surgery register lies on the painting, being read line by line."
-      cams={[[700, 500, 1180]]}
+      cams={[[880, 540, 1240]]} camsPhone={[[600, 520, 1000]]}
       layers={[<><Poly pts={polyOf(C, "abc")} />{yard.map((d, k) => <Ring key={d} c={base(C, d)} r={30} i={k + 1} tone={at(C, d).tag ? "ok" : "pf"} fill={!!at(C, d).tag} />)}</>]}
       pins={[{ at: top(C, "abc", 70), text: "Animal birth control centre", tone: "name" }, { at: top(C, "vet", 12), text: "Surgery register, kept here", tone: "pf" }]}
       card={<Register />} />
@@ -187,7 +187,7 @@ export function SgNext() {
     { field: "Livestock", tag: "Emerging", art: "farm", cam: [640, 610, 1000], label: "The dairy farm, painted, with its herd ringed and the farm outlined.",
       line: "A herd register and a laboratory's results could resolve to the same animals, each value naming its source.",
       layer: <><Poly pts={polyOf(F, "farm-dairy")} />{cows.map((c, k) => <Ring key={c} c={base(F, c)} r={22} i={k + 1} />)}</>, pin: { at: top(F, "farm-dairy", 50), text: "Herd register" } },
-    { field: "Public health", tag: "Emerging", art: "world", cam: [1500, 800, 640], label: "The district hospital and the veterinary centre, painted, with a cold-chain route drawn between them.",
+    { field: "Public health", tag: "Emerging", art: "world", cam: [1560, 735, 780], label: "The district hospital and the veterinary centre, painted, with a cold-chain route drawn between them.",
       line: "Vaccine batches could be followed from store to clinic, with every temperature reading attached.",
       layer: <><Poly pts={polyOf(W, "hospital")} /><Line d={arc(base(W, "office"), base(W, "hospital"), 0.2)} /><Line d={arc(base(W, "hospital"), base(W, "vetcentre"), 0.25)} i={1} /><Dot c={base(W, "office")} r={9} /><Dot c={base(W, "vetcentre")} r={9} i={2} /></>,
       pin: { at: top(W, "hospital", 20), text: "Batch 0417" } },
@@ -195,10 +195,5 @@ export function SgNext() {
       line: "Datasets held by several institutions could be studied together, each under its owner's rules.",
       layer: <><Poly pts={polyOf(L, "lab")} />{[[180, 980], [1380, 960], [1360, 140]].map((p, k) => <Line key={k} d={arc(p, base(L, "lab"), 0.15)} i={k} />)}</>, pin: { at: top(L, "lab", 10), text: "Three datasets, one study" } },
   ];
-  return (
-    <>
-      <PfNext items={items} />
-      <p className="pf-foot">{NEXT_NOTE}</p>
-    </>
-  );
+  return <PfNext items={items} />;
 }

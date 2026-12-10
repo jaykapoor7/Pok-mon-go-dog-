@@ -1,156 +1,118 @@
-/* /our-story: why Junewell exists and what it is building. The whole
-   ward as the opening; the thesis as a story the page scrolls through
-   (work, data, intelligence, work again), each step a different reading
-   of the painted ward; the first domain and the general foundation as a
-   drawn map; the working rules as things to try; and where the company
-   stands, counted from platforms.ts and the partner list the customers
-   page keeps. Nothing here is a claim the previous page did not make. */
+/* /our-story: who Junewell is, in a few lines. The connected world with
+   the first domain's institutions joined to one record, and the company
+   stated plainly beside it; how it began, on the plot where a street
+   animal is first recorded; and where the company stands, said as the
+   record says it. Every fact here was on the previous page: nothing is
+   added about founders, funding, team or history. */
 
 import type { CSSProperties } from "react";
 import { fieldPartnerStrip } from "@/sp3/customers";
-import { arc, lattice, ring, type Area } from "../geo";
-import { Crop, FxCta, FxDark, FxHero, FxPage, FxSec, Btn, Go, Wrap } from "../fx/parts";
-import { Reveal } from "../fx/Reveal";
-import { Scene, dogs, manifest, thing } from "../fx/Scene";
-import { Glyph } from "../PlatformBits";
-import { FOUNDATION, PLATFORMS, STAGES } from "../platforms";
-import { DOG } from "../story";
-import { CoPano } from "./co-pano";
+import { arc } from "../geo";
+import { Btn, FxCta, FxPage, Go } from "../fx/parts";
+import { dogs, manifest, thing } from "../fx/Scene";
+import worldJson from "../art/world.json";
+import { STAGE_LABEL } from "../platforms";
+import { Cam, Demo, Hero, Pin, Rows, Sec } from "./cw";
 import "./co.css";
 
+/* cw.tsx is a client module, so this server page keeps its own stagger helper */
 const V = (i: number) => ({ "--i": i }) as CSSProperties;
 
-/* the banyan's areas, counted from the painting: the same round areas the product draws */
-const B = manifest("banyan");
-const GRID = lattice(B, dogs(B), 12, [-9, -15]);
-const AREAS = GRID.cover((a: Area) => a.c[0] > 150 && a.c[0] < B.w - 150 && a.c[1] > 250 && a.c[1] < B.h - 110, 8);
-const blank = (a: Area) => a.n === 0 && a.map[0] > 12;
-const HERE = [...GRID.cells.values()].sort((a, b) => b.n - a.n)[0];
-const HERE_DONE = dogs(B).filter((d) => d.tag === "notch" && Math.hypot(d.map[0] - HERE.map[0], d.map[1] - HERE.map[1]) <= 12.1).length;
+/* the world: where the first domain's institutions stand, each holding part of one record */
+type Spot = { id: string; base: number[]; at: number[] };
+const WM = worldJson as unknown as { w: number; h: number; places: Spot[] };
+const WP = (id: string) => WM.places.find((p) => p.id === id)!;
+const HUB = WP("vetcentre");
+const HELD = [WP("office"), WP("hospital"), WP("lab")];
 
-function Work() {
-  return (
-    <Scene art="plot" sizes="(max-width: 960px) 100vw, 60vw" className="co-scene"
-      card={<div className="sy-card"><header><b className="sy-code">{DOG.id}</b><span className="co-chip">New record</span></header><dl><div><dt>Captured</dt><dd>Photo, place and time</dd></div><div><dt>By</dt><dd>Field team, on a phone</dd></div><div><dt>Signal</dt><dd>None needed</dd></div></dl></div>}
-      pins={(m) => [
-        { at: [thing(m, "team-1").at[0], thing(m, "team-1").at[1] - 12], text: "Field team", tone: "name" },
-        { at: [thing(m, "d-plot-1").at[0], thing(m, "d-plot-1").at[1] - 12], text: "Recorded where it lives", tone: "id" },
-      ]}>
-      {(m) => <>
-        {dogs(m).map((d, i) => <ellipse key={d.id} className={`fx-ring${d.tag === "notch" ? " is-neem" : ""}`} style={V(i)} cx={d.base[0]} cy={d.base[1]} rx="30" ry="18.6" />)}
-        <path className="fx-route is-blue" pathLength={1} d={arc(thing(m, "team-1").base, thing(m, "d-plot-1").base, 0.5)} />
-        <path className="fx-route is-blue" style={V(2)} pathLength={1} d={arc(thing(m, "team-2").base, thing(m, "d-mother").base, 0.4)} />
-      </>}
-    </Scene>
-  );
-}
-function Data() {
-  return (
-    <Scene art="banyan" sizes="(max-width: 960px) 100vw, 60vw" className="co-scene"
-      card={<div className="sy-card"><header><b>The banyan area</b><span className="co-chip">Counted from records</span></header><dl><div><dt>Animals on record</dt><dd>{HERE.n}</dd></div><div><dt>Sterilised</dt><dd>{HERE_DONE} of {HERE.n}</dd></div><div><dt>East of the market</dt><dd className="co-none">Not surveyed</dd></div></dl></div>}>
-      {(m) => <>
-        <defs><pattern id="co-hatch-b" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="11" stroke="#11243f" strokeWidth="2.4" opacity="0.5" /></pattern></defs>
-        {AREAS.map((a, i) => <ellipse key={a.key} className={`fx-area ${blank(a) ? "is-hatch" : a.n ? `is-${Math.min(a.n, 3)}` : ""}`} style={{ ...V(i), ...(blank(a) ? { fill: "url(#co-hatch-b)" } : {}) }} cx={a.c[0]} cy={a.c[1]} rx={GRID.rx} ry={GRID.ry} />)}
-        {AREAS.filter((a) => a.n > 0).map((a) => <text key={a.key} className="co-n" x={a.c[0]} y={a.c[1] + 11}>{a.n}</text>)}
-        {dogs(m).map((d) => <ellipse key={d.id} className="fx-ring is-fill" cx={d.base[0]} cy={d.base[1]} {...ring(m, 0.55)} />)}
-      </>}
-    </Scene>
-  );
-}
-function Act() {
-  return (
-    <Scene art="centre" sizes="(max-width: 960px) 100vw, 60vw" className="co-scene"
-      card={<div className="sy-card"><header><b>Vaccination round</b><span className="co-chip is-flame">Due</span></header><dl><div><dt>Where</dt><dd>The vacant plot</dd></div><div><dt>Prepared by</dt><dd>Kaju, from the record</dd></div><div><dt>Sent by</dt><dd>A coordinator</dd></div></dl></div>}
-      pins={(m) => [
-        { at: [thing(m, "van").at[0], thing(m, "van").at[1] - 16], text: "Team sent" },
-        { at: [thing(m, "d-plot-1").at[0] + 30, thing(m, "d-plot-1").at[1] - 22], text: "Round due", tone: "flame" },
-      ]}>
-      {(m) => <>
-        <ellipse className="fx-ring is-flame" cx={thing(m, "d-plot-1").base[0]} cy={thing(m, "d-plot-1").base[1] + 30} rx="110" ry="68" />
-        <path className="fx-route is-flame" pathLength={1} d={arc(thing(m, "van").base, [thing(m, "d-plot-1").base[0] + 30, thing(m, "d-plot-1").base[1] + 40], 0.3)} />
-        {dogs(m).map((d, i) => <ellipse key={d.id} className={`fx-ring${d.tag === "notch" ? " is-fill" : ""}`} style={V(i)} cx={d.base[0]} cy={d.base[1]} rx={d.tag === "notch" ? 9 : 22} ry={d.tag === "notch" ? 5.6 : 13.6} />)}
-      </>}
-    </Scene>
-  );
-}
-
-const BEGAN: [string, string][] = [
-  ["A report", "It began as StrayPaw: a way to report a street animal that needed help."],
-  ["A record", "Then workspaces for the organisations doing the work, so a care history could carry from one person to the next."],
-  ["A review", "Then review for the offices that fund the work, and an assistant on the same records."],
-  ["A foundation", "The same needs kept returning: one identity, the source of every line, who may see what, who decided. That became Junewell."],
-];
-
-function Domains() {
-  return (
-    <Reveal className="co-map">
-      <ol className="co-began">{BEGAN.map(([t, d], i) => <li key={t} style={V(i)}><i aria-hidden /><b>{t}</b><span>{d}</span></li>)}</ol>
-      <div className="co-land">
-        <div className="co-plot is-first">
-          <p className="co-plot-h"><i aria-hidden />First domain <span>Live with field partners</span></p>
-          <ul>
-            <li><Crop art="centre" focus={[0.45, 0.42]} zoom={1.9} ratio="5 / 4" /><b>Animal health</b><span>Birth control and vaccination, animal by animal.</span><Go href="/abc-operations">Animal population management</Go></li>
-            <li><Crop art="hospital" focus={[0.54, 0.5]} zoom={1.9} ratio="5 / 4" /><b>Rabies prevention</b><span>Every bite traced to the animal and the vaccine course.</span><Go href="/for-hospitals">Public health</Go></li>
-            <li><Crop art="office" focus={[0.52, 0.5]} zoom={1.9} ratio="5 / 4" /><b>Public programmes</b><span>Work funded by the unit, checked before it is accepted.</span><Go href="/solutions/procurement">Procurement and verification</Go></li>
-          </ul>
-        </div>
-        <div className="co-plot is-next" style={V(1)}><p className="co-plot-h"><i aria-hidden />Later</p><b>Livestock and disease surveillance</b><span>An emerging application. Not yet deployed.</span></div>
-        <div className="co-plot is-next" style={V(2)}><p className="co-plot-h"><i aria-hidden />Later</p><b>Vaccine intelligence and wider public health</b><span>Research opportunities. Not built or sold today.</span></div>
-      </div>
-      <div className="co-base">
-        <p>The foundation is general</p>
-        <ul>{FOUNDATION.map(([t], i) => <li key={t} style={V(i)}>{t}</li>)}</ul>
-      </div>
-    </Reveal>
-  );
-}
+/* the plot: where a street animal is first recorded */
+const PM = manifest("plot");
+const stray = thing(PM, "d-plot-1"), team = thing(PM, "team-1");
 
 export function CompanyPage() {
   const partners = fieldPartnerStrip();
   const cities = new Set(partners.map((p) => p.city)).size;
-  const all = PLATFORMS.flatMap((p) => p.apps);
   return (
     <FxPage id="company">
-      <FxHero name="Company" wide eyebrow="About Junewell"
-        title="We build data and intelligence infrastructure."
-        lede="Junewell connects real-world data, finds the intelligence in it and turns it into institutional action. Animal health is where we put it to work first."
-        actions={<><Btn href="/contact">Get in touch</Btn><Btn href="/platform" line>How it is built</Btn></>}
-        visual={<CoPano />} />
+      <div className="cw-page">
+        <Hero name="Company" className="co-hero" eyebrow="About Junewell"
+          title="We build data and intelligence infrastructure."
+          lede="Junewell connects real-world data and turns it into institutional action, starting with animal health."
+          actions={<><Btn href="/contact">Get in touch</Btn><Btn href="/platform" line>How it is built</Btn></>}
+          art={
+              <Cam art="world" w={WM.w} h={WM.h} eager view={[0.6, 0.46, 1.32]} sizes="(max-width: 960px) 110vw, 62vw" className="co-cam fx-scene"
+                alt="A painted world seen from above: a city with its hospital, office and veterinary centre, a research campus, a river and farmland."
+                svg={<>
+                  {HELD.map((p, k) => <path key={p.id} className="fx-route is-blue" style={V(k)} pathLength={1} d={arc(p.base, HUB.base, 0.36)} />)}
+                  {HELD.map((p, k) => <ellipse key={p.id} className="fx-ring" style={V(k + 3)} cx={p.base[0]} cy={p.base[1]} rx="96" ry="60" />)}
+                  <ellipse className="fx-ring is-neem" style={V(1)} cx={HUB.base[0]} cy={HUB.base[1]} rx="130" ry="80" />
+                </>}
+                pins={<>
+                  <Pin at={[HUB.base[0], HUB.base[1] - 96]} w={WM.w} h={WM.h} name i={2}>Animal health</Pin>
+                  <Pin at={[WP("office").base[0] + 20, WP("office").base[1] - 76]} w={WM.w} h={WM.h} name i={4} className="co-minor">Office</Pin>
+                  <Pin at={[WP("hospital").base[0] - 10, WP("hospital").base[1] - 76]} w={WM.w} h={WM.h} name i={5} className="co-minor">Hospital</Pin>
+                  <Pin at={[WP("lab").base[0], WP("lab").base[1] - 76]} w={WM.w} h={WM.h} name i={6} className="co-minor">Laboratory</Pin>
+                </>}
+                cards={
+                  <div className="sy-card cw-card co-card">
+                    <header><b>Junewell</b></header>
+                    <dl>
+                      <div><dt>Builds</dt><dd>Data and intelligence infrastructure</dd></div>
+                      <div><dt>First domain</dt><dd>Animal health <span className="sy-st is-live">{STAGE_LABEL.live}</span></dd></div>
+                      <div><dt>In the field</dt><dd>{partners.length} organisations, {cities} cities</dd></div>
+                      <div><dt>Built in</dt><dd>India</dd></div>
+                    </dl>
+                  </div>
+                } />
+          } />
 
-      <FxSec name="Mission" eyebrow="Why Junewell exists" title="The record is scattered. The decision is not."
-        lede="A city's animals, its bite cases and the programmes it pays for are recorded by different institutions, in different registers. The person who must decide sees none of it whole. We build the shared record, and the tools to understand it and act on it.">
-      </FxSec>
+        <Sec name="Where it began" id="began" eyebrow="Where it began" title="It began with one street animal."
+          lede="It began as StrayPaw, a way to report a street animal in need, and grew into Junewell."
+          art={
+            <Cam art="plot" w={PM.w} h={PM.h} view={[0.56, 0.56, 1.3]} sizes="(max-width: 960px) 110vw, 58vw" className="co-plot fx-scene"
+              svg={<>
+                {dogs(PM).map((d, k) => <ellipse key={d.id} className={`fx-ring${d.id === stray.id ? " is-fill" : ""}`} style={V(k + 2)} cx={d.base[0]} cy={d.base[1]} rx={d.id === stray.id ? 16 : 34} ry={d.id === stray.id ? 10 : 21} />)}
+                <ellipse className="fx-ring" style={V(1)} cx={stray.base[0]} cy={stray.base[1]} rx="64" ry="40" />
+                <path className="fx-route is-blue" style={V(1)} pathLength={1} d={arc(team.base, stray.base, 0.5)} />
+              </>}
+              pins={<>
+                <Pin at={[team.at[0] - 30, team.at[1] - 16]} w={PM.w} h={PM.h} name i={1}>Field team</Pin>
+                <Pin at={[stray.base[0] + 56, stray.base[1] - 50]} w={PM.w} h={PM.h} tone="id" i={3}>One report</Pin>
+              </>}
+              cards={
+                <div className="sy-card cw-card co-plot-card">
+                  <header><b>Report</b><Demo /></header>
+                  <dl>
+                    <div><dt>Animal</dt><dd>Dog, adult</dd></div>
+                    <div><dt>Place</dt><dd>The vacant plot</dd></div>
+                    <div><dt>Photo</dt><dd>Attached</dd></div>
+                  </dl>
+                </div>
+              } />
+          }>
+          <Rows className="co-began" items={[
+            { key: "report", name: "A report", line: "A way to report a street animal that needed help." },
+            { key: "record", name: "A record", line: "Workspaces for the organisations doing the work, so a care history carries on." },
+            { key: "review", name: "A review", line: "Review for the offices that fund the work, and an assistant on the same records." },
+            { key: "base", name: "A foundation", line: "One identity, the source of every line, who may see what. That became Junewell." },
+          ]} />
+        </Sec>
 
-      <FxSec name="Where we start" tone="tint" eyebrow="Where we started, where it goes" title="One domain first. A foundation built for more."
-        lede="Animal health, rabies prevention and public programmes are where Junewell is built first: real work, paid for with public money, with its records split across operators, hospitals, laboratories and municipal offices. They are the start, not the whole company.">
-        <Wrap><Domains /></Wrap>
-      </FxSec>
+        <Sec name="Where it stands" id="stands" tone="tint" eyebrow="Where Junewell stands" title="An early company, plainly stated."
+          lede={`Field operations are live with ${partners.length} partner organisations in ${cities} cities, and every application here carries its stage.`}
+          more={<><Go href="/our-work">Current deployments</Go><Go href="/data-governance">What is in place, and what is not</Go></>}>
+          <Rows cols={4} items={[
+            { key: "live", name: "Field operations", tag: <span className="sy-st is-live">{STAGE_LABEL.live}</span>, line: "Capture, care records and evidence, with partner organisations." },
+            { key: "staging", name: "Review by a paying office", tag: <span className="sy-st is-demo">{STAGE_LABEL.staging}</span>, line: "Runs on demonstration records. No municipal office has adopted it." },
+            { key: "imported", name: "Imported registers", line: "Labelled as imported, not presented as independently verified." },
+            { key: "held", name: "Certifications", line: "None held: no ISO 27001, SOC 2 or government empanelment." },
+          ]} />
+        </Sec>
 
-
-      <FxDark name="Where it stands" eyebrow="Where Junewell stands" title="An early company, and it says so."
-        lede={`Field operations are live with ${partners.length} partner organisations in ${cities} cities. Review by a paying office runs in staging on demonstration records. Every application on this site carries its stage.`}
-        more={<><Btn href="/customers" night line>Our field partners</Btn><Btn href="/data-governance" night line>What is in place, and what is not</Btn></>}>
-        <Reveal className="co-stand">
-          <div className="co-dots" role="img" aria-label={`Applications by stage: ${STAGES.map((s) => `${all.filter((a) => a.stage === s.id).length} ${s.label.toLowerCase()}`).join(", ")}, of ${all.length}.`}>
-            {PLATFORMS.map((p, r) => (
-              <div key={p.id} data-pf={p.id}>
-                <span className="co-dots-n"><Glyph id={p.id} size={20} />{p.name}</span>
-                <span className="co-dots-row">{STAGES.flatMap((s) => p.apps.filter((a) => a.stage === s.id).map((a) => ({ a, s: s.id }))).map(({ a, s }, i) => <i key={a.name} className={`is-${s}`} style={V(r * 3 + i)} title={`${a.name}: ${STAGES.find((x) => x.id === s)!.label}`} />)}</span>
-              </div>
-            ))}
-            <p className="co-dots-key">{STAGES.map((s) => <span key={s.id}><i className={`is-${s.id}`} aria-hidden /><b>{all.filter((a) => a.stage === s.id).length}</b>{s.label}</span>)}</p>
-          </div>
-          <div className="co-partners">
-            <p>Field partners</p>
-            <ul>{partners.map((p) => <li key={p.name}>{p.name}<small>{p.city}</small></li>)}</ul>
-          </div>
-        </Reveal>
-        <p className="co-limits">Junewell holds no ISO 27001, SOC 2 or government empanelment, and no municipal office has adopted the product or accepted a package on it. Records imported from partners are labelled as imported, not presented as independently verified.</p>
-      </FxDark>
-
-      <FxCta title="Built in India, for the people who do the work." lede="Junewell Technologies Private Limited is an early company. If you run a programme, fund one or study one, tell us how you keep its records today.">
-        <Btn href="/demo">Request a demo</Btn><Btn href="/partner-apply" line>Partner with us</Btn><Btn href="/contact" line>Get in touch</Btn>
-      </FxCta>
+        <FxCta title="Built in India, for the work." lede="Junewell Technologies Private Limited is an early company; tell us what you run, fund or study.">
+          <Btn href="/demo">Request a demo</Btn><Btn href="/partner-apply" line>Partner with us</Btn><Btn href="/contact" line>Get in touch</Btn>
+        </FxCta>
+      </div>
     </FxPage>
   );
 }

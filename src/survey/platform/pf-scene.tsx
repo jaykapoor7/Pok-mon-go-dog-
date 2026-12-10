@@ -26,7 +26,8 @@ import { ART, type ArtName } from "../art";
 import { Painting } from "../Painting";
 
 export type Cam = [cx: number, cy: number, w: number];
-export type ScenePin = { at: number[]; text: ReactNode; tone?: "pf" | "ink" | "flame" | "ok" | "name"; l?: number; i?: number; below?: boolean };
+/** A label on the painting. `l`: the only state it shows in (always, if left out). */
+export type ScenePin = { at: number[]; text: ReactNode; tone?: "pf" | "ink" | "flame" | "ok" | "name" | "num"; l?: number; i?: number; below?: boolean };
 
 /** Which watercolour shore suits a frame: wide, square or tall (the masks in public/survey). */
 const shore = (r: number) => (r > 1.2 ? "wide" : r < 0.85 ? "tall" : "square");
@@ -48,8 +49,8 @@ function useOnScreen(ref: RefObject<HTMLElement | null>, once: boolean, margin =
   return on;
 }
 
-export function PfScene({ art, cams, step = 0, layers, pins = [], card, cardAt = "br", over, ratio = [1.3, 1.05], zoomPhone = 1, sizes = "(max-width: 960px) 180vw, 1400px", eager = false, label, className = "", hatchId }: {
-  art: ArtName; cams: Cam[]; step?: number; layers: ReactNode[]; pins?: ScenePin[]; card?: ReactNode; cardAt?: "br" | "bl" | "tr" | "tl" | "side";
+export function PfScene({ art, cams, camsPhone, step = 0, layers, pins = [], card, cardAt = "br", over, ratio = [1.3, 1.05], zoomPhone = 1, sizes = "(max-width: 960px) 180vw, 1400px", eager = false, label, className = "", hatchId }: {
+  art: ArtName; cams: Cam[]; camsPhone?: Cam[]; step?: number; layers: ReactNode[]; pins?: ScenePin[]; card?: ReactNode; cardAt?: "br" | "bl" | "tr" | "tl" | "side";
   over?: ReactNode; ratio?: [number, number]; zoomPhone?: number; sizes?: string; eager?: boolean; label: string; className?: string; hatchId?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -58,8 +59,9 @@ export function PfScene({ art, cams, step = 0, layers, pins = [], card, cardAt =
   useEffect(() => { setStill(reduced()); }, []);
   const a = ART[art];
   const cam = cams[Math.min(step, cams.length - 1)];
+  const camm = camsPhone ? camsPhone[Math.min(step, camsPhone.length - 1)] : cam;
   const vars = { "--mw": a.w, "--mh": a.h, "--ar-d": ratio[0], "--ar-m": ratio[1], "--zm-m": zoomPhone } as CSSProperties;
-  const camv = { "--cx": cam[0], "--cy": cam[1], "--cw": cam[2] } as CSSProperties;
+  const camv = { "--cxd": cam[0], "--cyd": cam[1], "--cwd": cam[2], "--cxm": camm[0], "--cym": camm[1], "--cwm": camm[2] } as CSSProperties;
   return (
     <div ref={ref} className={`pf-sc is-card-${cardAt}${seen || still ? " is-in" : ""} ${className}`} style={vars} data-step={step}>
       <p className="sy-vh">{label}</p>
@@ -72,7 +74,7 @@ export function PfScene({ art, cams, step = 0, layers, pins = [], card, cardAt =
           </svg>
           <div className="pf-sc-pins">
             {pins.map((p, k) => (
-              <span key={k} className={`${p.tone === "name" ? "sy-name" : "sy-tag"} pf-pin is-${p.tone ?? "ink"}${(p.l ?? 0) <= step ? " is-on" : ""}${p.below ? " is-below" : ""}`}
+              <span key={k} className={`${p.tone === "name" ? "sy-name" : "sy-tag"} pf-pin is-${p.tone ?? "ink"}${p.l === undefined || p.l === step ? " is-on" : ""}${p.below ? " is-below" : ""}`}
                 style={{ left: `${(p.at[0] / a.w) * 100}%`, top: `${(p.at[1] / a.h) * 100}%`, ["--i" as string]: p.i ?? k } as CSSProperties}>{p.text}</span>
             ))}
           </div>
@@ -88,7 +90,7 @@ export function PfScene({ art, cams, step = 0, layers, pins = [], card, cardAt =
 export type StoryStep = { name: string; line: string; card: ReactNode };
 export function PfStory({ id, eyebrow, title, lede, steps, scene, note, ms = 6000 }: {
   id: string; eyebrow: ReactNode; title: ReactNode; lede: ReactNode; steps: StoryStep[]; note?: ReactNode; ms?: number;
-  scene: Omit<Parameters<typeof PfScene>[0], "step" | "card" | "cams"> & { cams: Cam[]; over?: ReactNode };
+  scene: Omit<Parameters<typeof PfScene>[0], "step" | "card">;
 }) {
   const root = useRef<HTMLElement>(null);
   const row = useRef<HTMLDivElement>(null);
@@ -119,15 +121,18 @@ export function PfStory({ id, eyebrow, title, lede, steps, scene, note, ms = 600
           <p className="pf-lede">{lede}</p>
         </div>
         <div className="pf-tabs">
-          <div className="pf-tabs-row" ref={row} role="group" aria-label="Capabilities. Choose one to see it on the painting.">
-            {steps.map((s, k) => (
-              <button key={s.name} type="button" className={`pf-tab${on === k ? " is-on" : ""}`} aria-pressed={on === k} onClick={() => go(k)}>
-                <b>{s.name}</b><span>{s.line}</span>
-                <i className="pf-tab-bar" aria-hidden>{on === k ? <u key={lap} className={playing ? "is-run" : still ? "is-full" : "is-hold"} style={{ animationDuration: `${ms}ms` }} onAnimationEnd={() => go((on + 1) % n)} /> : null}</i>
-              </button>
-            ))}
+          <div className="pf-tab-cap" aria-hidden>{steps.map((s, k) => <p key={s.name} className={on === k ? "is-on" : undefined}>{s.line}</p>)}</div>
+          <div className="pf-tabs-bar">
+            <div className="pf-tabs-row" ref={row} role="group" aria-label="Capabilities. Choose one to see it on the painting.">
+              {steps.map((s, k) => (
+                <button key={s.name} type="button" className={`pf-tab${on === k ? " is-on" : ""}`} aria-pressed={on === k} onClick={() => go(k)}>
+                  <b>{s.name}</b><span className="sy-vh">. {s.line}</span>
+                  <i className="pf-tab-bar" aria-hidden>{on === k ? <u key={lap} className={playing ? "is-run" : still ? "is-full" : "is-hold"} style={{ animationDuration: `${ms}ms` }} onAnimationEnd={() => go((on + 1) % n)} /> : null}</i>
+                </button>
+              ))}
+            </div>
+            {still ? null : <button type="button" className="pf-pause" onClick={() => setRun(!run)} aria-label={run ? "Pause the tour of capabilities" : "Play the tour of capabilities"}>{run ? <Pause size={14} aria-hidden /> : <Play size={14} aria-hidden />}</button>}
           </div>
-          {still ? null : <button type="button" className="pf-pause" onClick={() => setRun(!run)} aria-label={run ? "Pause the tour of capabilities" : "Play the tour of capabilities"}>{run ? <Pause size={14} aria-hidden /> : <Play size={14} aria-hidden />}</button>}
         </div>
         {note ? <div className="pf-story-note">{note}</div> : null}
         <div className="pf-art">

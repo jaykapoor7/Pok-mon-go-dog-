@@ -148,7 +148,12 @@
 .ap-where-note { margin: 0; max-width: 40em; font: 400 0.9375rem/1.5 var(--sy-sans); color: var(--sy-ink-2); }
 
 /* ── a section around a product window (life sciences' explorer) ───── */
-.ap-sec { border-top: 1px solid var(--sy-line); }
+.ap-sec { border-top: 1px solid var(--sy-line); padding-block: clamp(88px, 10vw, 150px); }
+.ap-data-head { display: grid; gap: 16px; justify-items: start; }
+.ap-data-head .fx-lede { max-width: 30em; }
+.ap-data .sy-xp { margin-top: clamp(28px, 3.6vw, 48px); }
+.ap-data .sy-xp-wait { min-height: 680px; border: 1px solid var(--sy-line); border-radius: 10px; background: var(--sy-paper-2); }
+@media (max-width: 700px) { .ap-data .sy-xp-wait { min-height: 760px; } }
 
 @media (max-width: 960px) {
   .ap-hero-in { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 22px; padding-block: 0 clamp(36px, 8vw, 56px); }

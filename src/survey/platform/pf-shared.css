@@ -25,6 +25,7 @@
 .pf-sc-frame { position: relative; width: 100%; aspect-ratio: var(--ar); overflow: hidden; }
 .pf-sc-stage {
   position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: var(--mw) / var(--mh); transform-origin: 0 0;
+  --cx: var(--cxd); --cy: var(--cyd); --cw: var(--cwd);
   --pf-s: calc(var(--mw) / (var(--cw) * var(--zm)));
   --pf-tx: calc((var(--cx) - var(--cw) * var(--zm) / 2) / var(--mw) * -100%);
   --pf-ty: calc((var(--cy) - var(--cw) * var(--zm) / 2 / var(--ar)) / var(--mh) * -100%);
@@ -35,7 +36,7 @@
 .pf-sc-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .pf-sc-pins { position: absolute; inset: 0; pointer-events: none; }
 .pf-l { transition: opacity 0.6s; }
-.pf-l.is-past { opacity: 0.42; }
+.pf-l.is-past { opacity: 0.3; }
 
 /* pins: they drop 6px and settle, and keep their size whatever the camera does */
 .pf-pin { scale: calc(1 / var(--pf-s)); transform-origin: 0 0; opacity: 0; translate: 0 -6px; transition: opacity 0.35s, translate 0.6s var(--sy-ease-out); }
@@ -92,24 +93,24 @@
 .pf-list svg { align-self: center; }
 
 /* ── marks drawn on a painting (pf-marks.tsx) ───────────────────────── */
-.pf-m { --c: var(--fx-accent, var(--sy-blue)); vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; }
+.pf-m { --c: var(--fx-accent, var(--sy-blue)); --u: calc(1px / var(--pf-s, 1)); vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; }
 .pf-m.is-ink { --c: var(--sy-ink); } .pf-m.is-flame { --c: #d6452b; } .pf-m.is-ok { --c: var(--sy-neem); } .pf-m.is-mute { --c: #5a6577; }
-.pf-m-ring { fill: color-mix(in srgb, var(--c) 16%, transparent); stroke: var(--c); stroke-width: 2px; opacity: 0; scale: 0.3; transition: scale 0.6s var(--sy-ease-out), opacity 0.3s; transition-delay: calc(0.2s + var(--i, 0) * 0.07s); }
-.pf-m-ring.is-fill { fill: color-mix(in srgb, var(--c) 72%, transparent); stroke: #fff; stroke-width: 1.6px; }
-.pf-m-poly { fill: none; stroke: var(--c); stroke-width: 2px; stroke-linejoin: round; opacity: 0; transition: opacity 0.7s, fill 0.5s; transition-delay: calc(0.15s + var(--i, 0) * 0.1s); }
+.pf-m-ring { fill: color-mix(in srgb, var(--c) 16%, transparent); stroke: var(--c); stroke-width: calc(var(--u) * 2); opacity: 0; scale: 0.3; transition: scale 0.6s var(--sy-ease-out), opacity 0.3s; transition-delay: calc(0.2s + var(--i, 0) * 0.07s); }
+.pf-m-ring.is-fill { fill: color-mix(in srgb, var(--c) 72%, transparent); stroke: #fff; stroke-width: calc(var(--u) * 1.6); }
+.pf-m-poly { fill: none; stroke: var(--c); stroke-width: calc(var(--u) * 2); stroke-linejoin: round; opacity: 0; transition: opacity 0.7s, fill 0.5s; transition-delay: calc(0.15s + var(--i, 0) * 0.1s); }
 .pf-m-poly.is-soft { fill: color-mix(in srgb, var(--c) 12%, transparent); }
-.pf-m-poly.is-dash { stroke-dasharray: 7 6; }
-.pf-m-line { fill: none; stroke: var(--c); stroke-width: 2.6px; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s var(--sy-ease); transition-delay: calc(0.25s + var(--i, 0) * 0.18s); }
-.pf-m-line.is-thin { stroke-width: 1.8px; } .pf-m-line.is-bold { stroke-width: 3.4px; }
-.pf-m-line.is-dash { stroke-dasharray: 2 7; stroke-dashoffset: 0; opacity: 0; transition: opacity 0.6s; }
-.pf-m-flow { fill: none; stroke: var(--c); stroke-width: 6px; stroke-linecap: round; stroke-dasharray: 0.025 0.975; stroke-dashoffset: 1; opacity: 0; }
-.pf-m-cell { fill: transparent; stroke: color-mix(in srgb, var(--c) 70%, #fff); stroke-width: 1.2px; opacity: 0; scale: 0.82; transition: scale 0.7s var(--sy-ease-out), opacity 0.45s, fill 0.5s; transition-delay: calc(var(--i, 0) * 0.025s); }
-.pf-m-cell.is-0 { stroke: rgba(17, 36, 63, 0.4); stroke-dasharray: 4 3; fill: rgba(252, 251, 247, 0.32); }
+.pf-m-poly.is-dash { stroke-dasharray: calc(var(--u) * 7) calc(var(--u) * 6); }
+.pf-m-line { fill: none; stroke: var(--c); stroke-width: calc(var(--u) * 2.6); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s var(--sy-ease); transition-delay: calc(0.25s + var(--i, 0) * 0.18s); }
+.pf-m-line.is-thin { stroke-width: calc(var(--u) * 1.8); } .pf-m-line.is-bold { stroke-width: calc(var(--u) * 3.4); }
+.pf-m-line.is-dash { stroke-dasharray: calc(var(--u) * 2) calc(var(--u) * 7); stroke-dashoffset: 0; opacity: 0; transition: opacity 0.6s; }
+.pf-m-flow { fill: none; stroke: var(--c); stroke-width: calc(var(--u) * 6); stroke-linecap: round; stroke-dasharray: 0.025 0.975; stroke-dashoffset: 1; opacity: 0; }
+.pf-m-cell { fill: transparent; stroke: color-mix(in srgb, var(--c) 70%, #fff); stroke-width: calc(var(--u) * 1.2); opacity: 0; scale: 0.82; transition: scale 0.7s var(--sy-ease-out), opacity 0.45s, fill 0.5s; transition-delay: calc(var(--i, 0) * 0.025s); }
+.pf-m-cell.is-0 { stroke: rgba(17, 36, 63, 0.4); stroke-dasharray: calc(var(--u) * 4) calc(var(--u) * 3); fill: rgba(252, 251, 247, 0.32); }
 .pf-m-cell.is-1 { fill: color-mix(in srgb, var(--c) 18%, transparent); }
 .pf-m-cell.is-2 { fill: color-mix(in srgb, var(--c) 38%, transparent); }
 .pf-m-cell.is-3 { fill: color-mix(in srgb, var(--c) 62%, transparent); stroke: #fff; }
-.pf-m-cell.is-hatch { stroke: rgba(17, 36, 63, 0.55); stroke-dasharray: 4 3; }
-.pf-m-dot circle { fill: var(--c); stroke: #fff; stroke-width: 2.4px; vector-effect: non-scaling-stroke; }
+.pf-m-cell.is-hatch { stroke: rgba(17, 36, 63, 0.55); stroke-dasharray: calc(var(--u) * 4) calc(var(--u) * 3); }
+.pf-m-dot circle { fill: var(--c); stroke: #fff; stroke-width: calc(var(--u) * 2.4); vector-effect: non-scaling-stroke; }
 .pf-m-dot text { fill: #fff; font: 600 20px/1 var(--sy-mono); text-anchor: middle; }
 .pf-m-dot { opacity: 0; scale: 0.4; transition: scale 0.55s var(--sy-ease-out), opacity 0.3s; transition-delay: calc(0.3s + var(--i, 0) * 0.09s); }
 /* a layer that is on, in a scene that has been seen */
@@ -121,33 +122,40 @@
 }
 @keyframes pf-flow { 0% { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { stroke-dashoffset: 0.02; opacity: 0; } }
 
-/* ── Felt's tabs, beside the painting ──────────────────────────────── */
+/* ── Felt's tabs, beside the painting: names in a row, each with a thin progress bar ── */
 .pf-story .pf-split { grid-template-areas: "copy art" "tabs art" "note art"; grid-template-rows: auto 1fr auto; align-items: start; }
 .pf-story .pf-copy { grid-area: copy; }
 .pf-story .pf-art { grid-area: art; align-self: center; }
-.pf-tabs { grid-area: tabs; align-self: end; display: flex; align-items: flex-end; gap: 18px; margin-top: 30px; }
-.pf-tabs-row { position: relative; flex: 1; display: grid; min-width: 0; }
-.pf-tab { display: grid; gap: 3px; padding: 14px 0 0; text-align: left; cursor: pointer; }
-.pf-tab b { font: 600 1.0625rem/1.25 var(--sy-sans); letter-spacing: -0.01em; color: var(--sy-ink-3); transition: color 0.3s; }
-.pf-tab span { font: 400 0.9375rem/1.45 var(--sy-sans); color: var(--sy-ink-3); transition: color 0.3s; max-width: 30em; }
-.pf-tab:hover b, .pf-tab.is-on b { color: var(--sy-ink); }
-.pf-tab.is-on span { color: var(--sy-ink-2); }
-.pf-tab-bar { position: relative; display: block; height: 2px; margin-top: 12px; background: var(--sy-line); overflow: hidden; }
+.pf-tabs { grid-area: tabs; align-self: end; display: grid; gap: 22px; margin-top: 34px; }
+.pf-tab-cap { display: grid; }
+.pf-tab-cap p { grid-area: 1 / 1; align-self: end; margin: 0; max-width: 26em; font: 400 1.0625rem/1.5 var(--sy-sans); color: var(--sy-ink); opacity: 0; translate: 0 6px; transition: opacity 0.3s, translate 0.6s var(--sy-ease-out); }
+.pf-tab-cap p.is-on { opacity: 1; translate: 0 0; transition: opacity 0.5s 0.15s, translate 0.7s var(--sy-ease-out) 0.15s; }
+.pf-tabs-bar { display: flex; align-items: flex-start; gap: 16px; }
+.pf-tabs-row { position: relative; flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+.sy .pf-tab { display: grid; align-content: start; gap: 0; padding: 0; text-align: left; cursor: pointer; }
+.pf-tab b { font: 600 1rem/1.25 var(--sy-sans); letter-spacing: -0.01em; color: var(--sy-ink-3); transition: color 0.3s; }
+.sy .pf-tab:hover b, .pf-tab.is-on b { color: var(--sy-ink); }
+.sy .pf-tab:focus-visible { outline: 2px solid var(--fx-accent, var(--sy-blue)); outline-offset: 4px; border-radius: 2px; }
+.pf-tab-bar { position: relative; display: block; height: 2px; margin-top: 12px; background: var(--sy-line-2); overflow: hidden; }
 .pf-tab-bar u { position: absolute; inset: 0; background: var(--sy-ink); transform-origin: 0 50%; transform: scaleX(0); animation: pf-fill linear forwards; animation-play-state: paused; }
 .pf-tab-bar u.is-run { animation-play-state: running; }
 .pf-tab-bar u.is-full { animation: none; transform: none; }
 @keyframes pf-fill { to { transform: scaleX(1); } }
-.pf-pause { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--sy-line-2); color: var(--sy-ink); background: transparent; transition: border-color 0.2s, background-color 0.2s; }
-.pf-pause:hover { border-color: var(--sy-ink); background: rgba(17, 36, 63, 0.04); }
-.pf-story-note { grid-area: note; margin-top: 22px; }
+.sy .pf-pause { flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin-top: -8px; border-radius: 50%; border: 1px solid var(--sy-line-2); color: var(--sy-ink); background: transparent; transition: border-color 0.2s, background-color 0.2s; }
+.sy .pf-pause:hover { border-color: var(--sy-ink); background: rgba(17, 36, 63, 0.04); }
+.sy .pf-pause:focus-visible { outline: 2px solid var(--fx-accent, var(--sy-blue)); outline-offset: 2px; }
+.pf-story-note { grid-area: note; margin-top: 26px; }
 
-/* ── every application, by stage: four hairline rows ───────────────── */
-.pf-stages { width: 100%; margin-top: clamp(18px, 2.4vw, 30px); }
-.pf-stages-h { margin: 0 0 10px; font: 500 0.6875rem/1.3 var(--sy-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sy-ink-3); }
+/* ── every application, by stage: a few hairline rows, Felt's industries list ── */
+.pf-stages { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4.4vw, 76px); margin-top: clamp(64px, 8vw, 112px); padding-top: clamp(26px, 3vw, 36px); border-top: 1px solid var(--sy-line); }
+.pf-stages-k { display: grid; gap: 8px; align-content: start; }
+.pf-stages-h { margin: 0; font: 600 1.25rem/1.25 var(--sy-sans); letter-spacing: -0.015em; color: var(--sy-ink); }
+.pf-stages-p { margin: 0; font: 400 0.9375rem/1.5 var(--sy-sans); color: var(--sy-ink-3); max-width: 24em; }
 .pf-stages dl { margin: 0; display: grid; border-bottom: 1px solid var(--sy-line); }
-.pf-stages dl > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--sy-line); }
+.pf-stages dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--sy-line); }
+.pf-stages dl > div:first-child { border-top: 0; padding-top: 2px; }
 .pf-stages dt { line-height: 1; }
-.pf-stages dd { margin: 0; font: 400 0.90625rem/1.5 var(--sy-sans); color: var(--sy-ink-2); text-wrap: pretty; }
+.pf-stages dd { margin: 0; font: 400 0.9375rem/1.5 var(--sy-sans); color: var(--sy-ink-2); text-wrap: pretty; }
 
 /* ── where it goes next: painted vignettes ─────────────────────────── */
 .pf-next { list-style: none; margin: clamp(36px, 4.6vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); }
@@ -164,31 +172,41 @@
 /* ── phone: the painting comes first, full width, then the words; rows swipe ── */
 @media (max-width: 960px) {
   .pf-sc { --ar: var(--ar-m, 1.05); --zm: var(--zm-m, 1); }
+  .pf-sc-stage { --cx: var(--cxm); --cy: var(--cym); --cw: var(--cwm); }
   .pf-split, .pf-story .pf-split { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; grid-template-rows: none; gap: 0; }
   .pf-art { order: -1; margin-inline: calc(var(--sy-gut) * -1); margin-bottom: clamp(26px, 6vw, 40px); }
   .pf-story .pf-art { grid-area: auto; order: -2; }
-  .pf-story .pf-tabs { order: -1; margin: 0 calc(var(--sy-gut) * -1) 30px; padding: 0 var(--sy-gut); }
+  .pf-story .pf-tabs { order: -1; margin: 0 0 34px; }
   .pf-story .pf-art { margin-bottom: 18px; }
-  .pf-story .pf-copy, .pf-story .pf-story-note { grid-area: auto; }
-  .pf-tabs { gap: 12px; align-items: center; }
-  .pf-tabs-row { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--sy-gut) * -1) 0; padding-inline: var(--sy-gut) 4px; scroll-padding-inline: var(--sy-gut); }
+  .pf-story .pf-copy, .pf-story .pf-tabs, .pf-story .pf-story-note { grid-area: auto; }
+  .pf-tabs { gap: 14px; margin-top: 0; }
+  .pf-tab-cap { order: 2; }
+  .pf-tab-cap p { font-size: 1rem; }
+  .pf-tabs-bar { gap: 10px; }
+  .pf-tabs-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-left: calc(var(--sy-gut) * -1); padding-left: var(--sy-gut); scroll-padding-inline: var(--sy-gut); }
   .pf-tabs-row::-webkit-scrollbar { display: none; }
-  .pf-tab { flex: 0 0 min(76%, 320px); scroll-snap-align: start; padding-top: 0; }
-  .pf-tab span { font-size: 0.875rem; }
+  .sy .pf-tab { flex: 1 0 auto; min-width: 0; scroll-snap-align: start; }
+  .pf-tab b { white-space: nowrap; }
   .pf-sc-card { position: relative; inset: auto !important; width: auto; max-width: min(360px, calc(100% - 28px)); margin: -40px 14px 0 auto; }
   .pf-card { padding: 11px 13px 10px; font-size: 0.78125rem; }
+  .pf-sc .sy-tag.pf-pin { font-size: 0.625rem; padding: 4px 6px 3px; }
   .fx-hero-in:has(.pf-sc) { gap: 20px; }
   .fx-hero-visual:has(> .pf-sc) { order: -1; margin-inline: calc(var(--sy-gut) * -1); }
+  .fx-hero-visual > .pf-sc .pf-sc-card { margin-top: -84px; }
+  .fx-hero-visual > .pf-sc .pf-card-sub, .fx-hero-visual > .pf-sc .pf-card-foot { display: none; }
   .pf-next { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--sy-gut) * -1); padding-inline: var(--sy-gut); scroll-padding-inline: var(--sy-gut); }
   .pf-next::-webkit-scrollbar { display: none; }
   .pf-next > li { flex: 0 0 min(80%, 340px); scroll-snap-align: start; }
+  .pf-stages { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .pf-stages dl > div { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
 @media (max-width: 400px) {
-  .pf-tab { flex-basis: 84%; }
   .pf-next > li { flex-basis: 86%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pf-m-flow { display: none; }
   .pf-sc-stage { transition: none; }
 }
+
+/* the hero's eyebrow: the platform's name, then its role, set apart by a hairline */
+.pf-eb { margin-left: 2px; padding-left: 10px; border-left: 1px solid var(--sy-line-2); color: var(--sy-ink-3); }

@@ -1,107 +1,140 @@
-/* /for-hospitals: public health. A bite is a thread: pull it and it
-   leads to an animal, a vaccination record, a place and a course of
-   treatment. The page lets the visitor pull it, then shows the three
-   things a programme does with the result: follow dose courses, read
-   bites against coverage on the map, and watch for a rising week. The
-   whole solution runs in staging on demonstration data, and the dark
-   card says so once. */
+/* /for-hospitals: public health, in staging.
 
-import { Check } from "lucide-react";
-import { FxCta, FxDark, FxHero, FxPage, FxSec, FxWindow, Btn, Go, Wrap } from "../fx/parts";
-import { Scene, thing } from "../fx/Scene";
+   A bite is a thread: pull it and it leads to an animal, its vaccination
+   record and a course of treatment. The page says that once, over the
+   government hospital with one bite drawn on it; then the same four
+   platforms on the town in the connected world: the registers joined
+   without a patient's name, bites read against vaccination coverage, the
+   dose course and the animal's observation followed, and Kaju noticing
+   an area that passed its review line. No model predicts anything here:
+   a count against a line a person set, flagged for a person. Then how far
+   it has got (in staging, no hospital uses it yet) and one thing to do.
+   Every value is demonstration data. */
+
+import { Btn, FxCta, FxPage, Go } from "../fx/parts";
 import { DOG } from "../story";
-import { PhDoses } from "./ph-Doses";
-import { PhSignal } from "./ph-Signal";
-import { PhTrace } from "./ph-Trace";
-import { bend } from "./ph-bend";
-import "./ph.css";
+import { ApCard, ApHero, ApWhere, Area, Big, Dot, KajuCard, Legend, Line, Made, Ring, Rows, Spark, Tick, Zone, man, thing } from "./ap-kit";
+import { ApLayers, type ApStep } from "./ap-layers";
+import "./ap.css";
 
-function ReportCard() {
-  return (
-    <div className="sy-card ph-card">
-      <header><b>Bite report 0412</b><span className="ph-linked"><i aria-hidden />Animal linked</span></header>
-      <dl>
-        <div><dt>Animal</dt><dd><span className="sy-code">{DOG.id}</span></dd></div>
-        <div><dt>Rabies vaccine</dt><dd><Check size={13} strokeWidth={2.6} aria-hidden />Vaccinated {DOG.vaccinated.replace(" 2026", "")}</dd></div>
-        <div><dt>Observation</dt><dd>Day 4 of 10</dd></div>
-      </dl>
-      <p className="ph-card-course"><span>Dose course</span>
-        <svg viewBox="0 0 120 14" aria-hidden focusable="false">
-          <line x1="7" x2="113" y1="7" y2="7" />
-          {[7, 18.4, 33.5, 60, 113].map((x, i) => <circle key={x} className={i < 2 ? "is-done" : undefined} style={{ ["--i" as string]: i }} cx={x} cy="7" r={i < 2 ? 5 : 4} />)}
-        </svg>
-        <b>2 of 5 given</b></p>
-    </div>
-  );
-}
+const short = (d: string) => d.replace(" 2026", "");
+const W = man("world");
+const T = (id: string) => thing(W, id);
+const u = (z: number) => 3 / z;
+const hosp = T("hospital"), vet = T("vetcentre"), lab = T("lab"), dog = T("d-bridge-1"), patient = T("patient");
 
-const LENSES: { who: string; sees: [string, string][]; never: string }[] = [
-  { who: "Hospital", sees: [["The bite and each dose", "Against its own register number"], ["Is the animal vaccinated", "Yes or no, with the date"]], never: "The centre's claim or contract" },
-  { who: "Field team", sees: [["Where the bite happened", "A place and a time"], ["The animal's record", "Identity, vaccination, observation"]], never: "The patient, in any form" },
-  { who: "Laboratory", sees: [["The sample", "With its chain of custody"], ["The result", "Recorded with its method"]], never: "The patient's name" },
-  { who: "Programme office", sees: [["Open cases by area", "Counts, current to today"], ["Overdue doses", "Counts, never a list of people"]], never: "Any patient record" },
+/* vaccination coverage by ward (3 most dogs vaccinated, 1 few, 0 not surveyed) and the week's bite reports */
+const WARDS: { at: number[]; ward: string; level: 0 | 1 | 2 | 3 }[] = [
+  { at: [1960, 880], ward: "Ward 12", level: 3 },
+  { at: [1200, 880], ward: "Ward 14", level: 2 },
+  { at: [1450, 650], ward: "Ward 17", level: 3 },
+  { at: [1680, 1010], ward: "Ward 21", level: 1 },
+  { at: [2160, 1130], ward: "Ward 23", level: 0 },
+];
+const BITES = [[1640, 985], [1712, 996], [1668, 1046], [1730, 1034], [1214, 900], [dog.at[0], dog.at[1] - 6], [2120, 1150]];
+
+const STEPS: ApStep[] = [
+  {
+    pf: "sangam", cam: [1420, 760, 1.6],
+    line: "The hospital's bite register meets the animal's record and the laboratory, and no patient name moves.",
+    layer: <>
+      <Zone pts={hosp.poly as number[][]} />
+      <Line a={patient.base} b={dog.base} bow={0.16} tone="flame" />
+      <Line a={dog.base} b={vet.base} bow={0.14} i={2} />
+      <Line a={vet.base} b={lab.base} bow={0.2} i={3} />
+      <Ring m={W} at={dog.base} r={4.5} tone="flame" i={2} />
+      <Ring m={W} at={vet.base} r={9} i={4} />
+      <Ring m={W} at={lab.base} r={9} i={5} />
+    </>,
+    pins: [{ at: [hosp.at[0], hosp.at[1] - 60], text: "Government hospital", tone: "name" }, { at: [dog.at[0], dog.at[1] - 20], text: DOG.id, tone: "id" }],
+    card: (
+      <ApCard title="Bite report 0412">
+        <Rows rows={[["Bite register", "Government hospital", "ok"], ["Animal record", "Birth control centre", "ok"], ["Patient name", "Stays at the hospital", "ok"]]} />
+        <Made pf="sangam" name="Evidence and Provenance" />
+      </ApCard>
+    ),
+  },
+  {
+    pf: "drishti", cam: [1640, 900, 1.5], corner: "top",
+    line: "Bites are read against vaccination coverage, so the map shows where people are bitten and dogs are not protected.",
+    layer: <>
+      {WARDS.map((w, i) => <Area key={w.ward} m={W} at={w.at} r={27} level={w.level} i={i} />)}
+      {BITES.map((b, i) => <Dot key={i} at={b} u={u(1.5)} i={i + 3} tone="flame" />)}
+    </>,
+    pins: [{ at: [1680, 950], text: "Ward 21, 4 bites" }],
+    card: (
+      <ApCard title="Bites this week, on coverage">
+        <Legend items={[["is-3", "Most dogs vaccinated"], ["is-1", "Few dogs vaccinated"], ["is-0", "Not surveyed"], ["is-dot", "Bite reported"]]} />
+        <Made pf="drishti" name="Surveillance and Early Warning" />
+      </ApCard>
+    ),
+  },
+  {
+    pf: "chakra", cam: [1400, 820, 2.1],
+    line: "Each dose is due on its day, and the animal is observed for ten days by a field team.",
+    layer: <>
+      <Zone pts={hosp.poly as number[][]} />
+      <Ring m={W} at={patient.base} r={3} tone="flame" />
+      <Line a={vet.base} b={dog.base} bow={-0.2} />
+      {[0, 1, 2, 3].map((d) => <Tick key={d} at={[dog.at[0] - 66 + d * 44, dog.at[1] - 40 - (d % 2) * 14]} u={u(2.1)} i={d + 2} />)}
+    </>,
+    pins: [{ at: [patient.at[0] - 6, patient.at[1] - 26], text: "Dose 3 due 22 Sep", tone: "flame" }, { at: [dog.at[0], dog.at[1] - 92], text: "Observed, day 4 of 10" }],
+    card: (
+      <ApCard title="Follow-up, bite 0412">
+        <Rows rows={[["Dose 1, day 0", "Given", "ok"], ["Dose 2, day 3", "Given", "ok"], ["Dose 3, day 7", "Due 22 Sep", "warn"]]} />
+        <Big label="Animal observed" value="Day 4 of 10" note="Healthy at each visit." />
+        <Made pf="chakra" name="Field Operations" />
+      </ApCard>
+    ),
+  },
+  {
+    pf: "kaju", cam: [1680, 1000, 2.6],
+    line: "Kaju compares each week with the review line your team set, and cites every report it counted.",
+    layer: <>
+      <Ring m={W} at={[1685, 1015]} r={14} tone="flame" />
+      <Spark at={[1640, 960]} u={u(2.6)} i={1} />
+      <Spark at={[1730, 1000]} u={u(2.6)} i={3} />
+    </>,
+    pins: [{ at: [1685, 968], text: "Ward 21", tone: "kaju" }],
+    card: <KajuCard ask="Did any ward pass its review line this week?" did={["Counted bite reports by ward, last 7 days", "Compared each with its review line"]}
+      answer="Ward 21: four bites against a line of three, where few dogs are vaccinated. Flagged for the health officer." />,
+  },
 ];
 
 export function PublicHealthPage() {
   return (
     <FxPage id="public-health" pf="drishti">
-      <FxHero name="Public health" eyebrow="Junewell for public health"
+      <ApHero name="Public health" field="Public health" stage={["staging", "In staging"]}
         title="Trace every bite to its animal."
-        lede="One bite report leads to the animal, its vaccination record, the place it happened and the course of treatment. Every institution keeps its own records, and no patient name ever moves."
+        lede="A bite report leads to the animal, its vaccination record and the treatment course, and no patient name moves."
         actions={<><Btn href="/demo?type=programme">Request a demo</Btn><Btn href="/platforms/drishti" line>Explore Drishti</Btn></>}
-        visual={
-          <Scene art="hospital" eager sizes="(max-width: 960px) 110vw, 62vw" className="ph-hero" card={<ReportCard />}
-            pins={(m) => [
-              { at: [thing(m, "hospital").at[0] + 40, thing(m, "hospital").at[1] - 6], text: "Government hospital", tone: "name" },
-              { at: [thing(m, "patient").at[0], thing(m, "patient").at[1] - 10], text: "Bite reported", tone: "flame" },
-              { at: [thing(m, "d-banyan-3").at[0], thing(m, "d-banyan-3").at[1] - 12], text: DOG.id, tone: "id" },
-              { at: [thing(m, "abc").at[0], thing(m, "abc").at[1] - 8], text: "Vaccination record" },
-            ]}>
-            {(m) => { const p = thing(m, "patient"), d = thing(m, "d-banyan-3"), a = thing(m, "abc"); return <>
-              <ellipse className="ph-pulse" cx={p.base[0]} cy={p.base[1]} rx="28" ry="17.4" />
-              <ellipse className="fx-ring is-flame" cx={p.base[0]} cy={p.base[1]} rx="28" ry="17.4" />
-              <path className="fx-route is-flame" pathLength={1} d={bend(p.base, d.base, -0.2)} />
-              <ellipse className="fx-ring" style={{ ["--i" as string]: 18 }} cx={d.base[0]} cy={d.base[1]} rx="24" ry="15" />
-              <path className="fx-route is-blue" style={{ ["--i" as string]: 4 }} pathLength={1} d={bend(d.base, a.base, -0.22)} />
-              <ellipse className="fx-ring is-neem" style={{ ["--i" as string]: 40 }} cx={a.base[0]} cy={a.base[1]} rx="62" ry="38.4" />
-            </>; }}
-          </Scene>
-        } />
+        art="hospital" cam={[700, 560, 1.25]}
+        draw={(m) => { const p = thing(m, "patient"), d = thing(m, "d-hospital-1"), h = thing(m, "hospital"); return <g data-pf="drishti">
+          <Zone pts={h.poly as number[][]} />
+          <Ring m={m} at={p.base} r={1.6} i={2} />
+          <Line a={p.base} b={d.base} bow={0.22} tone="flame" i={3} />
+          <Ring m={m} at={d.base} r={1.8} tone="flame" i={6} />
+        </g>; }}
+        pins={(m) => [
+          { at: [thing(m, "patient").at[0] + 30, thing(m, "patient").at[1] - 64], text: "Bite reported", tone: "flame" },
+          { at: [thing(m, "d-hospital-1").at[0] - 10, thing(m, "d-hospital-1").at[1] + 46], text: DOG.id, tone: "id" },
+        ]}
+        cards={[
+          <ApCard key="a" title="Bite report 0412">
+            <Rows rows={[["Animal", <span key="d" className="sy-code">{DOG.id}</span>, "ok"], ["Rabies vaccine", short(DOG.vaccinated), "ok"], ["Observation", "Day 4 of 10"]]} />
+            <Big label="Dose course" value="2 of 5 given" />
+          </ApCard>,
+        ]} />
 
-      <FxSec name="The trace" eyebrow="Follow one report" title="Pull one thread. See the whole case."
-        lede="Choose a stop. The map moves, the line draws and the record opens. Four institutions hold a part each, and the report joins them by place and time."
-        more={<><Go href="/platforms/sangam">How Sangam links records</Go><Go href="/abc-operations">Animal health programmes</Go></>}>
-        <Wrap><FxWindow title="Bite report 0412, traced"><PhTrace /></FxWindow></Wrap>
-      </FxSec>
+      <ApLayers eyebrow="Four platforms" title="Four layers on one town." art="world" size={W} steps={STEPS} />
 
-      <FxSec name="Dose courses" tone="tint" eyebrow="Treatment" title="Know who is due today."
-        lede="Every open course sits on one scale of days, so a missed dose stands out the morning it is missed. Kaju lists who is due and who is overdue, and a nurse follows up."
-        more={<Go href="/platforms/kaju">Explore Kaju</Go>}
-        side={<PhDoses />} />
+      <ApWhere stage={["staging", "In staging"]}
+        line="Bite care, dose tracking and surveillance run in staging on demonstration data."
+        note="No hospital or laboratory uses them yet. The animal records underneath are live with partners in animal health."
+        more={<><Go href="/abc-operations">See animal health</Go><Go href="/data-governance">Data governance and security</Go></>} />
 
-
-      <FxSec name="Surveillance" tone="night" eyebrow="Early signal" title="Catch a rising week as it happens."
-        lede="Set a review line for each area. A week that reaches it is flagged for a person to look at. Junewell runs no predictive model of rabies and reports no epidemiological finding.">
-        <Wrap><PhSignal /></Wrap>
-      </FxSec>
-
-      <FxDark name="Privacy" eyebrow="Privacy and maturity" title="Every desk sees its own part."
-        lede="Requests, results and referrals move between institutions. Patient details do not. A hospital records each bite against its own register number and stores no name in Junewell."
-        more={<><p className="ph-stage">Bite care, dose tracking and surveillance run in staging on demonstration data. No hospital or laboratory uses them yet. Transmission models are research, and none will ship without a stated method, validation and uncertainty.</p><Btn href="/data-governance" night line>Data governance and security</Btn></>}>
-        <ul className="ph-lens">
-          {LENSES.map((l, i) => (
-            <li key={l.who} style={{ ["--i" as string]: i }}>
-              <h3>{l.who}</h3>
-              {l.sees.map(([t, d]) => <p key={t} className="is-yes"><Check size={14} strokeWidth={2.6} aria-hidden /><span><b>{t}</b>{d}</span></p>)}
-              <p className="is-no"><i aria-hidden /><span><b>Never</b>{l.never}</span></p>
-            </li>
-          ))}
-        </ul>
-      </FxDark>
-
-
-      <FxCta title="Start with one hospital and one field team." lede="Each partner joins with its own records, and keeps them.">
-        <Btn href="/demo?type=programme">Request a demo</Btn><Btn href="/contact" line>Talk to us</Btn>
+      <FxCta title="Start with one hospital." lede="Bring the bite register you keep today.">
+        <Btn href="/demo?type=programme">Request a demo</Btn>
       </FxCta>
     </FxPage>
   );

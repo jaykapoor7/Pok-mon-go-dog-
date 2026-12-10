@@ -79,14 +79,14 @@ const STEPS: ApStep[] = [
     ),
   },
   {
-    pf: "kaju", cam: [1640, 780, 2.8],
+    pf: "kaju", cam: [1920, 980, 2], corner: "top",
     line: "Ask in plain language. Kaju answers from the records your role may open, and cites each one.",
     layer: <>
-      <Ring m={W} at={office.base} r={14} tone="quiet" />
-      <Spark at={[office.at[0], office.at[1] - 64]} u={u(2.8)} i={1} />
-      <Spark at={[vet.at[0] - 10, vet.at[1] - 34]} u={u(2.8)} i={3} />
+      {[WORK[3], WORK[4]].map((w, i) => <Ring key={w.ward} m={W} at={w.at} r={27} tone="flame" i={i * 2} />)}
+      <Spark at={[1700, 990]} u={u(2)} i={1} />
+      <Spark at={[2180, 1110]} u={u(2)} i={3} />
     </>,
-    pins: [{ at: [office.at[0], office.at[1] - 40], text: "Commissioner's question", tone: "kaju" }],
+    pins: [{ at: [1680, 940], text: "Ward 21", tone: "kaju" }, { at: [2160, 1060], text: "Ward 23", tone: "kaju" }],
     card: <KajuCard ask="Which wards are behind on this year's programme?" did={["Read 429 units of work in 5 wards", "Compared each ward with its plan"]}
       answer="Ward 21 and Ward 23. Ward 23 has no work recorded since April. A one-page brief is drafted." />,
   },
@@ -104,7 +104,6 @@ export function GovernmentPage() {
           <Zone pts={o.poly as number[][]} />
           {m.animals.map((d, i) => <Line key={d.id} a={d.base} b={o.base} bow={0.18} i={i + 1} />)}
           {m.animals.map((d, i) => <Ring key={d.id} m={m} at={d.base} r={1.6} i={i + 5} />)}
-          <Ring m={m} at={thing(m, "clerk").base} r={1.6} tone="fill" i={8} />
         </g>; }}
         pins={(m) => [
           { at: [thing(m, "office").at[0], thing(m, "office").at[1] - 30], text: "Ward office", tone: "name" },

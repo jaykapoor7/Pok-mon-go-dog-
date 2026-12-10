@@ -5,10 +5,10 @@
    ShownHere: one quiet line saying the example is the first deployment,
    not the edge of the platform. PfSec: a section, words on the left
    (5 of 12 columns), the painting on the right, bleeding toward the
-   edge; on a phone the painting comes first. PfStages: every
-   application of a platform, grouped by the stage platforms.ts gives
-   it, as four hairline rows. PfCard: the one white card a painting may
-   carry. */
+   edge; on a phone the painting comes first. PfNextSec: where it goes
+   next, three painted vignettes, then every application of the platform
+   grouped by the stage platforms.ts gives it, as hairline rows. PfCard:
+   the one white card a painting may carry. */
 
 import type { ReactNode } from "react";
 import { StageMark } from "../PlatformBits";
@@ -39,12 +39,15 @@ export function PfSec({ id, name, eyebrow, title, lede, art, children, flip = fa
   );
 }
 
-/** Every application of one platform, in four rows, one per stage. */
+/** Every application of one platform, as a few hairline rows, one per stage. */
 export function PfStages({ pf }: { pf: PlatformId }) {
   const p = platform(pf);
   return (
     <div className="pf-stages">
-      <p className="pf-stages-h">Every {p.name} application, by stage</p>
+      <div className="pf-stages-k">
+        <h3 className="pf-stages-h">Every {p.name} application</h3>
+        <p className="pf-stages-p">{p.apps.length} applications on one record, each marked for how far it has got.</p>
+      </div>
       <dl>
         {STAGES.map((s) => { const apps = p.apps.filter((a) => a.stage === s.id); return apps.length ? (
           <div key={s.id}>
@@ -54,6 +57,24 @@ export function PfStages({ pf }: { pf: PlatformId }) {
         ) : null; })}
       </dl>
     </div>
+  );
+}
+
+/** Where it goes next: a short head, three painted vignettes, then every application by stage. */
+export function PfNextSec({ pf, title, lede, children }: { pf: PlatformId; title: ReactNode; lede: ReactNode; children: ReactNode }) {
+  return (
+    <section className="pf-sec pf-nextsec" id="next" aria-labelledby="pf-next-h" data-sy-sheet="" data-sy-name="Where it goes next">
+      <div className="sy-wrap">
+        <div className="pf-head">
+          <p className="fx-eyebrow">Where it goes next</p>
+          <h2 id="pf-next-h" className="pf-h2">{title}</h2>
+          <p className="pf-lede">{lede}</p>
+        </div>
+        {children}
+        <p className="pf-foot">{NEXT_NOTE}</p>
+        <PfStages pf={pf} />
+      </div>
+    </section>
   );
 }
 
@@ -77,4 +98,4 @@ export function PfRows({ rows }: { rows: [ReactNode, ReactNode, ("ok" | "warn" |
   );
 }
 
-export const NEXT_NOTE = "Each is marked for how far it has got. No institution uses these yet.";
+const NEXT_NOTE = "Each field is marked for how far it has got. No institution there uses this yet.";
