@@ -111,6 +111,7 @@
 .wv-key a::before, .wv-key a::after { content: ""; position: absolute; top: -5px; width: 1.5px; height: 5px; background: var(--pf); }
 .wv-key a::before { left: 0; } .wv-key a::after { right: 0; }
 .wv-key b { font: 600 0.9375rem/1.25 var(--sy-sans); letter-spacing: -0.005em; color: var(--pf); }
+.wv-key li[data-pf="drishti"] b { color: #00706c; }      /* Drishti's teal, a shade deeper, so its name reads at AA on the paper */
 .sy .wv-key a:hover { color: var(--sy-ink); }
 .wv-key a:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .sy .wv-key .is-k a { border-top: 0; padding: 0; justify-content: center; flex-wrap: nowrap; align-items: center; gap: 12px; white-space: nowrap; }
@@ -142,8 +143,9 @@
   @supports (animation-timeline: view()) {
     .wv-fig {
       view-timeline: --wv block;
-      --r0: cover 8% cover 17%; --r1: cover 13% cover 31%; --r2: cover 26% cover 36%; --r3: cover 32% cover 41%;
-      --r4: cover 36% cover 44%; --r5: cover 40% cover 48%; --r6: cover 45% cover 51%; --r7: cover 48% cover 55%;
+      /* across the page the whole drawing is on screen from about 44% of the way through; it is finished by then */
+      --r0: cover 6% cover 14%; --r1: cover 10% cover 26%; --r2: cover 22% cover 30%; --r3: cover 27% cover 34%;
+      --r4: cover 31% cover 37%; --r5: cover 34% cover 40%; --r6: cover 38% cover 43%; --r7: cover 40% cover 45%;
     }
     .wv-hit, .wv-th-end, .wv-svg .is-hit { animation: wv-fade linear both; animation-timeline: --wv; animation-range: var(--r0); }
     .wv-th, .wv-edge, .wv-hist-line { stroke-dasharray: 1; animation: wv-draw linear both; animation-timeline: --wv; }
@@ -162,7 +164,7 @@
     @media (max-width: 1139px) {
       .wv-fig {
         --r0: cover 10% cover 20%; --r1: cover 18% cover 39%; --r2: cover 36% cover 45%; --r3: cover 46% cover 53%;
-        --r4: cover 51% cover 57%; --r5: cover 55% cover 62%; --r6: cover 61% cover 66%; --r7: cover 64% cover 70%;
+        --r4: cover 51% cover 57%; --r5: cover 54% cover 60%; --r6: cover 57% cover 62%; --r7: cover 59% cover 65%;
       }
     }
     @keyframes wv-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

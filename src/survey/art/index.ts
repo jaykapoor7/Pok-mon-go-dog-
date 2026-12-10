@@ -3,7 +3,7 @@
    margin's scale bar reads it). Painted by scripts/survey-art; the
    manifests beside this file say where each painted thing sits. */
 
-export type ArtName = "ward" | "plate" | "banyan" | "centre" | "hospital" | "plot" | "office" | "tank" | "panorama";
+export type ArtName = "ward" | "plate" | "banyan" | "centre" | "hospital" | "plot" | "office" | "tank" | "panorama" | "world" | "farm" | "lab";
 
 export const ART: Record<ArtName, { w: number; h: number; s: number; widths: number[] }> = {
   ward: { w: 2400, h: 1700, s: 12, widths: [1000, 1600, 2400] },
@@ -15,6 +15,10 @@ export const ART: Record<ArtName, { w: number; h: number; s: number; widths: num
   office: { w: 1500, h: 1100, s: 17, widths: [420, 900, 1500] },
   tank: { w: 1500, h: 1100, s: 11, widths: [420, 900, 1500] },
   panorama: { w: 3200, h: 1000, s: 10, widths: [1100, 2000, 3200] },
+  /* The connected world (a second model): the city, a research campus, a river and farmland. */
+  world: { w: 2400, h: 1700, s: 5.5, widths: [1000, 1600, 2400] },
+  farm: { w: 1500, h: 1100, s: 14, widths: [420, 900, 1500] },
+  lab: { w: 1500, h: 1100, s: 11, widths: [420, 900, 1500] },
 };
 
 export const artSrc = (name: ArtName, width: number, type: "avif" | "webp" = "avif") => `/survey/art/${name}-full-${width}.${type}`;
