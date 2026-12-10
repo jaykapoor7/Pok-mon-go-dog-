@@ -22,7 +22,8 @@ import { Check, Lock } from "lucide-react";
 import { StageMark } from "../PlatformBits";
 import { CLAIMS, DOG, RATE, rupees } from "../story";
 import { Dot, Flow, Line, Poly, Ring, arc, at, base, man, polyOf, top } from "./pf-marks";
-import { PfNext, PfScene, PfStory, useOnScreen, type NextItem } from "./pf-scene";
+import { vignettes } from "./pf-next";
+import { PfNext, PfScene, PfStory, useOnScreen } from "./pf-scene";
 import { PfCard, PfRows, ShownHere } from "./pf-shared";
 
 /* ── Hero: four sources, one record ─────────────────────────────────── */
@@ -180,20 +181,10 @@ export function SgToday() {
 }
 
 /* ── Where it goes next ─────────────────────────────────────────────── */
-const F = man("farm"), L = man("lab");
-const cows = ["cow-1", "cow-2", "cow-3", "cow-4", "cow-5", "calf"];
 export function SgNext() {
-  const items: NextItem[] = [
-    { field: "Livestock", tag: "Emerging", art: "farm", cam: [640, 610, 1000], label: "The dairy farm, painted, with its herd ringed and the farm outlined.",
-      line: "A herd register and a laboratory's results could resolve to the same animals, each value naming its source.",
-      layer: <><Poly pts={polyOf(F, "farm-dairy")} />{cows.map((c, k) => <Ring key={c} c={base(F, c)} r={22} i={k + 1} />)}</>, pin: { at: top(F, "farm-dairy", 50), text: "Herd register" } },
-    { field: "Public health", tag: "Emerging", art: "world", cam: [1560, 735, 780], label: "The district hospital and the veterinary centre, painted, with a cold-chain route drawn between them.",
-      line: "Vaccine batches could be followed from store to clinic, with every temperature reading attached.",
-      layer: <><Poly pts={polyOf(W, "hospital")} /><Line d={arc(base(W, "office"), base(W, "hospital"), 0.2)} /><Line d={arc(base(W, "hospital"), base(W, "vetcentre"), 0.25)} i={1} /><Dot c={base(W, "office")} r={9} /><Dot c={base(W, "vetcentre")} r={9} i={2} /></>,
-      pin: { at: top(W, "hospital", 20), text: "Batch 0417" } },
-    { field: "Research", tag: "Research opportunity", art: "lab", cam: [760, 560, 1300], label: "The research campus, painted, with three datasets drawn arriving at the laboratory.",
-      line: "Datasets held by several institutions could be studied together, each under its owner's rules.",
-      layer: <><Poly pts={polyOf(L, "lab")} />{[[180, 980], [1380, 960], [1360, 140]].map((p, k) => <Line key={k} d={arc(p, base(L, "lab"), 0.15)} i={k} />)}</>, pin: { at: top(L, "lab", 10), text: "Three datasets, one study" } },
-  ];
-  return <PfNext items={items} />;
+  return <PfNext items={vignettes({
+    livestock: { tag: "Emerging", pin: "Herd register", line: "A herd register and a laboratory's results could resolve to the same animals, each value naming its source." },
+    health: { tag: "Emerging", pin: "Batch 0417", line: "Vaccine batches could be followed from store to clinic, with every temperature reading attached." },
+    research: { tag: "Research opportunity", pin: "Three datasets, one study", line: "Datasets held by several institutions could be studied together, each under its owner's rules." },
+  })} />;
 }
