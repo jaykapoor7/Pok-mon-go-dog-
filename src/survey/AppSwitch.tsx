@@ -106,11 +106,11 @@ const APPS: App[] = [
     does: { sangam: "Contracts, claims and evidence from every operator.", drishti: "What each funded programme achieved, by area.", chakra: "Every claimed unit checked before it is accepted.", kaju: "Prepares review packages for an officer to decide." } },
   { id: "health", name: "Public health", stage: "In staging", now: false, href: "/for-hospitals", art: "hospital", focus: [0.52, 0.5], zoom: 1.15, fig: <Course />,
     does: { sangam: "Each bite linked to the animal and the vaccine course.", drishti: "Where cases cluster and who missed a dose.", chakra: "Follow-ups assigned, tracked and closed.", kaju: "Flags overdue courses for a person to act on." } },
-  { id: "research", name: "Scientific research", stage: "In development", now: false, href: "/research", art: "tank", focus: [0.5, 0.5], zoom: 1.15, fig: <Funnel />,
+  { id: "research", name: "Scientific research", stage: "In development", now: false, href: "/research", art: "lab", focus: [0.5, 0.5], zoom: 1.1, fig: <Funnel />,
     does: { sangam: "Governed datasets that keep their provenance.", drishti: "Cohorts, maps and models on the same records.", chakra: "Field studies run across sites, with evidence.", kaju: "Analysis cited to the records it used." } },
-  { id: "livestock", name: "Livestock health", stage: "Emerging application", now: false, href: "/applications/livestock", art: "plot", focus: [0.5, 0.5], zoom: 1.15, fig: <Signal />,
+  { id: "livestock", name: "Livestock health", stage: "Emerging application", now: false, href: "/applications/livestock", art: "farm", focus: [0.5, 0.5], zoom: 1.1, fig: <Signal />,
     does: { sangam: "Herd registers and laboratory results as one record.", drishti: "Signals by block, against what is expected.", chakra: "Visits, vaccination rounds and samples tracked.", kaju: "Summarises a block's week for the veterinary officer." } },
-  { id: "pharma", name: "Vaccine and pharmaceutical intelligence", stage: "Research opportunity", now: false, href: "/applications/life-sciences", art: "hospital", focus: [0.36, 0.56], zoom: 1.4, fig: <Swimmers />,
+  { id: "pharma", name: "Vaccine and pharmaceutical intelligence", stage: "Research opportunity", now: false, href: "/applications/life-sciences", art: "world", focus: [0.58, 0.36], zoom: 2.2, fig: <Swimmers />,
     does: { sangam: "Doses, batches and outcomes linked where they happen.", drishti: "Coverage and outcomes over time, with uncertainty.", chakra: "Field studies run and verified.", kaju: "Evidence summaries under agreed access." } },
 ];
 
