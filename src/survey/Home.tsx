@@ -17,8 +17,9 @@ import { FieldSheet } from "./FieldSheet";
 import { SV_FONTS } from "./fonts";
 import { Btn, FxCta, FxDark, FxPoints, FxSec, Go } from "./fx/parts";
 import { AppSwitch } from "./AppSwitch";
-import { Flywheel } from "./Flywheel";
 import { CityStory, Hero } from "./Hero";
+import { Weave } from "./home/Weave";
+import { ZoomOut } from "./home/ZoomOut";
 import { Stack } from "./Stack";
 import { SurveyFooter } from "./SurveyFooter";
 import { SurveyNav } from "./SurveyNav";
@@ -41,6 +42,7 @@ export default function SurveyHome() {
         <Hero />
 
         {/* 2. what Junewell builds */}
+        <Weave more={<Go href="/platform">Platform architecture</Go>} />
 
         {/* 3. one world, four ways to understand it */}
         <div className="sy-wrap sy-city-head">
@@ -74,7 +76,7 @@ export default function SurveyHome() {
         <FieldSheet />
 
         {/* 5. how deployments compound */}
-        <Flywheel />
+        <ZoomOut tone="tint" />
 
         {/* 6. scientific and commercial intelligence */}
         <FxSec name="Explore" eyebrow="Scientific intelligence" title="Bring your own data. See what it knows."

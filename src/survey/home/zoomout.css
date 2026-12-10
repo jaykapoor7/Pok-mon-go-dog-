@@ -68,8 +68,8 @@
 .zo-bar > i { display: block; height: 100%; border-radius: inherit; background: var(--sy-ink); }
 
 /* the steps */
-.zo-steps { grid-column: 1; grid-row: 1; list-style: none; margin: 0; padding: 0 0 22svh; }
-.zo-step { min-height: 74svh; display: flex; flex-direction: column; justify-content: center; gap: 12px; max-width: 30rem; padding-left: 22px; border-left: 2px solid var(--sy-line); }
+.zo-steps { grid-column: 1; grid-row: 1; list-style: none; margin: 0; padding: 0 0 8svh; }
+.zo-step { min-height: 60svh; display: flex; flex-direction: column; justify-content: center; gap: 12px; max-width: 30rem; padding-left: 22px; border-left: 2px solid var(--sy-line); }
 .zo-step.is-on { border-left-color: var(--sy-ink); }
 .zo-step-n { display: flex; align-items: center; gap: 12px; margin: 0; font: 500 0.75rem/1 var(--sy-mono); letter-spacing: 0.08em; color: var(--sy-ink-3); }
 .zo-step-h { margin: 0; font: 600 clamp(1.5rem, 2.3vw, 2rem)/1.12 var(--sy-sans); letter-spacing: -0.015em; color: var(--sy-ink-3); }

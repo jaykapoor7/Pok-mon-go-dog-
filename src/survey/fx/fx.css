@@ -241,3 +241,6 @@
 /* gallery tiles keep a clean frame, as a thumbnail should */
 .fx-tiles .fx-crop { overflow: hidden; border-radius: 6px; background: var(--sy-paper-2); }
 .fx-tiles .fx-crop-ink { -webkit-mask: none; mask: none; }
+/* a photo inside a phone or a record is a photo, with its own clean frame */
+.fx-crop.op-shot, .op-ph .fx-crop, .fx-crop.is-photo { overflow: hidden; border-radius: 6px; background: var(--sy-paper-2); }
+.fx-crop.op-shot .fx-crop-ink, .op-ph .fx-crop-ink, .fx-crop.is-photo .fx-crop-ink { -webkit-mask: none; mask: none; }
