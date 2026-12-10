@@ -100,17 +100,17 @@ function Funnel() {
 }
 
 const APPS: App[] = [
-  { id: "animal", name: "Animal health", stage: "Live with partners", now: true, href: "/abc-operations", art: "centre", focus: [0.46, 0.46], zoom: 1.7, fig: <Bars />,
+  { id: "animal", name: "Animal health", stage: "Live with partners", now: true, href: "/abc-operations", art: "centre", focus: [0.46, 0.46], zoom: 1.15, fig: <Bars />,
     does: { sangam: "Every animal, clinic visit and field capture on one record.", drishti: "Vaccination and sterilisation coverage, ward by ward.", chakra: "Programmes, teams and evidence checks in the field.", kaju: "Finds the gaps and drafts the next round." } },
-  { id: "gov", name: "Government", stage: "In staging. Ready for a first pilot.", now: false, href: "/for-governments", art: "office", focus: [0.5, 0.5], zoom: 1.6, fig: <Claims />,
+  { id: "gov", name: "Government", stage: "In staging. Ready for a first pilot.", now: false, href: "/for-governments", art: "office", focus: [0.5, 0.5], zoom: 1.15, fig: <Claims />,
     does: { sangam: "Contracts, claims and evidence from every operator.", drishti: "What each funded programme achieved, by area.", chakra: "Every claimed unit checked before it is accepted.", kaju: "Prepares review packages for an officer to decide." } },
-  { id: "health", name: "Public health", stage: "In staging", now: false, href: "/for-hospitals", art: "hospital", focus: [0.52, 0.5], zoom: 1.6, fig: <Course />,
+  { id: "health", name: "Public health", stage: "In staging", now: false, href: "/for-hospitals", art: "hospital", focus: [0.52, 0.5], zoom: 1.15, fig: <Course />,
     does: { sangam: "Each bite linked to the animal and the vaccine course.", drishti: "Where cases cluster and who missed a dose.", chakra: "Follow-ups assigned, tracked and closed.", kaju: "Flags overdue courses for a person to act on." } },
-  { id: "research", name: "Scientific research", stage: "In development", now: false, href: "/research", art: "tank", focus: [0.5, 0.5], zoom: 1.5, fig: <Funnel />,
+  { id: "research", name: "Scientific research", stage: "In development", now: false, href: "/research", art: "tank", focus: [0.5, 0.5], zoom: 1.15, fig: <Funnel />,
     does: { sangam: "Governed datasets that keep their provenance.", drishti: "Cohorts, maps and models on the same records.", chakra: "Field studies run across sites, with evidence.", kaju: "Analysis cited to the records it used." } },
-  { id: "livestock", name: "Livestock health", stage: "Emerging application", now: false, href: "/applications/livestock", art: "plot", focus: [0.5, 0.5], zoom: 1.4, fig: <Signal />,
+  { id: "livestock", name: "Livestock health", stage: "Emerging application", now: false, href: "/applications/livestock", art: "plot", focus: [0.5, 0.5], zoom: 1.15, fig: <Signal />,
     does: { sangam: "Herd registers and laboratory results as one record.", drishti: "Signals by block, against what is expected.", chakra: "Visits, vaccination rounds and samples tracked.", kaju: "Summarises a block's week for the veterinary officer." } },
-  { id: "pharma", name: "Vaccine and pharmaceutical intelligence", stage: "Research opportunity", now: false, href: "/applications/life-sciences", art: "hospital", focus: [0.36, 0.56], zoom: 2.1, fig: <Swimmers />,
+  { id: "pharma", name: "Vaccine and pharmaceutical intelligence", stage: "Research opportunity", now: false, href: "/applications/life-sciences", art: "hospital", focus: [0.36, 0.56], zoom: 1.4, fig: <Swimmers />,
     does: { sangam: "Doses, batches and outcomes linked where they happen.", drishti: "Coverage and outcomes over time, with uncertainty.", chakra: "Field studies run and verified.", kaju: "Evidence summaries under agreed access." } },
 ];
 
@@ -119,7 +119,7 @@ export function AppSwitch() {
   const a = APPS[on];
   return (
     <FxSec name="Applications" eyebrow="Applications" title="Different applications. The same infrastructure."
-      lede="Each runs on the same four platforms. Animal health is deployed today. The rest are where it goes next, and each says how far along it is.">
+      lede="Animal health runs today. Each of the others says exactly how far it has got.">
       <div className="sy-wrap ap">
         <ul className="ap-list" aria-label="Applications">
           {APPS.map((x, i) => (

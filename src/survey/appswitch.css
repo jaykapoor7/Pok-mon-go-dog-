@@ -14,7 +14,7 @@
 .ap-list small.is-now i { background: var(--sy-neem); border-color: var(--sy-neem); }
 
 .ap-stage { display: grid; gap: 18px; min-width: 0; }
-.ap-pic { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--sy-paper-2); }
+.ap-pic { position: relative; aspect-ratio: 16 / 10; }
 .ap-crop { position: absolute; inset: 0; opacity: 0; transition: opacity 0.55s ease, scale 1.2s var(--sy-ease-out); scale: 1.03; }
 .ap-crop.is-on { opacity: 1; scale: 1; }
 .ap-crop .fx-crop { height: 100%; border-radius: 0; }

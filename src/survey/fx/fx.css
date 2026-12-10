@@ -51,7 +51,7 @@
 .fx-row-visual { min-width: 0; }
 
 /* ── painted tiles ─────────────────────────────────────────────────── */
-.fx-crop { position: relative; overflow: hidden; border-radius: 6px; background: var(--sy-paper-2); }
+.fx-crop { position: relative; overflow: visible; }
 .fx-crop picture { position: absolute; left: 50%; top: 50%; width: calc(var(--z, 1.6) * 100%); transform: translate(calc(var(--fx, 0.5) * -100%), calc(var(--fy, 0.5) * -100%)); transition: transform 0.9s var(--sy-ease-out); }
 .fx-crop img { display: block; width: 100%; height: auto; }
 .fx-tiles { list-style: none; margin: clamp(32px, 4.4vw, 60px) auto 0; display: grid; gap: clamp(24px, 3vw, 40px) clamp(16px, 2.2vw, 32px); }
@@ -224,25 +224,7 @@
 @keyframes fx-motif-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes fx-motif-pop { from { scale: 0.3; opacity: 0; } to { scale: 1; opacity: 1; } }
 
-/* ════════ a painting arrives as Felt's do: pencil first, then the colour runs in from three
-   places with soft wet edges. Played once, over time, when the crop comes into view
-   (PaintIn sets `sy-paint` on the page and `is-in` on each crop). Without the script,
-   or with reduced motion, the finished painting is simply there. ════════ */
-@property --fx-r1 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
-@property --fx-r2 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
-@property --fx-r3 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
 .fx-crop-ink { position: absolute; inset: 0; overflow: hidden; }
-.fx-crop-sketch { display: none; }
-.sy-paint .fx-crop-sketch { display: block; opacity: 0; transition: opacity 0.7s ease; }
-.sy-paint .fx-crop-sketch img { filter: grayscale(1) brightness(1.45) contrast(2.4); mix-blend-mode: multiply; }
-.sy-paint .fx-crop.is-in .fx-crop-sketch { opacity: 0.85; }
-.sy-paint .fx-crop.is-done .fx-crop-sketch { display: none; }
-.sy-paint .fx-crop:not(.is-done) .fx-crop-ink {
-  -webkit-mask-image: radial-gradient(circle at 34% 40%, #000 calc(var(--fx-r1) - 26%), transparent var(--fx-r1)), radial-gradient(circle at 72% 58%, #000 calc(var(--fx-r2) - 26%), transparent var(--fx-r2)), radial-gradient(circle at 46% 84%, #000 calc(var(--fx-r3) - 26%), transparent var(--fx-r3));
-  mask-image: radial-gradient(circle at 34% 40%, #000 calc(var(--fx-r1) - 26%), transparent var(--fx-r1)), radial-gradient(circle at 72% 58%, #000 calc(var(--fx-r2) - 26%), transparent var(--fx-r2)), radial-gradient(circle at 46% 84%, #000 calc(var(--fx-r3) - 26%), transparent var(--fx-r3));
-}
-.sy-paint .fx-crop.is-in:not(.is-done) .fx-crop-ink { animation: fx-bloom 2.8s cubic-bezier(0.4, 0.05, 0.25, 1) 0.55s both; }
-@keyframes fx-bloom { 0% { --fx-r1: 0%; --fx-r2: 0%; --fx-r3: 0%; } 24% { --fx-r2: 0%; } 40% { --fx-r3: 0%; } 100% { --fx-r1: 150%; --fx-r2: 150%; --fx-r3: 150%; } }
 
 /* the stepper on a phone: steps above, the open step's picture below */
 @media (max-width: 960px) {
@@ -250,3 +232,12 @@
   .fx-spine-rail button { font-size: 1.2rem; min-height: 44px; align-items: center; }
   .fx-spine.is-live .fx-spine-rail li { padding-block: 2px; }
 }
+
+/* ── the wash: a painting has no box. It dries out into the paper through a ragged watercolour
+   shore, the way a painted map does. Overlays and cards sit above it, unmasked. ── */
+.fx-wash { -webkit-mask: url(/survey/wash-wide.webp) center / 100% 100% no-repeat; mask: url(/survey/wash-wide.webp) center / 100% 100% no-repeat; }
+.fx-wash.is-square { -webkit-mask-image: url(/survey/wash-square.webp); mask-image: url(/survey/wash-square.webp); }
+.fx-wash.is-tall { -webkit-mask-image: url(/survey/wash-tall.webp); mask-image: url(/survey/wash-tall.webp); }
+/* gallery tiles keep a clean frame, as a thumbnail should */
+.fx-tiles .fx-crop { overflow: hidden; border-radius: 6px; background: var(--sy-paper-2); }
+.fx-tiles .fx-crop-ink { -webkit-mask: none; mask: none; }

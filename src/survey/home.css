@@ -512,7 +512,7 @@
 .sy-city-steps .fx-p { max-width: 22em; font-size: 1.125rem; }
 .sy-city-stage { position: sticky; top: calc(var(--sy-nav-h) + 20px); height: calc(100svh - var(--sy-nav-h) - 40px); min-height: 420px; }
 .sy-city .sy-hero-art { position: absolute; inset: 0; top: 0; right: 0; width: auto; aspect-ratio: auto; }
-.sy-city .sy-hero-window { overflow: hidden; border-radius: 14px; -webkit-mask-image: radial-gradient(120% 120% at 50% 50%, #000 62%, transparent 86%); mask-image: radial-gradient(120% 120% at 50% 50%, #000 62%, transparent 86%); }
+.sy-city .sy-hero-window { overflow: hidden; -webkit-mask: url(/survey/wash-wide.webp) center / 100% 100% no-repeat; mask: url(/survey/wash-wide.webp) center / 100% 100% no-repeat; }
 .sy-city .sy-hero-canvas { inset: auto; left: 50%; top: 50%; width: max(118%, calc((100svh - var(--sy-nav-h) - 40px) * 1.5)); aspect-ratio: 2400 / 1700; transform-origin: var(--ox, 50%) var(--oy, 50%); transform: translate(calc(-50% + var(--cx, 0%)), calc(-50% + var(--cy, 0%))) scale(var(--cz, 1)); transition: transform 1.5s cubic-bezier(0.6, 0, 0.2, 1); will-change: transform; }
 .sy-city[data-lens="1"] { --cz: 1.42; --ox: 47%; --oy: 45%; --cx: 2%; --cy: 4%; }
 .sy-city[data-lens="2"] { --cz: 1.02; --cx: 0%; --cy: 0%; }

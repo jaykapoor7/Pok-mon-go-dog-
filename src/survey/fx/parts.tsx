@@ -108,11 +108,18 @@ export function FxRows({ rows }: { rows: Row[] }) {
 }
 
 /** A piece of a painting, framed: `focus` is the point of the painting (as fractions) to centre, `zoom` how close to stand. */
+/** Which wash shore suits a crop: wide, square or tall, from its aspect ratio ("4 / 3"). */
+export function washShape(ratio: string): "wide" | "square" | "tall" {
+  const [w, h] = ratio.split("/").map((n) => parseFloat(n));
+  const r = w && h ? w / h : 1;
+  return r > 1.2 ? "wide" : r < 0.85 ? "tall" : "square";
+}
+
 export function Crop({ art, focus = [0.5, 0.5], zoom = 1.6, ratio = "1 / 1", className = "", children }: { art: ArtName; focus?: [number, number]; zoom?: number; ratio?: string; className?: string; children?: ReactNode }) {
   return (
     <div className={`fx-crop ${className}`} style={{ aspectRatio: ratio, "--fx": focus[0], "--fy": focus[1], "--z": zoom } as CSSProperties}>
-      {/* the same file twice: once as a pencil drawing, once in colour. The colour is let in through a mask (fx.css) when the crop comes into view. */}
-      <div className="fx-crop-ink"><Painting name={art} sizes="(max-width: 700px) 90vw, 420px" scale={false} /></div>
+      {/* the painting dries out into the paper through a ragged watercolour shore (fx.css, .fx-wash); overlays sit above it, unmasked */}
+      <div className={`fx-crop-ink fx-wash is-${washShape(ratio)}`}><Painting name={art} sizes="(max-width: 700px) 90vw, 420px" scale={false} /></div>
       {children}
     </div>
   );
