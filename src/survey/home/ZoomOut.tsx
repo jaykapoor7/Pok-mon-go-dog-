@@ -115,9 +115,9 @@ const CELLS = (() => {
 const S_CITY = 5;                                  // the city is a fifth of its own size here
 const REGION = [blob([0, 0], 820, 520, 3, 0.11), blob([-30, 16], 760, 480, 8, 0.12), blob([24, -10], 640, 400, 21, 0.14)];
 const OTHERS: Blob[] = [
-  blob([-430, -250], 92, 66, 31), blob([-520, 110], 66, 50, 32), blob([-230, 290], 80, 56, 33), blob([250, -300], 72, 54, 34),
-  blob([500, -70], 96, 70, 35), blob([360, 280], 66, 50, 36), blob([-110, -340], 50, 40, 37), blob([110, 360], 48, 36, 38),
-].map((b) => ({ ...b, h: blob(b.c, b.rx, b.ry, Math.round(b.c[0] * 7 + b.c[1]), 0.16).h }));
+  blob([-430, -250], 92, 66, 31, 0.16), blob([-520, 110], 66, 50, 32, 0.16), blob([-230, 290], 80, 56, 33, 0.16), blob([250, -300], 72, 54, 34, 0.16),
+  blob([500, -70], 96, 70, 35, 0.16), blob([360, 280], 66, 50, 36, 0.16), blob([-110, -340], 50, 40, 37, 0.16), blob([110, 360], 48, 36, 38, 0.16),
+];
 const OTHER_DOTS = dots(OTHERS.flatMap((b) => pack(b, PITCH / S_CITY, CELL / S_CITY)), f1(CELL / S_CITY));
 const edgeToward = (b: Blob, to: P2, pad: number): P2 => { const a = Math.atan2((to[1] - b.c[1]) / b.ry, (to[0] - b.c[0]) / b.rx), r = rho(b, a); return [b.c[0] + (b.rx * r + pad) * Math.cos(a), b.c[1] + (b.ry * r + pad) * Math.sin(a)]; };
 const HOME: Blob = { ...CITY, rx: CITY.rx / S_CITY, ry: CITY.ry / S_CITY };
@@ -146,7 +146,7 @@ const VB = "-600 -600 1200 1200";
 
 function Stage({ level }: { level: number }) {
   return (
-    <div className="zo-stage" role="img" aria-label={LEVELS[level].aria}>
+    <div className="zo-stage" role="img" aria-label={LEVELS[level].aria} data-level={level}>
       {/* 3 · the network: drawn first, so it sits furthest back */}
       <div className="zo-l is-3">
         <svg viewBox={VB} preserveAspectRatio="xMidYMid meet" aria-hidden focusable="false">

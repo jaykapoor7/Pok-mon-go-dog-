@@ -44,6 +44,7 @@ export function Calm({ children }: { children: ReactNode }) {
 }
 
 const subject = (m: Measure, ds: Dataset) => (m.kind === "count" ? ds.records[0].toUpperCase() + ds.records.slice(1) : m.label);
+const additive = (m: Measure) => m.kind === "count" || m.kind === "sum";
 const source = (ds: Dataset) => (ds.kind === "demo" ? "Demo data." : "Your file, read in this page.");
 const ord = (n: number) => { const s = n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th"; return `${n}${s}`; };
 /** The value with its unit, for a sentence or a tooltip. */
@@ -242,7 +243,7 @@ export function ChartView({ ds, rows, m, by, bys, setBy, selected, onPick, perio
   const rowH = fixed ? Math.max(15, Math.min(40, size.h / Math.max(1, shown.length))) : 44;
   const top = Math.max(0, ...shown.map((d) => d.v ?? 0));
   const max = m.kind === "share" ? Math.min(100, niceMax(top)) : niceMax(top);
-  const tk = ticks(max, narrow || compact ? 3 : 5);
+  const tk = ticks(max, narrow || compact ? 3 : 5).filter((t) => !additive(m) || Number.isInteger(t));
   const n = rows.length;
   const longest = Math.min(narrow ? 12 : 24, Math.max(5, ...shown.map((d) => d.key.length)));
   const style = { "--xp-lab": `${longest * 0.6 + 0.6}em`, "--xp-row": `${rowH.toFixed(1)}px`, "--xp-thick": `${Math.round(Math.min(20, Math.max(9, rowH * 0.6)))}px` } as CSSProperties;
@@ -308,7 +309,7 @@ export function TimelineView({ ds, rows, m, range, setRange, narrow }: { ds: Dat
   const W = size.w, H = size.h;
   const top = Math.max(0, ...series.map((p) => p.v ?? 0));
   const max = m.kind === "share" ? Math.min(100, niceMax(top)) : niceMax(top);
-  const yt = ticks(max, H < 200 ? 3 : 4);
+  const yt = ticks(max, H < 200 ? 3 : 4).filter((t) => !additive(m) || Number.isInteger(t));
   const ml = 14 + 7 * Math.max(...yt.map((t) => fmt(t, m, false).length)), mr = 8, mt = 12, mb = 34;
   const band = (W - ml - mr) / N;
   const x = (i: number) => ml + band * (i + 0.5);

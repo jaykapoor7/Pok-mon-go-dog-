@@ -64,7 +64,7 @@
 .xp-tag { font: 500 0.6875rem/1 var(--xp-mono); letter-spacing: 0.02em; white-space: nowrap; }
 .xp-tag.is-demo { padding: 6px 8px; border-radius: 4px; background: rgba(201, 138, 11, 0.18); color: #6f4304; text-transform: uppercase; letter-spacing: 0.06em; }
 .xp-tag.is-file { padding: 6px 8px; border-radius: 4px; background: var(--xp-blue-wash); color: var(--xp-blue-ink); text-transform: uppercase; letter-spacing: 0.06em; }
-.xp-tag.is-quiet { color: var(--xp-ink-2); }
+.xp-tag.is-quiet { color: var(--xp-ink-2); white-space: normal; line-height: 1.35; }
 
 /* ── body: rail and main ─────────────────────────────────────────────── */
 .xp-body { display: grid; grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
@@ -318,9 +318,9 @@
 .xp.is-compact { --xp-stage: 440px; }
 .xp.is-compact .xp-stage { flex: none; height: var(--xp-stage); min-height: 0; }
 .xp.is-compact .xp-body { display: block; }
-.xp.is-compact .xp-sets { border-right: 0; padding: 12px 16px 0; }
+.xp.is-compact .xp-sets { border-right: 0; padding: 12px 0 0; }
 .xp.is-compact .xp-sets .xp-cap { display: none; }
-.xp.is-compact .xp-sets ul { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.xp.is-compact .xp-sets ul { display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 2px; scrollbar-width: none; scroll-padding-inline: 16px; }
 .xp.is-compact .xp-sets li { flex: none; }
 .xp.is-compact .xp-set { width: auto; min-height: 40px; padding: 0 16px; border: 1px solid var(--xp-line-2); border-radius: 999px; white-space: nowrap; display: flex; align-items: center; }
 .xp.is-compact .xp-set::before { display: none; }

@@ -185,7 +185,8 @@ function Session({ ds, view: wanted, setView, compact, narrow, uid, announce }: 
   const bys = useMemo<ByOption[]>(() => [
     ...(ds.areaField ? [{ key: "_a", label: cap1(ds.noun) }] : []),
     ...ds.filters.map((k) => ({ key: k, label: ds.fields.find((x) => x.key === k)?.label ?? k })),
-    ...(ds.kind === "file" && !ds.filters.length ? ds.fields.filter((x) => x.type === "text").slice(0, 2).map((x) => ({ key: x.key, label: x.label })) : []),
+    // free text groups only when values repeat; a column of unique names would draw a bar of 1 per row
+    ...(ds.kind === "file" && !ds.filters.length ? ds.fields.filter((x) => x.type === "text" && distinct(ds.rows, x.key).length <= ds.rows.length * 0.6).slice(0, 2).map((x) => ({ key: x.key, label: x.label })) : []),
     ...(ds.groups ?? []),
   ], [ds]);
   const by = bys.find((b) => b.key === byKey) ?? bys[0] ?? null;
