@@ -30,6 +30,7 @@
     "test:bounded-supabase-fetch": "node --import tsx scripts/test-bounded-supabase-fetch.ts",
     "test:spatial": "node --import tsx scripts/test-spatial.ts",
     "test:models": "node --import tsx scripts/test-models.ts",
+    "test:kaju-models": "NODE_PATH=scripts/shims/node_modules node --import tsx scripts/test-kaju-models.ts",
     "models:evaluate": "node --import tsx scripts/models-evaluate.ts",
     "test:record-dates": "node --import tsx scripts/test-record-dates.ts",
     "test:operational-cohorts": "node --import tsx scripts/test-operational-cohorts.ts",

@@ -98,7 +98,7 @@ Deepest animal-health assumptions: the `dogs` table (referenced across 90 migrat
 | Re-identification by photo (AnimalID) | Machine learning | Research | Accuracy not yet measured |
 | Population projection | Simulation | Planned | Described only |
 
-Every model is also a read-only Kaju tool (`kajuTool()` builds its JSON schema), and planning results are drafts that Chakra only turns into tasks after a person approves. Tests: `npm run test:models`. Evaluations: `npm run models:evaluate` rewrites `src/lib/models/evaluations.json`. The contract for outside contributors is in `docs/MODELS.md`.
+Every model is also a read-only Kaju tool (`kajuTool()` builds its JSON schema). **Kaju in the signed-in product now offers the four runnable models as tools** (`MODEL_TOOL_DEFS` in `src/sp3/ai/tools.ts`): they compute only from the figures given, read no records, and cite the model's page. **An intervention plan run by Kaju inside a workspace prepares its draft tasks as task proposals** (the existing `add_task` path into Chakra's task list); each is saved only when a person confirms it. Kaju's model inference stays behind its existing gate, off unless authorised. Tests: `npm run test:models` and `npm run test:kaju-models`. Evaluations: `npm run models:evaluate` rewrites `src/lib/models/evaluations.json`. The contract for outside contributors is in `docs/MODELS.md`.
 
 **Public demonstrations** run these models on clearly labelled sample data, in the browser, with nothing uploaded.
 
@@ -124,8 +124,8 @@ Priority weighs three things: does it make the platform general, does it earn mo
 ### Now (next six weeks)
 1. **Model Library inside Drishti (signed in).** Run coverage and population models on a workspace's own surveys and sightings, read through existing RLS. No schema change to start.
 2. **Model runs, stored.** A `model_runs` table (organisation, model, version, inputs, outputs, input datasets, who ran it, when) with RLS. Written as a proposed migration for review, not applied.
-3. **Models as Kaju tools.** Register the four runnable models at level 0. Requires adding rows to `nx_kaju_tools`, which is a reviewed database change.
-4. **Plan to tasks.** An approved intervention plan creates `nx_tasks` through the existing level 3 path.
+3. **Models as Kaju tools: done in the chat engine.** Still to do: add them to the planner's registry (`nx_kaju_tools`), which is a reviewed database change.
+4. **Plan to tasks: done as confirmable task proposals.** Still to do: a bulk path for a whole plan, at level 3, with one approval.
 5. **Wire `test:models` and `test:ontology` into CI.** Changes a workflow file, so it needs approval.
 
 ### Next (one to two quarters)

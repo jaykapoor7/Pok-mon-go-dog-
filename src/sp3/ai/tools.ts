@@ -21,6 +21,7 @@ import { caseSummary } from "./caseSummary";
 import { proposeTaskTool } from "./captureRoute";
 import { indiaDay } from "./capture";
 import type { CaseQuery } from "./understand";
+import { MODELS, kajuTool, runModel } from "@/lib/models/registry";
 
 /* ════════════════════════════════════════════════════════════════════
    Kaju tools. Every read runs on `db`, a Supabase client carrying
@@ -87,6 +88,27 @@ export const TOOL_DEFS = [
 
 export type ToolName = (typeof TOOL_DEFS)[number]["name"];
 
+/* The Model Library's runnable models, each offered as a read-only tool. A model computes only from the figures it is
+   given: it reads no record and changes nothing, so it needs no approval. Its result travels with the model's version,
+   assumptions and limits, and cites the model's page. */
+export const MODEL_TOOL_DEFS = MODELS.filter((m) => m.run).map((m) => {
+  const t = kajuTool(m);
+  return { name: t.name, description: `${t.description} Computes only from the figures given; reads and changes no records. Say the model's assumptions and limits with the answer.`, input_schema: t.input_schema };
+});
+
+function modelTool(name: string, input: Record<string, unknown>, ctx: ToolCtx): ToolOut | null {
+  const m = MODELS.find((x) => x.run && x.connects.kaju === name);
+  if (!m) return null;
+  const cite = (v: string) => [{ id: m.id, label: `${m.name} ${v}`, href: `/capabilities/applied-models/${m.id}`, kind: "page" as const }];
+  let r: ReturnType<typeof runModel>;
+  try { r = runModel(m, input); } catch { return { data: { model: m.id, error: "The figures were not in the shape this model needs." }, summary: `${m.name}: the figures were not in the shape it needs`, citations: [], ok: false }; }
+  if (!r.ok) return { data: { model: m.id, error: r.reason, issues: r.issues }, summary: `${m.name}: ${r.reason}`, citations: [], ok: false };
+  // A plan's draft tasks become task proposals (Chakra's task list). Each is saved only if the person confirms it, in their own workspace.
+  const drafts = m.id === "intervention-planning" && ctx.orgId ? ((r.output as { tasks?: { title: string; area: string; teamDays: number }[] }).tasks ?? []).slice(0, 8) : [];
+  const proposals: Proposal[] = drafts.map((t) => ({ id: pid(), why: `${t.teamDays} team-day${t.teamDays === 1 ? "" : "s"} in ${t.area}, from ${m.name} ${r.version}`, kind: "add_task", title: t.title.slice(0, 240), dueOn: null, assigneeId: null, assigneeName: null, caseId: null, caseLabel: null, orgId: ctx.orgId }));
+  return { data: { model: m.id, version: r.version, output: r.output, warnings: r.warnings.map((w) => w.message), assumptions: m.assumptions, limits: m.limits, ...(proposals.length ? { confirm_required: true } : {}) }, summary: proposals.length ? `Ran ${m.name} ${r.version} and prepared ${proposals.length} task${proposals.length === 1 ? "" : "s"} to confirm` : `Ran ${m.name} ${r.version}`, citations: cite(r.version), ...(proposals.length ? { proposals } : {}) };
+}
+
 /** Tool input → a well-formed case query (the model may send anything). */
 function toCaseQuery(i: Record<string, unknown>): CaseQuery {
   const pick = <T extends string>(v: unknown, of: readonly T[], fb: T) => (of.includes(v as T) ? (v as T) : fb);
@@ -100,6 +122,8 @@ function toCaseQuery(i: Record<string, unknown>): CaseQuery {
 
 export async function runTool(name: string, input: Record<string, unknown>, ctx: ToolCtx): Promise<ToolOut> {
   if(name==='current_record')return currentRecord(ctx);
+  const modelRun = modelTool(name, input, ctx);
+  if (modelRun) return modelRun;
   switch (name) {
     case "prepared_work": return preparedTool(ctx);
     case "org_procedures": return orgProcedures(String(input.query ?? "").slice(0, 300), ctx);
