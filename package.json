@@ -29,6 +29,8 @@
     "test:contact-delivery": "node --import tsx scripts/test-contact-delivery.ts",
     "test:bounded-supabase-fetch": "node --import tsx scripts/test-bounded-supabase-fetch.ts",
     "test:spatial": "node --import tsx scripts/test-spatial.ts",
+    "test:models": "node --import tsx scripts/test-models.ts",
+    "models:evaluate": "node --import tsx scripts/models-evaluate.ts",
     "test:record-dates": "node --import tsx scripts/test-record-dates.ts",
     "test:operational-cohorts": "node --import tsx scripts/test-operational-cohorts.ts",
     "test:place-fallback": "node --import tsx scripts/test-place-fallback.ts",

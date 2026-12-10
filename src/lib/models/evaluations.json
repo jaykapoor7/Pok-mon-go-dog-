@@ -1,0 +1,106 @@
+{
+  "population-mark-resight": {
+    "how": "4,000 simulated sighting surveys of 600 dogs, 150 of them marked, each dog seen with probability 0.35. Simulation, not field data.",
+    "metrics": [
+      {
+        "name": "Average error of the estimate",
+        "value": -0.1,
+        "unit": "%",
+        "on": "simulated surveys",
+        "better": "lower"
+      },
+      {
+        "name": "Intervals that contain the true number",
+        "value": 95,
+        "unit": "%",
+        "on": "simulated surveys, 95% intervals",
+        "better": "closer-to-95"
+      },
+      {
+        "name": "Typical interval width",
+        "value": 37,
+        "unit": "%",
+        "on": "share of the true population",
+        "better": "lower"
+      }
+    ]
+  },
+  "vaccination-coverage": {
+    "how": "18,000 simulated surveys of 150 dogs each, with true coverage from 50% to 90%. Simulation, not field data.",
+    "metrics": [
+      {
+        "name": "Intervals that contain the true coverage",
+        "value": 95.4,
+        "unit": "%",
+        "on": "simulated surveys, 95% intervals",
+        "better": "closer-to-95"
+      },
+      {
+        "name": "Wrong verdicts",
+        "value": 0.3,
+        "unit": "%",
+        "on": "reached called when not, or the reverse",
+        "better": "lower"
+      }
+    ]
+  },
+  "intervention-planning": {
+    "how": "1,000 random cities of eight areas, 2 to 4 teams for 3 to 6 days. Compared with splitting team-days by population, and with every possible choice of areas.",
+    "metrics": [
+      {
+        "name": "Extra areas reaching 70%, against splitting by population",
+        "value": 3.2,
+        "unit": "",
+        "on": "per simulated city",
+        "better": "higher"
+      },
+      {
+        "name": "Cities where it reached the best possible count",
+        "value": 100,
+        "unit": "%",
+        "on": "simulated cities",
+        "better": "higher"
+      },
+      {
+        "name": "Cities where it did worse than splitting by population",
+        "value": 0,
+        "unit": "%",
+        "on": "simulated cities",
+        "better": "lower"
+      }
+    ]
+  },
+  "reidentification-traits": {
+    "how": "2,000 simulated sightings of 1,500 dogs spread over 2 km × 2 km, about 375 dogs per km², with traits misrecorded 10 to 20% of the time and places off by about 150 m. Simulation, not field data.",
+    "metrics": [
+      {
+        "name": "Right animal ranked first",
+        "value": 63.3,
+        "unit": "%",
+        "on": "simulated sightings",
+        "better": "higher"
+      },
+      {
+        "name": "Right animal in the top five",
+        "value": 92.7,
+        "unit": "%",
+        "on": "simulated sightings",
+        "better": "higher"
+      },
+      {
+        "name": "Right animal marked likely",
+        "value": 63.6,
+        "unit": "%",
+        "on": "simulated sightings",
+        "better": "higher"
+      },
+      {
+        "name": "Other animals also marked likely, per sighting",
+        "value": 0.6,
+        "unit": "",
+        "on": "simulated sightings",
+        "better": "lower"
+      }
+    ]
+  }
+}
