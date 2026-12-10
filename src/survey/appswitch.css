@@ -53,8 +53,8 @@
 .ap-pf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--sy-line); }
 .ap-pf li { padding: 14px 16px 4px 0; display: grid; gap: 6px; align-content: start; }
 .ap-pf li + li { padding-left: 16px; border-left: 1px solid var(--sy-line); }
-.ap-pf a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--pf, var(--sy-ink)); }
-.ap-pf a b { font: 600 0.9375rem/1.2 var(--sy-serif); }
+.ap-pf a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: color-mix(in srgb, var(--pf, var(--sy-ink)) 80%, #000); }
+.ap-pf a b { font: 600 0.9375rem/1.2 var(--sy-sans); }
 .ap-pf a:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .ap-pf span { font-size: 0.875rem; line-height: 1.45; color: var(--sy-ink-2); animation: ap-in 0.45s var(--sy-ease-out) both; }
 .ap-go { justify-self: start; }

@@ -210,3 +210,4 @@
 
 /* the hero's eyebrow: the platform's name, then its role, set apart by a hairline */
 .pf-eb { margin-left: 2px; padding-left: 10px; border-left: 1px solid var(--sy-line-2); color: var(--sy-ink-3); }
+.pf-next:focus-visible { outline: 2px solid var(--fx-accent, var(--sy-blue)); outline-offset: 6px; }

@@ -152,7 +152,7 @@ export type NextItem = { field: string; tag: NextTag; line: string; art: ArtName
 export function PfNext({ items }: { items: NextItem[] }) {
   const hatch = useId().replace(/:/g, "");
   return (
-    <ul className="pf-next" aria-label="Where it could go next">
+    <ul className="pf-next" aria-label="Where it could go next" tabIndex={0}>
       {items.map((x, k) => (
         <li key={x.field}>
           <PfScene art={x.art} cams={[x.cam]} layers={[x.layer]} pins={x.pin ? [x.pin] : []} ratio={[1.22, 1.22]} sizes="(max-width: 700px) 150vw, 760px" label={x.label} className="is-vignette" hatchId={`${hatch}-${k}`} />

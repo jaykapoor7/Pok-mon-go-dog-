@@ -614,8 +614,6 @@
     @keyframes sy-lift-out { to { transform: translateY(-64px); } }
 
 
-    .sy .fx-h2 { animation: sy-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 20%; }
-    @keyframes sy-rise { from { translate: 0 44px; clip-path: inset(0 0 100% 0); } to { translate: 0 0; clip-path: inset(-20% -5% -20% -5%); } }
 
     .sy-collage li { animation: sy-fan linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
     @keyframes sy-fan { from { transform: translate(calc((2 - var(--i)) * 64%), 60px) scale(0.86) rotate(calc((2 - var(--i)) * -4deg)); } to { transform: none; } }

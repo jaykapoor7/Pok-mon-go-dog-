@@ -71,7 +71,7 @@ export const PLATFORMS: Platform[] = [
   },
   {
     id: "chakra", name: "Chakra", means: "Wheel", role: "Institutional operations", verb: "Operationalise intelligence.", href: "/platforms/chakra", art: "office",
-    line: "Turn information into institutional workflows, coordination, verification and decisions.",
+    line: "Translate information into institutional workflows, coordination, verification and decisions.",
     lede: "Chakra runs institutional operations end to end. Set what is to be done and on what evidence, send teams into the field, and verify every unit of work before it is accepted.",
     with: { takes: "Chakra acts on what Drishti shows.", gives: "Work done in Chakra is recorded into Sangam as it happens.", kaju: "In Chakra, Kaju checks claims against contracts, prepares packages and drafts documents for an officer." },
     apps: [
