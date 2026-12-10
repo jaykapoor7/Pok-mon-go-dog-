@@ -66,7 +66,6 @@ const PROJECTION: ModelSpec<null, null> = {
   validate: noRun,
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const MODELS: ModelSpec<any, any>[] = [POPULATION, COVERAGE, PLANNING, REID, ANIMALID, PROJECTION];
 
 export const getModel = (id: string) => MODELS.find((m) => m.id === id) ?? null;

@@ -17,7 +17,7 @@ const STOPS: [string, string, string, string][] = [
   ["Hospital follow-up", "Market street", "Visit", "is-blue"],
 ];
 
-function Phones() {
+export function Phones() {
   return (
     <div className="sy-phones">
       <Phone label="The day's stops on a field team's phone. Demo data.">

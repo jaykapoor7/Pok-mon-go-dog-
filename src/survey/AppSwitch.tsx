@@ -118,7 +118,7 @@ export function AppSwitch() {
   const [on, setOn] = useState(0);
   const a = APPS[on];
   return (
-    <FxSec name="Applications" eyebrow="Applications" title="Different applications. The same infrastructure."
+    <FxSec name="Industries" eyebrow="Industries" title="Different industries. The same infrastructure."
       lede="Animal health runs today. Each of the others says exactly how far it has got.">
       <div className="sy-wrap ap">
         <ul className="ap-list" aria-label="Applications">

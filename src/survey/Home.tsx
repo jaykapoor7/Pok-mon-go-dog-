@@ -1,25 +1,22 @@
 /* ════════════════════════════════════════════════════════════════════
-   The Junewell homepage: "Make the world's data work."
-
-   Junewell builds data and intelligence infrastructure; animal health is
-   its first deployment. In order: the connected world, what Junewell
-   builds, the same ward read four ways (one deployment, not the limit),
-   where it is in use today, how deployments compound, an explorer for
-   bringing your own data, the same platforms under other applications,
-   who owns the data, and one thing to do next. Shown only when
-   next.config.mjs says "survey".
+   The Junewell homepage, in seven chapters, each with its own job:
+   1. Junewell: data and intelligence infrastructure (the connected world).
+   2. Four platforms: one painted ward read four ways, then the stack.
+   3. Explore the capabilities: the workspace, working, in the page.
+   4. Applied intelligence: real models answer real questions.
+   5. Our work: animal health, the first implementation, with its traction.
+   6. Industries: the same infrastructure, and how far each has got.
+   7. Work with Junewell.
+   Shown only when next.config.mjs says "survey".
    ════════════════════════════════════════════════════════════════════ */
 
 import { PageView } from "@/components/analytics/PageView";
-import { fieldPartnerStrip } from "@/sp3/customers";
 import { ExplorerBlock } from "./ExplorerSection";
-import { FieldSheet } from "./FieldSheet";
 import { SV_FONTS } from "./fonts";
-import { Btn, FxCta, FxDark, FxPoints, FxSec, Go } from "./fx/parts";
+import { Btn, FxCta, FxSec, Go } from "./fx/parts";
 import { AppSwitch } from "./AppSwitch";
 import { CityStory, Hero } from "./Hero";
-import { Weave } from "./home/Weave";
-import { ZoomOut } from "./home/ZoomOut";
+import { Field } from "./home/Field";
 import { Stack } from "./Stack";
 import { SurveyFooter } from "./SurveyFooter";
 import { SurveyNav } from "./SurveyNav";
@@ -32,73 +29,40 @@ export const metadata = {
 };
 
 export default function SurveyHome() {
-  const partners = fieldPartnerStrip();
-  const cities = new Set(partners.map((p) => p.city)).size;
   return (
     <div className={`sy sy-home fx ${SV_FONTS}`}>
       <PageView name="landing_view" />
       <SurveyNav />
       <main id="sy-main">
+        {/* 1. Junewell */}
         <Hero />
 
-        {/* 2. what Junewell builds */}
-        <Weave more={<Go href="/platform">Platform architecture</Go>} />
-
-        {/* 3. one world, four ways to understand it */}
+        {/* 2. four interconnected platforms */}
         <div className="sy-wrap sy-city-head">
-          <p className="fx-eyebrow">The platforms</p>
+          <p className="fx-eyebrow">Four platforms</p>
           <h2 id="sy-city-h" className="fx-h2">One world. Four ways to understand it.</h2>
           <p className="sy-shown"><i aria-hidden />Shown here: animal health, our first deployment</p>
         </div>
         <CityStory />
         <Stack />
 
-        {/* 4. current deployments */}
-        <FxSec name="Our work" tone="tint" eyebrow="Our work" title="Where we&rsquo;re putting intelligence to work."
-          lede={`Our first deployment: animal health and rabies prevention. In the field with ${partners.length} partner organisations across ${cities} cities.`}
-          more={<Go href="/our-work">Current deployments</Go>} flush>
-          <div className="sy-belt">
-            <div className="sy-belt-run">
-              {[0, 1].map((k) => (
-                <ul key={k} aria-hidden={k === 1 || undefined}>
-                  {partners.map((p) => (
-                    <li key={p.name}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {p.logo ? <img src={p.logo} alt="" loading="lazy" decoding="async" /> : null}
-                      <span><b>{p.name}</b><small>{p.city}</small></span>
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          </div>
-        </FxSec>
-        <FieldSheet />
-
-        {/* 5. how deployments compound */}
-        <ZoomOut tone="tint" />
-
-        {/* 6. scientific and commercial intelligence */}
-        <FxSec name="Explore" eyebrow="Scientific intelligence" title="Bring your own data. See what it knows."
-          lede="Switch datasets, filter by place and time, build a cohort. Or read your own spreadsheet, here in your browser. This is how researchers and vaccine teams would explore records in Drishti."
-          more={<Go href="/applications/life-sciences">Life sciences</Go>}>
+        {/* 3. explore the capabilities */}
+        <FxSec name="Explore" eyebrow="Capabilities" title="Bring your own data. See what it knows."
+          lede="Switch datasets, filter by place and time, build a cohort. Or read your own spreadsheet, here in your browser."
+          more={<Go href="/capabilities/data-exploration">Data exploration</Go>}>
           <ExplorerBlock />
         </FxSec>
 
-        {/* 7. applications */}
+        {/* 4. applied intelligence: placed when the chapter lands */}
+
+        {/* 5. our work */}
+        <Field />
+
+        {/* 6. industries */}
         <AppSwitch />
 
-        <FxDark name="Your data" eyebrow="Governance" title="Your data stays yours."
-          lede="The institution that records it owns it."
-          more={<Btn href="/data-governance" night line>Data governance and security</Btn>}>
-          <FxPoints cols={3} items={[
-            ["Access by role", "Each institution opens only what its role allows."],
-            ["Every change kept", "Who recorded it, from where, and who changed it."],
-            ["AI under the same rules", "Kaju reads with your permissions. A person confirms."],
-          ]} />
-        </FxDark>
-
-        <FxCta title="Work with Junewell." lede="Bring a programme, a dataset or a research question.">
+        {/* 7. work with Junewell */}
+        <FxCta title="Work with Junewell." lede="Run a programme, bring a dataset or contribute a model. The institution that records data owns it.">
           <Btn href="/contact">Work with us</Btn><Btn href="/demo" line>Request a demo</Btn>
         </FxCta>
       </main>
