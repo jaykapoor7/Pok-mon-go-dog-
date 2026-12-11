@@ -286,10 +286,10 @@ export function CityStory() {
         <ol className="sy-city-steps">
           {STORY.map((s, i) => (
             <li key={s.id} data-step={i + 1} data-pf={s.id} className={lens === i + 1 ? "is-on" : undefined}>
-              <p className="fx-eyebrow"><Glyph id={s.id} size={18} />{s.id.charAt(0).toUpperCase() + s.id.slice(1)}</p>
+              <p className="sy-city-name"><Glyph id={s.id} size={20} />{s.id.charAt(0).toUpperCase() + s.id.slice(1)}</p>
               <h3 className="fx-h2 sy-city-verb">{s.verb}</h3>
               <p className="fx-p">{s.body}</p>
-              <Link href={s.href} className="sy-link">Explore<ArrowRight size={15} aria-hidden /></Link>
+              <Link href={s.href} className="sy-link">Explore {s.id.charAt(0).toUpperCase() + s.id.slice(1)}<ArrowRight size={15} aria-hidden /></Link>
             </li>
           ))}
         </ol>

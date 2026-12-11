@@ -4,8 +4,8 @@
    The end of section 02: the scattered parts of the record (a clinic
    register, a laboratory sheet, a census table, a field survey, a
    hospital file, a vaccination log) drift together as the page scrolls
-   and become one point, which the next section opens into the ward.
-   With reduced motion the parts stay where they lie, around the line.
+   and settle on a ring, each tied to one shared record at the centre.
+   With reduced motion the finished, connected state is shown.
    ════════════════════════════════════════════════════════════════════ */
 
 import { useRef, type CSSProperties, type ReactNode } from "react";
@@ -29,12 +29,19 @@ export function Converge() {
     <div ref={root} className="cv">
       <div className="cv-pin">
         <div className="cv-parts" aria-hidden>
-          {PARTS.map((p) => (
-            <div key={p.t} className="cv-part" style={{ "--x": `${p.x}vw`, "--y": `${p.y}svh`, "--r": `${p.r}deg` } as CSSProperties}>
+          {PARTS.map((p, i) => {
+            const a = (i / PARTS.length) * Math.PI * 2 - Math.PI / 2;
+            return (
+            <div key={p.t} className="cv-part" style={{ "--x": `${p.x}vw`, "--y": `${p.y}svh`, "--r": `${p.r}deg`, "--ex": `${(Math.cos(a) * 112).toFixed(1)}px`, "--ey": `${(Math.sin(a) * 112).toFixed(1)}px` } as CSSProperties}>
               <b>{p.t}</b>
               {p.body}
             </div>
-          ))}
+            );
+          })}
+          <svg className="cv-ties" viewBox="-130 -130 260 260" width="260" height="260">
+            {PARTS.map((_, i) => { const a = (i / PARTS.length) * Math.PI * 2 - Math.PI / 2; return <line key={i} x1="0" y1="0" x2={(Math.cos(a) * 112).toFixed(1)} y2={(Math.sin(a) * 112).toFixed(1)} pathLength={1} />; })}
+            <circle r="112" pathLength={1} />
+          </svg>
           <span className="cv-one" />
         </div>
         <p className="cv-line">Understanding life requires connecting the information that describes it.</p>

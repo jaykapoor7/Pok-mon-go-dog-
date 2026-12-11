@@ -1,24 +1,25 @@
 /* ════════════════════════════════════════════════════════════════════
-   The Junewell homepage, in seven sections (docs/HOMEPAGE-STORYBOARD.md):
-   1. Hero: a better understanding of life.
-   2. The problem: the living world is connected; its data isn't.
-   3. Our infrastructure: one painted ward read by four platforms.
-   4. Our data and scientific advantage.
-   5. Applied intelligence: questions we're working to answer.
-   6. Our work and partners.
-   7. Work with us.
+   The Junewell homepage, in six sections (docs/HOMEPAGE-STORYBOARD.md):
+   1. Company identity: the painted world, full screen (Opening).
+   2. The scientific problem: the camera flies into the painting, down to
+      a cell, back out to a herd, a region and a live map (Opening), and
+      the scattered records tie into one (Converge).
+   3. Our platforms: the painted ward read four ways, then pulled apart
+      into its four layers (CityStory, Stack).
+   4. From data to discovery: records, models and the workspace (Discovery).
+   5. Our work: canine health, the first applied use case (Field).
+   6. Work with us (Pathways).
    Shown only when next.config.mjs says "survey".
    ════════════════════════════════════════════════════════════════════ */
 
 import { PageView } from "@/components/analytics/PageView";
 import { SV_FONTS } from "./fonts";
 import { CityStory } from "./Hero";
-import { Advantage } from "./home/Advantage";
+import { Discovery } from "./home/Discovery";
 import { Field } from "./home/Field";
 import { Pathways } from "./home/Pathways";
 import { Converge } from "./home/Converge";
 import { Opening } from "./home/Opening";
-import { Questions } from "./home/Questions";
 import { Stack } from "./Stack";
 import { SurveyFooter } from "./SurveyFooter";
 import { SurveyNav } from "./SurveyNav";
@@ -40,8 +41,7 @@ export default function SurveyHome() {
         <Converge />
         <CityStory />
         <Stack />
-        <Advantage />
-        <Questions />
+        <Discovery />
         <Field />
         <Pathways />
       </main>
