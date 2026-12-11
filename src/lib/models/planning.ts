@@ -132,7 +132,7 @@ export const PLANNING: ModelSpec<PlanIn, PlanOut> = {
   contributor: { name: "Junewell", kind: "junewell", licence: "Apache-2.0" },
   connects: { kaju: "plan_vaccination_round", chakra: "Draft field tasks for approval" },
   example: { teams: 3, days: 4, perTeamDay: 45, areas: [
-    { area: "Ward 12", population: 640, coverage: 0.76 },
+    { area: "Ward 12", population: 511, coverage: 0.76 },
     { area: "Ward 14", population: 520, coverage: 0.64 },
     { area: "Ward 15", population: 410, coverage: 0.72 },
     { area: "Ward 18", population: 590, coverage: 0.49 },

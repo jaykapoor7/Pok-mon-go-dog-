@@ -15,6 +15,7 @@ import { SV_FONTS } from "./fonts";
 import { Btn, FxCta } from "./fx/parts";
 import { AppSwitch } from "./AppSwitch";
 import { CityStory, Hero } from "./Hero";
+import { Applied } from "./home/Applied";
 import { Capabilities } from "./home/Capabilities";
 import { Field } from "./home/Field";
 import { Stack } from "./Stack";
@@ -49,7 +50,8 @@ export default function SurveyHome() {
         {/* 3. explore the capabilities */}
         <Capabilities />
 
-        {/* 4. applied intelligence: placed when the chapter lands */}
+        {/* 4. applied intelligence */}
+        <Applied />
 
         {/* 5. our work */}
         <Field />

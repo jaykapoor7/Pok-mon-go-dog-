@@ -49,11 +49,39 @@ export function reidentify({ sighting: s, candidates, radius = 600 }: ReidIn): R
   return { rows: rows.slice(0, 5), considered: candidates.length };
 }
 
+const SEXES = ["male", "female", "unknown"], SIZE_WORDS = ["small", "medium", "large", "unknown"];
+function traitIssues(t: Traits, field: string, who: string): Issue[] {
+  const out: Issue[] = [], bad = (k: string, message: string) => out.push({ field: `${field}.${k}`, message: `${who}: ${message}`, severity: "error" });
+  if (!t || typeof t !== "object") return [{ field, message: `${who}: describe the animal.`, severity: "error" }];
+  if (!SEXES.includes(t.sex)) bad("sex", "sex is male, female or unknown.");
+  if (!SIZE_WORDS.includes(t.size)) bad("size", "size is small, medium, large or unknown.");
+  if (!Array.isArray(t.colours) || t.colours.some((c) => typeof c !== "string")) bad("colours", "colours are a list of words.");
+  if (!Number.isFinite(t.x) || !Number.isFinite(t.y)) bad("x", "the place needs two numbers, in metres.");
+  if (t.earNotch != null && typeof t.earNotch !== "boolean") bad("earNotch", "ear notch is yes, no or unknown.");
+  if (t.collar != null && typeof t.collar !== "boolean") bad("collar", "collar is yes, no or unknown.");
+  return out;
+}
+
 function validate(i: ReidIn): Issue[] {
   if (!i.sighting) return [{ field: "sighting", message: "Describe the sighting.", severity: "error" }];
   if (!Array.isArray(i.candidates) || !i.candidates.length) return [{ field: "candidates", message: "There are no records nearby to compare with.", severity: "error" }];
-  return [];
+  const out = traitIssues(i.sighting, "sighting", "Sighting");
+  i.candidates.forEach((c, n) => {
+    out.push(...traitIssues(c, `candidates.${n}`, c?.name || `Record ${n + 1}`));
+    if (c && !(Number.isFinite(c.daysSince) && c.daysSince >= 0)) out.push({ field: `candidates.${n}.daysSince`, message: `${c.name || `Record ${n + 1}`}: days since last recorded is a number, zero or more.`, severity: "error" });
+  });
+  if (i.radius !== undefined && !(i.radius > 0)) out.push({ field: "radius", message: "The distance scale is a number of metres above zero.", severity: "error" });
+  if (!out.length && !i.sighting.colours.length && i.sighting.sex === "unknown") out.push({ field: "sighting", message: "With no sex and no colours, the ranking rests on place alone.", severity: "warning" });
+  return out;
 }
+
+const TRAIT_SCHEMA = {
+  sex: { type: "string", enum: SEXES }, size: { type: "string", enum: SIZE_WORDS },
+  colours: { type: "array", items: { type: "string" } },
+  earNotch: { type: ["boolean", "null"] }, collar: { type: ["boolean", "null"] },
+  x: { type: "number", description: "Metres east of any fixed point" }, y: { type: "number", description: "Metres north of the same point" },
+};
+const TRAIT_KEYS = ["sex", "size", "colours", "earNotch", "collar", "x", "y"];
 
 export const REID: ModelSpec<ReidIn, ReidOut> = {
   id: "reidentification-traits",
@@ -92,7 +120,15 @@ export const REID: ModelSpec<ReidIn, ReidOut> = {
   ],
   versions: [{ version: "0.9.0", date: "2026-12-10", note: "Baseline before fitting on confirmed matches." }],
   contributor: { name: "Junewell", kind: "junewell", licence: "Apache-2.0" },
-  connects: { kaju: "find_matching_animals", chakra: "Send to identity review" },
+  connects: { kaju: "find_matching_animals", chakra: "Send to identity review", schema: {
+    type: "object", required: ["sighting", "candidates"],
+    properties: {
+      sighting: { type: "object", description: "The new sighting", properties: TRAIT_SCHEMA, required: TRAIT_KEYS },
+      candidates: { type: "array", description: "Animals on record nearby", items: { type: "object", required: ["id", "name", "daysSince", ...TRAIT_KEYS],
+        properties: { id: { type: "string" }, name: { type: "string" }, daysSince: { type: "number", minimum: 0, description: "Days since last recorded" }, ...TRAIT_SCHEMA } } },
+      radius: { type: "number", description: "Distance scale in metres" },
+    },
+  } },
   example: {
     sighting: { sex: "female", size: "medium", colours: ["tan", "white"], earNotch: true, collar: null, x: 420, y: 310 },
     candidates: [

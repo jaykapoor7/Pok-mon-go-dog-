@@ -84,6 +84,8 @@ export type ModelSpec<I = unknown, O = unknown> = {
     kaju: string;
     /** A Chakra workflow the result can draft. Drafts are never sent without a person. */
     chakra?: string;
+    /** The tool's exact input schema, when the generated one would not describe the input faithfully. */
+    schema?: Record<string, unknown>;
   };
   /** A sample input that shows the model working; never presented as real data. */
   example: I;

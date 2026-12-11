@@ -108,6 +108,6 @@ export function kajuTool(spec: ModelSpec): { name: string; description: string; 
     name: spec.connects.kaju,
     description: `${spec.question} ${spec.summary}`,
     level: 0,
-    input_schema: { type: "object", properties: Object.fromEntries(spec.inputs.map((f) => [f.key, schemaOf(f)])), required: spec.inputs.filter((f) => !f.optional).map((f) => f.key) },
+    input_schema: spec.connects.schema ?? { type: "object", properties: Object.fromEntries(spec.inputs.map((f) => [f.key, schemaOf(f)])), required: spec.inputs.filter((f) => !f.optional).map((f) => f.key) },
   };
 }

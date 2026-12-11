@@ -118,14 +118,14 @@ export function StudioPage({ id }: { id: string }) {
                 <li>
                   <span className="std-connect-k">Kaju tool</span>
                   <code className="std-code">{tool.name}</code>
-                  <span>Read only: running it changes no record. {spec.run ? "In the signed-in product Kaju can call it with figures you give." : "Listed for Kaju once the model runs."}</span>
-                  <span className="sy-st is-ahead">In build</span>
+                  <span>Read only: running it changes no record. {spec.run ? "In the signed-in product Kaju can call it with figures you give, where an organisation has Kaju switched on." : "Listed for Kaju once the model runs."}</span>
+                  <span className={`sy-st ${spec.run ? "is-live" : "is-ahead"}`}>{spec.run ? "Wired in the product" : "Planned"}</span>
                 </li>
                 <li>
                   <span className="std-connect-k">Chakra workflow</span>
                   <b>{spec.connects.chakra ?? "None yet"}</b>
-                  <span>{spec.connects.chakra ? "The result can draft it. A person approves before anything is sent." : "No workflow is drafted from this model."}</span>
-                  {spec.connects.chakra ? <span className="sy-st is-ahead">In build</span> : null}
+                  <span>{spec.id === "intervention-planning" ? "In a workspace, Kaju prepares the plan's tasks. Each is saved only when a person confirms it." : spec.connects.chakra ? "The result can draft it. A person approves before anything is sent." : "No workflow is drafted from this model."}</span>
+                  {spec.connects.chakra ? spec.id === "intervention-planning" ? <span className="sy-st is-live">Wired in the product</span> : <span className="sy-st is-ahead">In build</span> : null}
                 </li>
               </ul>
               <details className="std-schema">

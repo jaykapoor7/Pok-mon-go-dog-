@@ -91,7 +91,7 @@ export const COVERAGE: ModelSpec<CoverageIn, CoverageOut> = {
   contributor: { name: "Junewell", kind: "junewell", licence: "Apache-2.0" },
   connects: { kaju: "estimate_vaccination_coverage", chakra: "Plan a catch-up vaccination round" },
   example: { areas: [
-    { area: "Ward 12", seen: 186, marked: 150, population: 640 },
+    { area: "Ward 12", seen: 186, marked: 150, population: 511 },
     { area: "Ward 14", seen: 154, marked: 98, population: 520 },
     { area: "Ward 15", seen: 97, marked: 70, population: 410 },
     { area: "Ward 18", seen: 131, marked: 64, population: 590 },

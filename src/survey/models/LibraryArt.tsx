@@ -38,7 +38,7 @@ const ex = REID.spec.example as ReidIn;
 const RP = reidPoints(ex.sighting, ex.candidates);
 const bestAt = RP.records[best.id];
 
-const pad = 70;
+const pad = 40;
 const box = [AREAS[short.area].bbox, AREAS[first.area].bbox, [RP.sighting[0], RP.sighting[1], RP.sighting[0], RP.sighting[1]]];
 const RECT: [number, number, number, number] = [
   Math.min(...box.map((b) => b[0])) - pad, Math.min(...box.map((b) => b[1])) - pad,

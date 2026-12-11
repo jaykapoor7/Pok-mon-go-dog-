@@ -6,8 +6,8 @@
 
 /* ── the library: opening painting and its card ────────────────────── */
 .mdl-art { position: relative; }
-.mdl-art .mcam-box { aspect-ratio: 1 / 0.9; }
-.mdl-card { position: absolute; right: clamp(0px, 2vw, 28px); bottom: clamp(-56px, -3.6vw, -12px); z-index: 3; width: min(352px, 58%); padding: 13px 15px 10px; font-size: 0.8125rem; animation: mdl-rise 0.7s var(--sy-ease-out) 0.4s both; }
+.mdl-art .mcam-box { aspect-ratio: 4 / 3; }
+.mdl-card { position: absolute; right: clamp(0px, 2vw, 28px); bottom: clamp(-48px, -3.2vw, -12px); z-index: 3; width: min(352px, 58%); padding: 13px 15px 10px; font-size: 0.8125rem; animation: mdl-rise 0.7s var(--sy-ease-out) 0.4s both; }
 @keyframes mdl-rise { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
 .mdl-card-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 4px; padding-bottom: 9px; border-bottom: 1px solid var(--sy-line); }
 .mdl-card-h b { font: 600 0.84375rem/1.2 var(--sy-ui); margin-right: auto; }
@@ -119,7 +119,7 @@ select.std-c { padding-right: 6px; text-align: left; }
 .std-c.is-cell.is-error { border-color: #c2412b; background: #fff7f5; }
 .std-c.is-cell.is-warning { border-color: #b07408; background: #fffaf0; }
 td[data-k="area"], td[data-k="name"] { min-width: 100px; }
-td[data-k="id"] { min-width: 88px; }
+td[data-k="id"] { min-width: 100px; }
 td[data-k="colours"] { min-width: 120px; }
 td[data-k="sex"], td[data-k="size"] { min-width: 104px; }
 td[data-k="earNotch"], td[data-k="collar"] { min-width: 132px; }
@@ -198,7 +198,7 @@ td[data-k="seen"], td[data-k="marked"], td[data-k="population"], td[data-k="cove
 
 /* ── contribute ────────────────────────────────────────────────────── */
 .ctb-art { position: relative; }
-.ctb-tag { position: absolute; right: 8%; top: 8%; background: var(--sy-card); }
+.ctb-art .ctb-tag { position: absolute; right: 8%; top: 8%; z-index: 2; background-color: var(--sy-card); }
 .ctb-file { margin: 0; border: 1px solid var(--sy-line-2); border-radius: 8px; background: var(--sy-card); box-shadow: 0 30px 60px -36px rgba(17, 36, 63, 0.35); overflow: hidden; }
 .ctb-file-bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 18px; border-bottom: 1px solid var(--sy-line); background: rgba(17, 36, 63, 0.025); font: 400 0.8125rem/1.4 var(--sy-ui); color: var(--sy-ink-2); }
 .ctb-file-bar b { font: 500 0.8125rem/1.2 var(--sy-mono); color: var(--sy-ink); }
@@ -240,4 +240,8 @@ td[data-k="seen"], td[data-k="marked"], td[data-k="population"], td[data-k="cove
 }
 @media (min-width: 961px) {
   .cw-art > .ctb-file { margin-right: calc(var(--cw-bleed) * -1); }
+}
+/* on a phone the example file follows the list that explains it */
+@media (max-width: 960px) {
+  .cw-split > .cw-art:has(> .ctb-file) { order: 3; margin-inline: 0; }
 }
