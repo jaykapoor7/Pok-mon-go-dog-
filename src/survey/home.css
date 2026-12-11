@@ -287,6 +287,8 @@
   .sy-stack-copy .sy-sh { order: 0; margin-bottom: 0; }
   .sy-stack-copy h2 { order: 1; font-size: clamp(1.7rem, 6.6vw, 2.3rem); }
   .sy-stack-copy > .sy-p { order: 2; margin-top: 0; }
+  .sy-stack-copy .sy-stack-h { order: 1; }
+  .sy-stack-copy > .sy-link { order: 2; margin-top: 0; }
   .sy-stack-art { order: 3; }
   .sy-stack-list { order: 4; margin-top: 0; }
   .sy-stack-box { width: min(100%, calc((100svh - var(--sy-rail-h) - 330px) * 0.936)); }
