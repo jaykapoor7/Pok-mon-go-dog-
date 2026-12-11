@@ -110,8 +110,8 @@ export function LibraryPage() {
         <Rows items={[
           { name: "Inputs and assumptions in", line: "Each model states what it takes, what it assumes and where it stops.", tag: <span className="sy-st is-demo">In the demo</span> },
           { name: "A result with its interval out", line: "Every answer carries its interval, the model's version and the limits that apply.", tag: <span className="sy-st is-demo">In the demo</span> },
-          { name: "Kaju can call it", line: "Each model is a read-only Kaju tool: running it changes no record.", tag: <span className="sy-st is-ahead">In build</span> },
-          { name: "Chakra can draft from it", line: "A plan becomes draft field tasks in a Chakra workflow.", tag: <span className="sy-st is-ahead">In build</span> },
+          { name: "Kaju can call it", line: "The four runnable models are read-only Kaju tools, where an organisation has Kaju switched on.", tag: <span className="sy-st is-live">Wired in the product</span> },
+          { name: "Chakra can draft from it", line: "The intervention plan becomes draft field tasks. Each is saved only when a person confirms it.", tag: <span className="sy-st is-live">Wired in the product</span> },
           { name: "A person decides", line: "Nothing is sent, merged or changed until a person approves it." },
         ]} />
       </Sec>
