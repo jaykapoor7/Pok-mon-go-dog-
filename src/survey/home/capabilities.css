@@ -44,3 +44,19 @@
   .sy .cap.pf-story .pf-copy { order: -3; margin-bottom: 22px; }
   .sy .cap { padding-top: clamp(48px, 12vw, 72px); }
 }
+
+/* chapter 3, rebuilt: the Studio preview, wide, with three ways in under it */
+.cap2 { padding-block: clamp(72px, 9vw, 136px); }
+.cap2-head { display: flex; align-items: end; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vw, 48px); }
+.cap2-head > div { display: grid; gap: 14px; max-width: 46em; }
+.cap2-head .fx-h2, .cap2-head .fx-p { margin: 0; }
+.cap2-stage { min-height: 320px; }
+.cap2-ways { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 48px); }
+.cap2-ways li { border-top: 1px solid var(--sy-line); }
+.sy .cap2-ways a { display: grid; gap: 8px; padding: 18px 0 4px; color: inherit; text-decoration: none; }
+.cap2-ways b { display: inline-flex; align-items: center; gap: 8px; font: 600 1.0625rem/1.3 var(--sy-sans); color: var(--sy-ink); }
+.cap2-ways b svg { transition: transform 0.2s var(--sy-ease); }
+.cap2-ways a:hover b svg { transform: translateX(3px); }
+.cap2-ways span { font-size: 0.9375rem; line-height: 1.5; color: var(--sy-ink-2); max-width: 30em; }
+@media (max-width: 800px) { .cap2-ways { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .cap2-ways b svg { transition: none; } }
