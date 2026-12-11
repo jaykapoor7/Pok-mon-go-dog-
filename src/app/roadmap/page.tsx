@@ -9,7 +9,7 @@ import "@/sp4/site/res/res.css";
 const Survey: typeof import("@/survey/roadmap/Roadmap").RoadmapPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/roadmap/Roadmap").RoadmapPage : null;
 
 export const metadata = Survey
-  ? { title: "Roadmap · Junewell", description: "What Junewell is building now, next and later, in plain words and in order, without dates." }
+  ? { title: "Product roadmap · Junewell", description: "Availability of each Junewell feature by platform, and the order of work in three horizons: now, next and later." }
   : { title: "Roadmap, Junewell", description: "What Junewell has shipped and what comes next: Kaju, ABC operations, government, a national register, research and education." };
 
 export default function RoadmapPage() {

@@ -137,7 +137,7 @@ export function MapPanel({ studio, go }: { studio: Studio; go: (s: "datasets") =
                   <li key={l.id} className={`st-ly${open ? " is-open" : ""}${l.visible ? "" : " is-hidden"}`}>
                     <div className="st-ly-row">
                       <button type="button" className="st-btn is-quiet is-icon is-sm" aria-label={l.visible ? `Hide ${l.name}` : `Show ${l.name}`} aria-pressed={!l.visible} onClick={() => setLayer(l.id)((x) => ({ ...x, visible: !x.visible }))}>{l.visible ? <Eye size={15} aria-hidden /> : <EyeOff size={15} aria-hidden />}</button>
-                      <i className={`st-ly-dot is-${l.kind}`} style={{ background: l.color }} aria-hidden />
+                      <i className={`st-ly-dot is-${l.kind}${l.kind === "points" && l.field && b && b.legend.entries.length > 1 && !ds?.meta.columns.some((c) => c.key === l.field && isNumeric(c.type)) ? " is-many" : ""}`} style={{ background: l.color }} aria-hidden />
                       <div className="st-ly-name">
                         <Name value={l.name} label="Layer name" onSave={(name) => setLayer(l.id)((x) => ({ ...x, name }))} />
                         <span>{b?.problem ?? `${LAYER_WORD[l.kind]} · ${(b?.drawn ?? 0).toLocaleString("en-GB")} rows${b?.skipped ? ` · ${b.skipped.toLocaleString("en-GB")} without coordinates` : ""}`}</span>

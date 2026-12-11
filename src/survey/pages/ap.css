@@ -152,7 +152,8 @@
 .ap-work-c .ap-card { width: 100%; }
 .ap-work .ap-card header em { display: none; }
 .ap-work-foot { margin: clamp(28px, 3.4vw, 44px) 0 0; padding-top: 18px; border-top: 1px solid var(--sy-line); max-width: 62em; font: 400 0.9375rem/1.55 var(--sy-sans); color: var(--sy-ink-2); text-wrap: pretty; }
-.sy .ap-go { display: inline-flex; align-items: center; gap: 4px; font-weight: 550; color: color-mix(in srgb, var(--sy-blue) 82%, #000); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--sy-blue) 35%, transparent); text-underline-offset: 3px; }
+.sy .ap-go { display: inline; white-space: normal; font-weight: 550; color: color-mix(in srgb, var(--sy-blue) 82%, #000); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--sy-blue) 35%, transparent); text-underline-offset: 3px; }
+.sy .ap-go svg { display: inline; vertical-align: -1px; margin-left: 4px; }
 .sy .ap-go:hover { text-decoration-color: currentColor; }
 .ap-note-sec { padding-block: 0 clamp(56px, 7vw, 96px); }
 .ap-note-sec .ap-work-foot { margin-top: 0; }

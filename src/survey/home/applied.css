@@ -36,3 +36,19 @@
 @media (prefers-reduced-motion: reduce) {
   .mh-card { animation: none; }
 }
+
+/* chapter 4, rebuilt: the result card sits over the bench painting */
+.mh2 .mh-art { margin-right: 0; padding-bottom: clamp(40px, 5vw, 80px); }
+.mh2 .mh-art > .fx-crop, .mh2 .mh-art > figure { width: 100%; }
+.mh-fig { position: absolute; right: clamp(0px, 2vw, 28px); bottom: 0; width: min(430px, 66%); padding: 16px 18px 14px; background: #fff; box-shadow: 0 24px 60px -28px rgba(17, 36, 63, 0.45), 0 2px 6px rgba(17, 36, 63, 0.08); animation: mh-fig-in 0.5s var(--sy-ease) both; }
+.mh-fig-body { min-height: 200px; display: grid; align-content: center; overflow: hidden; }
+.mh-fig-body svg { max-width: 100%; height: auto; }
+.mh-says { margin: 10px 0 8px; font-size: 0.875rem; line-height: 1.5; color: var(--sy-ink-2); }
+@keyframes mh-fig-in { from { opacity: 0; transform: translateY(14px); } }
+@media (max-width: 960px) {
+  .mh2 .mh-in { grid-template-areas: "copy" "tabs" "art"; }
+  .mh2 .mh-copy { margin-top: 0; }
+  .mh2 .mh-art { margin-inline: 0; padding-bottom: 0; display: grid; }
+  .mh-fig { position: relative; right: auto; width: auto; margin: -64px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .mh-fig { animation: none; } }

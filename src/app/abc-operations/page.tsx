@@ -5,7 +5,7 @@ import { CaptureUi, DuplicateUi, EvidenceUi, GovUi, MiniWindow, ProgrammeUi, Rep
 /* The survey site has its own page here (bundled only in that build, see next.config.mjs). */
 const Survey: typeof import("@/survey/pages/Population").PopulationPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/Population").PopulationPage : null;
 
-export const metadata = Survey ? { title: "Animal population management · Junewell", description: "Birth control and vaccination, animal by animal and ward by ward, with a count of records never presented as an estimate." } : {
+export const metadata = Survey ? { title: "Animal health · Junewell", description: "Animal birth control and rabies vaccination recorded against individual animals in the field, with coverage read by ward from those records." } : {
   title: "ABC Operations & Verification, Junewell",
   description: "For funded ABC operators: capture, vet-authorised treatment, evidence checks, operator review and report packages a municipal office can verify.",
 };

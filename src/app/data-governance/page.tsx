@@ -5,7 +5,7 @@ import "@/sp4/home/home4.css";
 /* The survey site has its own page here (bundled only in that build, see next.config.mjs). */
 const Survey: typeof import("@/survey/pages/Governance").GovernancePage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/Governance").GovernancePage : null;
 
-export const metadata = Survey ? { title: "Data governance and security · Junewell", description: "Who owns a record, who may open which part of it, the controls that run today, and the claims Junewell does not make." } : {
+export const metadata = Survey ? { title: "Data governance and security · Junewell", description: "Who owns a record, which roles may read each part of it, how changes are audited, and the security controls in operation with their current limits." } : {
   title: "Data governance, Junewell",
   description:
     "What Junewell collects, what stays private, how long it is kept, and how to have something removed. Written in plain language against the DPDP Act, 2023.",

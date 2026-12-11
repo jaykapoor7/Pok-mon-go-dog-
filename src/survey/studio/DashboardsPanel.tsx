@@ -5,7 +5,6 @@
 
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, LayoutDashboard, Maximize2, Minimize2, Plus, Presentation, Trash2, X } from "lucide-react";
-import { getModel } from "@/lib/models/registry";
 import { aggLabel, column } from "./data";
 import { AGG_WORD, MAX_TILES, TILE_WORD, freeName, uid, type Agg, type ChartSpec, type Dashboard, type Loaded, type Project, type Source, type Tile, type TileBody } from "./model";
 import { ChartControls, TileBodyView, firstChart, parseSource, sourceOptions, sourceValue, useBuilt, useSource } from "./Tiles";

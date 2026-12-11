@@ -27,7 +27,31 @@ type Table =
   | { mode: "rows"; rows: Record<string, string>[]; extra: Record<string, unknown>[] }
   | { mode: "data"; datasetId: string; map: Record<string, string> }
   | { mode: "json"; text: string };
-type Bind = Scalar | Table;
+/** A series, a matrix or a list of points: typed as text, or read from a dataset's columns. */
+type Shaped = { mode: "text"; text: string } | { mode: "cols"; datasetId: string; cols: Record<string, string> };
+type Bind = Scalar | Table | Shaped;
+const SHAPED: MField["type"][] = ["series", "matrix", "points"];
+const shaped = (f: MField) => SHAPED.includes(f.type);
+const numsOf = (line: string) => line.split(/[\s,;]+/).filter(Boolean).map(Number);
+
+function shapedText(f: MField, v: unknown): string {
+  if (!Array.isArray(v)) return "";
+  if (f.type === "series") return v.join(", ");
+  if (f.type === "matrix") return v.map((r) => (Array.isArray(r) ? r.join(" ") : String(r))).join("\n");
+  return v.map((p) => (isRecord(p) ? [p.x, p.y, ...(p.weight == null ? [] : [p.weight])].join(", ") : "")).join("\n");
+}
+/** Typed text as the field's shape, or a message saying which line cannot be read. */
+function parseShaped(f: MField, text: string): { ok: true; value: unknown } | { ok: false; message: string } {
+  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+  if (f.type === "series") {
+    const v = numsOf(text.replace(/\n/g, " "));
+    return v.some(Number.isNaN) ? { ok: false, message: `${f.label} holds something that is not a number.` } : { ok: true, value: v };
+  }
+  const rows = lines.map(numsOf);
+  const bad = rows.findIndex((r) => r.some(Number.isNaN) || (f.type === "points" && r.length < 2));
+  if (bad >= 0) return { ok: false, message: `${f.label}, line ${bad + 1}: ${f.type === "points" ? "write x, y and an optional weight" : "every value must be a number"}.` };
+  return { ok: true, value: f.type === "matrix" ? rows : rows.map(([x, y, weight]) => (weight === undefined ? { x, y } : { x, y, weight })) };
+}
 type Form = Record<string, Bind>;
 
 const asText = (v: unknown): string => (v == null ? "" : Array.isArray(v) ? v.join(", ") : String(v));
@@ -38,6 +62,7 @@ function startForm(spec: ModelSpec): Form {
   const form: Form = {};
   for (const f of spec.inputs) {
     const v = ex[f.key];
+    if (shaped(f)) { form[f.key] = { mode: "text", text: shapedText(f, v) }; continue; }
     if (f.type !== "table") { form[f.key] = { mode: "value", text: asText(v) }; continue; }
     const list = Array.isArray(v) ? v : isRecord(v) ? [v] : [];
     if (!f.columns) { form[f.key] = { mode: "json", text: v === undefined ? "[]" : JSON.stringify(v, null, 1) }; continue; }
@@ -71,7 +96,29 @@ function resolve(spec: ModelSpec, form: Form, datasets: Loaded[]): Resolved {
   for (const f of spec.inputs) {
     const b = form[f.key];
     if (!b) continue;
-    if (b.mode === "value") {
+    if (b.mode === "text") {
+      if (!b.text.trim()) { if (!f.optional) return { ok: false, message: `Enter ${f.label.toLowerCase()}.` }; continue; }
+      const r = parseShaped(f, b.text);
+      if (!r.ok) return r;
+      input[f.key] = r.value;
+    } else if (b.mode === "cols") {
+      const ds = byId(b.datasetId);
+      if (!ds) return { ok: false, message: `Choose a dataset for ${f.label.toLowerCase()}.` };
+      const objs = objects(ds);
+      const n = (o: Record<string, unknown>, k: string) => (typeof o[k] === "number" ? (o[k] as number) : null);
+      if (f.type === "series") {
+        if (!b.cols.value) return { ok: false, message: `${f.label}: choose a number column.` };
+        input[f.key] = objs.map((o) => n(o, b.cols.value)).filter((v): v is number => v != null);
+      } else if (f.type === "points") {
+        if (!b.cols.x || !b.cols.y) return { ok: false, message: `${f.label}: choose the x and y columns.` };
+        input[f.key] = objs.map((o) => ({ x: n(o, b.cols.x), y: n(o, b.cols.y), ...(b.cols.weight ? { weight: n(o, b.cols.weight) ?? 0 } : null) })).filter((p) => p.x != null && p.y != null);
+      } else {
+        const keys = ds.meta.columns.filter((c) => c.type === "number").map((c) => c.key);
+        if (!keys.length) return { ok: false, message: `${f.label}: ${ds.meta.name} has no number columns.` };
+        input[f.key] = objs.map((o) => keys.map((k) => n(o, k) ?? 0));
+      }
+      sources.push(`${f.label}: ${(input[f.key] as unknown[]).length} rows of ${ds.meta.name}`);
+    } else if (b.mode === "value") {
       const v = coerce(f, b.text);
       if (typeof v === "number" && Number.isNaN(v)) return { ok: false, message: `${f.label} needs a number.` };
       if (v === undefined) { if (!f.optional) return { ok: false, message: `Enter ${f.label.toLowerCase()}.` }; continue; }
@@ -160,6 +207,40 @@ function ScalarField({ f, bind, set, datasets }: { f: MField; bind: Scalar; set:
         {canData ? <Select label={`Where ${f.label} comes from`} value={bind.mode === "value" ? "" : bind.datasetId} onChange={(v) => set(v ? { mode: "data", datasetId: v, column: "", agg: "count" } : { mode: "value", text: "" })} options={[{ value: "", label: "Typed" }, ...datasets.map((d) => ({ value: d.meta.id, label: `From ${d.meta.name}` }))]} /> : null}
       </div>
       <p>{bind.mode === "data" ? `Gives ${value == null ? "no value" : fmtNum(f.type === "count" ? Math.round(value) : value)}. ` : ""}{hintOf(f)}</p>
+    </div>
+  );
+}
+
+function ShapedField({ f, bind, set, datasets }: { f: MField; bind: Shaped; set: (b: Bind) => void; datasets: Loaded[] }) {
+  const id = `mf-${f.key}`;
+  const usable = datasets.filter((d) => d.meta.columns.some((c) => isNumeric(c.type)));
+  const ds = bind.mode === "cols" ? datasets.find((d) => d.meta.id === bind.datasetId) : undefined;
+  const nums = ds?.meta.columns.filter((c) => isNumeric(c.type)) ?? [];
+  const pick = (v: string) => {
+    const d = datasets.find((x) => x.meta.id === v);
+    if (!d) { set({ mode: "text", text: "" }); return; }
+    const ns = d.meta.columns.filter((c) => isNumeric(c.type));
+    const lon = ns.find((c) => c.type === "lon"), lat = ns.find((c) => c.type === "lat");
+    set({ mode: "cols", datasetId: v, cols: f.type === "series" ? { value: ns.find((c) => c.type === "number")?.key ?? "" } : f.type === "points" ? { x: (lon ?? ns[0])?.key ?? "", y: (lat ?? ns[1])?.key ?? "", weight: "" } : {} });
+  };
+  const parts = f.type === "series" ? [["value", "Values", false]] as const : f.type === "points" ? [["x", "x", false], ["y", "y", false], ["weight", "Weight", true]] as const : [];
+  const lines = bind.mode === "text" ? bind.text.split("\n").length : 0;
+  return (
+    <div className="st-mf">
+      <label htmlFor={id}>{f.label}</label>
+      {usable.length ? <div className="st-mf-row"><Select label={`Where ${f.label} comes from`} value={bind.mode === "cols" ? bind.datasetId : ""} onChange={pick} options={[{ value: "", label: "Typed" }, ...usable.map((d) => ({ value: d.meta.id, label: `From ${d.meta.name}` }))]} />{ds ? <span className="st-mf-n">{ds.rows.length.toLocaleString("en-GB")} rows{f.type === "matrix" ? `, ${nums.filter((c) => c.type === "number").length} number columns as the grid` : ""}</span> : null}</div> : null}
+      {bind.mode === "text"
+        ? <textarea id={id} className="st-input is-code" rows={Math.min(8, Math.max(3, lines))} spellCheck={false} value={bind.text} onChange={(e) => set({ mode: "text", text: e.target.value })} />
+        : parts.length ? (
+          <div className="st-mf-map">
+            {parts.map(([k, word, optional], i) => (
+              <label key={k}><span>{word}{optional ? " (optional)" : ""}</span>
+                <Select id={i === 0 ? id : undefined} label={`Column for ${word}`} value={bind.cols[k] ?? ""} onChange={(v) => set({ ...bind, cols: { ...bind.cols, [k]: v } })} options={[...(optional ? [{ value: "", label: "Not used" }] : []), ...nums.map((c) => ({ value: c.key, label: c.label }))]} />
+              </label>
+            ))}
+          </div>
+        ) : <span id={id} className="sy-vh">{f.label} is read from the dataset</span>}
+      <p>{hintOf(f)}</p>
     </div>
   );
 }
@@ -290,6 +371,7 @@ export function ModelsPanel({ studio }: { studio: Studio }) {
             {spec.inputs.map((f) => {
               const b = form[f.key];
               if (!b) return null;
+              if (shaped(f)) return <ShapedField key={f.key} f={f} bind={b as Shaped} set={(x) => setBind(f.key, x)} datasets={datasets} />;
               return f.type === "table"
                 ? <TableField key={f.key} f={f} bind={b as Table} set={(x) => setBind(f.key, x)} datasets={datasets} single={isRecord((spec.example as Record<string, unknown> | null)?.[f.key])} />
                 : <ScalarField key={f.key} f={f} bind={b as Scalar} set={(x) => setBind(f.key, x)} datasets={datasets} />;

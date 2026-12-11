@@ -10,7 +10,7 @@ import "@/sp4/home/home4.css";
 const Survey: typeof import("@/survey/pages/CaseStudies").CaseStudiesPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/CaseStudies").CaseStudiesPage : null;
 
 export const metadata = Survey
-  ? { title: "Case studies · Junewell", description: "Partner programmes on Junewell, read from the organisations' own registers." }
+  ? { title: "Case studies · Junewell", description: "Case studies of partner programmes on Junewell, with figures counted from the organisations' own registers." }
   : { title: "Customers, Junewell", description: "The animal-welfare organisations working with Junewell, and what they use it for." };
 
 export default function CustomersPage() {

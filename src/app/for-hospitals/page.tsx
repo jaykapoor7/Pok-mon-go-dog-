@@ -5,7 +5,7 @@ import { ListUi, MiniWindow } from "@/sp4/home/ui";
 /* The survey site has its own page here (bundled only in that build, see next.config.mjs). */
 const Survey: typeof import("@/survey/pages/PublicHealth").PublicHealthPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/PublicHealth").PublicHealthPage : null;
 
-export const metadata = Survey ? { title: "Public health and rabies intelligence · Junewell", description: "A bite, a dose course, the animal and the laboratory result read as one case, while each institution keeps its own part." } : {
+export const metadata = Survey ? { title: "Bite case follow-up · Junewell", description: "A bite report, its vaccine course and the animal's vaccination status linked as one case, with each institution reading its own part." } : {
   title: "Hospitals & laboratories, Junewell",
   description: "For anti-rabies clinics, health centres and diagnostic laboratories in a city programme: a bite register, dose tracking under clinical control, service confirmations, and samples with their chain of custody.",
 };

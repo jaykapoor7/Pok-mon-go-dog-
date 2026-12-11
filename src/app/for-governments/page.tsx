@@ -5,7 +5,7 @@ import { GovUi, ListUi, MiniWindow, PackageListUi, ReportUi } from "@/sp4/home/u
 /* The survey site has its own page here (bundled only in that build, see next.config.mjs). */
 const Survey: typeof import("@/survey/pages/Government").GovernmentPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/Government").GovernmentPage : null;
 
-export const metadata = Survey ? { title: "Government · Junewell", description: "For the office that funds a public programme: every unit checked against what was agreed, and the programme seen as a whole." } : {
+export const metadata = Survey ? { title: "Programme oversight for funding offices · Junewell", description: "A funding office reviews the work a programme claims against the field record for each unit, and reads coverage by ward." } : {
   title: "Government oversight, Junewell",
   description: "For municipal offices that fund ABC and anti-rabies programmes: review operator report packages on the same record, query exceptions and record acceptance.",
 };

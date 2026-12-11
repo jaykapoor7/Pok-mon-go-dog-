@@ -153,7 +153,7 @@ export async function build(layer: Layer, ds: Loaded | undefined): Promise<Built
   const edge = EDGE_KM[res];
   return {
     layer, features: feats, drawn: pts.length, skipped, bounds,
-    legend: { title: `${what} per cell`, note: `${unit}. Hexagonal cells about ${edge >= 1 ? `${short(edge * 2)} km` : `${Math.round(edge * 2000)} m`} across.`, entries: classEntries(cls.edges, colors) },
+    legend: { title: `${what} per cell`, note: `${unit}. Hexagonal cells about ${edge * 2 >= 1 ? `${short(edge * 2)} km` : `${Math.round(edge * 200) * 10} m`} across.`, entries: classEntries(cls.edges, colors) },
   };
 }
 
@@ -170,7 +170,8 @@ export function newLayer(ds: Loaded, kind: LayerKind, existing: Layer[]): Layer 
   if (!c) return null;
   const used = new Set(existing.map((l) => l.color));
   const color = SWATCHES.find((s) => !used.has(s)) ?? SWATCHES[existing.length % SWATCHES.length];
-  const firstCat = ds.meta.columns.find((col) => col.type === "category");
+  /* the first category with few enough values to read as colours */
+  const firstCat = ds.meta.columns.find((col, i) => { if (col.type !== "category") return false; const seen = new Set<string>(); for (const r of ds.rows) { if (r[i] != null) seen.add(String(r[i])); if (seen.size > MAX_CATS) return false; } return seen.size > 1; });
   const taken = new Set(existing.map((l) => l.name));
   let name = ds.meta.name.replace(/\s*\(sample\)$/i, "");
   if (taken.has(name)) { name = `${name}, ${kind === "points" ? "points" : kind === "heat" ? "heat" : "bins"}`; for (let i = 2; taken.has(name); i++) name = `${name.replace(/ \d+$/, "")} ${i}`; }

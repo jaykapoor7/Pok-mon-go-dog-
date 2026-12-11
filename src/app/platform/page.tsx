@@ -4,7 +4,7 @@ import { AskUi, AuditUi, HeroWindow, ListUi, QueueUi, MiniWindow, ReportUi } fro
 import { fieldPartnerStrip } from "@/sp3/customers";
 
 export const metadata = process.env.MARKETING_EXPERIENCE === "survey"
-  ? { title: "Platform architecture · Junewell", description: "Sangam, Drishti, Chakra and Kaju: four platforms on one foundation of identity, history and permissions." }
+  ? { title: "Platform architecture · Junewell", description: "How Sangam, Drishti, Chakra and Kaju read and write one store of typed, permissioned records, with the object registry and the controls enforced in the database." }
   : { title: "Platform, Junewell", description: "One operating record for street-animal programmes: operations, Kaju and field intake, on the same data." };
 
 /* The survey site has its own page here: the four platforms and their shared foundation (bundled only in that build, see next.config.mjs). */

@@ -5,7 +5,7 @@ import { CaptureUi, EvidenceUi, ListUi, MiniWindow, QueueUi, ReportUi } from "@/
 /* The survey site has its own page here (bundled only in that build, see next.config.mjs). */
 const Survey: typeof import("@/survey/pages/Operators").OperatorsPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/Operators").OperatorsPage : null;
 
-export const metadata = Survey ? { title: "NGOs and field operators · Junewell", description: "Record the work once, in the field, and keep the record that serves the vet, the coordinator, the report and the claim." } : {
+export const metadata = Survey ? { title: "Field operators · Junewell", description: "Animal welfare organisations record each catch, treatment, sterilisation, vaccination and release on a phone, and reports and claim packages are generated from those records." } : {
   title: "ABC operators & NGOs, Junewell",
   description: "For NGOs and contractors running funded ABC and vaccination programmes: record the work once, check the evidence, and report it to the office that funds you.",
 };

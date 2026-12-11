@@ -57,7 +57,7 @@ export function refuse(sql: string): string | null {
   const s = skeleton(sql).trim().replace(/;\s*$/, "");
   if (!s) return "Write a query first. Start with SELECT.";
   if (s.includes(";")) return "One statement at a time. Remove everything after the first semicolon.";
-  if (!/^(select|with)\b/i.test(s)) return "Only SELECT queries run here. Datasets are read, never changed.";
+  if (!/^(select|with)\b/i.test(s)) return "Only SELECT queries run here. A query reads datasets and cannot change them.";
   const w = WRITES.exec(s);
   if (w) return `${w[1].toUpperCase()} is not available. Only SELECT queries run here.`;
   if (/\binto\b/i.test(s)) return "SELECT INTO is not available. Use Save as dataset to keep a result.";
