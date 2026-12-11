@@ -1,5 +1,6 @@
 import type { Issue, ModelSpec } from "./types";
-import { isCount, round, zFor } from "./stats";
+import { isCount } from "./stats";
+import { abundance } from "./estimation";
 
 /* Population estimation by mark–resight.
 
@@ -17,14 +18,10 @@ export type PopulationOut = {
   level: number;
 };
 
-export function chapman({ marked: M, seen: C, markedSeen: R, level = 0.95 }: PopulationIn): PopulationOut {
-  const N = ((M + 1) * (C + 1)) / (R + 1) - 1;
-  const v = ((M + 1) * (C + 1) * (M - R) * (C - R)) / ((R + 1) ** 2 * (R + 2));
-  const known = M + C - R;
-  const f = Math.max(N - known, 1e-9);
-  const z = zFor(level);
-  const k = Math.exp(z * Math.sqrt(Math.log(1 + v / (f * f))));
-  return { estimate: round(N), lower: round(known + f / k), upper: round(known + f * k), se: round(Math.sqrt(v), 1), known, level };
+/** The general two-sample estimator (estimation.ts), with the first sample read as the marked dogs. */
+export function chapman({ marked, seen, markedSeen, level = 0.95 }: PopulationIn): PopulationOut {
+  const e = abundance({ marked, caught: seen, recaptured: markedSeen, level });
+  return { estimate: e.estimate, lower: e.lower, upper: e.upper, se: e.se, known: e.known, level: e.level };
 }
 
 function validate(i: PopulationIn): Issue[] {
@@ -45,6 +42,9 @@ export const POPULATION: ModelSpec<PopulationIn, PopulationOut> = {
   question: "How many free-roaming dogs live in this area?",
   summary: "Estimates the number of dogs in an area from how many carry a programme mark and how many of a later sighting survey were marked.",
   kind: "statistical",
+  family: "estimation",
+  basedOn: "abundance-capture-recapture",
+  appliedIn: "Animal health",
   runtime: { kind: "typescript" },
   stage: "available",
   domains: ["Animal health", "Wildlife", "Any marked population"],
@@ -71,7 +71,7 @@ export const POPULATION: ModelSpec<PopulationIn, PopulationOut> = {
     "Marked dogs that died or left the area make the estimate too high.",
     "Dogs that hide from people are undercounted by every sighting method, this one included.",
   ],
-  versions: [{ version: "1.0.0", date: "2026-12-10", note: "First release." }],
+  versions: [{ version: "1.0.0", date: "2026-12-10", note: "First release." }, { version: "1.0.1", date: "2026-12-11", note: "Calls the general two-sample abundance model. Results are unchanged." }],
   contributor: { name: "Junewell", kind: "junewell", licence: "Apache-2.0" },
   connects: { kaju: "estimate_population", chakra: "Plan a sighting survey" },
   example: { marked: 148, seen: 212, markedSeen: 61 },

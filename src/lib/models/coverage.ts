@@ -1,5 +1,6 @@
 import type { Issue, ModelSpec } from "./types";
-import { betaCdf, isCount, round, wilson } from "./stats";
+import { isCount } from "./stats";
+import { proportion } from "./estimation";
 
 /* Vaccination coverage from a post-vaccination sighting survey.
 
@@ -23,18 +24,11 @@ export type CoverageOut = { rows: CoverageRow[]; pooled: { coverage: number; low
 
 export const VERDICT_WORD: Record<CoverageVerdict, string> = { reached: "Reached", "not-reached": "Not reached", uncertain: "Too close to call" };
 
+/** The general proportion model (estimation.ts), with each area as a group and 70% as the default target. */
 export function coverage({ areas, target = 0.7, level = 0.95 }: CoverageIn): CoverageOut {
-  let S = 0, K = 0;
-  const rows = areas.map((a): CoverageRow => {
-    S += a.seen; K += a.marked;
-    const w = wilson(a.marked, a.seen, level);
-    const chance = 1 - betaCdf(target, a.marked + 1, a.seen - a.marked + 1);
-    const verdict: CoverageVerdict = w.lower >= target ? "reached" : w.upper < target ? "not-reached" : "uncertain";
-    const toTarget = a.population && a.population > 0 ? Math.max(0, Math.ceil(target * a.population - w.p * a.population)) : null;
-    return { area: a.area, coverage: round(w.p, 3), lower: round(w.lower, 3), upper: round(w.upper, 3), chance: round(chance, 3), verdict, toTarget };
-  });
-  const pw = wilson(K, S, level);
-  return { rows, pooled: { coverage: round(pw.p, 3), lower: round(pw.lower, 3), upper: round(pw.upper, 3) }, target, reached: rows.filter((r) => r.verdict === "reached").length, level };
+  const o = proportion({ groups: areas.map((a) => ({ group: a.area, n: a.seen, k: a.marked, size: a.population })), target, level });
+  const rows = o.rows.map((r): CoverageRow => ({ area: r.group, coverage: r.p, lower: r.lower, upper: r.upper, chance: r.chance ?? 0, verdict: r.verdict ?? "uncertain", toTarget: r.toTarget }));
+  return { rows, pooled: { coverage: o.pooled.p, lower: o.pooled.lower, upper: o.pooled.upper }, target, reached: o.reached, level };
 }
 
 function validate(i: CoverageIn): Issue[] {
@@ -56,6 +50,9 @@ export const COVERAGE: ModelSpec<CoverageIn, CoverageOut> = {
   question: "Has each area reached the coverage that stops rabies spreading?",
   summary: "Turns a post-vaccination sighting survey into coverage per area, with an interval, the chance the target was reached and the dogs still to vaccinate.",
   kind: "statistical",
+  family: "estimation",
+  basedOn: "proportion-interval",
+  appliedIn: "Animal health",
   runtime: { kind: "typescript" },
   stage: "available",
   domains: ["Animal health", "Public health", "Any campaign with a marked share"],
@@ -87,7 +84,7 @@ export const COVERAGE: ModelSpec<CoverageIn, CoverageOut> = {
     "Owned dogs kept indoors are not seen, so coverage describes free-roaming dogs only.",
     "A verdict of too close to call means more dogs need to be seen, not that the target was missed.",
   ],
-  versions: [{ version: "1.0.0", date: "2026-12-10", note: "First release." }],
+  versions: [{ version: "1.0.0", date: "2026-12-10", note: "First release." }, { version: "1.0.1", date: "2026-12-11", note: "Calls the general proportion model. Results are unchanged." }],
   contributor: { name: "Junewell", kind: "junewell", licence: "Apache-2.0" },
   connects: { kaju: "estimate_vaccination_coverage", chakra: "Plan a catch-up vaccination round" },
   example: { areas: [

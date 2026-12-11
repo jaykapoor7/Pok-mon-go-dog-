@@ -20,6 +20,14 @@ export const KIND_WORD: Record<ModelKind, string> = {
   geospatial: "Geospatial", simulation: "Simulation", optimisation: "Optimisation",
 };
 
+/** The capability a model belongs to. The library is organised by family; a domain is only where a model is applied. */
+export type Family = "spatial" | "estimation" | "clustering" | "forecasting" | "optimisation" | "identity";
+export const FAMILIES: Family[] = ["spatial", "estimation", "clustering", "forecasting", "optimisation", "identity"];
+export const FAMILY_WORD: Record<Family, string> = {
+  spatial: "Spatial analysis", estimation: "Statistical estimation", clustering: "Clustering",
+  forecasting: "Forecasting", optimisation: "Optimisation", identity: "Identity matching",
+};
+
 /** Where the model's code runs. */
 export type Runtime =
   | { kind: "typescript" }
@@ -43,7 +51,9 @@ export const STAGE_MEANS: Record<Stage, string> = {
   planned: "Described, not built.",
 };
 
-export type FieldType = "count" | "number" | "proportion" | "text" | "list" | "date" | "boolean" | "choice" | "table";
+/* "matrix" is rows of numbers (number[][]), "points" is a list of { x, y } with an optional weight,
+   and "series" is an ordered list of numbers (number[]). */
+export type FieldType = "count" | "number" | "proportion" | "text" | "list" | "date" | "boolean" | "choice" | "table" | "matrix" | "points" | "series";
 export type Field = {
   key: string; label: string; type: FieldType;
   unit?: string; help?: string; optional?: boolean;
@@ -68,6 +78,12 @@ export type ModelSpec<I = unknown, O = unknown> = {
   question: string;
   summary: string;
   kind: ModelKind;
+  /** The capability family the library files it under. */
+  family?: Family;
+  /** The id of the general model whose mathematics this one applies to a domain. */
+  basedOn?: string;
+  /** The domain a preset serves, when the model is a general method applied to one field. */
+  appliedIn?: string;
   runtime: Runtime;
   stage: Stage;
   domains: string[];
