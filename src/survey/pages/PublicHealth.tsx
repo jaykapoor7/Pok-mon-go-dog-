@@ -101,8 +101,8 @@ export function PublicHealthPage() {
   return (
     <FxPage id="public-health" pf="drishti">
       <ApHero name="Public health" field="Public health" stage={["staging", "In staging"]}
-        title="Bite case follow-up"
-        lede="A bite report at a hospital is linked to the animal's record, its vaccination history and the patient's dose schedule."
+        title="Animal and human health records, linked"
+        lede="Zoonotic surveillance, outbreak follow-up and antimicrobial resistance all need hospital, veterinary and laboratory records to meet. Our first public health application links an animal bite case to the animal's record and the patient's dose schedule."
         actions={<><Btn href="/demo?type=programme">Request a demo</Btn><Btn href="#work" line>How it works</Btn></>}
         art="hospital" cam={[700, 560, 1.25]}
         draw={(m) => { const p = thing(m, "patient"), d = thing(m, "d-hospital-1"), h = thing(m, "hospital"); return <g data-pf="drishti">
@@ -122,7 +122,7 @@ export function PublicHealthPage() {
           </ApCard>,
         ]} />
 
-      <ApWork title="From a bite report to a completed course"
+      <ApWork title="First application: from a bite report to a completed course"
         lede="Animal bite cases involve a hospital, a veterinary programme and a laboratory. The application links their registers by case."
         steps={STEPS.map((x) => ({ name: x.name!, line: x.line, card: x.card }))}
         foot={<Availability>Bite care, dose tracking and surveillance run on demonstration data, and no hospital or laboratory uses them yet. The animal records they link to are in use with partners in animal health.</Availability>} />

@@ -3,7 +3,9 @@
 /* ════════════════════════════════════════════════════════════════════
    Section 05, applied intelligence: questions we're working to answer.
 
-   Five questions, one open at a time. Each names the data it needs, the
+   Six questions across epidemiology, population science, livestock,
+   public health, animal welfare and pharmaceutical research, one open at
+   a time. Each names the data it needs, the
    method, the work it serves, the domains it reaches and an honest
    status. Where a model exists, its output is drawn from the model
    library: either a run on the model's sample input, in the browser, or
@@ -18,8 +20,10 @@ import { getModel, runModel } from "@/lib/models/registry";
 import type { ModelSpec } from "@/lib/models/types";
 import type { HotspotOut } from "@/lib/models/spatial";
 import type { CoverageOut } from "@/lib/models/coverage";
+import type { ForecastIn, ForecastOut } from "@/lib/models/forecasting";
+import type { AbundanceOut } from "@/lib/models/estimation";
 import EVAL from "@/lib/models/evaluations.json";
-import { HotspotMap } from "../models/charts";
+import { AbundanceLine, ForecastChart, HotspotMap } from "../models/charts";
 import { CoverageRows } from "../models/outputs";
 import "../models/models.css";
 import "./questions.css";
@@ -32,6 +36,8 @@ function run<O>(id: string) {
 }
 const HOT = run<HotspotOut>("hotspot-getis-ord");
 const COV = run<CoverageOut>("vaccination-coverage");
+const FC = run<ForecastOut>("holt-winters");
+const AB = run<AbundanceOut>("abundance-capture-recapture");
 type Metric = { name: string; value: number; unit: string };
 const REID = (EVAL as Record<string, { how: string; metrics: Metric[] }>)["reidentification-traits"];
 
@@ -46,8 +52,52 @@ type Q = { q: string; why: string; data: string; method: string; work: string; d
 
 const QUESTIONS: Q[] = [
   {
-    q: "How can individual animals be reliably identified without physical tags?",
-    why: "Every count, coverage estimate and outcome study depends on knowing whether two sightings are the same animal.",
+    q: "Where is a disease clustering, across animals and people?",
+    why: "Animal cases, human cases and laboratory confirmations are reported to different institutions, so a cluster that spans them is rarely seen as one.",
+    data: "Veterinary case reports, hospital records and laboratory confirmations, by place and date",
+    method: "Spatial clustering (Getis-Ord Gi*) and space-time analysis over linked records",
+    work: "Surveillance teams in both sectors follow up the same areas",
+    domains: ["Epidemiology", "Public health", "Livestock"],
+    status: "sample",
+    model: "hotspot-getis-ord",
+    fig: HOT ? <div className="qa-chart"><p className="qa-fig-h">Hotspot detection on a sample grid of counts</p><HotspotMap o={HOT.out} compact /></div> : undefined,
+  },
+  {
+    q: "How many animals live in a place, and how is that changing?",
+    why: "Vaccination targets, disease models and welfare programmes all start from a population size that is usually guessed.",
+    data: "Two or more independent counts or registers of the same area, matched to the same animals",
+    method: "Capture-recapture estimation with a confidence interval",
+    work: "Programme managers size campaigns and track change between rounds",
+    domains: ["Population science", "Animal welfare", "Wildlife"],
+    status: "sample",
+    model: "abundance-capture-recapture",
+    fig: AB ? <div className="qa-chart"><p className="qa-fig-h">Population estimate from two sample counts</p><AbundanceLine o={AB.out} compact /></div> : undefined,
+  },
+  {
+    q: "How many livestock cases should a district expect next season?",
+    why: "Vaccine stock and veterinary staff are planned a season ahead, usually from last year's totals.",
+    data: "Monthly case and treatment records from veterinary services, by district",
+    method: "Seasonal exponential smoothing with prediction intervals, checked against its own history",
+    work: "Livestock departments plan stock and vaccination rounds before the peak",
+    domains: ["Livestock", "Epidemiology", "Government"],
+    status: "sample",
+    model: "holt-winters",
+    fig: FC ? <div className="qa-chart"><p className="qa-fig-h">Twelve-month forecast on a sample monthly series</p><ForecastChart o={FC.out} series={(FC.spec.example as ForecastIn).series} compact /></div> : undefined,
+  },
+  {
+    q: "Which populations fall below the coverage that stops transmission?",
+    why: "A district can meet its vaccination target on average while many localities stay far below it.",
+    data: "Vaccination and survey records per locality, with population estimates",
+    method: "Coverage per area with a confidence interval, against a set threshold",
+    work: "Public health and veterinary teams send the next round to the areas below target",
+    domains: ["Public health", "Livestock", "Animal welfare"],
+    status: "sample",
+    model: "vaccination-coverage",
+    fig: COV ? <div className="qa-chart"><p className="qa-fig-h">Coverage by area against a 70% target, sample surveys</p><CoverageRows o={COV.out} compact /></div> : undefined,
+  },
+  {
+    q: "Can individual animals be followed over time without physical tags?",
+    why: "Welfare outcomes, treatment histories and population counts depend on knowing whether two sightings are the same animal.",
     data: "Sightings with photographs, recorded traits, place and time, linked to known animals",
     method: "Trait matching ranked by distance today; photograph re-identification in development",
     work: "Field teams confirm or reject a suggested match before it joins a record",
@@ -63,46 +113,16 @@ const QUESTIONS: Q[] = [
     ) : undefined,
   },
   {
-    q: "How do diseases spread across animal and human populations?",
-    why: "Bites, animal cases and human cases are recorded by different institutions, so spread is rarely seen across both.",
-    data: "Bite records from hospitals, animal case reports and laboratory confirmations, by place and date",
-    method: "Spatial clustering (Getis-Ord Gi*) and space-time analysis over linked records",
-    work: "Surveillance teams follow up the areas where cases cluster",
-    domains: ["Epidemiology", "Public health", "Animal welfare"],
-    status: "sample",
-    model: "hotspot-getis-ord",
-    fig: HOT ? <div className="qa-chart"><p className="qa-fig-h">Hotspot detection on a sample grid of counts</p><HotspotMap o={HOT.out} compact /></div> : undefined,
-  },
-  {
-    q: "Where are populations most vulnerable to disease?",
-    why: "A city that has vaccinated 70% of its dogs on average can still have localities far below it.",
-    data: "Vaccination and survey records per locality, with population estimates",
-    method: "Coverage per area with a confidence interval, against the 70% threshold",
-    work: "Programme managers send the next vaccination round to the areas below target",
-    domains: ["Public health", "Animal welfare", "Government"],
-    status: "sample",
-    model: "vaccination-coverage",
-    fig: COV ? <div className="qa-chart"><p className="qa-fig-h">Coverage by area against a 70% target, sample surveys</p><CoverageRows o={COV.out} compact /></div> : undefined,
-  },
-  {
-    q: "Which interventions produce better long-term health outcomes?",
-    why: "Sterilisation, vaccination and treatment are usually judged by how many were done, not by what changed afterwards.",
-    data: "Longitudinal records of the same animals and places before and after each intervention",
-    method: "Cohort comparison and causal inference over repeated observations",
-    work: "Funders and municipalities choose which programmes to scale",
-    domains: ["Animal welfare", "Government", "Research"],
-    status: "research",
-  },
-  {
-    q: "How can longitudinal animal health data inform pharmaceutical and vaccine research?",
-    why: "Vaccine and veterinary product research needs real-world evidence of exposure, coverage and outcomes over time.",
+    q: "How can longitudinal animal health data inform vaccine and drug research?",
+    why: "Veterinary vaccine and drug research needs real-world evidence of exposure, coverage, resistance and outcomes over time.",
     data: "Permissioned, de-identified longitudinal records with provenance and consent terms attached",
     method: "Real-world evidence studies, cohort construction and post-market surveillance",
     work: "Research partners define cohorts; data owners approve each use",
-    domains: ["Life sciences", "Livestock", "Epidemiology"],
+    domains: ["Pharmaceutical research", "Livestock", "Epidemiology"],
     status: "research",
   },
 ];
+
 
 export function Questions() {
   const [open, setOpen] = useState(0);
@@ -111,7 +131,7 @@ export function Questions() {
       <div className="sy-wrap qa-in">
         <div className="qa-head">
           <h2 id="qa-h" className="fx-h2">Questions we&apos;re working to answer</h2>
-          <p className="fx-p">Each question needs a particular dataset, a method and an institution ready to act on the answer. Some already have a working model; others are research we are setting up with partners.</p>
+          <p className="fx-p">Across epidemiology, population science, livestock, public health, animal welfare and pharmaceutical research. Each needs a dataset, a method and an institution ready to act. Five have a working model; one is research we are setting up with partners.</p>
           <Link className="sy-link" href="/capabilities/applied-models">Model library<ArrowRight size={15} aria-hidden /></Link>
         </div>
         <ol className="qa-list">

@@ -39,7 +39,7 @@ export default function SurveyHome() {
         <Problem />
         <div className="sy-wrap sy-city-head">
           <h2 id="sy-city-h" className="fx-h2">Four platforms. A shared understanding.</h2>
-          <p className="fx-p sy-city-lede">Each platform does one job over the same entities, identities and permissions. Here they are on one ward from our first deployment.</p>
+          <p className="fx-p sy-city-lede">Reusable infrastructure for animal welfare, livestock, research and public health. Each platform does one job over the same entities and permissions. Shown here on one ward from our first applied use case, canine health.</p>
         </div>
         <CityStory />
         <Stack />

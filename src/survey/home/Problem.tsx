@@ -11,11 +11,12 @@
      4. The headline leaves, a playhead rises and sweeps the years. Each
         outbreak surfaces as the playhead passes it, and the title above
         names the outbreaks of the current chapter.
-     5. Our addition: the last beat lights the whole axis for rabies,
-        which never left.
+     5. Our addition: the last beat lights the whole axis for endemic
+        animal disease, which never stops.
 
-   After the film, four forces cycle over a painting, as BlueDot's four
-   themes do over their photograph.
+   Under the film, four sourced figures give the scale across livestock,
+   antimicrobial resistance and investment, then one line on who holds
+   the record.
 
    Everything is drawn here, from public record: where each outbreak was
    first recognised and the animal it came from. Dark circles were
@@ -27,8 +28,6 @@
 import { Pause, Play, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Painting } from "../Painting";
-import type { ArtName } from "../art";
 import "./problem.css";
 
 /* ── the record ─────────────────────────────────────────────────────── */
@@ -53,6 +52,14 @@ const EVENTS: Outbreak[] = [
   { name: "Lumpy skin", year: 2022, where: "India", host: "cattle", kind: "outbreak", v: 0.9, chapter: 4 },
   { name: "Mpox", year: 2022, where: "Global", kind: "emergency", v: 0.08, chapter: 4 },
   { name: "H5N1", year: 2024, where: "USA", host: "cattle", kind: "outbreak", v: 0.34, chapter: 4 },
+];
+
+/* the scale of it, each from the body that measures it */
+const FIGS = [
+  { n: "Over 20%", p: "of global animal production is lost to disease every year.", src: "WOAH, 2026", href: "https://www.woah.org/en/document/the-state-of-the-worlds-animal-health-2026/" },
+  { n: "1.3 billion", p: "people depend on livestock for their livelihoods.", src: "FAO", href: "https://www.fao.org/animal-production/en" },
+  { n: "1.27 million", p: "deaths were caused directly by drug-resistant bacteria in 2019.", src: "WHO", href: "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance" },
+  { n: "0.6%", p: "of global health spending goes to animal health.", src: "WOAH, 2026", href: "https://www.woah.org/en/animal-health-receives-as-little-as-0-6-percent-of-global-health-spending-despite-mounting-disease-crises-new-report-warns/" },
 ];
 
 const Y0 = 1998;
@@ -153,7 +160,7 @@ export function Problem() {
   const rab = span(now, T.rab0, T.rab1);
   const chapter = rab > 0 ? -1 : lastUp?.e.chapter ?? null;
   const titleItems = chapter === -1
-    ? [{ key: "rab", name: "Rabies, every year", o: clamp(rab * 2) }]
+    ? [{ key: "rab", name: "Endemic, every year", o: clamp(rab * 2) }]
     : chapter === null ? [] : up.filter((u) => u.e.chapter === chapter && u.k > 0).map((u, i) => ({ key: `${u.e.name}-${u.e.year}-${i}`, name: u.e.name, o: clamp(u.k * 1.6) }));
 
   const phase = now < T.settle ? "a" : now < T.out ? "b" : "c";
@@ -170,7 +177,7 @@ export function Problem() {
             ))}
           </h2>
           <p className="od-sub" data-on={still || now > T.sub ? "" : undefined}>
-            About 60% of infectious diseases in people come from animals, and about 75% of the new ones.
+            Over 60% of human infectious diseases are shared with animals, and 75% of the ones emerging.
           </p>
         </div>
 
@@ -178,7 +185,7 @@ export function Problem() {
           <title id="od-svg-t">Outbreaks that began in animals, 1998 to 2025</title>
           <desc id="od-svg-d">
             {EVENTS.map((e) => `${e.name}, ${e.where}, ${e.year}${e.host ? `, from ${e.host}` : ""}${e.kind === "emergency" ? ", declared a WHO emergency" : ""}.`).join(" ")}
-            {" "}Rabies runs under all of them: about 59,000 deaths every year, mostly after dog bites.
+            {" "}Under all of them, every year, animal disease takes more than 20% of animal production.
           </desc>
           <defs>
             <radialGradient id="od-haze">
@@ -243,12 +250,12 @@ export function Problem() {
             );
           })}
 
-          {/* rabies: under everything, every year */}
+          {/* endemic disease: under everything, every year */}
           {rab > 0 && (
             <g className="od-rab">
               <rect x={f.x0 - 30} y={f.bot - f.band - 14} height={f.band} width={(f.x1 - f.x0 + 60) * outCubic(rab)} rx={f.band / 2} fill="url(#od-band)" />
               <text x={f.x0 - 30 + f.band * 0.6} y={f.bot - 14 - f.band / 2 + 7} fontSize={tall ? 19 : 20} opacity={span(now, T.rab0 + 0.5, T.rab1)}>
-                {tall ? "RABIES  ABOUT 59,000 DEATHS A YEAR" : "RABIES  ABOUT 59,000 DEATHS EVERY YEAR, MOSTLY AFTER DOG BITES"}
+                {tall ? "OVER 20% OF ANIMAL PRODUCTION LOST" : "UNDER EVERY OUTBREAK  OVER 20% OF ANIMAL PRODUCTION LOST TO DISEASE EACH YEAR"}
               </text>
             </g>
           )}
@@ -296,83 +303,26 @@ export function Problem() {
           <span className="od-sw is-haze" aria-hidden="true" /> Pandemic.
         </p>
         <p className="od-src">
-          Sources: <a href="https://www.unep.org/resources/frontiers-2016-emerging-issues-environmental-concern">UNEP Frontiers 2016</a>,{" "}
-          <a href="https://www.who.int/news-room/fact-sheets/detail/rabies">WHO rabies fact sheet</a>,{" "}
-          <a href="https://www.who.int/emergencies/disease-outbreak-news">WHO Disease Outbreak News</a>.
+          Sources: <a href="https://www.who.int/emergencies/disease-outbreak-news">WHO Disease Outbreak News</a>,{" "}
+          <a href="https://www.woah.org/app/uploads/2024/04/en-one-health-policy-brief-.pdf">WOAH One Health policy brief</a>.
         </p>
       </div>
 
-      <Forces />
+      <div className="od-figs">
+        <ul>
+          {FIGS.map((g) => (
+            <li key={g.n}>
+              <b>{g.n}</b>
+              <span>{g.p}</span>
+              <a href={g.href}>{g.src}</a>
+            </li>
+          ))}
+        </ul>
+        <p className="od-turn">
+          Veterinary services, health ministries, laboratories and farms each hold one part of this record. No institution sees all of it.{" "}
+          <Link href="#city">See how Junewell connects it</Link>
+        </p>
+      </div>
     </section>
-  );
-}
-
-/* ── four forces, cycling over a painting ───────────────────────────── */
-
-const FORCES: { h: string; p: string; art: ArtName }[] = [
-  { h: "Spillover", p: "Most new infections in people begin in animals. Livestock, wildlife and street dogs share our streets, farms and markets.", art: "farm" },
-  { h: "Persistence", p: "Old diseases stay. Rabies is preventable, and still kills about 59,000 people a year, almost all after a dog bite.", art: "ward" },
-  { h: "Amplification", p: "Crowded cities, moving herds and trade carry infection further and faster than any one programme can follow.", art: "panorama" },
-  { h: "Fragmentation", p: "The evidence sits in hospital registers, field spreadsheets, laboratory files and livestock censuses that never meet.", art: "hospital" },
-];
-
-function Forces() {
-  const box = useRef<HTMLDivElement>(null);
-  const [i, setI] = useState(0);
-  const [seen, setSeen] = useState(false);
-  const [playing, setPlaying] = useState(true);
-  const [still, setStill] = useState(false);
-
-  useEffect(() => {
-    const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setStill(rm.matches);
-    sync();
-    rm.addEventListener("change", sync);
-    return () => rm.removeEventListener("change", sync);
-  }, []);
-
-  useEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.5 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (still || !playing || !seen) return;
-    const id = window.setInterval(() => setI((v) => (v + 1) % FORCES.length), 5200);
-    return () => window.clearInterval(id);
-  }, [still, playing, seen, i]);
-
-  return (
-    <div className="od-forces" ref={box}>
-      <div className="od-plate">
-        {FORCES.map((f, k) => (
-          <div key={f.h} className="od-face" data-on={k === i ? "" : undefined} aria-hidden={k !== i}>
-            <Painting name={f.art} sizes="(max-width: 760px) 100vw, 1200px" scale={false} className="od-pic" />
-            <div className="od-say">
-              <h3>{f.h}</h3>
-              <p>{f.p}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="od-tabs" role="group" aria-label="Forces">
-        {FORCES.map((f, k) => (
-          <button key={f.h} type="button" aria-pressed={k === i} onClick={() => { setI(k); setPlaying(false); }}>
-            {f.h}
-          </button>
-        ))}
-        {!still && (
-          <button type="button" className="od-tabs-ctl" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause the forces" : "Play the forces"}>
-            {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-          </button>
-        )}
-      </div>
-      <p className="od-turn">
-        No institution sees the whole picture. <Link href="#city">See how Junewell connects it</Link>
-      </p>
-    </div>
   );
 }

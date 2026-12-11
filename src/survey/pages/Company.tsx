@@ -27,7 +27,7 @@ export function CompanyPage() {
       <div className="cw-page">
         <Hero name="Company" className="co-hero" eyebrow="About Junewell"
           title="About Junewell"
-          lede={`Junewell Technologies Private Limited builds software that links an institution's field records and lets it analyse and act on them. The company is based in India and began as StrayPaw, a service for reporting street animals in need. ${partners.length} partner organisations in ${cities} cities use the product for animal health work.`}
+          lede={`Junewell Technologies Private Limited builds data and intelligence infrastructure for animal welfare, scientific research and public health. The company is based in India. It began as StrayPaw, a service for reporting street animals in need, and canine health is its first applied use case: ${partners.length} partner organisations in ${cities} cities use the product today.`}
           actions={<><Btn href="/contact">Get in touch</Btn><Btn href="/our-work" line>Our work</Btn></>}
           art={
             <Cam art="plot" w={PM.w} h={PM.h} eager view={[0.56, 0.56, 1.3]} sizes="(max-width: 960px) 110vw, 62vw" className="co-plot fx-scene"

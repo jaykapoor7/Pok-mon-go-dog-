@@ -61,6 +61,11 @@ earlier).
 
 | Figure | Source |
 |---|---|
+| Over 60% of existing and 75% of emerging human infectious diseases are zoonotic | WOAH One Health policy brief, 2024 |
+| More than 20% of global animal production is lost to disease each year | WOAH, State of the World's Animal Health 2026 |
+| Animal health receives as little as 0.6% of global health spending | WOAH, State of the World's Animal Health 2026 |
+| Livestock supports the livelihoods of at least 1.3 billion people | FAO, Animal Production |
+| Bacterial antimicrobial resistance directly caused 1.27 million deaths in 2019 | WHO antimicrobial resistance fact sheet (GRAM study) |
 | About 60% of known human infectious diseases, and about 75% of emerging ones, come from animals | UNEP, Frontiers 2016 report; CDC zoonotic disease fact sheet |
 | About 59,000 people die of rabies each year | WHO rabies fact sheet |
 | Dogs cause up to 99% of human rabies cases | WHO rabies fact sheet |
@@ -97,10 +102,16 @@ content and drawing:
    was first recognised and the animal it came from. Dark circles were
    declared WHO emergencies; blue haze marks the two pandemics. The title
    names the outbreaks of each chapter.
-5. Our addition: rabies lights the whole axis, about 59,000 deaths every year.
-Then four forces cycle over greyscale paintings (Spillover, Persistence,
-Amplification, Fragmentation), as BlueDot's four themes do, ending on "No
-institution sees the whole picture" and a link down to the platforms.
+5. Our addition: endemic animal disease lights the whole axis: over 20% of
+   animal production lost every year.
+Under the film, four sourced figures (WOAH animal production losses, FAO
+livestock livelihoods, WHO antimicrobial resistance deaths, WOAH share of
+health spending), then one line on who holds the record and a link down to the
+platforms. The earlier four-forces panel was removed: it repeated the film.
+
+Positioning rule for the homepage: Junewell is the company, the four
+platforms are the infrastructure, canine health is the first applied use case.
+Dogs are the subject only in section 06, Our work.
 Pause and replay controls; pauses out of view; reduced motion shows the final
 frame with the headline above it.
 

@@ -33,8 +33,6 @@
 .av-chain-line > svg { margin-top: 4px; color: var(--sy-ink-3); }
 .av-chain-line span { font-size: 0.9375rem; line-height: 1.5; color: var(--sy-ink-2); }
 .av-chain-line b { display: block; margin-bottom: 6px; font: 600 1.25rem/1.2 var(--sy-sans); letter-spacing: -0.01em; color: var(--sy-ink); }
-.av-scale { margin: 28px 0 0; font-size: 0.9375rem; color: var(--sy-ink-2); }
-.av-scale b { color: var(--sy-ink); }
 
 .av-trust { list-style: none; margin: clamp(48px, 7vh, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
 .av-trust li { padding-top: 16px; border-top: 1px solid var(--sy-line-2); }

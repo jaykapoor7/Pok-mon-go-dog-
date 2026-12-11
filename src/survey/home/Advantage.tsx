@@ -11,8 +11,6 @@
    conditions that make the data usable: permission, provenance, quality
    and validation.
 
-   The dataset figure is founder-reported and includes imported records,
-   and it says so.
    ════════════════════════════════════════════════════════════════════ */
 
 import Link from "next/link";
@@ -21,12 +19,12 @@ import { useState, type CSSProperties } from "react";
 import "./advantage.css";
 
 const LOOP = [
-  { h: "Access to real-world data", by: "Deployments and partnerships", p: "Municipal programmes, field organisations, veterinary institutions and research partners record their work in Junewell, under agreements that say who owns each record and how it may be used." },
-  { h: "Connected longitudinal records", by: "Sangam", p: "Records from registers, spreadsheets, phones and laboratories are resolved to the same animals, places and events, so each one builds a history over months and years instead of a single row." },
-  { h: "Model development and evaluation", by: "Drishti and Kaju", p: "Statistical, spatial and machine-learning models are built and evaluated on those histories, with their method, assumptions and error published beside every result." },
-  { h: "Application and validation in the field", by: "Chakra", p: "Model outputs become assigned work: where to vaccinate, which animal to check, which claim to verify. What the field team finds is recorded against the prediction." },
-  { h: "Evidence that improves the next answer", by: "The record", p: "Every confirmed visit, correction and outcome is new labelled data. The next model is trained on more, and better, evidence than the last." },
-];
+  { h: "Access real-world data", by: "Deployments and partners", p: "Veterinary services, livestock departments, field organisations, laboratories and public health programmes run their work on Junewell. Agreements state who owns each record and what it may be used for." },
+  { h: "Structure it", by: "Sangam", p: "Records from registers, spreadsheets, phones, laboratories and censuses resolve to the same animals, herds, places and events, so each one builds a history over years instead of a single row." },
+  { h: "Develop models", by: "Drishti", p: "Epidemiological, statistical, spatial and machine-learning models are built on those histories, with their method, inputs and assumptions published." },
+  { h: "Evaluate them", by: "Drishti and Chakra", p: "Models are tested on held-out and simulated data, then against what field teams confirm. The error is published beside every result, and results on simulated data say so." },
+  { h: "Partner on the science", by: "Research partnerships", p: "Universities, research institutes and pharmaceutical partners bring questions and models; data owners approve each use. Findings return to the institutions that collected the data." },
+]
 
 const TRUST = [
   { h: "Permission", p: "Data stays the property of the institution that collected it. Each use outside that institution needs its consent and a stated purpose." },
@@ -86,13 +84,12 @@ export function Advantage() {
 
         <div className="av-chain">
           <p className="av-chain-line">
-            <span><b>Institutional software</b>is how we enter: governments and field organisations pay to run their programmes.</span>
+            <span><b>Institutional software</b>is how we enter: governments, veterinary services and field organisations pay to run their programmes.</span>
             <ArrowRight size={20} aria-hidden />
             <span><b>Longitudinal data</b>accumulates with every programme, under each owner&apos;s permission.</span>
             <ArrowRight size={20} aria-hidden />
-            <span><b>Scientific and commercial intelligence</b>for researchers, veterinary pharmaceutical companies and public health agencies.</span>
+            <span><b>Scientific and commercial intelligence</b>for researchers, pharmaceutical and vaccine developers, livestock programmes and public health agencies.</span>
           </p>
-          <p className="av-scale"><b>About 30,000</b> animal records across <b>28 cities</b> in the historical dataset, including imported records. Founder-reported.</p>
         </div>
 
         <ul className="av-trust" aria-label="What makes the data usable">

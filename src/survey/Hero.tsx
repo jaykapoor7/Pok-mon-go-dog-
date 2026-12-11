@@ -260,10 +260,10 @@ export function Hero() {
    layer and moves the camera to where that layer is busiest.
    ════════════════════════════════════════════════════════════════════ */
 const STORY: { id: "sangam" | "drishti" | "chakra" | "kaju"; verb: string; body: string; href: string }[] = [
-  { id: "sangam", verb: "Data infrastructure", body: "Connect, integrate, structure and govern information from fragmented sources. Each record keeps its source and every change since.", href: "/platforms/sangam" },
-  { id: "drishti", verb: "Spatial and scientific intelligence", body: "Explore datasets, discover patterns and apply scientific and computational models, with the uncertainty of every result.", href: "/platforms/drishti" },
-  { id: "chakra", verb: "Institutional operations", body: "Translate intelligence into operational applications, programmes and interventions, verified in the field.", href: "/platforms/chakra" },
-  { id: "kaju", verb: "Artificial intelligence", body: "Bring intelligent assistance, analysis and agents across the whole infrastructure, within each person's permissions.", href: "/platforms/kaju" },
+  { id: "sangam", verb: "Data infrastructure", body: "Connect clinic registers, laboratory results, livestock censuses, field surveys and hospital records into one governed model of animals, herds, places and events. Every value keeps its source.", href: "/platforms/sangam" },
+  { id: "drishti", verb: "Spatial and scientific intelligence", body: "Map, query and model those records: disease clusters, population estimates, vaccination coverage, forecasts and cohorts, each with its uncertainty.", href: "/platforms/drishti" },
+  { id: "chakra", verb: "Institutional operations", body: "Turn results into programmes: vaccination rounds, surveillance follow-ups, inspections and verified claims, assigned and checked in the field.", href: "/platforms/chakra" },
+  { id: "kaju", verb: "Artificial intelligence", body: "Ask across everything you are permitted to see. Kaju runs the analysis, calls the models and drafts the next action for a person to approve.", href: "/platforms/kaju" },
 ];
 
 export function CityStory() {
