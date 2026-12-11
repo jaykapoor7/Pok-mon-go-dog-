@@ -89,6 +89,8 @@ export const REID: ModelSpec<ReidIn, ReidOut> = {
   question: "Is this dog already on record?",
   summary: "Ranks the animals on record by how well their sex, size, colours, ear notch and last known place agree with a new sighting, for a person to confirm.",
   kind: "machine-learning",
+  family: "identity",
+  appliedIn: "Animal health",
   runtime: { kind: "typescript" },
   stage: "available",
   domains: ["Animal health", "Wildlife monitoring"],

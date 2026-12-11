@@ -1,18 +1,14 @@
 /* /applications/livestock: an emerging application.
 
-   A livestock programme needs every herd, visit, vaccination and result
-   on one record. The page says that once, over the dairy farm with one
-   herd drawn on it; then the same four platforms on the farms of the
-   connected world: the visit recorded at the herd, vaccination by farm,
-   the vaccination round run and evidenced, and Kaju finding which herds
-   are due. Then how far it has got (no livestock programme uses Junewell
-   yet; the same record is live in animal health) and one thing to do.
-   No surveillance model is claimed. Every figure is demonstration data
-   with neutral names only. */
+   What a herd health record holds, said once over the dairy farm; then
+   four steps, each with a card: visit capture, coverage by farm,
+   vaccination rounds and due lists. One availability line: no livestock
+   programme uses Junewell yet. No surveillance model is claimed. Every
+   figure is sample data with neutral names only. */
 
-import { Btn, FxCta, FxPage, Go } from "../fx/parts";
-import { ApCard, ApHero, ApWhere, Area, Big, KajuCard, Legend, Line, Made, Ring, Rows, Spark, Tick, Zone, man, thing } from "./ap-kit";
-import { ApLayers, type ApStep } from "./ap-layers";
+import { Btn, FxCta, FxPage } from "../fx/parts";
+import { ApCard, ApHero, ApWork, Area, Availability, Big, KajuCard, Legend, Line, Made, Ring, Rows, Spark, Tick, Zone, man, thing } from "./ap-kit";
+import type { ApStep } from "./ap-layers";
 import "./ap.css";
 
 const W = man("world");
@@ -34,8 +30,8 @@ const ROUND = ["vetcentre", "farm-dairy", "goat-1", "cow-village"];
 
 const STEPS: ApStep[] = [
   {
-    pf: "sangam", cam: [1300, 1080, 1.6], corner: "left",
-    line: "Each visit is recorded at the herd on a phone, with the animals, the vaccine and the place.",
+    pf: "sangam", name: "Visit capture", cam: [1300, 1080, 1.6], corner: "left",
+    line: "A veterinary worker records each visit on a phone: the herd, the animals examined, the vaccine batch and the location.",
     layer: <>
       <Zone pts={dairy.poly as number[][]} />
       {HERDS.map((id, i) => <Line key={id} a={T(id).base} b={vet.base} bow={0.1} i={i} />)}
@@ -50,8 +46,8 @@ const STEPS: ApStep[] = [
     ),
   },
   {
-    pf: "drishti", cam: [1200, 1200, 1.35], corner: "top",
-    line: "Every visit adds to its farm, so the map shows which herds are protected and which were never visited.",
+    pf: "drishti", name: "Coverage by farm", cam: [1200, 1200, 1.35], corner: "top",
+    line: "Visits are aggregated by farm, so a map shows the share of each herd vaccinated and the herds with no recorded visit.",
     layer: <>{FARMS.map((f, i) => <Area key={f.name} m={W} at={f.at} r={20} level={f.level} i={i} />)}</>,
     pins: [{ at: [T("cow-village").at[0], T("cow-village").at[1] - 50], text: "Herd 052, few vaccinated" }],
     card: (
@@ -62,8 +58,8 @@ const STEPS: ApStep[] = [
     ),
   },
   {
-    pf: "chakra", cam: [1180, 1080, 1.9], corner: "left",
-    line: "Vaccination rounds are planned, done and evidenced, herd by herd, before anyone signs them off.",
+    pf: "chakra", name: "Vaccination rounds", cam: [1180, 1080, 1.9], corner: "left",
+    line: "A round is planned as a list of herds. Each stop is recorded with its evidence, and a missed herd stays open with the reason.",
     layer: <>
       {ROUND.slice(1).map((id, i) => <Line key={id} a={T(ROUND[i]).base} b={T(id).base} bow={0.12} i={i} />)}
       {["farm-dairy", "goat-1"].map((id, i) => <Tick key={id} at={[T(id).at[0], T(id).at[1] - 30]} u={u(1.9)} i={i + 3} />)}
@@ -79,8 +75,8 @@ const STEPS: ApStep[] = [
     ),
   },
   {
-    pf: "kaju", cam: [1000, 1150, 2.3], corner: "top",
-    line: "Ask in plain language. Kaju answers from the visit records and cites each one.",
+    pf: "kaju", name: "Due lists", cam: [1000, 1150, 2.3], corner: "top",
+    line: "Kaju compares visit records with each herd's schedule and drafts the next round for a veterinary officer to confirm.",
     layer: <>
       <Ring m={W} at={T("cow-village").base} r={8} tone="flame" />
       <Ring m={W} at={T("orchard").base} r={20} tone="flame" i={2} />
@@ -97,9 +93,9 @@ export function LivestockPage() {
   return (
     <FxPage id="livestock">
       <ApHero name="Livestock" field="Livestock" stage={["research", "Emerging"]}
-        title="Every herd on one record."
-        lede="Herds, visits, vaccinations and laboratory results, kept together from the farm to the block office."
-        actions={<><Btn href="/contact">Work with us</Btn><Btn href="/abc-operations" line>See animal health</Btn></>}
+        title="Herd health records"
+        lede="Herds, visits, vaccinations and laboratory results are kept as one record per herd, from the farm visit to the block veterinary office."
+        actions={<><Btn href="/contact">Work with us</Btn><Btn href="#work" line>How it would work</Btn></>}
         art="farm" cam={[640, 620, 1.1]}
         draw={(m) => { const d = thing(m, "farm-dairy"), c = thing(m, "calf"); return <g data-pf="chakra">
           <Zone pts={d.poly as number[][]} />
@@ -116,15 +112,13 @@ export function LivestockPage() {
           </ApCard>,
         ]} />
 
-      <ApLayers eyebrow="Four platforms" title="Four layers on one block." art="world" size={W} steps={STEPS} />
+      <ApWork title="From a farm visit to a due list"
+        lede="The steps below use the record structures already in use for animal health, applied to herds and farms."
+        steps={STEPS.map((x) => ({ name: x.name!, line: x.line, card: x.card }))}
+        foot={<Availability>Livestock is an emerging application, and no livestock programme runs on Junewell yet. We are looking for one block, with its veterinary office and laboratory, as a first pilot.</Availability>} />
 
-      <ApWhere stage={["research", "Emerging"]}
-        line="No livestock programme uses Junewell yet; the same record runs live in animal health."
-        note="We are looking for one block, its veterinary office and its laboratory to start with."
-        more={<Go href="/abc-operations">See animal health</Go>} />
-
-      <FxCta title="Start with one block." lede="Bring the herds, the visits and the laboratory you have.">
-        <Btn href="/contact">Work with us</Btn>
+      <FxCta title="Pilot in one block" lede="A pilot begins with the herds, the visit records and the laboratory a block already has.">
+        <Btn href="/contact">Work with us</Btn><Btn href="/abc-operations" line>Animal health</Btn>
       </FxCta>
     </FxPage>
   );

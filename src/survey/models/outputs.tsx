@@ -53,10 +53,11 @@ export function coverageSentence(o: CoverageOut) {
   return `${o.reached} of ${o.rows.length} ${o.rows.length === 1 ? "area has" : "areas have"} reached ${pc(o.target, 0)}. Pooled coverage is ${pc(o.pooled.coverage)}, between ${pc(o.pooled.lower)} and ${pc(o.pooled.upper)}.`;
 }
 export const verdictClass = (v: CoverageVerdict) => (v === "reached" ? "is-reached" : v === "not-reached" ? "is-short" : "is-close");
-function Track({ v, lower, upper, target, from }: { v: number; lower?: number; upper?: number; target: number; from?: number }) {
+/** A share on a track from 0 to 100%, with its interval, where it started and the target. A negative target draws no target line. */
+export function Track({ v, lower, upper, target, from }: { v: number; lower?: number; upper?: number; target: number; from?: number }) {
   return (
     <span className="mo-track" aria-hidden>
-      <i className="mo-track-target" style={L(pc(target, 2))} />
+      {target >= 0 ? <i className="mo-track-target" style={L(pc(target, 2))} /> : null}
       {lower !== undefined && upper !== undefined ? <i className="mo-track-band" style={{ left: pc(lower, 2), width: pc(upper - lower, 2) }} /> : null}
       {from !== undefined ? <i className="mo-track-gain" style={{ left: pc(Math.min(from, v), 2), width: pc(Math.abs(v - from), 2) }} /> : null}
       {from !== undefined ? <i className="mo-track-from" style={L(pc(from, 2))} /> : null}
@@ -118,7 +119,7 @@ export function PlanView({ o, compact = false }: { o: PlanOut; compact?: boolean
         </ul>
       )}
       <div className="mo-draft">
-        <p className="mo-draft-h"><span className="mo-draft-tag">Draft</span>Draft for Chakra. A person approves before anything is sent.</p>
+        <p className="mo-draft-h"><span className="mo-draft-tag">Draft</span>Draft tasks for Chakra, saved when a reviewer approves them.</p>
         <ol>
           {o.tasks.map((t) => compact
             ? <li key={t.area}><span><b>{t.area}</b> {n0(o.rows.find((r) => r.area === t.area)?.dogs ?? 0)} dogs</span><em>{t.teamDays} {t.teamDays === 1 ? "team-day" : "team-days"}</em></li>
@@ -134,7 +135,7 @@ export function PlanView({ o, compact = false }: { o: PlanOut; compact?: boolean
 export const bandClass = (b: ReidBand) => (b === "likely" ? "is-reached" : b === "possible" ? "is-close" : "is-quiet");
 export function reidSentence(o: ReidOut) {
   const top = o.rows[0];
-  return top ? `${o.considered} records compared. The closest agreement is ${top.name} (${top.id}), ${top.score.toFixed(2)}: ${BAND_WORD[top.band].toLowerCase()}. A person confirms.` : "No records to compare.";
+  return top ? `${o.considered} records compared. The closest agreement is ${top.name} (${top.id}), ${top.score.toFixed(2)}: ${BAND_WORD[top.band].toLowerCase()}. The ranking goes to a reviewer, who confirms or rejects the match.` : "No records to compare.";
 }
 export function ReidList({ o, compact = false, limit }: { o: ReidOut; compact?: boolean; limit?: number }) {
   const rows = limit ? o.rows.slice(0, limit) : o.rows;
@@ -158,7 +159,7 @@ export function ReidList({ o, compact = false, limit }: { o: ReidOut; compact?: 
           </li>
         ))}
       </ol>
-      <p className="mo-person">A person confirms. Nothing is merged.</p>
+      {compact ? <p className="mo-person">A reviewer confirms or rejects each match.</p> : null}
       {compact ? null : <figcaption className="mo-say">{reidSentence(o)}</figcaption>}
     </figure>
   );

@@ -179,3 +179,94 @@
 @media (max-width: 560px) {
   .mcam .mo-more { display: none; }
 }
+
+/* ── the general models' figures (charts.tsx) ──────────────────────── */
+.ch { margin: 0; font-family: var(--sy-ui); color: var(--sy-ink); font-variant-numeric: tabular-nums; container: mo / inline-size;
+  --mo-reach: #007c78; --mo-reach-ink: #005c5a; --mo-reach-wash: rgba(0, 124, 120, 0.3);
+  --mo-close: #b07408; --mo-close-ink: #6f4304; --mo-close-wash: rgba(201, 138, 11, 0.3);
+  --mo-short: #d9472d; --mo-short-ink: #a3301d; --mo-short-wash: rgba(240, 91, 64, 0.26); }
+.ch-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ch-svg text { font-family: var(--sy-mono); }
+.ch-tick { font-size: 11px; fill: var(--sy-ink-3); }
+.ch-lab { font-size: 11px; font-weight: 500; fill: var(--sy-ink-2); }
+.ch-axis { stroke: var(--sy-ink-3); stroke-width: 1; }
+.ch-grid { stroke: rgba(17, 36, 63, 0.1); stroke-width: 1; }
+.ch-key { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; padding: 0; font: 400 0.78rem/1.3 var(--sy-ui); color: var(--sy-ink-2); }
+.ch-key li { display: inline-flex; align-items: center; gap: 7px; }
+.ch-key i { flex: none; display: block; width: 12px; height: 12px; border-radius: 3px; }
+.ch-key i.is-ring { background: var(--sy-card); box-shadow: inset 0 0 0 1.5px var(--sy-ink-3); }
+.ch-params { margin: 12px 0 0; font: 400 0.75rem/1.5 var(--sy-mono); color: var(--sy-ink-3); }
+.ch .mo-vs { margin-bottom: 14px; }
+.ch .mo-vs span { color: var(--sy-ink-2); }
+.ch .mo-vs span b, .ch .mo-vs span:first-child b { color: var(--sy-ink); }
+.ch .mo-big { margin-bottom: 8px; }
+
+/* a table behind a disclosure, for readers who want the numbers */
+.ch-table { margin-top: 14px; border: 1px solid var(--sy-line); border-radius: 6px; }
+.ch-table summary { display: flex; align-items: center; min-height: 40px; padding: 0 12px; font: 550 0.8125rem/1.3 var(--sy-ui); cursor: pointer; }
+.ch-table summary:focus-visible { outline: 2px solid var(--sy-blue); outline-offset: 2px; }
+.ch-scroll { max-height: 260px; overflow: auto; border-top: 1px solid var(--sy-line); }
+.ch-scroll:focus-visible { outline: 2px solid var(--sy-blue); outline-offset: -2px; }
+.ch-scroll table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+.ch-scroll th { position: sticky; top: 0; padding: 7px 12px; text-align: right; font: 500 0.6875rem/1.2 var(--sy-mono); color: var(--sy-ink-3); background: #f6f4ed; }
+.ch-scroll td { padding: 6px 12px; text-align: right; border-top: 1px solid var(--sy-line); }
+
+/* the grid of z-scores */
+.ch-cell-t { font-size: 11px; font-weight: 500; fill: var(--sy-ink); pointer-events: none; }
+.ch-cell-t.is-on-dark { fill: #fff; }
+.ch-cells rect:hover, .ch-dot:hover, .ch-val:hover { stroke: var(--sy-ink); stroke-width: 1.5; }
+
+/* density */
+.ch-pt { fill: var(--sy-ink); stroke: #fff; stroke-width: 1.2; }
+.ch-peak path { stroke: #fff; stroke-width: 4.5; stroke-linecap: round; fill: none; paint-order: stroke; }
+.ch-peak { filter: drop-shadow(0 0 1.5px #0e3d7e) drop-shadow(0 0 1.5px #0e3d7e); }
+.ch-ramp { display: flex; align-items: center; gap: 10px; margin-top: 12px; font: 400 0.75rem/1 var(--sy-ui); color: var(--sy-ink-3); }
+.ch-ramp i { display: block; flex: 0 1 160px; height: 8px; border-radius: 4px; }
+
+/* scatter plots */
+.ch-plot { max-width: 560px; }
+.ch-plot-bg { fill: #f6f4ed; stroke: var(--sy-line); }
+.ch-dot { stroke: var(--sy-card); stroke-width: 1.5; }
+.ch-noise { fill: var(--sy-card); stroke: var(--sy-ink-3); stroke-width: 1.5; }
+.ch-centre circle { fill: var(--sy-ink); stroke: var(--sy-card); stroke-width: 2; }
+.ch-centre text, .ch-site text { font-size: 11px; font-weight: 600; fill: #fff; }
+.ch-site rect { fill: var(--sy-ink); stroke: var(--sy-card); stroke-width: 2; }
+.ch-link { stroke-width: 1.2; opacity: 0.55; }
+.ch-cand { fill: var(--sy-card); stroke: var(--sy-ink-3); stroke-width: 1.3; }
+
+/* silhouette by k */
+.ch-scan { margin-top: 18px; max-width: 420px; }
+.ch-scan-h { margin: 0 0 6px; font: 550 0.8125rem/1.3 var(--sy-ui); }
+.ch-scan ul { list-style: none; margin: 0; padding: 0; }
+.ch-scan li { display: grid; grid-template-columns: 3.4em minmax(0, 1fr) 2.6em; align-items: center; gap: 10px; padding: 4px 0; font: 400 0.78rem/1.2 var(--sy-mono); color: var(--sy-ink-3); }
+.ch-scan i { display: block; height: 8px; }
+.ch-scan i b { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; background: rgba(17, 36, 63, 0.26); }
+.ch-scan li.is-on { color: var(--sy-ink); font-weight: 600; }
+.ch-scan li.is-on i b { background: var(--sy-ink); }
+.ch-scan em { font-style: normal; text-align: right; }
+
+/* the mean */
+.ch-val { fill: rgba(17, 36, 63, 0.35); stroke: var(--sy-card); stroke-width: 1; }
+.ch-mean { stroke: var(--sy-ink); stroke-width: 1.5; }
+.ch-median { stroke: var(--sy-ink); stroke-width: 1.5; stroke-dasharray: 3 3; }
+
+/* the forecast */
+.ch-hold { position: relative; }
+.ch-hist { fill: none; stroke: var(--sy-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ch-fc { fill: none; stroke: #257de0; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ch-band { fill: rgba(37, 125, 224, 0.2); }
+.ch-now { stroke: var(--sy-ink-3); stroke-width: 1; stroke-dasharray: 3 4; }
+.ch-cross { stroke: var(--sy-ink-3); stroke-width: 1; }
+.ch-mark { fill: var(--sy-ink); stroke: var(--sy-card); stroke-width: 2; }
+.ch-mark.is-fc { fill: #257de0; }
+.ch-tip { position: absolute; top: 4px; z-index: 2; margin: 0 0 0 10px; padding: 7px 10px; border: 1px solid var(--sy-line-2); border-radius: 5px; background: var(--sy-card); box-shadow: 0 10px 22px -14px rgba(17, 36, 63, 0.55); font: 400 0.75rem/1.45 var(--sy-ui); color: var(--sy-ink-2); white-space: nowrap; pointer-events: none; }
+.ch-tip[data-side="left"] { margin-left: 0; translate: calc(-100% - 10px) 0; }
+.ch-tip b { display: block; color: var(--sy-ink); font-weight: 600; }
+
+.ch.is-compact .ch-key { margin-top: 8px; font-size: 0.75rem; }
+.ch.is-compact .ch-plot { max-width: none; }
+@media (max-width: 560px) {
+  .ch-tick, .ch-lab, .ch-cell-t { font-size: 13px; }
+  .ch-line .ch-tick { font-size: 16px; }
+  .ch-line .ch-lab { font-size: 15px; }
+}

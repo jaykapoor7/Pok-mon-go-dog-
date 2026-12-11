@@ -1,18 +1,15 @@
 /* /abc-operations: animal health, the one application live with partners.
 
-   What the field needs, said once over the birth control centre with one
-   animal's journey drawn on it. Then the four platforms on the same town
-   in the connected world, each adding its layer and each carrying the
-   product's own screen as a card: field capture (Sangam), coverage by
-   ward (Drishti), the claims check (Chakra) and Kaju's answer. Then how
-   far it has got, with the proof on /our-work and /customers, and one
-   thing to do. Every value on a card is demonstration data from story.ts
-   and says so; each card names the application and its stage as
-   platforms.ts states it. */
+   What the programme records, said once over the birth control centre
+   with one animal's journey drawn on it. Then one programme on the
+   painted town, in four steps (record, map, verify, ask), each carrying
+   the product's own screen as a card. Then one availability line, with
+   the proof on /our-work and /customers, and one thing to do. Every
+   value on a card is sample data from story.ts. */
 
 import { Btn, FxCta, FxPage, Go } from "../fx/parts";
 import { CLAIMS, DOG, PASSING } from "../story";
-import { ApCard, ApHero, ApWhere, Area, Bars, Big, KajuCard, Line, Made, Ring, Rows, Spark, Tick, Zone, man, thing } from "./ap-kit";
+import { ApCard, ApHero, ApNote, Area, Availability, Bars, Big, KajuCard, Line, Made, Ring, Rows, Spark, Tick, Zone, man, thing } from "./ap-kit";
 import { ApLayers, type ApStep } from "./ap-layers";
 import "./ap.css";
 
@@ -35,8 +32,8 @@ const flagged = CLAIMS.filter((c) => c.issue);
 
 const STEPS: ApStep[] = [
   {
-    pf: "sangam", cam: [1500, 1000, 1.4],
-    line: "Field teams record each animal on a phone, with photo, place and time, even without signal.",
+    pf: "sangam", name: "Record", cam: [1500, 1000, 1.4],
+    line: "Field teams record each animal on a phone with a photograph, location and time. The record is held on the device until there is signal.",
     layer: <>
       <Zone pts={vet.poly as number[][]} />
       {FIELD.map((id, i) => <Line key={id} a={T(id).base} b={vet.base} bow={0.07} i={i} />)}
@@ -52,8 +49,8 @@ const STEPS: ApStep[] = [
     ),
   },
   {
-    pf: "drishti", cam: [1600, 860, 1.5], corner: "top",
-    line: "Every record adds to its ward, so coverage builds on the map toward the programme's target.",
+    pf: "drishti", name: "Map", cam: [1600, 860, 1.5], corner: "top",
+    line: "Each record counts toward its ward, so sterilisation coverage is read against the programme's 70% target, and an unsurveyed ward carries no figure.",
     layer: <>{WARDS.map((w, i) => <Area key={w.ward} m={W} at={w.at} r={27} level={level(w.v)} i={i} />)}</>,
     pins: WARDS.filter((w) => w.v === null || w.v < 50).map((w) => ({ at: [w.at[0], w.at[1] - 56], text: w.v === null ? `${w.ward}, not surveyed` : `${w.ward}, ${w.v}%` })),
     card: (
@@ -65,8 +62,8 @@ const STEPS: ApStep[] = [
     ),
   },
   {
-    pf: "chakra", cam: [1560, 800, 2.25],
-    line: "Each claim is checked against its evidence and the contract before the paying office decides.",
+    pf: "chakra", name: "Verify", cam: [1560, 800, 2.25],
+    line: "Each claim is checked against its five pieces of evidence and the contract rate before a reviewer opens it.",
     layer: <>
       <Zone pts={office.poly as number[][]} />
       <Line a={vet.base} b={office.base} bow={0.3} />
@@ -77,14 +74,14 @@ const STEPS: ApStep[] = [
     card: (
       <ApCard title="Package review">
         <Rows rows={flagged.slice(0, 2).map((c) => [<span key={c.ref} className="sy-code">{c.ref}</span>, c.fails === 0 ? "Release photo missing" : "Amount above rate", "warn"])} />
-        <Big label="Claims passing all eight checks" value={`${PASSING} of ${CLAIMS.length}`} note="Accepted is not paid." />
+        <Big label="Claims passing all eight checks" value={`${PASSING} of ${CLAIMS.length}`} note="Payment is made outside Junewell." />
         <Made pf="chakra" name="Government Procurement" />
       </ApCard>
     ),
   },
   {
-    pf: "kaju", cam: [1545, 880, 3.1],
-    line: "Kaju answers in plain language, cites every record, and drafts the note a person sends.",
+    pf: "kaju", name: "Ask", cam: [1545, 880, 3.1],
+    line: "A coordinator asks Kaju which claims lack evidence. Kaju names the claim and the animal, and drafts a note for a person to send.",
     layer: <>
       <Ring m={W} at={T("d-vet-1").base} r={5} tone="flame" />
       <Spark at={[T("d-vet-1").at[0] + 14, T("d-vet-1").at[1] - 20]} u={u(3.1)} i={2} />
@@ -100,9 +97,9 @@ export function PopulationPage() {
   return (
     <FxPage id="animal-health" pf="chakra">
       <ApHero name="Animal health" field="Animal health" stage={["live", "Live with partners"]}
-        title="Every animal on record."
-        lede="Birth control and rabies vaccination, recorded animal by animal in the field and seen ward by ward."
-        actions={<><Btn href="/demo">Request a demo</Btn><Btn href="/our-work" line>See it in use</Btn></>}
+        title="Animal birth control and rabies vaccination"
+        lede="Partner organisations record each sterilisation and vaccination against an individual animal in the field, and programme coverage is read by ward from those records."
+        actions={<><Btn href="/demo">Request a demo</Btn><Btn href="/our-work" line>Our work</Btn></>}
         art="centre" cam={[720, 470, 1.06]}
         draw={(m) => { const d = thing(m, "d-plot-1"), a = thing(m, "abc"), k = thing(m, "d-abc-1"); return <g data-pf="sangam">
           <Ring m={m} at={d.base} r={2.2} />
@@ -123,15 +120,14 @@ export function PopulationPage() {
           </ApCard>,
         ]} />
 
-      <ApLayers eyebrow="Four platforms" title="Four layers on one town." art="world" size={W} steps={STEPS} />
+      <ApLayers eyebrow="How a programme runs" title="From a field record to a checked claim" art="world" size={W} steps={STEPS} name="How a programme runs" />
 
-      <ApWhere stage={["live", "Live with partners"]}
-        line="Field capture, evidence checks and maps run with partner organisations on real records."
-        note="Claim review by the office that pays is in staging."
-        more={<><Go href="/our-work">See our work</Go><Go href="/customers">Customers</Go></>} />
+      <ApNote more={<><Go href="/our-work">Our work</Go><Go href="/customers">Case studies</Go></>}>
+        <Availability>Field capture, evidence checks and maps are in use with partner organisations on their own records. Claim review by a paying office runs on demonstration records.</Availability>
+      </ApNote>
 
-      <FxCta title="Bring one programme." lede="New work goes on phones. Old registers come in as they are.">
-        <Btn href="/demo">Request a demo</Btn>
+      <FxCta title="Start with one programme" lede="New work is recorded on phones, and existing registers are imported with their source labelled.">
+        <Btn href="/demo">Request a demo</Btn><Btn href="/customers" line>Case studies</Btn>
       </FxCta>
     </FxPage>
   );

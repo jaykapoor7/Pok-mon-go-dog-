@@ -1,30 +1,44 @@
-/* /our-work: the proof. Animal health and rabies prevention is the
-   first deployment, and the page shows it in use: the painted ward with
-   three applications working on it, each at its stage; the partner
-   organisations exactly as the record lists them, with the two published
-   case studies; one animal's record on the painting, the longitudinal
-   kind of record a deployment leaves, and what it could later support
-   (clearly not yet); and the institutional pilots we are looking for.
-   Every count comes from the partner list; nothing is said of a partner
-   that customers.ts does not say. */
+/* /our-work: the first deployment, animal health. The painted ward with
+   three applications in use; partners and usage, with company figures
+   kept apart from figures read from partner records; what a deployment
+   records over time and who owns it; and the pilots we are looking for.
+   Every partner count comes from customers.ts. */
 
 import { RELATIONSHIP_LABEL, STORIES, fieldPartnerStrip } from "@/sp3/customers";
 import { arc } from "../geo";
 import { Btn, FxCta, FxPage, Go } from "../fx/parts";
 import { dogs, manifest, thing } from "../fx/Scene";
-import { STAGE_LABEL, platform } from "../platforms";
 import { DOG } from "../story";
 import type { CSSProperties } from "react";
 import { Cam, Demo, Pin, Rows, Sec } from "./cw";
 import { OwHero } from "./ow-hero";
 import "./ow.css";
 
+const n = (v: number) => v.toLocaleString("en-IN");
+
+/* Usage. Company figures and the figures read from partner records are
+   two separate groups, sourced the way home/Field.tsx sources them. */
 function Partners() {
   const partners = fieldPartnerStrip();
   const cities = new Set(partners.map((p) => p.city)).size;
+  const lead = STORIES.find((s) => s.relationship === "operational");
+  const requests = lead?.results[0];
   return (
-    <Sec name="In the field" id="partners" tone="tint" eyebrow="In the field" title={`${partners.length} partners in ${cities} cities.`}
-      lede="Animal welfare organisations, each listed with its relationship to Junewell exactly as our records state it.">
+    <Sec name="Partners and usage" id="partners" tone="tint" eyebrow="Partners and usage" title="Partner organisations and usage"
+      lede="Animal welfare organisations use Junewell to record rescues, sterilisations and vaccinations. Each is listed with its relationship to Junewell as our partner records state it.">
+      <div className="ow-figs">
+        <dl aria-label="Company figures">
+          <dt>Company figures</dt>
+          <dd><b>20</b><span>NGOs onboarded</span></dd>
+          <dd><b>3</b><span>Daily users</span></dd>
+        </dl>
+        <dl aria-label="Verified from partner records">
+          <dt>Verified from partner records</dt>
+          <dd><b>{n(partners.length)}</b><span>Field partners with records</span></dd>
+          <dd><b>{n(cities)}</b><span>Cities</span></dd>
+          {lead && requests ? <dd><b>{n(requests.n)}</b><span>Rescue requests documented by {lead.name}, {lead.city}</span></dd> : null}
+        </dl>
+      </div>
       {/* on a phone the strip scrolls sideways, so the region takes focus for the keyboard */}
       <div className="ow-partners-row" role="region" aria-label="Field partners" tabIndex={0}>
       <ul className="ow-partners">
@@ -53,12 +67,11 @@ const V = (i: number) => ({ "--i": i }) as CSSProperties;
 /* the banyan, where DOG lives: one animal's record on the painting */
 const B = manifest("banyan");
 const her = thing(B, "d-banyan-3"), tree = thing(B, "banyan"), team = thing(B, "team-1");
-const research = platform("drishti").apps.find((a) => a.name === "Research Workspace")!;
 
 function Record() {
   return (
-    <Sec name="What deployments build" id="record" eyebrow="What deployments build" title="Every visit adds to the record."
-      lede="The same animals in the same places, followed over months, held by the organisations that recorded them."
+    <Sec name="Longitudinal records" id="record" eyebrow="Longitudinal records" title="What a deployment records over time"
+      lede="A field team identifies an animal once, by photograph, location and ear notch, and each later visit is written to that same record with its date, place and the person who made it. After a year a programme holds repeated observations of the same animals, sites and interventions, each traceable to the visit that produced it."
       art={
         <Cam art="banyan" w={B.w} h={B.h} view={[0.5, 0.5, 1]} sizes="(max-width: 960px) 110vw, 58vw" className="ow-rec fx-scene"
           svg={<>
@@ -83,31 +96,31 @@ function Record() {
             </div>
           } />
       }>
-      <Rows className="ow-next" items={[
-        { key: "research", name: "Scientific research", tag: <span className="sy-st is-ahead">{STAGE_LABEL[research.stage]}</span>, line: "Governed datasets with provenance, studied with the agreement of the organisations that hold them." },
-        { key: "pharma", name: "Vaccine and pharmaceutical intelligence", tag: <span className="sy-st is-research">Research opportunity</span>, line: "What years of vaccination records could show about vaccines in the field. Not a product today." },
-      ]} />
+      <div className="ow-uses">
+        <p>Repeated observations support analyses that a single count cannot: the interval between vaccination and booster for each animal, the change in sterilised share at one site from season to season, and the outcome of an intervention at the sites where it was applied.</p>
+        <p>The organisation that records the data owns it. A research group or a commercial team works on those records under terms the owner sets, with the source of every value shown.</p>
+        <p className="ow-uses-go"><Go href="/research">Research and partnerships</Go><Go href="/data-governance">Data governance</Go></p>
+      </div>
     </Sec>
   );
 }
 
 export function OurWorkPage() {
-  const review = platform("chakra").apps.find((a) => a.name === "Government Procurement")!;
   return (
     <FxPage id="our-work">
       <div className="cw-page">
         <OwHero />
         <Partners />
         <Record />
-        <Sec name="Pilot with us" id="pilot" eyebrow="Pilot with us" title="Bring an institution and a question."
-          lede="We are looking for a few institutional pilots, each starting with one programme and its existing records.">
+        <Sec name="Pilots" id="pilot" eyebrow="Pilots" title="Pilots we are looking for"
+          lede="Each pilot starts with one programme and the records it already keeps.">
           <Rows cols={3} className="ow-pilots" items={[
-            { key: "city", name: "Municipal bodies", tag: <span className="sy-st is-demo">{STAGE_LABEL[review.stage]}</span>, line: "Check the work a programme claims, unit by unit, before accepting it. No office uses this yet." },
-            { key: "lab", name: "Research groups", tag: <span className="sy-st is-research">Research opportunity</span>, line: "Shape the governed datasets and methods that field records can support." },
-            { key: "vet", name: "Veterinary pharmaceutical teams", tag: <span className="sy-st is-research">Research opportunity</span>, line: "Explore what longitudinal vaccination records could show. A research question, not a product." },
+            { key: "city", name: "Municipal bodies", line: "A funding office reviews a month of sterilisation and vaccination claims against the field record behind each one. The review workflow runs on demonstration records and has not yet been used by a municipal office." },
+            { key: "lab", name: "Research groups", line: "An epidemiology or ecology group defines the cohort, the variables and the access terms for a study on partner records." },
+            { key: "vet", name: "Veterinary pharmaceutical teams", line: "A vaccine or therapeutics team specifies what field evidence it needs, such as booster intervals or batch-level follow-up, so that programmes can begin recording it." },
           ]} />
         </Sec>
-        <FxCta title="Put it to work with us." lede="Tell us what you run, fund or study, and how its records are kept today.">
+        <FxCta title="Start a pilot" lede="Tell us which programme you run, fund or study, and how its records are kept today.">
           <Btn href="/contact">Work with us</Btn><Btn href="/demo" line>Request a demo</Btn>
         </FxCta>
       </div>

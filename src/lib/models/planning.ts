@@ -1,5 +1,6 @@
 import type { Issue, ModelSpec } from "./types";
-import { isCount, round } from "./stats";
+import { isCount } from "./stats";
+import { allocate } from "./optimisation";
 
 /* Intervention planning: where to send vaccination teams.
 
@@ -25,56 +26,13 @@ export type PlanOut = {
   target: number;
 };
 
-function needDogs(a: PlanArea, target: number) { return Math.max(0, Math.ceil(target * a.population - a.coverage * a.population)); }
-
+/** The general budgeted allocation (optimisation.ts): the budget is teams times days, an item is a dog vaccinated. */
 export function plan({ areas, teams, days, perTeamDay, target = 0.7 }: PlanIn): PlanOut {
-  const budget = teams * days;
-  const need = areas.map((a) => needDogs(a, target));
-  const cost = need.map((d) => Math.ceil(d / perTeamDay));
-  const give = areas.map(() => 0);
-  let left = budget;
-
-  // Pass 1: fund whole areas, cheapest first (ties: lower coverage first).
-  const order = areas.map((_, i) => i).filter((i) => cost[i] > 0)
-    .sort((a, b) => cost[a] - cost[b] || areas[a].coverage - areas[b].coverage);
-  for (const i of order) if (cost[i] <= left) { give[i] = cost[i]; left -= cost[i]; }
-
-  // Pass 2: whatever is left goes, a team-day at a time, to the area furthest below target.
-  const cov = (i: number, td: number) => Math.min(1, areas[i].coverage + (td * perTeamDay) / Math.max(1, areas[i].population));
-  while (left > 0) {
-    let best = -1, gap = 0;
-    areas.forEach((a, i) => {
-      if (give[i] >= cost[i]) return;
-      const g = target - cov(i, give[i]);
-      if (g > gap) { gap = g; best = i; }
-    });
-    if (best < 0) break;
-    give[best] += 1; left -= 1;
-  }
-
-  const rows = areas.map((a, i): PlanRow => {
-    const dogs = Math.min(give[i] * perTeamDay, Math.max(0, a.population - Math.round(a.coverage * a.population)));
-    const after = Math.min(1, a.coverage + dogs / Math.max(1, a.population));
-    return { area: a.area, teamDays: give[i], dogs, before: round(a.coverage, 3), after: round(after, 3), reaches: after + 1e-9 >= target, needed: cost[i] };
-  });
-
-  // Baseline: team-days in proportion to population, rounded down.
-  const P = areas.reduce((s, a) => s + a.population, 0) || 1;
-  let bReach = 0, bDogs = 0;
-  areas.forEach((a) => {
-    const td = Math.floor((budget * a.population) / P);
-    const dogs = Math.min(td * perTeamDay, Math.max(0, a.population - Math.round(a.coverage * a.population)));
-    bDogs += dogs;
-    if (a.coverage + dogs / Math.max(1, a.population) + 1e-9 >= target) bReach++;
-  });
-
+  const o = allocate({ units: areas.map((a) => ({ unit: a.area, size: a.population, current: a.coverage })), budget: teams * days, perEffort: perTeamDay, target });
+  const rows = o.rows.map((r): PlanRow => ({ area: r.unit, teamDays: r.effort, dogs: r.items, before: r.before, after: r.after, reaches: r.reaches, needed: r.needed }));
   const tasks = rows.filter((r) => r.teamDays > 0).sort((a, b) => b.teamDays - a.teamDays)
     .map((r) => ({ area: r.area, teamDays: r.teamDays, title: `Vaccinate ${r.dogs} dogs in ${r.area}` }));
-
-  return {
-    rows, budget, used: budget - left, dogs: rows.reduce((s, r) => s + r.dogs, 0), reaching: rows.filter((r) => r.reaches).length,
-    baseline: { reaching: bReach, dogs: bDogs }, tasks, target,
-  };
+  return { rows, budget: o.budget, used: o.used, dogs: o.items, reaching: o.reaching, baseline: { reaching: o.baseline.reaching, dogs: o.baseline.items }, tasks, target };
 }
 
 function validate(i: PlanIn): Issue[] {
@@ -97,6 +55,9 @@ export const PLANNING: ModelSpec<PlanIn, PlanOut> = {
   question: "Where should vaccination teams go next, with the days we have?",
   summary: "Gives out a fixed number of team-days across areas so as many areas as possible reach the coverage target, then puts the rest where coverage is lowest.",
   kind: "optimisation",
+  family: "optimisation",
+  basedOn: "budget-allocation",
+  appliedIn: "Animal health",
   runtime: { kind: "typescript" },
   stage: "available",
   domains: ["Animal health", "Public health", "Any field campaign with a coverage target"],
@@ -128,7 +89,7 @@ export const PLANNING: ModelSpec<PlanIn, PlanOut> = {
     "Travel time between areas is not modelled.",
     "The plan is a draft. Teams, dates and areas are confirmed by the programme before any task is sent.",
   ],
-  versions: [{ version: "1.0.0", date: "2026-12-10", note: "First release." }],
+  versions: [{ version: "1.0.0", date: "2026-12-10", note: "First release." }, { version: "1.0.1", date: "2026-12-11", note: "Calls the general budgeted allocation model. Results are unchanged." }],
   contributor: { name: "Junewell", kind: "junewell", licence: "Apache-2.0" },
   connects: { kaju: "plan_vaccination_round", chakra: "Draft field tasks for approval" },
   example: { teams: 3, days: 4, perTeamDay: 45, areas: [

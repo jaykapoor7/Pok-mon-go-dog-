@@ -5,24 +5,16 @@
    goes in to the vacant plot where a field team records a dog, across
    to the ward office where a package of claims is reviewed, and back
    out to the whole ward read by area. Each state has one card, the
-   application's own record, marked Demo data; each tab carries the
-   application's stage, read from platforms.ts. */
+   application's own record, marked as sample data; each tab names the
+   platform the application runs on. */
 
 import { useState } from "react";
 import { fieldPartnerStrip } from "@/sp3/customers";
 import { Btn } from "../fx/parts";
 import { dogs, manifest, thing } from "../fx/Scene";
 import { arc, lattice, type Area } from "../geo";
-import { STAGE_LABEL, platform, type PlatformId } from "../platforms";
 import { CLAIMS, FLAGGED, PACKAGE, PASSING } from "../story";
 import { AutoTabs, Cam, Demo, Hero, Pin, V, type View } from "./cw";
-
-/** An application's stage as platforms.ts states it. Throws at build time if the name is not there. */
-function stage(pf: PlatformId, name: string) {
-  const a = platform(pf).apps.find((x) => x.name === name);
-  if (!a) throw new Error(`${pf} has no application "${name}"`);
-  return STAGE_LABEL[a.stage];
-}
 
 const M = manifest("ward");
 const W = M.w, H = M.h;
@@ -37,9 +29,9 @@ const VACCINATED = dogs(M).filter((d) => d.tag === "notch").length;
 const NOT = GRID.cover((a: Area) => a.n === 0 && a.c[0] > 1750 && a.c[0] < 2150 && a.c[1] > 520 && a.c[1] < 980, 12);
 
 const STATES: { key: string; name: string; sub: string; view: View }[] = [
-  { key: "field", name: "Field capture", sub: stage("sangam", "Field Capture"), view: [(team.base[0] + 20) / W, (team.base[1] + 10) / H, 1.75] },
-  { key: "verify", name: "Municipal verification", sub: stage("chakra", "Government Procurement"), view: [(office.base[0] + centre.base[0]) / 2 / W, (office.base[1] + centre.base[1]) / 2 / H, 1.4] },
-  { key: "cover", name: "Vaccination coverage", sub: stage("drishti", "Population Intelligence"), view: [0.52, 0.5, 1.08] },
+  { key: "field", name: "Field capture", sub: "Sangam", view: [(team.base[0] + 20) / W, (team.base[1] + 10) / H, 1.75] },
+  { key: "verify", name: "Claim review", sub: "Chakra", view: [(office.base[0] + centre.base[0]) / 2 / W, (office.base[1] + centre.base[1]) / 2 / H, 1.4] },
+  { key: "cover", name: "Vaccination coverage", sub: "Drishti", view: [0.52, 0.5, 1.08] },
 ];
 
 export function OwHero() {
@@ -49,9 +41,9 @@ export function OwHero() {
   const s = STATES[i].key;
   const on = (k: string) => s === k;
   return (
-    <Hero name="Our work" className="ow-hero" eyebrow="Our first deployment: animal health and rabies prevention"
-      title="Where we're putting intelligence to work."
-      lede={`Junewell is in the field with ${partners.length} partner organisations across ${cities} cities, starting with animal health.`}
+    <Hero name="Our work" className="ow-hero" eyebrow="Our work"
+      title="First deployment: animal health"
+      lede={`${partners.length} partner organisations in ${cities} cities record dog sterilisation, rabies vaccination and rescue work on Junewell. Field capture and coverage maps are in use on their records, and claim review runs on demonstration records.`}
       actions={<><Btn href="/contact">Work with us</Btn><Btn href="/demo" line>Request a demo</Btn></>}
       tabs={<AutoTabs id="ow-app" label="The deployment in use" on={i} set={setI} dur={7000} tabs={STATES.map((x) => ({ key: x.key, name: x.name, sub: x.sub }))} />}
       art={
@@ -99,7 +91,7 @@ export function OwHero() {
                   <div><dt>Returned with a reason</dt><dd>{FLAGGED}</dd></div>
                   <div><dt className="sy-code">{RETURNED.ref}</dt><dd className="ow-flag">{RETURNED.missing[0]} missing</dd></div>
                 </dl>
-                <p className="ow-card-note">Junewell records the decision, not a payment.</p>
+                <p className="ow-card-note">Payment is made outside Junewell.</p>
               </> : <>
                 <header><b>Vaccinated dogs, by area</b><Demo /></header>
                 <dl>
@@ -109,7 +101,7 @@ export function OwHero() {
                 <ul className="ow-key">
                   <li><i className="is-1" aria-hidden />1</li><li><i className="is-2" aria-hidden />2 or more</li><li><i className="is-0" aria-hidden />None yet</li><li><i className="is-x" aria-hidden />Not surveyed</li>
                 </ul>
-                <p className="ow-card-note">Counted from records. Unsurveyed areas carry no number.</p>
+                <p className="ow-card-note">Unsurveyed areas are hatched and carry no figure.</p>
               </>}
             </div>
           } />

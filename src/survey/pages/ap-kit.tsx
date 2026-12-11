@@ -2,10 +2,11 @@
    The application pages' kit.
 
    Five pages (animal health, government, public health, life sciences,
-   livestock) tell one story the same way, as Felt tells its own:
-   what the field needs, said once over a large painting of it; the same
-   four platforms adding their layers to one painted place (ap-layers);
-   how far the application has honestly got; and one thing to do next.
+   livestock) share one shape: what the application is, said once over a
+   large painting of its own place; how it works, step by step, with the
+   product's own card for each step (ApWork), or, on animal health only,
+   as layers on the painted town (ap-layers); one availability line; and
+   one thing to do next.
 
    A painting here has no box: it dries out into the paper through the
    watercolour shore (.fx-wash). Information is drawn on it in the
@@ -13,8 +14,9 @@
    it. Every number on a card is demonstration data and says so.
    ════════════════════════════════════════════════════════════════════ */
 
+import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { Check, Sparkle, TriangleAlert } from "lucide-react";
+import { ArrowRight, Check, Sparkle, TriangleAlert } from "lucide-react";
 import banyan from "../art/banyan.json";
 import centre from "../art/centre.json";
 import farm from "../art/farm.json";
@@ -29,7 +31,7 @@ import world from "../art/world.json";
 import type { ArtName } from "../art";
 import { arc } from "../geo";
 import { Painting } from "../Painting";
-import { STAGE_LABEL, platform, type PlatformId, type Stage } from "../platforms";
+import { platform, type PlatformId } from "../platforms";
 import { Reveal } from "../fx/Reveal";
 import type { Manifest, Thing } from "../fx/Scene";
 import { camera, shot, spot, type Cam } from "./ap-cam";
@@ -91,14 +93,13 @@ export function Dot({ at, u, i = 0, tone }: { at: At; u: number; i?: number; ton
 }
 
 /* ── the small white cards that float over a painting ─────────────── */
-const STAGE_TONE: Record<Stage, Tone> = { live: "live", staging: "staging", building: "building", research: "research" };
-/** The product application a card shows, with its stage read from platforms.ts, so the card moves when the product does. */
+/** The product application a card shows, named as platforms.ts names it. Availability is on /roadmap. */
 export function Made({ pf, name }: { pf: PlatformId; name: string }) {
   const p = platform(pf), a = p.apps.find((x) => x.name === name);
   if (!a) throw new Error(`${p.name} has no application "${name}"`);
-  return <p className="ap-made"><StageTag tone={STAGE_TONE[a.stage]}>{STAGE_LABEL[a.stage]}</StageTag><span>{p.name} · {a.name}</span></p>;
+  return <p className="ap-made"><span>{p.name} · {a.name}</span></p>;
 }
-export function ApCard({ title, tag = "Demo data", stage, children, className = "" }: { title: ReactNode; tag?: string | null; stage?: [Tone, string]; children: ReactNode; className?: string }) {
+export function ApCard({ title, tag = "Sample data", stage, children, className = "" }: { title: ReactNode; tag?: string | null; stage?: [Tone, string]; children: ReactNode; className?: string }) {
   return (
     <div className={`ap-card ${className}`}>
       <header><b>{title}</b>{stage ? <StageTag tone={stage[0]}>{stage[1]}</StageTag> : null}{tag ? <em>{tag}</em> : null}</header>
@@ -145,7 +146,7 @@ export function Legend({ items }: { items: [string, ReactNode][] }) {
 export function KajuCard({ ask, did, answer, foot = "Waits for a person to confirm" }: { ask: string; did: string[]; answer: ReactNode; foot?: ReactNode }) {
   return (
     <div className="ap-card ap-kaju">
-      <header><b><Sparkle size={13} aria-hidden />Kaju</b><em>Demo data</em></header>
+      <header><b><Sparkle size={13} aria-hidden />Kaju</b><em>Sample data</em></header>
       <p className="ap-kaju-ask">{ask}</p>
       <ul className="ap-kaju-did">{did.map((d) => <li key={d}>{d}</li>)}</ul>
       <p className="ap-kaju-ans">{answer}</p>
@@ -191,23 +192,42 @@ export function ApHero({ name, field, stage, title, lede, actions, art, cam, rat
   );
 }
 
-/* ── how far it has got ───────────────────────────────────────────── */
-/** One honest line about the application's stage, with what proves it. */
-export function ApWhere({ stage, line, note, more }: { stage: [Tone, string] | [Tone, string][]; line: ReactNode; note?: ReactNode; more?: ReactNode }) {
-  const tags = (Array.isArray(stage[0]) ? stage : [stage]) as [Tone, string][];
+/* ── how the application works, as its own screens ─────────────────── */
+export type WorkStep = { name: string; line: ReactNode; card: ReactNode };
+/** The application's steps in order: a name, one full sentence, and the product's own card for that step. One "Sample data" label covers them all. */
+export function ApWork({ title, lede, steps, foot, id = "work" }: { title: string; lede: ReactNode; steps: WorkStep[]; foot?: ReactNode; id?: string }) {
   return (
-    <section className="ap-where" data-sy-sheet="" data-sy-name="How far it has got" aria-labelledby="ap-where-h">
-      <div className="sy-wrap ap-where-in">
-        <div className="ap-where-k">
-          <h2 id="ap-where-h" className="fx-eyebrow">How far it has got</h2>
-          <p className="ap-where-tags">{tags.map(([t, l]) => <StageTag key={l} tone={t}>{l}</StageTag>)}</p>
+    <section className="ap-sec ap-work" id={id} data-sy-sheet="" data-sy-name={title} aria-labelledby={`${id}-h`}>
+      <div className="sy-wrap">
+        <div className="ap-work-head">
+          <h2 id={`${id}-h`} className="fx-h2">{title}</h2>
+          <p className="fx-lede">{lede}</p>
+          <p className="ap-work-tag">Sample data</p>
         </div>
-        <div className="ap-where-v">
-          <p className="ap-where-line">{line}</p>
-          {note ? <p className="ap-where-note">{note}</p> : null}
-          {more ? <div className="fx-more">{more}</div> : null}
-        </div>
+        <ol className="ap-work-steps">
+          {steps.map((s, i) => (
+            <li key={s.name}>
+              <div className="ap-work-t"><span aria-hidden>{i + 1}</span><h3>{s.name}</h3><p>{s.line}</p></div>
+              <div className="ap-work-c">{s.card}</div>
+            </li>
+          ))}
+        </ol>
+        {foot ? <p className="ap-work-foot">{foot}</p> : null}
       </div>
+    </section>
+  );
+}
+
+/** The page's one availability statement, with the link to the roadmap. */
+export function Availability({ children }: { children: ReactNode }) {
+  return <>{children} <Link href="/roadmap" className="ap-go">Availability by feature is on the roadmap<ArrowRight size={13} aria-hidden /></Link></>;
+}
+
+/** The availability statement as its own short band, for the page that keeps the layered scene. */
+export function ApNote({ children, more }: { children: ReactNode; more?: ReactNode }) {
+  return (
+    <section className="ap-note-sec" aria-label="Availability">
+      <div className="sy-wrap"><p className="ap-work-foot">{children}</p>{more ? <div className="fx-more">{more}</div> : null}</div>
     </section>
   );
 }

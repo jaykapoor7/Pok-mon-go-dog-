@@ -1,46 +1,33 @@
-/* /platforms/drishti. Spatial and scientific intelligence.
+/* /platforms/drishti. Spatial and scientific analysis.
 
-   Told as Felt tells a page, every section carried by one painting with
-   the data drawn on it: the connected world in round areas of coverage;
-   what Drishti does on any connected record (explore, analyse, model,
-   publish) as four tabs on one painted ward; the one place it is at work
-   today, coverage area by area in animal health; where it could go next,
-   marked for how far each has got, with every application by stage.
-   Names, lines and stages are read from platforms.ts. */
+   Opens on a sample dataset drawn with the explorer's own map and
+   series, then states what Drishti does capability by capability, as the
+   audit in docs/PLATFORM-ROADMAP.md records it, and shows one example
+   from the first deployment: vaccination coverage by area. */
 
-import { FxCta, FxHero, FxPage, Btn } from "../fx/parts";
-import { platform } from "../platforms";
-import { DrHero, DrNext, DrStory, DrToday } from "./dr-scenes";
-import { PfArch } from "./pf-arch";
-import { PfNextSec, PfSec, ShownHere } from "./pf-shared";
+import { DrToday } from "./dr-scenes";
+import { PfPage } from "./pf-page";
+import { DrWindow } from "./pf-ui";
 import "./drishti.css";
 
 export function DrishtiPage() {
-  const p = platform("drishti");
   return (
-    <FxPage id="drishti" pf="drishti">
-      <FxHero name={p.name} glyph="drishti" eyebrow={<>Drishti <span className="pf-eb">{p.role}</span></>}
-        title={p.verb}
-        lede={p.line}
-        actions={<><Btn href="/demo">Request a demo</Btn><Btn href="#does" line>See what it does</Btn><ShownHere>Shown here: vaccination coverage in animal health, our first deployment.</ShownHere></>}
-        visual={<DrHero />} />
-
-      <DrStory />
-
-      <PfArch pf="drishti" name="Drishti" title="What Drishti is made of." lede="Seven parts, each marked for how far it has got today." />
-
-      <PfSec id="today" name="In use today" eyebrow="In use today" title="Animal health, the first application."
-        lede="Coverage counted from the animals on record, area by area and month by month."
-        art={<DrToday />} />
-
-      <PfNextSec pf="drishti" title="The same questions, other fields."
-        lede="Where, when, how much and how sure are asked of every connected record, whatever it describes.">
-        <DrNext />
-      </PfNextSec>
-
-      <FxCta title="See what your records describe." lede="Start with one programme and the records it already makes.">
-        <Btn href="/demo">Request a demo</Btn><Btn href="/research" line>Research and datasets</Btn>
-      </FxCta>
-    </FxPage>
+    <PfPage pf="drishti" title="Spatial and scientific analysis"
+      lede="Drishti presents the records Sangam holds as maps, time series and model results, and every figure opens the records it was computed from."
+      visual={<DrWindow />}
+      does={{ title: "What Drishti does", lede: "Analysis runs on governed records, so a map or a model result respects the same permissions as the rows beneath it." }}
+      caps={[
+        { name: "Map layers", line: "Located records are drawn on MapLibre maps and aggregated to H3 hexagons at resolution 8 with PostGIS. A workspace map carries three layers that can be switched on and off." },
+        { name: "Dashboards", line: "Programme dashboards report counts by area and period for the record types an organisation keeps, and saved list views hold a filter for reuse." },
+        { name: "Charts and time series", line: "Monthly series are computed for dated records, and an automation flags a month that departs sharply from the months before it.", href: "/capabilities/data-exploration", go: "Chart a CSV of your own" },
+        { name: "Cohorts", line: "Records are grouped into cohorts by place, period and category, and an analysis can be scoped to one spatial area." },
+        { name: "Model library", line: "Four versioned models run on tabular inputs: a mark-resight population estimate, vaccination coverage with a Wilson interval, an intervention plan and re-identification by traits. Each publishes its assumptions, limits and evaluation.", href: "/capabilities/applied-models", go: "Applied models" },
+        { name: "Spatial services", line: "Area summaries and map embeds are served from spatial endpoints, and public views round every location to its area." },
+      ]}
+      ahead="On the roadmap: a layer editor for any dataset, saved dashboards, read-only SQL over a project's datasets, and model runs stored inside a workspace."
+      example={{ title: "Vaccination coverage by area",
+        lede: "Coverage is counted from the animals on record in each area, month by month. An area that no team has surveyed carries no figure, so a gap in the survey is visible on the map.",
+        art: <DrToday /> }}
+      cta={{ title: "See Drishti on your own records", lede: "A demo starts from one programme and the records it already makes.", second: ["Explore a dataset", "/capabilities/data-exploration"] }} />
   );
 }

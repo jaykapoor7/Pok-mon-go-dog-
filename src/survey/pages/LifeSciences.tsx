@@ -1,21 +1,15 @@
-/* /applications/life-sciences: scientific research in development;
-   vaccine and pharmaceutical intelligence a research opportunity.
+/* /applications/life-sciences: a research opportunity.
 
-   A study needs real-world records it can stand on: who was vaccinated,
-   where, when and what followed. The page says that once, over the
-   laboratory; then the same four platforms on the connected world, each
-   adding its layer to one study: the sources joined with their origin,
-   cohorts drawn by place, follow-up visits kept without gaps, and Kaju
-   finding who was missed. Then the public explorer, so a researcher can
-   picture their own dataset by place, cohort and time; then how far it
-   has got, honestly; then one thing to do. Junewell has no life sciences
-   customer, partner or deployment, and claims no regulatory standing.
-   Every figure is demonstration data. */
+   What longitudinal field records can support, said once over the
+   laboratory; four steps on one sample cohort, each with a card; the
+   public explorer on a sample dataset; one availability line (no life
+   sciences customer, partner or deployment, and no regulatory standing
+   is claimed); and one thing to do. Every figure is sample data. */
 
 import { Btn, FxCta, FxPage, Go } from "../fx/parts";
 import { ExplorerBlock } from "../ExplorerSection";
-import { ApCard, ApHero, ApWhere, Area, Bars, Big, KajuCard, Line, Made, Ring, Rows, Spark, Tick, Zone, man, thing } from "./ap-kit";
-import { ApLayers, type ApStep } from "./ap-layers";
+import { ApCard, ApHero, ApNote, ApWork, Area, Availability, Bars, Big, KajuCard, Line, Made, Ring, Rows, Spark, Tick, Zone, man, thing } from "./ap-kit";
+import type { ApStep } from "./ap-layers";
 import "./ap.css";
 
 const W = man("world");
@@ -35,8 +29,8 @@ const ROUND = ["village", "d-village-2", "goat-1", "d-river-1", "d-bridge-1"];
 
 const STEPS: ApStep[] = [
   {
-    pf: "sangam", cam: [1380, 760, 1.4],
-    line: "Vaccination, bite and survey records arrive at the study, each keeping its source and its date.",
+    pf: "sangam", name: "Study sources", cam: [1380, 760, 1.4],
+    line: "Vaccination, bite and survey records enter a study dataset with the source and date of every value.",
     layer: <>
       <Zone pts={lab.poly as number[][]} />
       {SOURCES.map((id, i) => <Line key={id} a={T(id).base} b={lab.base} bow={0.1} i={i} />)}
@@ -52,8 +46,8 @@ const STEPS: ApStep[] = [
     ),
   },
   {
-    pf: "drishti", cam: [1500, 980, 1.25], corner: "top",
-    line: "Cohorts are drawn by place and time, so every comparison knows where its animals lived.",
+    pf: "drishti", name: "Cohorts by place and time", cam: [1500, 980, 1.25], corner: "top",
+    line: "A cohort is defined by where and when its subjects were enrolled, and follow-up is reported for each cohort.",
     layer: <>{COHORTS.map((c, i) => <Area key={c.name} m={W} at={c.at} r={30} level={c.level} i={i} />)}</>,
     pins: COHORTS.map((c) => ({ at: [c.at[0], c.at[1] - 58], text: c.name })),
     card: (
@@ -64,8 +58,8 @@ const STEPS: ApStep[] = [
     ),
   },
   {
-    pf: "chakra", cam: [1040, 1050, 2.0],
-    line: "Follow-up visits are planned, done and evidenced, so the longitudinal record has no silent gaps.",
+    pf: "chakra", name: "Follow-up visits", cam: [1040, 1050, 2.0],
+    line: "Each follow-up visit is scheduled and recorded with a photograph and location, so loss to follow-up is counted.",
     layer: <>
       {ROUND.slice(1).map((id, i) => <Line key={id} a={T(ROUND[i]).base} b={T(id).base} bow={0.12} i={i} />)}
       {ROUND.slice(1, 4).map((id, i) => <Tick key={id} at={[T(id).at[0], T(id).at[1] - 22]} u={u(2)} i={i + 3} />)}
@@ -81,8 +75,8 @@ const STEPS: ApStep[] = [
     ),
   },
   {
-    pf: "kaju", cam: [1000, 1080, 2.6],
-    line: "Ask in plain language. Kaju answers from the study's records and cites each one.",
+    pf: "kaju", name: "Missed visits", cam: [1000, 1080, 2.6],
+    line: "Kaju lists the subjects that missed a scheduled visit and drafts a revisit list for the field team.",
     layer: <>
       <Ring m={W} at={T("village").base} r={22} tone="quiet" />
       <Spark at={[T("d-village-1").at[0], T("d-village-1").at[1] - 24]} u={u(2.6)} i={1} />
@@ -97,10 +91,10 @@ const STEPS: ApStep[] = [
 export function LifeSciencesPage() {
   return (
     <FxPage id="life-sciences">
-      <ApHero name="Life sciences" field="Life sciences" stage={["building", "In development"]}
-        title="Real-world evidence, connected."
-        lede="Who was vaccinated, where, when and what followed, joined into longitudinal records a study can use."
-        actions={<><Btn href="/contact">Work with us</Btn><Btn href="#ap-data" line>Try the data</Btn></>}
+      <ApHero name="Life sciences" field="Life sciences" stage={["research", "Research opportunity"]}
+        title="Real-world evidence from field records"
+        lede="A vaccination programme observes the same subjects and sites repeatedly over months. Those longitudinal records can support follow-up and effectiveness studies, on terms set by the organisations that hold the data."
+        actions={<><Btn href="/contact">Work with us</Btn><Btn href="#ap-data" line>Open the data explorer</Btn></>}
         art="lab" cam={[620, 560, 1.1]}
         draw={(m) => <g data-pf="drishti">
           <Zone pts={thing(m, "lab").poly as number[][]} />
@@ -116,24 +110,24 @@ export function LifeSciencesPage() {
           </ApCard>,
         ]} />
 
-      <ApLayers eyebrow="Four platforms" title="Four layers on one study." art="world" size={W} steps={STEPS} />
+      <ApWork title="How a study would use the record"
+        lede="A study needs to know who was enrolled, where, when, and what was observed at each later visit. The four steps below show that on one sample cohort."
+        steps={STEPS.map((x) => ({ name: x.name!, line: x.line, card: x.card }))} />
 
       <section className="ap-sec ap-data" id="ap-data" data-sy-sheet="" data-sy-name="Your dataset" aria-labelledby="ap-data-h">
         <div className="sy-wrap ap-data-head">
-          <p className="fx-eyebrow">Your dataset</p>
-          <h2 id="ap-data-h" className="fx-h2">Bring your own dataset.</h2>
-          <p className="fx-lede">Open a sample, or your own file, and read it by place, cohort and time.</p>
+          <h2 id="ap-data-h" className="fx-h2">Data explorer</h2>
+          <p className="fx-lede">Open a sample dataset or a CSV of your own and read it by place, category and month. A file you open is read in the browser and is not sent to a server.</p>
         </div>
-        <ExplorerBlock label="Data explorer, with sample datasets" initial="canine" />
+        <ExplorerBlock label="Data explorer, with sample datasets" initial="coldchain" />
       </section>
 
-      <ApWhere stage={[["building", "In development"], ["research", "Research opportunity"]]}
-        line="Research tools are in development; vaccine and pharmaceutical intelligence is a research opportunity."
-        note="No study partner or deployment yet. Data stays with whoever contributed it, shared only by agreement."
-        more={<Go href="/research">Research and partnerships</Go>} />
+      <ApNote more={<Go href="/research">Research and partnerships</Go>}>
+        <Availability>Junewell has no life sciences customer or study partner. Scientific research tools are in development, and data is shared only with the agreement of the organisation that recorded it.</Availability>
+      </ApNote>
 
-      <FxCta title="Bring a study question." lede="Tell us the cohort, the place and the outcome you need.">
-        <Btn href="/contact">Work with us</Btn>
+      <FxCta title="Discuss a study" lede="Describe the cohort, the place and the outcome you need to measure.">
+        <Btn href="/contact">Work with us</Btn><Btn href="/our-work" line>Our work</Btn>
       </FxCta>
     </FxPage>
   );

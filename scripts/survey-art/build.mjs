@@ -47,6 +47,12 @@ export const PAINTINGS = {
   world: { model: "world", w: 2400, h: 1700, s: 5.5, focus: [0, 0], ax: 0.55, ay: 0.575, fade: { l: 0.3, t: 0.13, r: 0.07, b: 0.11 }, calm: [0.6, 0.06, 0.42], layers: ["full"], widths: [2400, 1600, 1000], keep: ["places", "animals", "people"] },
   farm: { model: "world", w: 1500, h: 1100, s: 14, focus: [64, 50], ax: 0.5, ay: 0.52, fade: soft, fringe: 40, layers: ["full"], widths: [1500, 900, 420], keep: ["places", "animals", "people"] },
   lab: { model: "world", w: 1500, h: 1100, s: 11, focus: [-52, -146], ax: 0.5, ay: 0.54, fade: soft, fringe: 40, layers: ["full"], widths: [1500, 900, 420], keep: ["places", "animals", "people"] },
+  /* Four still lifes (`model: "still"`): not the city. A tabletop measured in centimetres, `s` pixels to the centimetre;
+     `th`, `k` and `hz` turn and tilt the view. One for each platform's own subject. */
+  loom: { model: "still", scene: "loom", w: 1500, h: 1100, s: 8.6, th: 9, k: 0.8, hz: 0.55, focus: [0, 0], ax: 0.5, ay: 0.535, fade: soft, layers: ["full"], widths: [1500, 900, 420], keep: ["places", "paths"] },
+  bench: { model: "still", scene: "bench", w: 1500, h: 1100, s: 8.2, th: 12, k: 0.6, hz: 0.9, focus: [0, 0], ax: 0.5, ay: 0.63, fade: soft, layers: ["full"], widths: [1500, 900, 420], keep: ["places", "paths"] },
+  desk: { model: "still", scene: "desk", w: 1500, h: 1100, s: 8.2, th: -12, k: 0.6, hz: 0.9, focus: [0, 0], ax: 0.5, ay: 0.6, fade: soft, layers: ["full"], widths: [1500, 900, 420], keep: ["places", "paths"] },
+  lantern: { model: "still", scene: "lantern", w: 1500, h: 1100, s: 8.4, th: 18, k: 0.68, hz: 0.8, focus: [0, 0], ax: 0.5, ay: 0.56, fade: { l: 0.24, t: 0.22, r: 0.24, b: 0.22 }, layers: ["full"], widths: [1500, 900, 420], keep: ["places", "paths"] },
 };
 
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -54,6 +60,7 @@ const pt = (p) => [r1(p[0]), r1(p[1])];
 function slim(m, keep) {
   const out = { w: m.w, h: m.h, s: m.s, k: m.k, hz: m.hz, theta: r1(m.theta * 1000) / 1000, ox: r1(m.ox), oy: r1(m.oy) };
   if (keep.includes("places")) out.places = m.places.filter((p) => p.shown).map((p) => ({ id: p.id, label: p.label, kind: p.kind, at: pt(p.at), base: pt(p.base), map: pt(p.map), ...(p.poly ? { poly: p.poly.map(pt) } : {}) }));
+  if (keep.includes("paths") && m.paths) out.paths = m.paths.map((p) => ({ id: p.id, pts: p.pts.map(pt) }));
   const inside = (p) => p[0] > 0 && p[0] < m.w && p[1] > 0 && p[1] < m.h;
   if (keep.includes("animals")) out.animals = m.animals.filter((a) => inside(a.at)).map((a) => ({ id: a.id, kind: a.kind, pose: a.pose, tag: a.tag, at: pt(a.at), base: pt(a.base), map: pt(a.map || [0, 0]) }));
   if (keep.includes("people")) out.people = m.people.filter((a) => inside(a.at)).map((a) => ({ id: a.id, role: a.role, at: pt(a.at), base: pt(a.base), map: pt(a.map || [0, 0]) }));
@@ -63,7 +70,9 @@ function slim(m, keep) {
   return out;
 }
 
-const only = process.argv.slice(2);
+const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+/* --proof=<dir> also writes a flat PNG of each picture on paper, for looking at. */
+const proof = (process.argv.find((a) => a.startsWith("--proof=")) || "").slice(8);
 const names = Object.keys(PAINTINGS).filter((n) => !only.length || only.includes(n));
 fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(DATA, { recursive: true });
@@ -81,6 +90,7 @@ for (const name of names) {
   const sizes = [];
   for (const layer of layers) {
     const png = Buffer.from(res.files[`${layer}-${res.w}`], "base64");
+    if (proof) { fs.mkdirSync(proof, { recursive: true }); await sharp(png).flatten({ background: "#f6f1e7" }).png().toFile(path.join(proof, `${name}.png`)); await sharp(png).flatten({ background: "#f6f1e7" }).resize({ width: 420 }).png().toFile(path.join(proof, `${name}-420.png`)); }
     for (const w of widths) {
       const base = path.join(OUT, `${name}-${layer}-${w}`);
       const img = () => sharp(png).resize({ width: w, kernel: "lanczos3" });

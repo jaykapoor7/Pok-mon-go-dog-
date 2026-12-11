@@ -1,47 +1,42 @@
-/* /platforms/sangam. Data infrastructure.
+/* /platforms/sangam. Data integration and ontology.
 
-   Told as Felt tells a page, every section carried by one painting with
-   the data drawn on it: the connected world, where four sources resolve
-   onto one animal; what Sangam does to any set of sources (ingest,
-   resolve, link, govern), as four tabs on one painted ward; the one
-   place it is at work today, a centre's surgery register read in; where
-   the same capabilities could go next, marked for how far each has got,
-   with every application by stage. Names, lines and stages are read
-   from platforms.ts. */
+   Opens on the product's own ontology registry, then states what Sangam
+   does capability by capability, as the audit in
+   docs/PLATFORM-ROADMAP.md records it, and shows one example from the
+   first deployment: a surgery register read in line by line. */
 
-import { FxCta, FxHero, FxPage, Btn } from "../fx/parts";
-import { platform } from "../platforms";
-import { PfArch } from "./pf-arch";
-import { PfNextSec, PfSec, ShownHere } from "./pf-shared";
-import { SgHero, SgNext, SgStory, SgToday } from "./sg-scenes";
+import { ONTOLOGY } from "@/lib/ontology/registry";
+import { PfPage } from "./pf-page";
+import { SgToday } from "./sg-scenes";
+import { SgOntology, type OgType } from "./sg-ontology";
 import "./sangam.css";
 
+const KIND: Record<string, string> = { text: "Text", date: "Date", datetime: "Date and time", number: "Number", status: "Status", code: "Identifier", bool: "Yes or no", money: "Amount", list: "List" };
+const TYPES: OgType[] = ONTOLOGY.map((t) => {
+  const seen = new Set<string>();
+  const fields = t.sources.flatMap((s) => s.props).filter((p) => { if (seen.has(p.label)) return false; seen.add(p.label); return true; }).slice(0, 7).map((p) => ({ label: p.label, kind: KIND[p.kind ?? "text"] }));
+  const links = t.links.filter((l, i, a) => l.to !== t.id && a.findIndex((x) => x.to === l.to) === i).map((l) => ({ to: l.to, name: ONTOLOGY.find((x) => x.id === l.to)!.name, label: l.label }));
+  return { id: t.id, name: t.name, means: t.means, fields, links, access: t.access };
+});
+
 export function SangamPage() {
-  const p = platform("sangam");
   return (
-    <FxPage id="sangam" pf="sangam">
-      <FxHero name={p.name} glyph="sangam" eyebrow={<>Sangam <span className="pf-eb">{p.role}</span></>}
-        title={p.verb}
-        lede={p.line}
-        actions={<><Btn href="/demo">Request a demo</Btn><Btn href="#does" line>See what it does</Btn><ShownHere>Shown here: four sources in animal health, our first deployment.</ShownHere></>}
-        visual={<SgHero />} />
-
-      <SgStory />
-
-      <PfArch pf="sangam" name="Sangam" title="What Sangam is made of." lede="Seven parts, each marked for how far it has got today." />
-
-      <PfSec id="today" name="In use today" eyebrow="In use today" title="Animal health, the first application."
-        lede="A birth control centre's own surgery register, read in line by line. Choose a line to see where it went."
-        art={<SgToday />} />
-
-      <PfNextSec pf="sangam" title="The same record, other fields."
-        lede="Wherever several institutions write down the same thing, the four capabilities apply unchanged.">
-        <SgNext />
-      </PfNextSec>
-
-      <FxCta title="Bring your sources together." lede="Start with one programme and the records you already keep.">
-        <Btn href="/demo">Request a demo</Btn><Btn href="/contact" line>Work with us</Btn>
-      </FxCta>
-    </FxPage>
+    <PfPage pf="sangam" title="Data integration and ontology"
+      lede="Sangam reads records from spreadsheets, field devices and documents into one typed store, resolves them to shared entities, and keeps the source and the read permission of every value."
+      visual={<SgOntology types={TYPES} first="claim" />}
+      does={{ title: "What Sangam does", lede: "Six capabilities sit between a source file and a record that another application, an analyst or Kaju can rely on." }}
+      caps={[
+        { name: "File ingestion", line: "Excel and CSV registers pass through a staged import: columns are matched to a dictionary, rows are validated, and each accepted row keeps the file and batch it arrived in. Records leave as PDF, DOCX, XLSX, CSV, PPTX, GeoJSON and KML." },
+        { name: "Schemas and ontology", line: `${ONTOLOGY.length} object types, among them organisations, locations, events, evidence, contracts and claims, are defined once in a registry with their properties, links and read rules. Every application reads through that registry.` },
+        { name: "Entity resolution", line: "Incoming rows are matched to existing records by identifier and by exact duplicate. Photo similarity proposes further candidates, and a coordinator confirms each merge." },
+        { name: "Transformations", line: "Imports run as fixed pipelines of parse, validate, match and commit. Located records are rolled up to H3 cells at resolution 8 for spatial analysis in Drishti." },
+        { name: "Lineage", line: "Each value carries its provenance: the source, the import batch and the person or device that wrote it. Changes are appended to an audit log, so earlier values remain readable." },
+        { name: "Governance", line: "Row-level security in Postgres applies organisation and role to every read and write, including exports and AI queries. Public and research outputs suppress small counts.", href: "/data-governance", go: "Data governance" },
+      ]}
+      ahead="On the roadmap: read-only connections to Postgres, BigQuery and Sheets, entity types an organisation defines for itself, and transformations that users write and version."
+      example={{ title: "A surgery register, read in line by line",
+        lede: "A birth control centre keeps its surgeries in a paper register. Each line with a legible tag joins the animal record that tag names, and the remaining lines wait for a coordinator. Select a line to see what it became.",
+        art: <SgToday /> }}
+      cta={{ title: "See Sangam on your own registers", lede: "A demo starts from one programme and the files it already keeps.", second: ["Platform architecture", "/platform"] }} />
   );
 }

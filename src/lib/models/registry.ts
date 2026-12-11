@@ -7,11 +7,16 @@
    evaluations.json, so every number shown can be reproduced.
    ════════════════════════════════════════════════════════════════════ */
 
-import type { Field, Issue, Metric, ModelSpec, RunResult } from "./types";
+import type { Family, Field, Issue, Metric, ModelSpec, RunResult } from "./types";
 import { POPULATION } from "./population";
 import { COVERAGE } from "./coverage";
 import { PLANNING } from "./planning";
 import { REID } from "./reid";
+import { DENSITY, HOTSPOTS } from "./spatial";
+import { ABUNDANCE, MEAN, PROPORTION } from "./estimation";
+import { DBSCAN, KMEANS } from "./clustering";
+import { FORECAST } from "./forecasting";
+import { ALLOCATION, LOCATION } from "./optimisation";
 import EVALUATIONS from "./evaluations.json";
 
 const noRun = () => [] as Issue[];
@@ -23,6 +28,8 @@ const ANIMALID: ModelSpec<null, null> = {
   question: "Which animals on record look like the one in this photo?",
   summary: "Compares a new photo with the indexed photos of an organisation's animals and returns the most similar, for a person to confirm or reject.",
   kind: "machine-learning",
+  family: "identity",
+  appliedIn: "Animal health",
   runtime: { kind: "service", name: "AnimalID", where: "Python worker (services/animalid), queued jobs, results in the organisation's workspace" },
   stage: "research",
   domains: ["Animal health"],
@@ -47,6 +54,8 @@ const PROJECTION: ModelSpec<null, null> = {
   question: "How will the dog population change under different sterilisation and vaccination rates?",
   summary: "Projects population, sterilised share and vaccinated share year by year under a chosen programme, to compare options before committing to one.",
   kind: "simulation",
+  family: "forecasting",
+  appliedIn: "Animal health",
   runtime: { kind: "python", entry: "Not yet contributed" },
   stage: "planned",
   domains: ["Animal health", "Public health"],
@@ -66,7 +75,21 @@ const PROJECTION: ModelSpec<null, null> = {
   validate: noRun,
 };
 
-export const MODELS: ModelSpec<any, any>[] = [POPULATION, COVERAGE, PLANNING, REID, ANIMALID, PROJECTION];
+/* General models first, family by family; then the models that apply them, or stand alone, in animal health. */
+export const MODELS: ModelSpec<any, any>[] = [
+  HOTSPOTS, DENSITY,
+  PROPORTION, ABUNDANCE, MEAN,
+  DBSCAN, KMEANS,
+  FORECAST,
+  ALLOCATION, LOCATION,
+  POPULATION, COVERAGE, PLANNING, REID, ANIMALID, PROJECTION,
+];
+
+/** The models of one capability family, general models before domain presets. */
+export const modelsIn = (family: Family) => MODELS.filter((m) => m.family === family);
+
+/** The domain presets built on a general model. */
+export const presetsOf = (id: string) => MODELS.filter((m) => m.basedOn === id);
 
 export const getModel = (id: string) => MODELS.find((m) => m.id === id) ?? null;
 
@@ -97,6 +120,9 @@ export function kajuTool(spec: ModelSpec): { name: string; description: string; 
       case "proportion": return { type: "number", minimum: f.min ?? 0, maximum: f.max ?? 1, description: f.label };
       case "boolean": return { type: ["boolean", "null"], description: f.label };
       case "choice": return { type: "string", enum: f.choices, description: f.label };
+      case "series": return { type: "array", items: { type: "number" }, description: f.label };
+      case "matrix": return { type: "array", items: { type: "array", items: { type: "number" } }, description: `${f.label}: an array of rows, each an array of numbers` };
+      case "points": return { type: "array", description: f.label, items: { type: "object", properties: { x: { type: "number" }, y: { type: "number" }, weight: { type: "number" } }, required: ["x", "y"] } };
       case "list": return { type: "array", items: { type: "string" }, description: f.label };
       case "table": return f.columns
         ? { type: "array", description: f.label, items: { type: "object", properties: Object.fromEntries(f.columns.map((c) => [c.key, schemaOf(c)])), required: f.columns.filter((c) => !c.optional).map((c) => c.key) } }

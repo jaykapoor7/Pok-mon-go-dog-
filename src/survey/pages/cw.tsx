@@ -185,4 +185,4 @@ export function Rows({ items, cols = 1, className = "" }: { items: { name: React
 }
 
 /** The small white tag that every figure on a painting carries. */
-export const Demo = () => <span className="sy-st is-demo cw-demo">Demo data</span>;
+export const Demo = () => <span className="sy-st is-demo cw-demo">Sample data</span>;

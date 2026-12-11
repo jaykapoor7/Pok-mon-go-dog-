@@ -1206,6 +1206,447 @@
   /* loose paint at the edge of the sheet */
   function spatter() { for (let i = 0; i < 520; i++) { const x = rnd(0, W), y = rnd(0, H), rv = regAt(x, y); if (rv > 0.52 || rv < 0.3) continue; wash(blob(x, y, rnd(1, 5) * (S / 12), rnd(1, 4) * (S / 12), 0.4, 6), pick([C.leaf[0], C.leaf[3], C.earth2, C.leaf[1]]), { d: rnd(0.3, 0.7), edge: 0.6, rim: 1.4, soft: 0.5 }); } }
 
+  /*STILL-BEGIN*/
+  /* ════════════════════════════ still lifes ══════════════════════════
+     Four pictures that are not the city: a worktable, a laboratory bench,
+     a field-office desk and a reading table at dusk. Same paper, same
+     washes, same pen; the model is a tabletop measured in centimetres
+     (`s` is pixels per centimetre) instead of a ward measured in metres.
+     Each scene writes `places` (where every object sits, in picture
+     pixels) and `paths` (threads and strings, as polylines).            */
+  let stillMan = null;
+  const W2 = (p, col, o = {}) => wash(p, col, { reg: true, ro: 0, ...o });
+  const Q = (cx, cy, w, d, rot = 0, z = 0) => rect(cx, cy, w, d, rot).map((c) => P(c[0], c[1], z));
+  /* a point inside a quad: u runs left to right, v from the far edge to the near one */
+  const bil = (q) => (u, v) => { const ax = lerp(q[0][0], q[1][0], u), ay = lerp(q[0][1], q[1][1], u), bx = lerp(q[3][0], q[2][0], u), by = lerp(q[3][1], q[2][1], u); return [lerp(ax, bx, v), lerp(ay, by, v)]; };
+  const sub = (m, u0, v0, u1, v1) => [m(u0, v0), m(u1, v0), m(u1, v1), m(u0, v1)];
+  const mid4 = (q) => [(q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4];
+  const r1s = (p) => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10];
+  function mark(id, label, kind, at, quad, base) { stillMan.places.push({ id, label, kind, shown: true, at: r1s(at), base: r1s(base || at), map: [0, 0], poly: quad ? quad.map(r1s) : null }); }
+  const ell = (cx, cy, rx, ry) => ({ bb: [cx - rx - 1, cy - ry - 1, cx + rx + 1, cy + ry + 1], fn: (c) => { c.moveTo(cx + rx, cy); c.ellipse(cx, cy, rx, ry, 0, 0, TAU); c.closePath(); } });
+  function smoothPath(pts) { const n = pts.length; return { pts, bb: bbOf(pts).map((v, i) => v + (i < 2 ? -2 : 2)), fn: (c) => { const m = (i) => [(pts[i][0] + pts[(i + 1) % n][0]) / 2, (pts[i][1] + pts[(i + 1) % n][1]) / 2]; const s = m(n - 1); c.moveTo(s[0], s[1]); for (let i = 0; i < n; i++) { const e = m(i); c.quadraticCurveTo(pts[i][0], pts[i][1], e[0], e[1]); } c.closePath(); } }; }
+  const strokeOf = (p, o = {}) => { ix.save(); ix.strokeStyle = o.col || INK; ix.globalAlpha = o.a ?? 0.6; ix.lineWidth = (o.w ?? 0.8) * inkScale; ix.beginPath(); p.fn(ix); ix.stroke(); ix.restore(); };
+  const shift = (q, dx, dy) => q.map((p) => [p[0] + dx * inkScale, p[1] + dy * inkScale]);
+
+  /* The table: a broad wash, then each plank a slightly different brown, then the seams. */
+  function tabletop(col, col2, o = {}) {
+    const full = { bb: [0, 0, W, H], fn: (c) => c.rect(0, 0, W, H) }, y0 = o.y0 ?? -200, y1 = o.y1 ?? 200, far = o.y0 !== undefined;
+    const top = far ? poly([P(-260, y0), P(260, y0), P(260, y1), P(-260, y1)], 1.2) : full;
+    wash(top, col, { d: o.d ?? 0.62, edge: 0, vary: 0.45, gran: 0.4, reg: true, ro: 0, soft: 0, bloom: o.bloom ?? 0.25 });
+    wash(top, col2, { d: o.d2 ?? 0.26, edge: 0, vary: 0.95, gran: 0.45, reg: true, ro: 0, soft: 0, dry: 0.12 });
+    const pw = o.plank ?? 15; if (!pw) return;
+    for (let y = Math.ceil(y0 / pw) * pw; y < y1; y += pw) {
+      const q = [P(-260, y), P(260, y), P(260, y + pw), P(-260, y + pw)];
+      if (chance(0.7)) W2(poly(q, 1.4), chance(0.5) ? col2 : col, { d: rnd(0.05, 0.2), edge: 0.5, rim: 4, vary: 0.7, gran: 0.4, dry: 0.1 });
+      for (let x = -150; x < 150; x += rnd(9, 26)) { if (chance(0.3)) continue; const a = P(x, y), b = P(x + rnd(6, 16), y); if (regAt(a[0], a[1]) < 0.5) continue; line(a[0], a[1], b[0], b[1], { w: 0.7, a: 0.3, jit: 0.9 }); }
+      /* grain: a few long, faint strokes inside the plank */
+      for (let k = 0; k < 3; k++) { const x = rnd(-140, 120), yy = y + rnd(2, pw - 2), a = P(x, yy), b = P(x + rnd(14, 40), yy + rnd(-0.6, 0.6)); if (regAt(a[0], a[1]) < 0.55) continue; line(a[0], a[1], b[0], b[1], { w: 0.5, a: 0.14, jit: 1.2, flat: true }); }
+    }
+  }
+  /* The wall behind a desk: stands on the table's far edge. Returns its basis so things can be pinned to it. */
+  function backWall(y, h, col, o = {}) {
+    const B = wallBasis([-260, y], [260, y], 0, h), q = B.q(0, 0, 1, 1);
+    W2(poly(q, 1.2), col, { d: o.d ?? 0.34, edge: 0, vary: 0.6, gran: 0.6, bloom: 0.6, soft: 0 });
+    if (o.col2) W2(poly(q, 1.2), o.col2, { d: o.d2 ?? 0.14, edge: 0, vary: 0.95, gran: 0.7, soft: 0, dry: 0.22 });
+    W2(poly(B.q(0, 0, 1, 7 / h), 1), C.shade, { d: 0.2, edge: 0, soft: 6, grad: [0, -1, 0.9] });
+    for (let x = -150; x < 150; x += rnd(10, 24)) { if (chance(0.25)) continue; const a = P(x, y), b = P(x + rnd(7, 18), y); if (regAt(a[0], a[1]) < 0.5) continue; line(a[0], a[1], b[0], b[1], { w: 0.9, a: 0.5, jit: 0.8 }); }
+    /* a quad on the wall, given in centimetres: x along it, z up it */
+    return { B, h, y, q: (x0, z0, x1, z1) => [P(x0, y, z1), P(x1, y, z1), P(x1, y, z0), P(x0, y, z0)] };
+  }
+
+  /* A sheet lying flat: its shadow first, its place cleared, a pale wash, the pencil. Returns the sheet's own coordinates. */
+  function leaf(q, col, o = {}) {
+    const sh = o.sh ?? 2.6; if (sh) W2(poly(shift(q, sh * 0.9, sh * 0.8), 0.6), C.shade, { d: o.shd ?? 0.3, edge: 0.2, rim: 3, soft: 1.4 + sh * 0.35 });
+    lift(poly(q, 0.5), 1, 0.5);
+    W2(poly(q, 0.7, -0.4), col || C.lime, { d: o.d ?? 0.3, edge: 0.55, rim: 2.4, vary: 0.4, gran: 0.4, bloom: 0.5, mis: 0.8, ...(o.w || {}) });
+    outline(q, { w: 0.95, a: o.a ?? 0.62, skip: o.skip ?? 0.04 });
+    return bil(q);
+  }
+  /* handwriting, as far as a brush-and-pencil picture goes: a line of small restless marks with gaps for words */
+  function scrib(m, u0, u1, v, o = {}) {
+    const a = m(u0, v), b = m(u1, v), L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(3, (L / ((o.step ?? 3.6) * inkScale)) | 0), amp = (o.amp ?? 1.5) * inkScale; let gap = 0, pen = false;
+    ix.strokeStyle = o.col || INK; ix.globalAlpha = (o.a ?? 0.5) * rnd(0.8, 1); ix.lineWidth = (o.w ?? 0.7) * inkScale; ix.beginPath();
+    for (let i = 0; i <= n; i++) { const t = i / n, x = lerp(a[0], b[0], t), y = lerp(a[1], b[1], t) + (R() - 0.5) * 2 * amp; if (gap > 0) { gap--; pen = false; continue; } if (chance(o.gap ?? 0.14)) gap = 1; if (!pen) { ix.moveTo(x, y); pen = true; } else ix.lineTo(x, y); }
+    ix.stroke(); ix.globalAlpha = 1;
+  }
+  const seg = (m, u0, v0, u1, v1, o = {}) => { const a = m(u0, v0), b = m(u1, v1); line(a[0], a[1], b[0], b[1], { w: 0.6, a: 0.36, over: 0, ...o }); };
+  function ruled(m, n, o = {}) { for (let i = 1; i <= n; i++) { const v = (o.v0 ?? 0.1) + ((o.v1 ?? 0.94) - (o.v0 ?? 0.1)) * (i / (n + 1)); seg(m, o.u0 ?? 0.06, v, o.u1 ?? 0.94, v, { w: 0.45, a: o.a ?? 0.22, col: o.col, jit: 0.3 }); } }
+  function gridOn(m, cols, rows, o = {}) {
+    const u0 = o.u0 ?? 0.07, u1 = o.u1 ?? 0.93, v0 = o.v0 ?? 0.08, v1 = o.v1 ?? 0.92;
+    if (o.head) W2(poly(sub(m, u0, v0, u1, v0 + (v1 - v0) / rows), 0.3), o.head, { d: o.hd ?? 0.5, edge: 0.4, rim: 1.6, soft: 0.5 });
+    for (const [c, r, col, d] of o.cells || []) W2(poly(sub(m, u0 + ((u1 - u0) * c) / cols, v0 + ((v1 - v0) * r) / rows, u0 + ((u1 - u0) * (c + 1)) / cols, v0 + ((v1 - v0) * (r + 1)) / rows), 0.3, -0.5), col, { d: d ?? 0.5, edge: 0.4, rim: 1.4, soft: 0.5 });
+    for (let i = 0; i <= rows; i++) { const v = lerp(v0, v1, i / rows); seg(m, u0, v, u1, v, { w: 0.5, a: 0.34, jit: 0.3 }); }
+    for (let i = 0; i <= cols; i++) { const u = lerp(u0, u1, i / cols); seg(m, u, v0, u, v1, { w: 0.5, a: 0.34, jit: 0.3 }); }
+    if (o.fill) for (let r = 1; r < rows; r++) for (let c = 0; c < cols; c++) { if (chance(1 - o.fill)) continue; const v = lerp(v0, v1, (r + 0.56) / rows), ua = lerp(u0, u1, (c + 0.16) / cols), ub = lerp(u0, u1, (c + rnd(0.5, 0.84)) / cols); scrib(m, ua, ub, v, { amp: 0.8, a: 0.4, w: 0.6, gap: 0 }); }
+  }
+  /* a block with a top: books, trays, boxes, a telephone */
+  function slab(x, y, w, d, rot, z0, z1, colTop, colSide, o = {}) {
+    const fp = rect(x, y, w, d, rot), top = fp.map((c) => P(c[0], c[1], z1)), base = fp.map((c) => P(c[0], c[1], z0));
+    if (o.cast !== 0 && z0 < 0.5) { const k = o.cast ?? 1, pts = []; for (const c of fp) { pts.push(P(c[0], c[1], 0)); pts.push(P(c[0] + SUN[0] * z1 * k, c[1] + SUN[1] * z1 * k, 0)); } W2(poly(shift(hull(pts), 1.5, 1.5), 0.8), C.shade, { d: 0.3, edge: 0.3, rim: 3, soft: 1.8, gran: 0.5 }); }
+    lift(poly(hull(top.concat(base)), 0.3), 1, 0.4);
+    for (const wl of visibleWalls(fp)) {
+      const B = wallBasis(wl.a, wl.b, z0, z1), q = B.q(0, 0, 1, 1);
+      W2(poly(q, 0.3), colSide, { d: wl.lit ? (o.dl ?? 0.55) : (o.ds ?? 0.85), edge: 0.4, rim: 1.6, soft: 0.5 }); if (!wl.lit) W2(poly(q, 0.3), C.shade, { d: 0.2, soft: 0.5 });
+      outline(q, { w: 0.8, a: 0.62 });
+      if (o.pages) for (let k = 1; k < o.pages; k++) { const l = B.q(0.02, k / o.pages, 0.98, k / o.pages); line(l[0][0], l[0][1], l[1][0], l[1][1], { w: 0.4, a: 0.3, over: 0, jit: 0.3 }); }
+    }
+    W2(poly(top, 0.4, -0.3), colTop, { d: o.dt ?? 0.72, edge: 0.5, rim: 2, soft: 0.5, vary: 0.4, bloom: 0.4, mis: 0.6 }); outline(top, { w: 0.95, a: 0.68 });
+    return { fp, top, base, m: bil(top) };
+  }
+  /* anything turned on a lathe: a glass, a tube, a lamp's tank */
+  function cyl(x, y, r, z0, z1, col, o = {}) {
+    const a = P(x, y, z0), b = P(x, y, z1), rx = r * S, ry = r * S * K, r2 = (o.r1 ?? r) * S, ry2 = r2 * K;
+    if (o.cast !== 0 && z0 < 0.5) { const pts = []; for (let i = 0; i < 10; i++) { const t = (i / 10) * TAU, cx = x + Math.cos(t) * r, cy = y + Math.sin(t) * r; pts.push(P(cx, cy, 0)); pts.push(P(cx + SUN[0] * z1 * 0.9, cy + SUN[1] * z1 * 0.9, 0)); } W2(poly(hull(pts), 0.6), C.shade, { d: 0.28, edge: 0.3, rim: 3, soft: 1.8 }); }
+    const body = { bb: [a[0] - Math.max(rx, r2) - 1, b[1] - ry2 - 1, a[0] + Math.max(rx, r2) + 1, a[1] + ry + 1], fn: (c) => { c.moveTo(a[0] - rx, a[1]); c.lineTo(b[0] - r2, b[1]); c.ellipse(b[0], b[1], r2, ry2, 0, Math.PI, 0); c.lineTo(a[0] + rx, a[1]); c.ellipse(a[0], a[1], rx, ry, 0, 0, Math.PI); c.closePath(); } };
+    lift(body, o.lift ?? 1, 0.4); W2(body, col, { d: o.d ?? 0.8, edge: 0.45, rim: 2, soft: 0.5, grad: [1, 0, o.g ?? 0.7] });
+    if (o.top) { const t = ell(b[0], b[1], r2 * (o.inset ?? 0.84), ry2 * (o.inset ?? 0.84)); lift(t, 1, 0.3, false); W2(t, o.top, { d: o.dt ?? 0.7, edge: 0.4, rim: 1.4, soft: 0.5 }); }
+    const al = o.a ?? 0.62; ix.strokeStyle = INK; ix.globalAlpha = al; ix.lineWidth = 0.8 * inkScale; ix.beginPath(); ix.ellipse(b[0], b[1], r2, ry2, 0, 0, TAU); ix.stroke(); ix.beginPath(); ix.ellipse(a[0], a[1], rx, ry, 0, 0, Math.PI); ix.stroke(); ix.globalAlpha = 1;
+    line(a[0] - rx, a[1], b[0] - r2, b[1], { w: 0.8, a: al, over: 0 }); line(a[0] + rx, a[1], b[0] + r2, b[1], { w: 0.8, a: al, over: 0 });
+    return { a, b, rx, ry };
+  }
+  /* A bound book lying open: cover, the block of pages, the fall of the leaves into the gutter. */
+  function openBook(cx, cy, w, d, rot, o = {}) {
+    const th = o.th ?? 1.8, cs = Math.cos(rot), sn = Math.sin(rot), z0 = o.z ?? 0;
+    slab(cx, cy, w + 1.6, d + 1.4, rot, z0, z0 + th * 0.3, o.cover || hex("#7a3b2e"), o.cover || hex("#7a3b2e"), { dt: 0.9, ds: 0.95, dl: 0.8, cast: o.cast });
+    const s = slab(cx, cy, w, d, rot, z0 + th * 0.3, z0 + th, o.page || C.lime, hex("#e3d8c0"), { dt: o.dt ?? 0.26, dl: 0.4, ds: 0.6, pages: 4, cast: 0 }), m = s.m;
+    /* the gutter: a soft shade falling into the fold from both pages */
+    W2(poly(sub(m, 0.482, 0.01, 0.5, 0.99), 0.4), C.shade, { d: 0.1, edge: 0, soft: 3, rough: 0 }); W2(poly(sub(m, 0.5, 0.01, 0.512, 0.99), 0.4), C.shade, { d: 0.06, edge: 0, soft: 3, rough: 0 });
+    seg(m, 0.5, 0, 0.5, 1, { w: 1, a: 0.6, bow: 0.4 }); void cs; void sn;
+    const L = (u, v) => m(0.03 + u * 0.44, 0.03 + v * 0.94), Rr = (u, v) => m(0.53 + u * 0.44, 0.03 + v * 0.94);
+    return { m, L, R: Rr, qL: sub(L, 0, 0, 1, 1), qR: sub(Rr, 0, 0, 1, 1), q: s.top, z: z0 + th };
+  }
+  /* a pencil, or anything long and thin, lying on the table */
+  function stick(x0, y0, x1, y1, z, wd, col, o = {}) {
+    const a = P(x0, y0, z), b = P(x1, y1, z), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = (-dy / l) * wd * S * 0.5, ny = (dx / l) * wd * S * 0.5 * 0.9, q = [[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]];
+    W2(poly(shift(q, 2, 2.4), 0.3), C.shade, { d: 0.3, soft: 1.4, edge: 0.2 }); lift(poly(q, 0.2), 1, 0.3); W2(poly(q, 0.3), col, { d: o.d ?? 0.9, edge: 0.4, rim: 1.2, soft: 0.4 }); outline(q, { w: 0.7, a: 0.6, over: 0.4 });
+    if (o.tip) { const t = [b[0] + (dx / l) * wd * S * 1.5, b[1] + (dy / l) * wd * S * 1.5], tq = [[b[0] + nx, b[1] + ny], t, [b[0] - nx, b[1] - ny]]; lift(poly(tq, 0.1), 1, 0.3); W2(poly(tq, 0.2), hex("#e3c79a"), { d: 0.8, soft: 0.3, rim: 1 }); outline(tq, { w: 0.6, a: 0.6, over: 0.2 }); dot(t[0], t[1], 0.9, { a: 0.9 }); }
+    if (o.end) { const e = [[a[0] + nx, a[1] + ny], [a[0] + nx + (dx / l) * wd * S * 1.1, a[1] + ny + (dy / l) * wd * S * 1.1], [a[0] - nx + (dx / l) * wd * S * 1.1, a[1] - ny + (dy / l) * wd * S * 1.1], [a[0] - nx, a[1] - ny]]; W2(poly(e, 0.2), o.end, { d: 0.9, soft: 0.3, rim: 1 }); }
+    return { a, b };
+  }
+  /* A forearm and a hand, seen from above. (x, y) is the wrist in picture pixels (or the pen's point, with `pen`), `ang` the way
+     the fingers point, `s` the hand's length. Fingers are laid one stroke each, the way a brush would. */
+  const capsule = (T2, x, y, ang, l, w) => { const c = Math.cos(ang), n = Math.sin(ang), h = w / 2, pt = (a, b) => T2(x + a * c - b * n, y + a * n + b * c); return smoothPath([pt(-0.04, -h), pt(l * 0.5, -h * 1.05), pt(l - h * 0.5, -h * 0.95), pt(l + h * 0.25, 0), pt(l - h * 0.5, h * 0.95), pt(l * 0.5, h * 1.05), pt(-0.04, h)]); };
+  function hand(x, y, ang, s, o = {}) {
+    const cs = Math.cos(ang), sn = Math.sin(ang), f = o.flip ? -1 : 1, TIP = [1.0, -0.47];
+    let wx = x, wy = y; if (o.pen) { wx = x - (TIP[0] * cs - TIP[1] * f * sn) * s; wy = y - (TIP[0] * sn + TIP[1] * f * cs) * s; }
+    const T2 = (a, b) => [wx + (a * cs - b * f * sn) * s, wy + (a * sn + b * f * cs) * s];
+    const skin = o.skin || C.skin[0], sleeve = o.sleeve || hex("#f3eee2"), L = o.arm ?? 1.9, open = o.pose !== "write" && !o.pen;
+    const palm = smoothPath([[-0.02, -0.27], [0.3, -0.37], [0.58, -0.37], [0.66, -0.05], [0.6, 0.34], [0.28, 0.38], [-0.02, 0.3]].map(([a, b]) => T2(a, b)));
+    const fingers = (open ? [[0.54, -0.28, -0.1, 0.46, 0.17], [0.58, -0.1, -0.01, 0.52, 0.175], [0.57, 0.09, 0.07, 0.47, 0.17], [0.52, 0.26, 0.18, 0.36, 0.15]] : [[0.54, -0.27, -0.42, 0.36, 0.17], [0.6, -0.1, -0.5, 0.26, 0.175], [0.6, 0.08, -0.44, 0.22, 0.17], [0.55, 0.25, -0.3, 0.19, 0.15]]).map(([a, b, g, l, w]) => capsule(T2, a, b, g * (o.spread ?? 1), l, w));
+    const thumb = open ? capsule(T2, 0.2, -0.3, -0.85, 0.4, 0.19) : capsule(T2, 0.3, -0.33, -0.28, 0.46, 0.19);
+    const L2 = o.upper ?? 2.4, bd = o.bend ?? 0, rt = (a, b, g) => [a * Math.cos(g) - b * Math.sin(g), a * Math.sin(g) + b * Math.cos(g)], E = [-L, 0.02], ud = rt(-L2, 0, bd), U = [E[0] + ud[0], E[1] + ud[1]], eo = rt(0, 0.52, bd / 2), uo = rt(0, 0.64, bd);
+    const mdp = (p, q, t) => [lerp(p[0], q[0], t), lerp(p[1], q[1], t)], k0 = T2(U[0] - uo[0], U[1] - uo[1]), k1 = T2(E[0] - eo[0], E[1] - eo[1]), k2 = T2(0.02, -0.39), k3 = T2(0.02, 0.4), k4 = T2(E[0] + eo[0], E[1] + eo[1]), k5 = T2(U[0] + uo[0], U[1] + uo[1]);
+    const sl = [k0, k1, k2, k3, k4, k5], slp = smoothPath([k0, k0, mdp(k0, k1, 0.6), k1, mdp(k1, k2, 0.45), k2, k2, k3, k3, mdp(k4, k3, 0.45), k4, mdp(k5, k4, 0.6), k5, k5]), all = many([palm, ...fingers, thumb]);
+    W2({ bb: slp.bb.map((v) => v + 9 * inkScale), fn: (c) => { c.save(); c.translate(6 * inkScale, 8 * inkScale); slp.fn(c); c.restore(); } }, C.shade, { d: 0.26, edge: 0.2, soft: 5, rim: 3 });
+    { const dx = 4 * inkScale, dy = 5 * inkScale; W2({ bb: all.bb.map((v) => v + 6 * inkScale), fn: (c) => { c.save(); c.translate(dx, dy); all.fn(c); c.restore(); } }, C.shade, { d: 0.26, edge: 0.2, soft: 3 }); }
+    lift(all, 1, 0.5); W2(all, skin, { d: 0.86, edge: 0.4, rim: 1.8, soft: 0.5, vary: 0.3 });
+    for (const fg of fingers) strokeOf(fg, { a: 0.5, w: 0.75 }); strokeOf(palm, { a: 0.28, w: 0.7 });
+    /* knuckles: a breath of shade */
+    W2(smoothPath([[0.46, -0.34], [0.62, -0.3], [0.66, 0.3], [0.5, 0.34]].map(([a, b]) => T2(a, b))), C.tile2, { d: 0.14, edge: 0, soft: 2.5 });
+    if (o.pen) { const a = T2(TIP[0], TIP[1]), b = T2(TIP[0] - (o.penL ?? 1.5) * 0.92, TIP[1] + (o.penL ?? 1.5) * 0.36), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), nx = (-dy / l) * s * 0.042, ny = (dx / l) * s * 0.042, a2 = [a[0] + (dx / l) * s * 0.14, a[1] + (dy / l) * s * 0.14], q = [[a2[0] + nx, a2[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a2[0] - nx, a2[1] - ny]];
+      lift(poly(q, 0.1), 1, 0.3); W2(poly(q, 0.2), o.pen, { d: 0.92, soft: 0.3, rim: 1, edge: 0.4 }); outline(q, { w: 0.7, a: 0.65, over: 0.3 }); const tq = [q[0], a, q[3]]; lift(poly(tq, 0.1), 1, 0.2); W2(poly(tq, 0.1), o.nib || hex("#e3c79a"), { d: 0.8, soft: 0.3, rim: 1 }); outline(tq, { w: 0.6, a: 0.6, over: 0.2 }); dot(a[0], a[1], 0.8, { a: 0.9 });
+      if (o.cap) { const e = [[b[0] + nx, b[1] + ny], [b[0] + nx - (dx / l) * s * 0.2, b[1] + ny - (dy / l) * s * 0.2], [b[0] - nx - (dx / l) * s * 0.2, b[1] - ny - (dy / l) * s * 0.2], [b[0] - nx, b[1] - ny]]; lift(poly(e, 0.1), 1, 0.2, false); W2(poly(e, 0.2), o.cap, { d: 0.95, soft: 0.3, rim: 1 }); } }
+    const drawThumb = () => { lift(thumb, 1, 0.4); W2(thumb, skin, { d: 0.86, edge: 0.4, rim: 1.6, soft: 0.5 }); strokeOf(thumb, { a: 0.55, w: 0.75 }); }; if (!o.holdThumb) drawThumb();
+    lift(slp, 1, 0.6); W2(slp, sleeve, { d: o.sd ?? 0.78, edge: 0.6, rim: 2.8, vary: 0.45, bloom: 0.3, gran: 0.4 }); W2(smoothPath([k0, mdp(k0, k1, 0.6), k1, k2, T2(0.02, 0), T2(E[0], E[1]), T2(U[0], U[1])]), C.shade, { d: 0.14, edge: 0, soft: 3 });
+    { ix.save(); ix.beginPath(); ix.rect(0, 0, W, H); ix.clip(); strokeOf(slp, { a: 0.6, w: 0.9 }); ix.restore(); }
+    const c0 = T2(-0.2, -0.42), c1 = T2(-0.2, 0.44); line(c0[0], c0[1], c1[0], c1[1], { w: 0.6, a: 0.4, bow: 3 });
+    for (const t of [0.35, 0.62, 0.86, 0.95]) { const a = T2(-L * t, -0.2 - t * 0.1), b = T2(-L * t - 0.25, 0.32); line(a[0], a[1], b[0], b[1], { w: 0.5, a: 0.26, bow: 5 }); }
+    if (bd) { const a = T2(E[0] + eo[0] * 0.9, E[1] + eo[1] * 0.9), b = T2(E[0] - eo[0] * 0.2, E[1] - eo[1] * 0.2); line(a[0], a[1], b[0], b[1], { w: 0.7, a: 0.4, bow: 6 }); }
+    if (o.band) { const a = T2(0.06, -0.33), b = T2(0.06, 0.34); ix.strokeStyle = o.band; ix.globalAlpha = 0.9; ix.lineWidth = 2.2 * inkScale; ix.beginPath(); ix.moveTo(a[0], a[1]); ix.lineTo(b[0], b[1]); ix.stroke(); ix.globalAlpha = 1; }
+    return { T2, thumb: drawThumb };
+  }
+  /* A thread or a string lying where it fell: a few points in picture pixels, joined by one soft line that casts a hair of shadow. */
+  function thread(pts, col, o = {}) {
+    const out = [], n = pts.length, g = (i) => pts[clamp(i, 0, n - 1)];
+    for (let i = 0; i < n - 1; i++) { const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2); for (let k = 0; k < 14; k++) { const t = k / 14, t2 = t * t, t3 = t2 * t; out.push([0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3), 0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)]); } }
+    out.push(pts[n - 1]);
+    const draw = (dx, dy, c, a, w) => { ix.strokeStyle = c; ix.globalAlpha = a; ix.lineWidth = w * inkScale; ix.beginPath(); out.forEach((p, i) => (i ? ix.lineTo(p[0] + dx, p[1] + dy) : ix.moveTo(p[0] + dx, p[1] + dy))); ix.stroke(); ix.globalAlpha = 1; };
+    if (o.sh !== 0) draw(1.6 * inkScale, 2.4 * inkScale, "#58608f", 0.22, (o.w ?? 1.5) * 1.3);
+    draw(0, 0, col, o.a ?? 0.92, o.w ?? 1.5); draw(-0.4 * inkScale, -0.5 * inkScale, "#ffffff", 0.22, (o.w ?? 1.5) * 0.35);
+    if (o.id) stillMan.paths.push({ id: o.id, pts: out.filter((_, i) => i % 4 === 0 || i === out.length - 1).map(r1s) });
+    return out;
+  }
+  /* a slack line between two points */
+  const slack = (a, b, sag, k = 3) => { const out = [a], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, ph = rnd(TAU); for (let i = 1; i < k; i++) { const t = i / k, w = Math.sin(t * Math.PI) * sag + Math.sin(t * 7 + ph) * sag * 0.35; out.push([a[0] + dx * t + nx * w, a[1] + dy * t + ny * w]); } out.push(b); return out; };
+  function pin(p, col, r = 2.6) { W2(blob(p[0] + 2 * inkScale, p[1] + 2.4 * inkScale, r * inkScale, r * 0.8 * inkScale, 0.1, 7), C.shade, { d: 0.35, soft: 1 }); const b = blob(p[0], p[1], r * inkScale, r * inkScale, 0.08, 8); lift(b, 1, 0.3); W2(b, col, { d: 0.95, edge: 0.5, rim: 1, soft: 0.3 }); strokeOf(b, { a: 0.55, w: 0.6 }); }
+  /* a map on a sheet: a jittered lattice of districts, some of them shaded, a river through it */
+  function mapOn(m, cols, rows, tint, o = {}) {
+    const V = []; for (let j = 0; j <= rows; j++) { V.push([]); for (let i = 0; i <= cols; i++) V[j].push([(i === 0 || i === cols ? 0 : rnd(-0.32, 0.32)) + i, (j === 0 || j === rows ? 0 : rnd(-0.32, 0.32)) + j]); }
+    const u0 = o.u0 ?? 0.08, u1 = o.u1 ?? 0.92, v0 = o.v0 ?? 0.1, v1 = o.v1 ?? 0.9, at = (p) => m(lerp(u0, u1, p[0] / cols), lerp(v0, v1, p[1] / rows)), cells = [];
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const q = [V[j][i], V[j][i + 1], V[j + 1][i + 1], V[j + 1][i]].map(at), lv = o.levels ? o.levels[(j * cols + i) % o.levels.length] : rnd(0, 1); cells.push({ q, lv, i, j }); if (lv > 0.02) W2(poly(q, 0.9, -0.8), lv > 1 ? o.hot || tint : tint, { d: 0.14 + Math.min(1, lv) * 0.72, edge: 0.6, rim: 2, vary: 0.4, gran: 0.4, bloom: 0.5, soft: 0.6 }); }
+    for (const c of cells) outline(c.q, { w: 0.6, a: 0.42, skip: 0.1, over: 0.6, jit: 0.9 });
+    if (o.river) { const pts = []; for (let k = 0; k <= 8; k++) { const t = k / 8; pts.push(m(lerp(u0, u1, o.river[0] + (o.river[2] - o.river[0]) * t + Math.sin(t * 5) * 0.05), lerp(v0, v1, o.river[1] + (o.river[3] - o.river[1]) * t + Math.sin(t * 8 + 1) * 0.04))); } thread(pts, "#5f93bd", { w: 2.4, a: 0.75, sh: 0 }); }
+    return cells;
+  }
+  /* Window light: everything outside the panes is glazed a shade cooler, so the panes read as sun lying across the scene. */
+  function sunbeam(panes, d = 0.13, soft = 7) { const p = { bb: [0, 0, W, H], fn: (c) => { c.rect(0, 0, W, H); for (const q of panes) { c.moveTo(q[0][0], q[0][1]); for (let i = 1; i < q.length; i++) c.lineTo(q[i][0], q[i][1]); c.closePath(); } } }; wash(p, C.shade, { d, edge: 0, soft, rule: "evenodd", gran: 0.2, vary: 0.2, rough: 0, reg: true, ro: 0 }); for (const q of panes) W2(poly(q, 2), C.copper, { d: 0.05, edge: 0, soft: soft, rough: 0 }); }
+  function stillSpatter(pal) { for (let i = 0; i < 420; i++) { const x = rnd(0, W), y = rnd(0, H), rv = regAt(x, y); if (rv > 0.5 || rv < 0.28) continue; wash(blob(x, y, rnd(1, 4.5) * inkScale, rnd(1, 3.6) * inkScale, 0.4, 6), pick(pal), { d: rnd(0.25, 0.6), edge: 0.6, rim: 1.4, soft: 0.5 }); } }
+  /* the pencil runs out where the paint does */
+  function inkFade() { const im = ix.getImageData(0, 0, W, H), d = im.data; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const r = regAt(x, y); if (r < 0.72) d[(y * W + x) * 4 + 3] *= smooth(0.4, 0.72, r); } ix.putImageData(im, 0, 0); }
+
+  const WOOD = { teak: hex("#dcbf95"), teak2: hex("#c29a66"), oak: hex("#d8bd90"), oak2: hex("#b99a6a"), dark: hex("#cf9f78"), dark2: hex("#a26f4c"), slate: hex("#c3c8c4"), slate2: hex("#9aa6a6") };
+  const PAPERS = { white: hex("#f3eee2"), cream: hex("#f0e2b8"), pink: hex("#efc3c2"), blue: hex("#bcd3e6"), green: hex("#c9dcb8"), buff: hex("#e4c890"), manila: hex("#dcb672") };
+  const ACC = { sangam: hex("#0756d6"), drishti: hex("#007c78"), chakra: hex("#314b84"), kaju: hex("#00728c") };
+  const rgb = (c) => `rgb(${(c[0] * 255) | 0},${(c[1] * 255) | 0},${(c[2] * 255) | 0})`;
+
+  const STILL = {};
+  /* ── loom: scattered sources drawn into one bound register (data integration) ── */
+  STILL.loom = () => {
+    tabletop(WOOD.teak, WOOD.teak2, { plank: 17, d: 0.6, d2: 0.34 });
+    const src = [];   // [id, where the thread leaves it]
+    /* spreadsheet printouts, fanned */
+    { const a = leaf(Q(-55, -4, 21, 29.7, -0.42), PAPERS.white, { d: 0.26 }); gridOn(a, 5, 12, { fill: 0.5 });
+      const b = leaf(Q(-50, -1, 21, 29.7, -0.2), PAPERS.white, { d: 0.24 }); gridOn(b, 5, 12, { head: PAPERS.green, fill: 0.6, cells: [[3, 4, C.copper, 0.45], [3, 5, C.copper, 0.45], [1, 8, PAPERS.pink, 0.7]] });
+      const q = Q(-44, 3, 21, 29.7, 0.06), m = leaf(q, PAPERS.white, { d: 0.22 }); gridOn(m, 6, 13, { head: PAPERS.blue, hd: 0.7, fill: 0.72, cells: [[4, 3, C.copper, 0.5], [4, 7, C.copper, 0.5], [2, 9, PAPERS.pink, 0.8], [5, 10, PAPERS.green, 0.8]] });
+      mark("sheets", "Spreadsheet printouts", "source", mid4(q), q); src.push(["sheets", m(0.86, 0.36)]); }
+    /* ledgers, stacked and a little askew */
+    { slab(-40, -34, 30, 21, 0.1, 0, 3.4, hex("#4f6b4a"), hex("#e3d8c0"), { pages: 6, dt: 0.85 });
+      slab(-41, -35, 28, 20, -0.06, 3.4, 6.4, hex("#2f3f66"), hex("#e3d8c0"), { pages: 5, dt: 0.85, cast: 0 });
+      const s = slab(-39.5, -34, 27, 19, 0.16, 6.4, 9.6, hex("#9c4a35"), hex("#e3d8c0"), { pages: 6, dt: 0.88, cast: 0 });
+      const lb = sub(s.m, 0.3, 0.2, 0.7, 0.46); lift(poly(lb, 0.3), 1, 0.3, false); W2(poly(lb, 0.4), PAPERS.cream, { d: 0.5, edge: 0.5, rim: 1.6 }); outline(lb, { w: 0.7, a: 0.55 }); scrib(s.m, 0.36, 0.64, 0.3, { amp: 1.2 }); scrib(s.m, 0.4, 0.58, 0.38, { amp: 1 });
+      for (const [u, v] of [[0.04, 0.05], [0.96, 0.05], [0.96, 0.95], [0.04, 0.95]]) { const c = s.m(u, v); W2(blob(c[0], c[1], 5 * inkScale, 4 * inkScale, 0.2, 6), hex("#5a2a22"), { d: 0.5, soft: 0.6 }); }
+      mark("ledgers", "Ledgers", "source", mid4(s.top), s.top); src.push(["ledgers", s.m(0.9, 0.8)]); }
+    /* a tablet */
+    { const s = slab(4, -36, 26, 18.5, -0.1, 0, 0.9, hex("#2f3440"), hex("#2f3440"), { dt: 0.9, ds: 0.95, dl: 0.85 }), q = sub(s.m, 0.05, 0.07, 0.95, 0.93), m = bil(q);
+      lift(poly(q, 0.2), 1, 0.3, false); W2(poly(q, 0.3), hex("#dfe8ee"), { d: 0.5, edge: 0.4, rim: 2, vary: 0.3 });
+      W2(poly(sub(m, 0, 0, 1, 0.13), 0.2), ACC.sangam, { d: 0.78, edge: 0.3, rim: 1.2, soft: 0.4 });
+      for (let i = 0; i < 6; i++) { const v = 0.24 + i * 0.125; W2(blob(...m(0.07, v), 2.4 * inkScale, 2 * inkScale, 0.1, 7), pick([C.copper, PAPERS.green, PAPERS.pink, C.tin]), { d: 0.85, soft: 0.4, rim: 1 }); scrib(m, 0.13, rnd(0.34, 0.5), v, { amp: 0.8, a: 0.5, gap: 0.05 }); seg(m, 0.58, v, rnd(0.7, 0.92), v, { w: 1.6, a: 0.28, col: "#6f8fb0" }); seg(m, 0.03, v + 0.062, 0.97, v + 0.062, { w: 0.4, a: 0.2 }); }
+      mark("tablet", "Tablet", "source", mid4(s.top), s.top); src.push(["tablet", m(0.5, 1.02)]); }
+    /* index cards, dealt out */
+    { const cols = [PAPERS.cream, PAPERS.pink, PAPERS.white, PAPERS.blue, PAPERS.cream, PAPERS.white], at = [[-58, 36, -0.5], [-49, 40, 0.3], [-41, 33, -0.12], [-33, 41, 0.42], [-51, 30, 0.1], [-39, 37.5, -0.3]]; let q;
+      at.forEach(([x, y, r], i) => { q = Q(x, y, 12.7, 7.6, r); const m = leaf(q, cols[i], { d: 0.5, sh: 2 }); seg(m, 0.04, 0.2, 0.96, 0.2, { w: 0.6, a: 0.5, col: "#c9564a" }); for (const v of [0.4, 0.58, 0.76]) if (chance(0.8)) scrib(m, 0.08, rnd(0.5, 0.92), v, { amp: 0.9, a: 0.42 }); });
+      mark("cards", "Index cards", "source", mid4(q), q); src.push(["cards", bil(q)(0.9, 0.3)]); }
+    /* field notebooks: one shut with its elastic, one open at a sketch */
+    { const s = slab(-12, 40, 10, 15, 0.5, 0, 1.3, hex("#3a3d48"), hex("#e3d8c0"), { dt: 0.9, pages: 2 }); seg(s.m, 0.8, 0, 0.8, 1, { w: 1.6, a: 0.7, col: "#c9564a" });
+      const b = openBook(1, 35, 22, 15, -0.16, { th: 1.2, cover: hex("#8a6a2a") });
+      for (const v of [0.14, 0.26, 0.38, 0.5, 0.62]) scrib(b.L, 0.08, rnd(0.6, 0.94), v, { amp: 1, a: 0.45 });
+      { const c = b.R(0.5, 0.42), sk = []; for (let i = 0; i < 9; i++) { const t = (i / 9) * TAU; sk.push([c[0] + Math.cos(t) * 26 * inkScale * (1 + (mid(i * 31, 3) - 0.5) * 0.5), c[1] + Math.sin(t) * 16 * inkScale * (1 + (mid(i * 17, 9) - 0.5) * 0.5)]); } const sp = smoothPath(sk); W2(sp, PAPERS.green, { d: 0.7, edge: 0.6, rim: 2 }); strokeOf(sp, { a: 0.5, w: 0.7 }); dot(c[0] + 4, c[1] - 2, 1.4, { col: "#c9564a", a: 0.9 }); scrib(b.R, 0.14, 0.8, 0.84, { amp: 1, a: 0.42 }); }
+      mark("notebooks", "Field notebooks", "source", mid4(b.q), b.q); src.push(["notebooks", b.R(0.96, 0.1)]); }
+    /* a bundle of receipts under a clip, and two photographs */
+    { const q = Q(-14, -14, 9, 20, 0.3); leaf(Q(-15.5, -13, 9, 19, 0.5), PAPERS.buff, { d: 0.45 }); leaf(Q(-14.6, -13.4, 9, 20, 0.4), PAPERS.white, { d: 0.3 }); const m = leaf(q, PAPERS.white, { d: 0.26 });
+      for (let i = 0; i < 9; i++) scrib(m, 0.1, rnd(0.45, 0.6), 0.2 + i * 0.075, { amp: 0.8, a: 0.4 }), scrib(m, 0.72, 0.9, 0.2 + i * 0.075, { amp: 0.7, a: 0.4, gap: 0 }); seg(m, 0.1, 0.9, 0.9, 0.9, { w: 0.8, a: 0.5 });
+      const cl = sub(m, 0.3, -0.03, 0.7, 0.07); lift(poly(cl, 0.2), 1, 0.3); W2(poly(cl, 0.3), hex("#3a3d48"), { d: 0.9, soft: 0.4 }); outline(cl, { w: 0.7, a: 0.6 });
+      mark("receipts", "Receipts", "source", mid4(q), q); src.push(["receipts", m(0.95, 0.55)]); }
+    /* ── the register ── */
+    const reg = openBook(34, 4, 60, 40, 0.05, { th: 3, cover: hex("#6d2f2a"), dt: 0.22 });
+    mark("register", "The register", "register", mid4(reg.q), reg.q);
+    mark("register-left", "Register, left page", "register", mid4(reg.qL), reg.qL); mark("register-right", "Register, right page", "register", mid4(reg.qR), reg.qR);
+    for (const pg of [reg.L, reg.R]) { seg(pg, 0, 0.09, 1, 0.09, { w: 0.8, a: 0.5 }); seg(pg, 0, 0.1, 1, 0.1, { w: 0.5, a: 0.4 }); for (const u of [0.1, 0.44, 0.66, 0.86]) seg(pg, u, 0.03, u, 0.98, { w: 0.5, a: u === 0.1 ? 0.5 : 0.3, col: u === 0.1 ? "#c9564a" : INK }); ruled(pg, 13, { v0: 0.1, v1: 0.99, u0: 0, u1: 1, a: 0.24, col: "#6f8fb0" }); scrib(pg, 0.14, 0.36, 0.06, { amp: 1.3, a: 0.5 }); }
+    const rowV = (i) => 0.1 + (0.89 * (i + 0.72)) / 14, ends = [];
+    for (let i = 0; i < 13; i++) { const v = rowV(i); scrib(reg.L, 0.02, 0.08, v, { amp: 0.9, a: 0.45, gap: 0 }); scrib(reg.L, 0.12, rnd(0.3, 0.42), v, { amp: 1.3, a: 0.5 }); scrib(reg.L, 0.46, rnd(0.54, 0.64), v, { amp: 1.1, a: 0.45 }); scrib(reg.L, 0.68, rnd(0.74, 0.84), v, { amp: 1, a: 0.42, gap: 0 });
+      const t = reg.L(0.93, v); curve([[t[0] - 4 * inkScale, t[1] - 1], [t[0] - 1.5 * inkScale, t[1] + 3 * inkScale], [t[0] + 5 * inkScale, t[1] - 5 * inkScale]], { w: 1.1, a: 0.85, col: "#0756d6" }); }
+    for (let i = 0; i < 6; i++) { const v = rowV(i); scrib(reg.R, 0.02, 0.08, v, { amp: 0.9, a: 0.45, gap: 0 }); scrib(reg.R, 0.12, rnd(0.3, 0.42), v, { amp: 1.3, a: 0.5 }); scrib(reg.R, 0.46, rnd(0.54, 0.64), v, { amp: 1.1, a: 0.45 }); if (i < 5) { scrib(reg.R, 0.68, rnd(0.74, 0.84), v, { amp: 1, a: 0.42, gap: 0 }); const t = reg.R(0.93, v); curve([[t[0] - 4 * inkScale, t[1] - 1], [t[0] - 1.5 * inkScale, t[1] + 3 * inkScale], [t[0] + 5 * inkScale, t[1] - 5 * inkScale]], { w: 1.1, a: 0.85, col: "#0756d6" }); } }
+    mark("register-row", "The row being written", "register", reg.R(0.6, rowV(5)), sub(reg.R, 0, rowV(5) - 0.04, 1, rowV(5) + 0.025));
+    /* the ribbon */
+    { const a = reg.m(0.515, -0.01), b = reg.m(0.56, 0.5), c = reg.m(0.535, 1.1), d = reg.m(0.56, 1.2); thread([a, b, c, d], "#0756d6", { w: 4.2, a: 0.85 }); }
+    /* ── the threads: one from each source, into the margin of the left page ── */
+    src.sort((a, b) => a[1][1] - b[1][1]);
+    src.forEach(([id, from], i) => { const to = reg.L(-0.02, rowV(1 + i * 2.1)), k = slack(from, to, rnd(-26, 26) * inkScale, 4); thread(k, "#0756d6", { id: `thread-${id}`, w: 1.5 }); pin(from, pick([hex("#c9564a"), hex("#e9b52a"), hex("#c9564a")])); dot(to[0], to[1], 2.2, { col: "#0756d6", a: 0.95 }); });
+    /* a glass of tea, a pot of pens */
+    { cyl(66, -30, 5.2, 0, 0.5, PAPERS.white, { d: 0.3, top: PAPERS.white, dt: 0.2, cast: 0 }); cyl(66, -30, 3, 0.5, 8, hex("#b8743c"), { d: 0.7, r1: 3.6, top: hex("#a8622c"), dt: 0.85, g: 0.9 }); mark("tea", "A glass of tea", "prop", P(66, -30, 8)); }
+    /* ── the clerk's hands ── */
+    { const t = reg.R(0.47, rowV(5) + 0.012), s = 92;
+      const l = reg.L(0.52, 0.96); hand(l[0], l[1] + 96, -1.42, s, { flip: true, sleeve: hex("#e9b52a"), arm: 1.9, upper: 2.6, bend: -0.5, band: "#b98a2a", skin: C.skin[1] });
+      hand(t[0], t[1], -2.3, s, { pen: hex("#2f3f66"), cap: hex("#c9a24a"), sleeve: hex("#e9b52a"), arm: 1.9, upper: 2.6, bend: -0.5, skin: C.skin[1] });
+      mark("hand", "The clerk's pen", "person", t); }
+    /* a spool of the same thread, and the afternoon coming in across the far corner */
+    { cyl(70, 4, 2.6, 0, 0.6, hex("#c9a878"), { d: 0.8 }); cyl(70, 4, 2, 0.6, 5, ACC.sangam, { d: 0.8, cast: 0, g: 0.9 }); cyl(70, 4, 2.6, 5, 5.6, hex("#c9a878"), { d: 0.8, cast: 0, top: hex("#e3c79a") }); const a = P(70, 6, 1); thread([a, [a[0] - 30, a[1] + 34], [a[0] - 6, a[1] + 60], [a[0] + 26, a[1] + 52]], "#0756d6", { w: 1.5 }); }
+    stick(-30, 52, -8, 55, 0.4, 0.8, hex("#e9b52a"), { tip: true, end: hex("#d98a8a") });
+    for (const [x, y, r] of [[-66, 20, 0.4], [-20, 22, 1.9], [56, 44, 0.9], [20, -16, 2.4]]) { const c = P(x, y), cs = Math.cos(r), sn = Math.sin(r), u = 5 * inkScale, pt = (a, b) => [c[0] + (a * cs - b * sn) * u, c[1] + (a * sn + b * cs) * u * 0.8]; curve([pt(-2, -0.5), pt(1.6, -0.5), pt(2.2, 0), pt(1.6, 0.5), pt(-1.4, 0.5), pt(-1.9, 0.1), pt(-1.4, -0.2), pt(1, -0.2)], { w: 0.9, a: 0.7, col: "#6b7386" }); }
+    { const c = P(48, 40), b = blob(c[0], c[1], 13 * inkScale, 8 * inkScale, 0.12, 9); strokeOf(b, { col: "#b5533f", a: 0.8, w: 1.4 }); }
+    stillSpatter([WOOD.teak, WOOD.teak2, PAPERS.buff, hex("#7fa3dc")]);
+  };
+  /* ── bench: an analyst's bench (scientific modelling) ── */
+  STILL.bench = () => {
+    const WY = -34, wall = backWall(WY, 70, hex("#e6ead8"), { d: 0.4, col2: hex("#c3d3c6"), d2: 0.2 });
+    /* tiles, hinted */
+    for (let z = 9; z < 60; z += 9) for (let x = -150; x < 150; x += rnd(12, 30)) { if (chance(0.45)) continue; const a = P(x, WY, z), b = P(x + rnd(8, 20), WY, z); if (regAt(a[0], a[1]) < 0.6) continue; line(a[0], a[1], b[0], b[1], { w: 0.5, a: 0.2, jit: 0.5 }); }
+    for (let x = -144; x < 150; x += 12) for (let z = 0; z < 54; z += 9) { if (chance(0.72)) continue; const a = P(x, WY, z + 1), b = P(x, WY, z + 8); if (regAt(a[0], a[1]) < 0.6) continue; line(a[0], a[1], b[0], b[1], { w: 0.45, a: 0.16, jit: 0.4 }); }
+    tabletop(WOOD.oak, WOOD.oak2, { y0: WY, y1: 200, plank: 26, d: 0.5, d2: 0.2 });
+    { const a = P(-200, WY + 0.2), b = P(200, WY + 0.2); W2(poly([a, b, [b[0], b[1] + 26], [a[0], a[1] + 26]], 1), C.shade, { d: 0.16, edge: 0, soft: 8 }); }
+    /* ── on the wall: a map with its districts shaded, a strip of plots, two notes ── */
+    { const q = wall.q(-56, 9, -14, 38), sh = shift(q, 4, 5); W2(poly(sh, 0.6), C.shade, { d: 0.26, soft: 3, edge: 0.2 }); lift(poly(q, 0.5), 1, 0.5); W2(poly(q, 0.7), PAPERS.white, { d: 0.3, edge: 0.5, rim: 2.4, vary: 0.4, bloom: 0.5 }); outline(q, { w: 0.95, a: 0.62 });
+      const m = bil(q); mapOn(m, 5, 4, ACC.drishti, { levels: [0.1, 0.3, 0.05, 0.5, 0.2, 0.35, 0.75, 0.95, 0.3, 0.1, 0.15, 0.55, 0.8, 0.4, 0.05, 0, 0.2, 0.3, 0.12, 0.25], river: [0.0, 0.2, 1.0, 0.75] });
+      for (const [u, v] of [[0.04, 0.06], [0.96, 0.06], [0.04, 0.94], [0.96, 0.94]]) pin(m(u, v), hex("#c9564a"), 2.2);
+      mark("map", "Pinned map", "map", mid4(q), q); mark("map-hot", "The darkest district", "map", m(0.38, 0.42)); }
+    { const q = wall.q(-8, 20, 10, 38), m = bil(q); W2(poly(shift(q, 3, 4), 0.6), C.shade, { d: 0.24, soft: 3 }); lift(poly(q, 0.5), 1, 0.5); W2(poly(q, 0.7), PAPERS.white, { d: 0.28, edge: 0.5, rim: 2.2 }); outline(q, { w: 0.9, a: 0.6 });
+      for (let i = 0; i < 6; i++) { const h = [0.3, 0.5, 0.42, 0.66, 0.58, 0.8][i], b = sub(m, 0.14 + i * 0.125, 0.86 - h * 0.7, 0.14 + i * 0.125 + 0.085, 0.86); W2(poly(b, 0.4), i === 5 ? ACC.drishti : hex("#8fb5b0"), { d: i === 5 ? 0.8 : 0.6, edge: 0.5, rim: 1.4, soft: 0.4 }); }
+      seg(m, 0.1, 0.86, 0.94, 0.86, { w: 0.8, a: 0.6 }); seg(m, 0.1, 0.12, 0.1, 0.86, { w: 0.8, a: 0.6 }); pin(m(0.5, 0.05), hex("#e9b52a"), 2.2); mark("plot", "Pinned bar chart", "chart", mid4(q), q); }
+    for (const [x, z, c, r] of [[14, 9, PAPERS.cream, 0.05], [22, 12, PAPERS.pink, -0.06]]) { const q = wall.q(x, z, x + 7.5, z + 7.5), m = bil(q); W2(poly(shift(q, 2, 3), 0.5), C.shade, { d: 0.22, soft: 2 }); lift(poly(q, 0.4), 1, 0.4); W2(poly(q, 0.6), c, { d: 0.6, edge: 0.5, rim: 2 }); outline(q, { w: 0.8, a: 0.55 }); scrib(m, 0.14, 0.8, 0.34, { amp: 1 }); scrib(m, 0.14, 0.6, 0.58, { amp: 1 }); void r; }
+    /* a shelf of bottles, high on the wall */
+    { const z = 44, a = P(26, WY, z), b = P(74, WY, z), c = P(74, WY + 9, z), d = P(26, WY + 9, z), q = [a, b, c, d]; W2(poly([d, c, [c[0] + 6, c[1] + 34], [d[0] + 6, d[1] + 34]], 0.8), C.shade, { d: 0.2, soft: 5, edge: 0 }); lift(poly(q, 0.4), 1, 0.4); W2(poly(q, 0.5), WOOD.oak, { d: 0.7, edge: 0.5, rim: 2 }); outline(q, { w: 0.9, a: 0.62 }); const e = [d, c, [c[0], c[1] + 1.4 * S * HZ], [d[0], d[1] + 1.4 * S * HZ]]; W2(poly(e, 0.3), WOOD.oak2, { d: 0.85 }); outline(e, { w: 0.8, a: 0.6 });
+      [[32, 3, 12, hex("#9a5a2a")], [40, 2.6, 9, hex("#9a5a2a")], [47, 3.2, 13, hex("#dfe8ee")], [56, 2.4, 8, hex("#4f7c8a")], [63, 3, 11, hex("#dfe8ee")], [70, 2.4, 9, hex("#9a5a2a")]].forEach(([x, r, h, col]) => { cyl(x, WY + 4.5, r, z, z + h, col, { d: col[2] > 0.8 ? 0.3 : 0.7, cast: 0 }); cyl(x, WY + 4.5, r * 0.55, z + h, z + h + 2.2, hex("#3a3d48"), { d: 0.85, cast: 0, top: hex("#3a3d48") }); const lb = P(x, WY + 4.5 + r, z + h * 0.45), lq = [[lb[0] - r * S * 0.6, lb[1] - h * 1.3], [lb[0] + r * S * 0.6, lb[1] - h * 1.3], [lb[0] + r * S * 0.6, lb[1] + h * 1.3], [lb[0] - r * S * 0.6, lb[1] + h * 1.3]]; lift(poly(lq, 0.2), 0.9, 0.3, false); }); }
+    /* ── reagent bottles and the cold box, at the back ── */
+    cyl(-60, -24, 3.6, 0, 13, hex("#9a5a2a"), { d: 0.75 }); cyl(-60, -24, 1.8, 13, 16, hex("#2f3440"), { d: 0.9, cast: 0, top: hex("#3a3d48") });
+    cyl(-51, -26, 3, 0, 10, hex("#dfe8ee"), { d: 0.3 }); cyl(-51, -26, 3, 0, 5.5, ACC.drishti, { d: 0.45, cast: 0, lift: 0 }); cyl(-51, -26, 1.6, 10, 12.4, hex("#f3eee2"), { d: 0.4, cast: 0, top: PAPERS.white });
+    { const s = slab(52, -20, 28, 18, -0.06, 0, 15, hex("#e9eef0"), hex("#7fa3c4"), { dt: 0.35, dl: 0.62, ds: 0.85 }); const lid = sub(s.m, 0.06, 0.1, 0.94, 0.9); outline(lid, { w: 0.7, a: 0.45 }); const hq = sub(s.m, 0.3, 0.38, 0.7, 0.62); W2(poly(hq, 0.3), hex("#5f7f9c"), { d: 0.5, soft: 0.6 }); outline(hq, { w: 0.8, a: 0.6 });
+      const f = wallBasis(s.fp[3], s.fp[2], 0, 15), lq = f.q(0.3, 0.32, 0.7, 0.7); lift(poly(lq, 0.3), 1, 0.3, false); W2(poly(lq, 0.3), PAPERS.white, { d: 0.25 }); outline(lq, { w: 0.7, a: 0.5 }); const lm = bil([lq[3], lq[2], lq[1], lq[0]]); scrib(lm, 0.12, 0.8, 0.36, { amp: 1 }); scrib(lm, 0.12, 0.6, 0.66, { amp: 1 });
+      mark("coldbox", "Sample carrier", "sample", mid4(s.top), s.top); }
+    /* ── the rack of samples ── */
+    { const rx = -36, ry = -4, s = slab(rx, ry, 34, 12, 0.08, 0, 5.4, hex("#f1ede3"), hex("#e3ddd0"), { dt: 0.35, dl: 0.4, ds: 0.6 }); const cs = Math.cos(0.08), sn = Math.sin(0.08), liq = [hex("#d9a05a"), hex("#c9694a"), hex("#e3c26a"), ACC.drishti, hex("#d9a05a"), hex("#c98a8a"), ACC.drishti, hex("#e3c26a")];
+      for (const row of [-2.8, 2.8]) for (let i = 0; i < 8; i++) { const lx = -13.3 + i * 3.8, x = rx + lx * cs - row * sn, y = ry + lx * sn + row * cs, c = liq[(i + (row > 0 ? 3 : 0)) % 8], full = 3 + ((i * 7 + (row > 0 ? 3 : 0)) % 4);
+        cyl(x, y, 1.15, 5.4, 13.5, hex("#dfe8ee"), { d: 0.22, cast: 0, a: 0.5 }); cyl(x, y, 1.15, 5.4, 5.4 + full, c, { d: 0.6, cast: 0, lift: 0, a: 0.3 }); cyl(x, y, 1.3, 13.5, 14.6, c === ACC.drishti ? ACC.drishti : hex("#f3eee2"), { d: c === ACC.drishti ? 0.8 : 0.35, cast: 0, top: c === ACC.drishti ? ACC.drishti : PAPERS.white, dt: 0.5 }); }
+      mark("rack", "Sample rack", "sample", P(rx, ry, 12), s.top, P(rx, ry, 0)); }
+    /* petri dishes */
+    [[-18, 22, hex("#e6d28a")], [-6, 28, hex("#dfc5a0")], [-19, 35, hex("#e6d28a")]].forEach(([x, y, c], i) => { cyl(x, y, 5, 0, 1.5, hex("#dfe8ee"), { d: 0.3, top: c, dt: 0.5, inset: 0.9 }); const p = P(x, y, 1.5); for (let k = 0; k < 7 + i * 3; k++) { const a = rnd(TAU), r = Math.sqrt(R()) * 3.6 * S; W2(blob(p[0] + Math.cos(a) * r, p[1] + Math.sin(a) * r * K, rnd(1.4, 3.4) * inkScale, rnd(1.2, 2.6) * inkScale, 0.2, 6), i === 1 ? ACC.drishti : hex("#b98a4a"), { d: 0.6, soft: 0.5, rim: 1 }); } if (i === 0) mark("dishes", "Culture dishes", "sample", p); });
+    /* ── the microscope ── */
+    { const mx = -2, my = -12, en = hex("#ece6d8"), dk = hex("#3a3d48");
+      { const pts = []; for (const c of rect(mx, my - 2, 9, 14, 0)) { pts.push(P(c[0], c[1], 0)); pts.push(P(c[0] + SUN[0] * 26, c[1] + SUN[1] * 26, 0)); } W2(poly(hull(pts), 0.8), C.shade, { d: 0.26, edge: 0.3, rim: 3, soft: 2.4 }); }
+      slab(mx, my, 16, 21, 0, 0, 2.8, en, en, { dt: 0.45, dl: 0.5, ds: 0.75 });
+      slab(mx, my - 7.5, 5.4, 5, 0, 2.8, 23, en, en, { dt: 0.4, dl: 0.45, ds: 0.72, cast: 0 });
+      { const k = P(mx + 2.7, my - 7.5, 8), kb = blob(k[0] + 3, k[1], 2.4 * S * 0.6, 2.4 * S * 0.8, 0.05, 9); lift(kb, 1, 0.3); W2(kb, dk, { d: 0.85, edge: 0.4 }); strokeOf(kb, { a: 0.6 }); }
+      const st = slab(mx, my + 1.5, 13, 12, 0, 9.5, 10.6, dk, dk, { dt: 0.85, cast: 0 }); { const g = sub(st.m, 0.2, 0.36, 0.8, 0.64); lift(poly(g, 0.2), 0.8, 0.3, false); W2(poly(g, 0.2), hex("#bcd3e6"), { d: 0.3 }); outline(g, { w: 0.6, a: 0.5 }); const c = st.m(0.5, 0.5); W2(blob(c[0], c[1], 5, 3.4, 0.2, 7), ACC.drishti, { d: 0.6, soft: 0.6 }); }
+      cyl(mx, my + 2, 1.2, 11.6, 15.5, hex("#aab2ba"), { d: 0.6, cast: 0 }); cyl(mx, my + 2, 3, 15.5, 17.6, dk, { d: 0.85, cast: 0 });
+      slab(mx, my - 2.5, 6.4, 15, 0, 17.6, 23.4, en, en, { dt: 0.4, dl: 0.48, ds: 0.74, cast: 0 });
+      cyl(mx, my + 1.5, 2, 23.4, 31, dk, { d: 0.85, cast: 0, r1: 1.7 }); cyl(mx, my + 1.5, 2.2, 31, 32.2, dk, { d: 0.9, cast: 0, top: hex("#5f7f9c"), dt: 0.6, r1: 2.2 });
+      mark("microscope", "Microscope", "instrument", P(mx, my + 1.5, 32), null, P(mx, my, 0)); mark("stage", "The slide on the stage", "instrument", P(mx, my + 1.5, 10.6)); }
+    /* ── the notebook: a fitted curve and its interval ── */
+    { const b = openBook(38, 24, 58, 38, -0.06, { th: 2, cover: hex("#2f4f4a") });
+      scrib(b.L, 0.06, 0.5, 0.07, { amp: 1.5, a: 0.55, w: 0.9 }); for (let i = 0; i < 5; i++) scrib(b.L, 0.06, rnd(0.6, 0.93), 0.17 + i * 0.065, { amp: 1.1, a: 0.42 });
+      gridOn(b.L, 4, 6, { u0: 0.08, u1: 0.92, v0: 0.54, v1: 0.93, fill: 0.85, head: hex("#c9dcd6"), hd: 0.6 });
+      const pg = b.R, X = (t) => 0.12 + t * 0.8, f = (t) => 0.8 - 0.56 / (1 + Math.exp(-(t - 0.46) * 8.5)), bw = (t) => 0.04 + 0.02 * t + (t > 0.62 ? (t - 0.62) * (t - 0.62) * 0.9 + (t - 0.62) * 0.08 : 0);
+      const up = [], dn = [], mid_ = []; for (let i = 0; i <= 24; i++) { const t = i / 24, w = Math.sin(i * 2.3) * 0.006; up.push(pg(X(t), f(t) - bw(t) + w)); dn.push(pg(X(t), f(t) + bw(t) - w)); mid_.push(pg(X(t), f(t) + Math.sin(i * 1.7) * 0.004)); }
+      const band = { pts: up.concat(dn.slice().reverse()), bb: bbOf(up.concat(dn)), fn: (c) => { const all = up.concat(dn.slice().reverse()); c.moveTo(all[0][0], all[0][1]); for (const p of all) c.lineTo(p[0], p[1]); c.closePath(); } };
+      W2(band, ACC.drishti, { d: 0.42, edge: 0.7, rim: 2.4, vary: 0.5, bloom: 0.8, gran: 0.5, soft: 0.8 });
+      seg(pg, 0.12, 0.08, 0.12, 0.88, { w: 0.9, a: 0.7 }); seg(pg, 0.12, 0.88, 0.95, 0.88, { w: 0.9, a: 0.7 }); for (let i = 1; i < 6; i++) { seg(pg, 0.12 + i * 0.16, 0.88, 0.12 + i * 0.16, 0.9, { w: 0.6, a: 0.6 }); seg(pg, 0.105, 0.88 - i * 0.14, 0.12, 0.88 - i * 0.14, { w: 0.6, a: 0.6 }); }
+      thread(mid_, "#262a48", { w: 1.5, a: 0.85, sh: 0, id: "curve" });
+      for (let i = 0; i < 15; i++) { const t = (i + 0.5) / 24, p = pg(X(t), f(t) + rnd(-1, 1) * bw(t) * 0.9); dot(p[0], p[1], 1.7, { a: 0.8 }); }
+      { const a = pg(X(0.62), 0.12), c = pg(X(0.62), 0.88); for (let k = 0; k < 9; k++) line(lerp(a[0], c[0], k / 9), lerp(a[1], c[1], k / 9), lerp(a[0], c[0], (k + 0.55) / 9), lerp(a[1], c[1], (k + 0.55) / 9), { w: 0.7, a: 0.5, over: 0 }); }
+      scrib(pg, 0.5, 0.86, 0.95, { amp: 1, a: 0.4 }); scrib(pg, 0.16, 0.44, 0.06, { amp: 1.2, a: 0.5 });
+      mark("notebook", "Notebook", "notebook", mid4(b.q), b.q); mark("curve", "The fitted curve", "chart", pg(X(0.46), f(0.46)), sub(pg, 0.1, 0.06, 0.96, 0.92)); mark("interval", "The interval band", "chart", pg(X(0.86), f(0.86))); mark("forecast", "Where the forecast begins", "chart", pg(X(0.62), 0.5));
+      mark("table", "Table of readings", "notebook", b.L(0.5, 0.74), sub(b.L, 0.08, 0.54, 0.92, 0.93)); }
+    /* a ruler, a slide box */
+    { const q = Q(-28, 50, 32, 3.4, 0.1), m = leaf(q, hex("#e9d9a8"), { d: 0.7, sh: 1.6 }); for (let i = 1; i < 30; i++) seg(m, i / 30, 0, i / 30, i % 5 ? 0.3 : 0.55, { w: 0.5, a: 0.5 }); }
+    { const s = slab(26, -8, 12, 8.5, -0.2, 0, 3.2, hex("#6b7386"), hex("#6b7386"), { dt: 0.75 }); for (let i = 1; i < 9; i++) seg(s.m, i / 9, 0.14, i / 9, 0.86, { w: 0.7, a: 0.5, col: "#eef2f4" }); mark("slides", "Slide box", "sample", mid4(s.top), s.top); }
+    /* ── the analyst: a gloved hand with a pipette over the rack, the other steadying the notebook ── */
+    { const t = P(-30.5, -1.2, 15); hand(t[0], t[1], -1.12, 84, { pen: hex("#e9eef0"), nib: hex("#f0e2b8"), cap: ACC.drishti, penL: 1.8, flip: true, skin: hex("#8fb8d8"), sleeve: hex("#b3bfdc"), sd: 0.7, arm: 1.9, upper: 4, bend: -0.3 }); mark("pipette", "The pipette", "person", t); }
+    { const t = P(70, 36, 2); hand(t[0] + 60, t[1] + 70, -2.35, 84, { skin: hex("#8fb8d8"), sleeve: hex("#b3bfdc"), sd: 0.7, arm: 1.7, upper: 2, bend: -0.4 }); }
+    stick(4, 46, 24, 49, 0.4, 0.8, hex("#e9b52a"), { tip: true, end: hex("#d98a8a") });
+    /* morning through a window off to the left */
+    { const a = (x, y) => P(x, y, 0), w = (x, z) => P(x, WY, z); sunbeam([[w(-74, 64), w(-40, 64), a(-2, WY), a(40, 60), a(-10, 60), a(-36, WY)], [w(-34, 64), w(-4, 64), a(34, WY), a(84, 60), a(48, 60), a(4, WY)]], 0.15, 6); }
+    stillSpatter([WOOD.slate, WOOD.slate2, hex("#8fb5b0"), hex("#dfe7e3")]);
+  };
+  /* ── desk: a field office (application development) ── */
+  STILL.desk = () => {
+    const WY = -32, wall = backWall(WY, 70, hex("#efdca8"), { d: 0.46, col2: hex("#e2bf7c"), d2: 0.2 });
+    tabletop(WOOD.dark, WOOD.dark2, { y0: WY, y1: 200, plank: 19, d: 0.55, d2: 0.26 });
+    { const a = P(-200, WY + 0.2), b = P(200, WY + 0.2); W2(poly([a, b, [b[0], b[1] + 24], [a[0], a[1] + 24]], 1), C.shade, { d: 0.18, edge: 0, soft: 8 }); }
+    const onWall = (q, col, d = 0.3) => { W2(poly(shift(q, 3, 4), 0.6), C.shade, { d: 0.26, soft: 2.6, edge: 0.2 }); lift(poly(q, 0.5), 1, 0.5); W2(poly(q, 0.7, -0.3), col, { d, edge: 0.55, rim: 2.2, vary: 0.4, bloom: 0.5 }); outline(q, { w: 0.9, a: 0.6 }); return bil(q); };
+    /* ── the board: a workflow in cards and string ── */
+    { const fq = wall.q(-62, 7, 22, 47), q = wall.q(-60, 9, 20, 45);
+      W2(poly(shift(fq, 5, 6), 0.8), C.shade, { d: 0.3, soft: 4, edge: 0.2 }); lift(poly(fq, 0.5), 1, 0.5); W2(poly(fq, 0.7), WOOD.dark2, { d: 0.8, edge: 0.5, rim: 2 }); outline(fq, { w: 1, a: 0.7 });
+      lift(poly(q, 0.4), 1, 0.4, false); W2(poly(q, 0.6), hex("#d9b382"), { d: 0.62, edge: 0.5, rim: 3, vary: 0.6, gran: 0.9, bloom: 0.8 }); W2(poly(q, 0.6), hex("#b98a52"), { d: 0.2, edge: 0, vary: 0.95, gran: 1, dry: 0.3 }); outline(q, { w: 0.8, a: 0.55 });
+      mark("board", "Workflow board", "board", mid4(q), q);
+      const cards = [[-54, 31, PAPERS.white, hex("#e2a48c")], [-33, 33, PAPERS.white, hex("#e9c46e")], [-12, 31, PAPERS.white, ACC.chakra], [3, 14, PAPERS.cream, hex("#a2c8b2")], [-20, 12, PAPERS.white, hex("#e9c46e")], [-44, 14, PAPERS.cream, ACC.chakra]], pins = [];
+      cards.forEach(([x, z, col, hd], i) => { const cq = wall.q(x, z, x + 14.5, z + 10), tilt = rnd(-0.9, 0.9); cq[0][1] += tilt * 3; cq[1][1] -= tilt * 3; cq[2][1] -= tilt * 3; cq[3][1] += tilt * 3; const m = onWall(cq, col, 0.34);
+        W2(poly(sub(m, 0, 0, 1, 0.26), 0.3, -0.5), hd, { d: hd === ACC.chakra ? 0.78 : 0.7, edge: 0.4, rim: 1.4, soft: 0.4 }); scrib(m, 0.1, rnd(0.6, 0.9), 0.48, { amp: 1.1, a: 0.5 }); scrib(m, 0.1, rnd(0.4, 0.7), 0.7, { amp: 1.1, a: 0.42 });
+        if (i === 2 || i === 5) { const t = m(0.84, 0.66); curve([[t[0] - 5 * inkScale, t[1] - 1], [t[0] - 2 * inkScale, t[1] + 4 * inkScale], [t[0] + 6 * inkScale, t[1] - 7 * inkScale]], { w: 1.4, a: 0.9, col: "#314b84" }); }
+        pins.push(m(0.5, 0.1)); mark(`card-${i + 1}`, `Step ${i + 1}`, "card", mid4(cq), cq); });
+      const links = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [1, 4]];
+      links.forEach(([a, b], k) => thread(slack(pins[a], pins[b], (k === 5 ? 5 : rnd(7, 13)) * inkScale * (pins[b][0] > pins[a][0] ? 1 : -1), 3), "#b5432f", { id: `string-${a + 1}-${b + 1}`, w: 1.3 }));
+      pins.forEach((p, i) => pin(p, i === 2 || i === 5 ? ACC.chakra : pick([hex("#c9564a"), hex("#e9b52a")]), 2.4)); }
+    /* a roster, a clipboard on a nail, keys */
+    { const q = wall.q(30, 16, 52, 44), m = onWall(q, PAPERS.white, 0.26); W2(poly(sub(m, 0, 0, 1, 0.16), 0.3, -0.4), hex("#c9564a"), { d: 0.7, edge: 0.4, rim: 1.6 }); gridOn(m, 7, 5, { u0: 0.06, u1: 0.94, v0: 0.24, v1: 0.94, cells: [[2, 1, ACC.chakra, 0.5], [3, 1, ACC.chakra, 0.5], [5, 3, hex("#e9c46e"), 0.7], [1, 3, hex("#e9c46e"), 0.7], [4, 2, hex("#a2c8b2"), 0.7]] }); mark("roster", "Duty roster", "board", mid4(q), q); }
+    { const hk = P(62, WY, 36); for (const dx of [-8, 0, 9]) { const p = [hk[0] + dx * inkScale, hk[1]]; dot(p[0], p[1], 1.6, { a: 0.8 }); const l = rnd(26, 40) * inkScale; line(p[0], p[1], p[0] + rnd(-2, 2), p[1] + l, { w: 0.8, a: 0.6 }); const kb = blob(p[0], p[1] + l + 6 * inkScale, 4.4 * inkScale, 6 * inkScale, 0.1, 8); W2(kb, pick([hex("#c9a24a"), hex("#aab2ba")]), { d: 0.8, edge: 0.5, rim: 1.2 }); strokeOf(kb, { a: 0.55, w: 0.7 }); } }
+    /* ── the tray: in above, approved below ── */
+    { const tx = -44, ty = -10, wd = hex("#9a6a40"); const lo = slab(tx, ty, 27, 35, 0.06, 0, 3.4, wd, wd, { dt: 0.8 }); { const q = sub(lo.m, 0.07, 0.05, 0.93, 0.95); lift(poly(q, 0.3), 1, 0.3, false); W2(poly(q, 0.4), PAPERS.white, { d: 0.24, edge: 0.5, rim: 2 }); outline(q, { w: 0.7, a: 0.55 }); }
+      for (const [dx, dy] of [[-12.5, -16.5], [12.5, -16.5], [12.5, 16.5], [-12.5, 16.5]]) { const a = P(tx + dx, ty + dy, 3.4), b = P(tx + dx, ty + dy, 10); line(a[0], a[1], b[0], b[1], { w: 1.6, a: 0.75, over: 0 }); }
+      const hi = slab(tx, ty, 27, 35, 0.06, 10, 13.4, wd, wd, { dt: 0.8, cast: 0 }), q = sub(hi.m, 0.07, 0.05, 0.93, 0.95), m = bil(q); lift(poly(q, 0.3), 1, 0.3, false); W2(poly(q, 0.4), PAPERS.white, { d: 0.22, edge: 0.5, rim: 2 }); outline(q, { w: 0.7, a: 0.55 });
+      const t2 = sub(m, 0.03, 0.04, 0.99, 0.93); t2[1][1] += 5; outline(t2, { w: 0.6, a: 0.4 }); W2(poly(sub(m, 0.08, 0.08, 0.92, 0.17), 0.3), hex("#c9d2e2"), { d: 0.6, soft: 0.5 }); for (let i = 0; i < 6; i++) scrib(m, 0.1, rnd(0.5, 0.88), 0.28 + i * 0.1, { amp: 1, a: 0.42 });
+      { const c = m(0.72, 0.8), r = 15 * inkScale, e = { bb: [c[0] - r, c[1] - r, c[0] + r, c[1] + r], fn: (k) => { k.moveTo(c[0] + r, c[1]); k.ellipse(c[0], c[1], r, r * K * 1.1, -0.2, 0, TAU); } }; strokeOf(e, { col: "#314b84", a: 0.85, w: 1.6 }); strokeOf({ fn: (k) => { k.moveTo(c[0] + r * 0.7, c[1]); k.ellipse(c[0], c[1], r * 0.7, r * K * 0.75, -0.2, 0, TAU); } }, { col: "#314b84", a: 0.7, w: 0.8 }); line(c[0] - r * 0.4, c[1] + 1, c[0] + r * 0.4, c[1] - 2, { col: "#314b84", w: 1.2, a: 0.85 }); }
+      mark("tray", "Approval tray", "tray", mid4(hi.top), hi.top); }
+    /* ── forms: a stack, and the one being filled ── */
+    { leaf(Q(5, 14, 25, 35, 0.2), PAPERS.white, { d: 0.3 }); leaf(Q(7, 13, 25, 35, 0.02), PAPERS.white, { d: 0.26 });
+      const q = Q(8, 14, 25, 35, -0.1), m = leaf(q, PAPERS.white, { d: 0.2 });
+      W2(poly(sub(m, 0.07, 0.05, 0.93, 0.13), 0.3), ACC.chakra, { d: 0.72, edge: 0.4, rim: 1.6, soft: 0.4 }); scrib(m, 0.08, 0.5, 0.17, { amp: 1.2, a: 0.5 });
+      for (let i = 0; i < 6; i++) { const v = 0.26 + i * 0.085, b = sub(m, 0.08, v - 0.022, 0.14, v + 0.022); outline(b, { w: 0.7, a: 0.6, over: 0.3 }); if (i < 4) { const t = m(0.11, v); curve([[t[0] - 4 * inkScale, t[1] - 1], [t[0] - 1 * inkScale, t[1] + 3 * inkScale], [t[0] + 6 * inkScale, t[1] - 6 * inkScale]], { w: 1.3, a: 0.9, col: "#314b84" }); } scrib(m, 0.19, rnd(0.5, 0.7), v, { amp: 1, a: 0.45 }); seg(m, 0.72, v + 0.02, 0.92, v + 0.02, { w: 0.5, a: 0.4 }); if (i < 4) scrib(m, 0.74, 0.88, v, { amp: 0.9, a: 0.5, gap: 0 }); }
+      const bx = sub(m, 0.08, 0.78, 0.5, 0.93); outline(bx, { w: 0.7, a: 0.5 }); scrib(m, 0.12, 0.4, 0.84, { amp: 1.6, a: 0.55, w: 0.9, step: 5 });
+      mark("form", "Paper form", "form", mid4(q), q); mark("form-row", "The line being filled", "form", m(0.4, 0.26 + 4 * 0.085), sub(m, 0.06, 0.26 + 4 * 0.085 - 0.04, 0.94, 0.26 + 4 * 0.085 + 0.04));
+      const t = m(0.24, 0.26 + 4 * 0.085); hand(t[0], t[1], -2.2, 90, { pen: hex("#2f3440"), cap: hex("#2f3440"), sleeve: hex("#7a9a6a"), arm: 1.9, upper: 2.8, bend: -0.45, band: "#3a3d48", skin: C.skin[0] }); mark("hand", "The officer's pen", "person", t); }
+    /* ── the telephone, with the same form on it ── */
+    { const c = P(-26, 30, 0.6), hd = hand(c[0] - 62, c[1] + 104, -1.18, 96, { flip: true, holdThumb: true, sleeve: hex("#d98a4a"), arm: 1.8, upper: 2.6, bend: 0.5, skin: C.skin[3], band: "#e9d9a8", spread: 0.5 });
+      const s = slab(-26, 30, 11.5, 23, 0.2, 0.6, 1.8, hex("#2f3440"), hex("#2f3440"), { dt: 0.9, ds: 0.95, dl: 0.85, cast: 0 }), q = sub(s.m, 0.07, 0.05, 0.93, 0.95), m = bil(q);
+      lift(poly(q, 0.2), 1, 0.3, false); W2(poly(q, 0.3), hex("#eef2f4"), { d: 0.3, edge: 0.4, rim: 1.6 });
+      W2(poly(sub(m, 0, 0, 1, 0.13), 0.2), ACC.chakra, { d: 0.78, edge: 0.3, rim: 1.2, soft: 0.4 });
+      for (let i = 0; i < 4; i++) { const v = 0.2 + i * 0.145; scrib(m, 0.1, 0.5, v, { amp: 0.8, a: 0.5, w: 0.6, gap: 0.05 }); outline(sub(m, 0.1, v + 0.032, 0.9, v + 0.1), { w: 0.7, a: 0.5, over: 0.2 }); if (i < 2) scrib(m, 0.15, rnd(0.5, 0.7), v + 0.068, { amp: 0.8, a: 0.45, w: 0.6 }); }
+      W2(poly(sub(m, 0.1, 0.82, 0.9, 0.93), 0.2), ACC.chakra, { d: 0.85, edge: 0.4, rim: 1.2, soft: 0.4 }); outline(sub(m, 0.1, 0.82, 0.9, 0.93), { w: 0.6, a: 0.5 });
+      hd.thumb();
+      mark("phone", "Phone with the form", "phone", mid4(s.top), s.top); mark("phone-button", "The submit button", "phone", m(0.5, 0.875)); mark("phone-field", "The field being filled", "phone", m(0.5, 0.2 + 2 * 0.145 + 0.066)); }
+    /* ── stamps and the pad ── */
+    { const s = slab(34, -14, 13, 9, 0.1, 0, 1.8, hex("#7f8a98"), hex("#6b7386"), { dt: 0.6 }), q = sub(s.m, 0.1, 0.12, 0.9, 0.88); lift(poly(q, 0.2), 1, 0.3, false); W2(poly(q, 0.3), ACC.chakra, { d: 0.82, edge: 0.6, rim: 2, vary: 0.5, bloom: 0.8 }); outline(q, { w: 0.6, a: 0.5 });
+      const lid = slab(46, -24, 13, 9, 0.5, 0, 0.8, hex("#7f8a98"), hex("#6b7386"), { dt: 0.55 }); void lid;
+      slab(50, -8, 7, 4.2, -0.2, 0, 2.6, hex("#8a5a34"), hex("#8a5a34"), { dt: 0.85 }); cyl(50, -8, 1.5, 2.6, 6, hex("#a8703c"), { d: 0.85, cast: 0 }); cyl(50, -8, 2.3, 6, 8.4, hex("#a8703c"), { d: 0.85, cast: 0, top: hex("#c69558"), dt: 0.8 });
+      mark("stamp", "Stamp and pad", "stamp", P(50, -8, 8.4), s.top, P(50, -8, 0)); }
+    /* a pot of pens, a steel tumbler of tea, a clipboard with the day's sheet, a rolled plan */
+    { cyl(20, -24, 4.4, 0, 10, hex("#c9694a"), { d: 0.75, top: hex("#5a2a22"), dt: 0.85 }); const t = P(20, -24, 10); for (const [dx, h, c] of [[-10, 62, "#2f4f9c"], [-2, 74, "#262a48"], [7, 58, "#c9564a"], [13, 70, "#e9b52a"]]) { ix.strokeStyle = c; ix.globalAlpha = 0.9; ix.lineWidth = 3.4 * inkScale; ix.beginPath(); ix.moveTo(t[0] + dx * 0.6, t[1] + 2); ix.lineTo(t[0] + dx * 1.5, t[1] - h); ix.stroke(); ix.globalAlpha = 1; line(t[0] + dx * 0.6 + 2, t[1] + 2, t[0] + dx * 1.5 + 2, t[1] - h, { w: 0.6, a: 0.5, over: 0 }); } }
+    { cyl(66, 4, 3.4, 0, 9, hex("#b9c0c9"), { d: 0.55, r1: 4, top: hex("#b8743c"), dt: 0.8, g: 1 }); }
+    { const s = slab(46, 26, 24, 33, 0.28, 0, 0.7, hex("#b58a55"), hex("#8a6a2a"), { dt: 0.8 }), q = sub(s.m, 0.06, 0.1, 0.94, 0.96), m = bil(q); leaf(q, PAPERS.white, { d: 0.24, sh: 1.4 }); gridOn(m, 4, 9, { u0: 0.06, u1: 0.94, v0: 0.14, v1: 0.92, fill: 0.7, head: hex("#c9d2e2"), hd: 0.7 });
+      const cl = sub(s.m, 0.34, -0.01, 0.66, 0.1); lift(poly(cl, 0.2), 1, 0.3); W2(poly(cl, 0.3), hex("#aab2ba"), { d: 0.8, soft: 0.4, edge: 0.5 }); outline(cl, { w: 0.8, a: 0.65 }); mark("clipboard", "Clipboard", "form", mid4(q), q); }
+    { slab(-62, 40, 24, 32, -0.3, 0, 1.2, PAPERS.manila, PAPERS.manila, { dt: 0.75 }); leaf(Q(-60, 39, 21, 29, -0.22, 1.2), PAPERS.white, { d: 0.26, sh: 1 }); const s = slab(-61, 41, 24, 32, -0.12, 1.2, 2.4, PAPERS.buff, PAPERS.manila, { dt: 0.7, cast: 0 }); const tb = sub(s.m, 0.62, -0.06, 0.92, 0.02); W2(poly(tb, 0.3), PAPERS.buff, { d: 0.7 }); outline(tb, { w: 0.7, a: 0.55 }); scrib(s.m, 0.14, 0.6, 0.16, { amp: 1.3, a: 0.45 }); }
+    /* afternoon light from a window behind us */
+    { const a = (x, y) => P(x, y, 0), w = (x, z) => P(x, WY, z); sunbeam([[w(-2, 64), w(30, 64), a(4, WY), a(-38, 70), a(-76, 70), a(-28, WY)], [w(36, 64), w(66, 64), a(40, WY), a(0, 70), a(-34, 70), a(10, WY)]], 0.12, 7); }
+    stillSpatter([WOOD.dark, hex("#efdca8"), hex("#e2bf7c"), hex("#8a9bc4")]);
+  };
+  /* ── lantern: a reading table at dusk (AI orchestration) ── */
+  STILL.lantern = () => {
+    tabletop(hex("#dcb98c"), hex("#b98a5c"), { plank: 21, d: 0.44, d2: 0.16 });
+    const LX = -2, LY = -27;                       // where the lantern stands
+    /* ── the map, unfolded ── */
+    { const q = Q(-34, 6, 46, 33, 0.16), m = leaf(q, hex("#efe6cf"), { d: 0.42, sh: 3 });
+      mapOn(m, 4, 3, hex("#c9d6a8"), { u0: 0.04, u1: 0.96, v0: 0.05, v1: 0.95, levels: [0.25, 0.5, 0.15, 0.35, 0.6, 0.2, 0.45, 0.1, 0.3, 0.55, 0.2, 0.4], river: [0.0, 0.7, 1.0, 0.25] });
+      for (const u of [1 / 3, 2 / 3]) { W2(poly(sub(m, u - 0.012, 0, u + 0.012, 1), 0.3), C.shade, { d: 0.12, soft: 2.5, edge: 0 }); seg(m, u, 0, u, 1, { w: 0.5, a: 0.3 }); } W2(poly(sub(m, 0, 0.488, 1, 0.512), 0.3), C.shade, { d: 0.1, soft: 2.5, edge: 0 }); seg(m, 0, 0.5, 1, 0.5, { w: 0.5, a: 0.3 });
+      /* the route someone has marked, in the one colour that is not paper or lamplight */
+      const rt = [[0.14, 0.8], [0.26, 0.62], [0.42, 0.6], [0.5, 0.44], [0.66, 0.4], [0.8, 0.24]].map(([u, v]) => m(u, v)), pts = thread(rt, "rgba(0,0,0,0)", { sh: 0, a: 0, id: "route" });
+      ix.save(); ix.setLineDash([9 * inkScale, 6 * inkScale]); ix.strokeStyle = "#00728c"; ix.globalAlpha = 0.95; ix.lineWidth = 2.3 * inkScale; ix.beginPath(); pts.forEach((p, i) => (i ? ix.lineTo(p[0], p[1]) : ix.moveTo(p[0], p[1]))); ix.stroke(); ix.restore();
+      for (const [i, big] of [[0, 0], [2, 0], [5, 1]]) { const p = rt[i], b = blob(p[0], p[1], (big ? 6 : 4) * inkScale, (big ? 5 : 3.4) * inkScale, 0.06, 8); lift(b, 1, 0.3, false); W2(b, ACC.kaju, { d: big ? 0.9 : 0.5, edge: 0.5, rim: 1 }); strokeOf(b, { col: "#00728c", a: 0.9, w: 1.1 }); }
+      mark("map", "The map", "map", mid4(q), q); mark("route", "The marked route", "map", rt[3]); mark("route-end", "Where the route ends", "map", rt[5]); mark("route-start", "Where the route starts", "map", rt[0]); }
+    /* ── the records, open ── */
+    { const b = openBook(34, -10, 46, 31, -0.14, { th: 2.4, cover: hex("#3f4a66") });
+      for (const pg of [b.L, b.R]) { seg(pg, 0, 0.1, 1, 0.1, { w: 0.7, a: 0.5 }); for (const u of [0.12, 0.5, 0.76]) seg(pg, u, 0.03, u, 0.98, { w: 0.5, a: 0.3 }); ruled(pg, 11, { v0: 0.1, v1: 0.99, u0: 0, u1: 1, a: 0.22 }); }
+      for (let i = 0; i < 11; i++) { const v = 0.1 + (0.89 * (i + 0.72)) / 12; for (const pg of [b.L, b.R]) { if (pg === b.R && i > 7) continue; scrib(pg, 0.02, 0.09, v, { amp: 0.9, a: 0.45, gap: 0 }); scrib(pg, 0.15, rnd(0.34, 0.46), v, { amp: 1.2, a: 0.5 }); scrib(pg, 0.53, rnd(0.6, 0.72), v, { amp: 1.1, a: 0.42 }); scrib(pg, 0.8, rnd(0.86, 0.95), v, { amp: 1, a: 0.42, gap: 0 }); } }
+      { const v = 0.1 + (0.89 * 4.72) / 12, hq = sub(b.L, 0, v - 0.045, 1, v + 0.03); W2(poly(hq, 0.6), C.copper, { d: 0.3, edge: 0.6, rim: 2, soft: 0.8 }); mark("record-row", "The record in question", "record", mid4(hq), hq); }
+      { const a = b.m(0.75, -0.01), c = b.m(0.77, 0.5), e = b.m(0.74, 1.12); thread([a, c, e], "#b5432f", { w: 3.6, a: 0.8 }); }
+      mark("records", "Open records", "record", mid4(b.q), b.q); }
+    /* ── the draft plan ── */
+    { leaf(Q(18, 31, 21, 29.7, 0.22), PAPERS.white, { d: 0.3 });
+      const q = Q(16, 30, 21, 29.7, 0.08), m = leaf(q, PAPERS.white, { d: 0.22 });
+      scrib(m, 0.1, 0.62, 0.09, { amp: 1.8, a: 0.6, w: 1, step: 4.5 }); seg(m, 0.1, 0.125, 0.66, 0.125, { w: 0.6, a: 0.45 });
+      for (let i = 0; i < 6; i++) { const v = 0.22 + i * 0.105, bx = sub(m, 0.1, v - 0.026, 0.17, v + 0.026); outline(bx, { w: 0.75, a: 0.62, over: 0.3 }); if (i < 3) { const t = m(0.135, v); curve([[t[0] - 4 * inkScale, t[1] - 1], [t[0] - 1 * inkScale, t[1] + 3 * inkScale], [t[0] + 7 * inkScale, t[1] - 7 * inkScale]], { w: 1.5, a: 0.95, col: "#00728c" }); } if (i < 5) { scrib(m, 0.23, rnd(0.6, 0.9), v - 0.012, { amp: 1.1, a: i < 4 ? 0.5 : 0.4 }); if (i % 2 === 0) scrib(m, 0.23, rnd(0.45, 0.7), v + 0.03, { amp: 1, a: 0.38 }); } }
+      { const a = m(0.72, 0.3), c = m(0.9, 0.3), e = m(0.9, 0.52); curve([a, [c[0], a[1]], c, e], { w: 0.9, a: 0.5 }); }
+      mark("plan", "The draft plan", "plan", mid4(q), q); mark("plan-step", "The step being drafted", "plan", m(0.5, 0.22 + 4 * 0.105), sub(m, 0.08, 0.22 + 4 * 0.105 - 0.05, 0.95, 0.22 + 4 * 0.105 + 0.05));
+      const t = m(0.56, 0.22 + 4 * 0.105 - 0.008); hand(t[0], t[1], -2.35, 88, { pen: hex("#e9b52a"), cap: hex("#d98a8a"), sleeve: hex("#b9c4d6"), arm: 1.9, upper: 2.6, bend: -0.45, skin: C.skin[2] }); mark("pencil", "The pencil", "person", t); }
+    /* ── what waits outside the light ── */
+    { slab(54, -40, 30, 23, 0.2, 0, 2, PAPERS.manila, PAPERS.manila, { dt: 0.75 }); slab(55, -41, 30, 23, 0.05, 2, 4, PAPERS.buff, PAPERS.manila, { dt: 0.7, cast: 0 }); const s = slab(54, -40, 30, 23, 0.3, 4, 6, hex("#a9b48a"), PAPERS.manila, { dt: 0.7, cast: 0 }); mark("files", "Files not yet opened", "record", mid4(s.top), s.top); }
+    { cyl(-52, -30, 5.4, 0, 0.5, PAPERS.white, { d: 0.3, top: PAPERS.white, dt: 0.2, cast: 0 }); cyl(-52, -30, 3, 0.5, 8, hex("#b8743c"), { d: 0.7, r1: 3.6, top: hex("#a8622c"), dt: 0.85, g: 0.9 }); }
+    { const c = P(54, 16), g = (dx) => ell(c[0] + dx * inkScale, c[1] + dx * 0.12 * inkScale, 13 * inkScale, 9 * inkScale); for (const dx of [-15, 15]) { W2(g(dx), hex("#dfe8ee"), { d: 0.25, edge: 0.6, rim: 2 }); strokeOf(g(dx), { a: 0.75, w: 1.2 }); } curve([[c[0] - 3 * inkScale, c[1] - 2], [c[0], c[1] - 5 * inkScale], [c[0] + 3 * inkScale, c[1]]], { w: 1.1, a: 0.7 }); line(c[0] + 27 * inkScale, c[1], c[0] + 44 * inkScale, c[1] - 26 * inkScale, { w: 1, a: 0.6 }); line(c[0] - 27 * inkScale, c[1] - 4, c[0] - 16 * inkScale, c[1] - 32 * inkScale, { w: 1, a: 0.6 }); }
+    /* a second reader, pointing along the route */
+    { const m = P(-30, 2, 0); hand(m[0] - 150, m[1] + 150, -0.72, 90, { flip: true, sleeve: hex("#c9694a"), arm: 1.8, upper: 2.6, bend: 0.7, skin: C.skin[1], spread: 0.4, band: "#c9a24a" }); }
+    /* ── the lantern ── */
+    { const tin = hex("#1f7f96"), tin2 = hex("#0f5f74"), Z = 1.55;
+      { const g = P(LX, LY, 20); lift(ell(g[0], g[1] + 30, 150, 120), 0.5, 40, false); }
+      cyl(LX, LY, 6.4 * Z, 0, 4.6 * Z, tin, { d: 0.85, r1: 5.4 * Z }); cyl(LX, LY, 3.8 * Z, 4.6 * Z, 7 * Z, hex("#c9a24a"), { d: 0.8, cast: 0, r1: 3.3 * Z });
+      { const k = P(LX + 5.2 * Z, LY + 1, 3 * Z), kb = blob(k[0] + 6, k[1], 7, 8, 0.05, 8); lift(kb, 1, 0.3); W2(kb, hex("#c9a24a"), { d: 0.85, edge: 0.5 }); strokeOf(kb, { a: 0.6 }); }
+      const a = P(LX, LY, 7 * Z), b = P(LX, LY, 19 * Z), c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], gr = 5.6 * Z * S, gh = (a[1] - b[1]) / 2 + 3;
+      const globe = smoothPath([[c[0] - gr * 0.5, a[1] + 2], [c[0] - gr, c[1] + gh * 0.2], [c[0] - gr * 0.9, c[1] - gh * 0.5], [c[0] - gr * 0.5, b[1] - 1], [c[0] + gr * 0.5, b[1] - 1], [c[0] + gr * 0.9, c[1] - gh * 0.5], [c[0] + gr, c[1] + gh * 0.2], [c[0] + gr * 0.5, a[1] + 2]]);
+      lift(globe, 1, 0.6); W2(globe, C.copper, { d: 0.42, edge: 1, rim: 7, vary: 0.3, soft: 1 }); { const fl = smoothPath([[c[0] - 9, c[1] + gh * 0.6], [c[0] - 13, c[1] + gh * 0.1], [c[0] - 2, c[1] - gh * 0.62], [c[0] + 12, c[1] + gh * 0.05], [c[0] + 9, c[1] + gh * 0.6]]); lift(fl, 1, 3, false); W2(fl, hex("#f08a3a"), { d: 0.6, edge: 0.8, rim: 3, soft: 1.5 }); const f2 = smoothPath([[c[0] - 4, c[1] + gh * 0.55], [c[0] - 5, c[1] + gh * 0.2], [c[0], c[1] - gh * 0.1], [c[0] + 5, c[1] + gh * 0.2], [c[0] + 4, c[1] + gh * 0.55]]); lift(f2, 0.8, 1, false); }
+      strokeOf(globe, { a: 0.6, w: 0.9 }); curve([[c[0] - gr * 0.62, c[1] + gh * 0.3], [c[0] - gr * 0.7, c[1] - gh * 0.1], [c[0] - gr * 0.52, c[1] - gh * 0.5]], { w: 0.7, a: 0.35 });
+      cyl(LX, LY, 3.4 * Z, 19 * Z, 21.5 * Z, tin, { d: 0.85, cast: 0, r1: 4.5 * Z }); cyl(LX, LY, 2.2 * Z, 21.5 * Z, 24.5 * Z, tin2, { d: 0.85, cast: 0, top: tin2, r1: 2.7 * Z });
+      const t = P(LX, LY, 24.5 * Z), g0 = P(LX, LY, 4.6 * Z);
+      for (const sd of [-1, 1]) curve([[g0[0] + sd * 5.2 * Z * S, g0[1] - 4], [c[0] + sd * (gr + 20), c[1] + gh * 0.5], [c[0] + sd * (gr + 18), c[1] - gh * 0.5], [c[0] + sd * (gr + 4), b[1] - 14], [c[0] + sd * (gr - 6), b[1] - 20]], { w: 1.7, a: 0.78 });
+      { const hy = b[1] - 18; curve([[c[0] - gr - 2, hy], [c[0] - gr - 20, hy - 60], [c[0] - gr * 0.5, t[1] - 62], [c[0], t[1] - 70], [c[0] + gr * 0.5, t[1] - 62], [c[0] + gr + 20, hy - 60], [c[0] + gr + 2, hy]], { w: 1.5, a: 0.7 }); }
+      mark("lamp", "The lantern", "lamp", c, null, P(LX, LY, 0)); mark("light", "The pool of light", "lamp", P(2, 2, 0)); }
+    /* a moth, because there is a lamp */
+    { const p = P(LX + 22, LY - 4, 30), w = (sd) => smoothPath([[p[0], p[1]], [p[0] + sd * 15, p[1] - 13], [p[0] + sd * 21, p[1] + 1], [p[0] + sd * 8, p[1] + 9]]); for (const sd of [-1, 1]) { W2(w(sd), hex("#d9c9a8"), { d: 0.6, edge: 0.6, rim: 1.4 }); strokeOf(w(sd), { a: 0.5, w: 0.6 }); } }
+    /* ── dusk: three glazes, each wider than the last, leaving the lamp's pool untouched ── */
+    { const c = P(2, 0, 0), full = (rx) => ({ bb: [0, 0, W, H], fn: (k) => { k.rect(0, 0, W, H); k.moveTo(c[0] + rx, c[1]); k.ellipse(c[0], c[1], rx, rx * 0.74, -0.12, 0, TAU); k.closePath(); } });
+      wash(full(300), C.shade, { d: 0.12, edge: 0, soft: 46, rule: "evenodd", rough: 0, gran: 0.25, vary: 0.25, reg: true, ro: 0 });
+      wash(full(400), C.shade, { d: 0.16, edge: 0, soft: 50, rule: "evenodd", rough: 0, gran: 0.3, vary: 0.3, reg: true, ro: 0 });
+      wash(full(500), hex("#3f4470"), { d: 0.2, edge: 0, soft: 54, rule: "evenodd", rough: 0, gran: 0.35, vary: 0.35, reg: true, ro: 0 });
+      W2(ell(c[0] - 20, c[1] - 40, 230, 160), C.copper, { d: 0.16, edge: 0, soft: 60, rough: 0, vary: 0.2 }); W2(ell(c[0] - 40, c[1] - 90, 120, 84), C.copper, { d: 0.14, edge: 0, soft: 40, rough: 0 }); }
+    stillSpatter([hex("#a97a50"), hex("#58608f"), hex("#8f93b8"), hex("#d3ac80")]);
+  };
+  /*STILL-END*/
+
   /* ── from pigment to a picture ────────────────────────────────────── */
   function compose(mode) {
     const out = document.createElement("canvas"); out.width = W; out.height = H; const o = out.getContext("2d"), id = o.createImageData(W, H), px = id.data, ink = ix.getImageData(0, 0, W, H).data;
@@ -1223,7 +1664,8 @@
   /* ── one painting ─────────────────────────────────────────────────── */
   async function paint(o) {
     cfg = o; R = mulberry32(o.seed || 7); objs.length = 0; shadows.length = 0; man.places = []; man.animals = []; man.people = []; man.roads = []; man.blocks = []; man.buildings = []; delete man.plate;
-    sheet(o.w, o.h); CALMX = null; if (o.calm) { const [lo, a, b] = o.calm; CALMX = new Float32Array(o.w); for (let x = 0; x < o.w; x++) CALMX[x] = lerp(lo, 1, smooth(a * o.w, b * o.w, x)); } S = o.s || 12; RICH = o.rich ?? 1; inkScale = (S / 12) * (o.ink || 1); K = 0.62; HZ = 0.92; CS = Math.cos(TH); SN = Math.sin(TH);
+    sheet(o.w, o.h); CALMX = null; if (o.calm) { const [lo, a, b] = o.calm; CALMX = new Float32Array(o.w); for (let x = 0; x < o.w; x++) CALMX[x] = lerp(lo, 1, smooth(a * o.w, b * o.w, x)); } S = o.s || 12; RICH = o.rich ?? 1; inkScale = (S / 12) * (o.ink || 1); K = o.k ?? 0.62; HZ = o.hz ?? 0.92; TH = ((o.th ?? 32) * Math.PI) / 180; CS = Math.cos(TH); SN = Math.sin(TH);
+    const isStill = o.model === "still"; if (isStill) { inkScale = o.ink || 1.3; stillMan = { places: [], paths: [] }; }
     const f = P(o.focus ? o.focus[0] : 0, o.focus ? o.focus[1] : 0, 0); OX += o.w * (o.ax ?? 0.5) - f[0]; OY += o.h * (o.ay ?? 0.58) - f[1];
     if (o.plate) {                             /* a clean sheet of ground, cut to a block of map */
       const [x0, y0, x1, y1] = o.plate, q = [P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)], pc = document.createElement("canvas"); pc.width = Math.ceil(W / 4); pc.height = Math.ceil(H / 4); const k = pc.getContext("2d"); k.scale(0.25, 0.25); k.fillStyle = "#fff"; k.beginPath(); q.forEach((p, i) => (i ? k.lineTo(p[0], p[1]) : k.moveTo(p[0], p[1]))); k.closePath(); k.fill(); const d = k.getImageData(0, 0, pc.width, pc.height).data; regionFn = (x, y) => d[((y >> 2) * pc.width + (x >> 2)) * 4 + 3] / 255; man.plate = q;
@@ -1237,7 +1679,8 @@
       };
     }
     buildRegion();
-    if (o.model === "world") world();
+    if (isStill) STILL[o.scene]();
+    else if (o.model === "world") world();
     else { ground(); roadsPaint(); }
     if (o.plate) {
       const [x0, y0, x1, y1] = o.plate, t = o.slab ?? 2.6, f1 = [P(x0, y1, 0), P(x1, y1, 0), P(x1, y1, -t), P(x0, y1, -t)], f2 = [P(x1, y1, 0), P(x1, y0, 0), P(x1, y0, -t), P(x1, y1, -t)];
@@ -1246,13 +1689,14 @@
       outline([P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)], { w: 0.9, a: 0.5, skip: 0.06 }); line(f1[3][0], f1[3][1], f1[2][0], f1[2][1], { w: 1, a: 0.6 }); line(f2[2][0], f2[2][1], f2[3][0], f2[3][1], { w: 1, a: 0.6 }); line(f1[0][0], f1[0][1], f1[3][0], f1[3][1], { w: 1, a: 0.6 }); line(f1[1][0], f1[1][1], f1[2][0], f1[2][1], { w: 1, a: 0.6 }); line(f2[1][0], f2[1][1], f2[2][0], f2[2][1], { w: 1, a: 0.6 });
       man.slab = t;
     }
-    if (o.model !== "world") ward();
+    if (!isStill && o.model !== "world") ward();
     /* things low on the ground first, then shadows, then everything standing, far to near */
     objs.sort((a, b) => a.d - b.d);
     let i = 0; for (; i < objs.length && objs[i].d < -1e5; i++) objs[i].draw();
     paintShadows();
     for (; i < objs.length; i++) objs[i].draw();
-    if (!o.plate) spatter();
+    if (!o.plate && !isStill) spatter();
+    if (isStill) { inkFade(); man.places = stillMan.places; man.paths = stillMan.paths; } else delete man.paths;
     const res = { w: W, h: H, files: {}, manifest: { w: W, h: H, s: S, k: K, hz: HZ, theta: TH, ox: OX, oy: OY, ...man } };
     for (const m of o.modes || ["full"]) { const cv = compose(m); for (const wd of o.widths || [W]) res.files[`${m}-${wd}`] = await blobOf(wd === W ? cv : scaled(cv, wd), o.type || "image/webp", o.q || 0.86); }
     OX = 0; OY = 0;

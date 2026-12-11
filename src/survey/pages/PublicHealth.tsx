@@ -1,20 +1,16 @@
 /* /for-hospitals: public health, in staging.
 
-   A bite is a thread: pull it and it leads to an animal, its vaccination
-   record and a course of treatment. The page says that once, over the
-   government hospital with one bite drawn on it; then the same four
-   platforms on the town in the connected world: the registers joined
-   without a patient's name, bites read against vaccination coverage, the
-   dose course and the animal's observation followed, and Kaju noticing
-   an area that passed its review line. No model predicts anything here:
-   a count against a line a person set, flagged for a person. Then how far
-   it has got (in staging, no hospital uses it yet) and one thing to do.
-   Every value is demonstration data. */
+   What bite case follow-up is, said once over the government hospital;
+   then the application's four steps, each with the product's own card:
+   linked registers, bites against coverage, the dose and observation
+   schedule, and a weekly count against a threshold a person set. One
+   availability line: demonstration data, no hospital uses it yet. Every
+   value is sample data. */
 
-import { Btn, FxCta, FxPage, Go } from "../fx/parts";
+import { Btn, FxCta, FxPage } from "../fx/parts";
 import { DOG } from "../story";
-import { ApCard, ApHero, ApWhere, Area, Big, Dot, KajuCard, Legend, Line, Made, Ring, Rows, Spark, Tick, Zone, man, thing } from "./ap-kit";
-import { ApLayers, type ApStep } from "./ap-layers";
+import { ApCard, ApHero, ApWork, Area, Availability, Big, Dot, KajuCard, Legend, Line, Made, Ring, Rows, Spark, Tick, Zone, man, thing } from "./ap-kit";
+import type { ApStep } from "./ap-layers";
 import "./ap.css";
 
 const short = (d: string) => d.replace(" 2026", "");
@@ -35,8 +31,8 @@ const BITES = [[1640, 985], [1712, 996], [1668, 1046], [1730, 1034], [1214, 900]
 
 const STEPS: ApStep[] = [
   {
-    pf: "sangam", cam: [1420, 760, 1.6],
-    line: "The hospital's bite register meets the animal's record and the laboratory, and no patient name moves.",
+    pf: "sangam", name: "Linked registers", cam: [1420, 760, 1.6],
+    line: "The hospital's bite register is linked to the animal record held by the birth control centre and to laboratory results. The link carries a case number, and the patient's name stays in the hospital's register.",
     layer: <>
       <Zone pts={hosp.poly as number[][]} />
       <Line a={patient.base} b={dog.base} bow={0.16} tone="flame" />
@@ -55,8 +51,8 @@ const STEPS: ApStep[] = [
     ),
   },
   {
-    pf: "drishti", cam: [1640, 900, 1.5], corner: "top",
-    line: "Bites are read against vaccination coverage, so the map shows where people are bitten and dogs are not protected.",
+    pf: "drishti", name: "Bites against coverage", cam: [1640, 900, 1.5], corner: "top",
+    line: "Bite reports are mapped over vaccination coverage by ward, which shows where exposure is high and protection is low.",
     layer: <>
       {WARDS.map((w, i) => <Area key={w.ward} m={W} at={w.at} r={27} level={w.level} i={i} />)}
       {BITES.map((b, i) => <Dot key={i} at={b} u={u(1.5)} i={i + 3} tone="flame" />)}
@@ -70,8 +66,8 @@ const STEPS: ApStep[] = [
     ),
   },
   {
-    pf: "chakra", cam: [1400, 820, 2.1],
-    line: "Each dose is due on its day, and the animal is observed for ten days by a field team.",
+    pf: "chakra", name: "Dose and observation schedule", cam: [1400, 820, 2.1],
+    line: "Each post-exposure dose has a due date, and a field team observes the animal for ten days and records every visit.",
     layer: <>
       <Zone pts={hosp.poly as number[][]} />
       <Ring m={W} at={patient.base} r={3} tone="flame" />
@@ -88,8 +84,8 @@ const STEPS: ApStep[] = [
     ),
   },
   {
-    pf: "kaju", cam: [1680, 1000, 2.6],
-    line: "Kaju compares each week with the review line your team set, and cites every report it counted.",
+    pf: "kaju", name: "Weekly review", cam: [1680, 1000, 2.6],
+    line: "Kaju counts the week's reports in each ward against a review threshold set by the health team, and flags a ward above it for the health officer with the reports it counted.",
     layer: <>
       <Ring m={W} at={[1685, 1015]} r={14} tone="flame" />
       <Spark at={[1640, 960]} u={u(2.6)} i={1} />
@@ -105,9 +101,9 @@ export function PublicHealthPage() {
   return (
     <FxPage id="public-health" pf="drishti">
       <ApHero name="Public health" field="Public health" stage={["staging", "In staging"]}
-        title="Trace every bite to its animal."
-        lede="A bite report leads to the animal, its vaccination record and the treatment course, and no patient name moves."
-        actions={<><Btn href="/demo?type=programme">Request a demo</Btn><Btn href="/platforms/drishti" line>Explore Drishti</Btn></>}
+        title="Bite case follow-up"
+        lede="A bite report at a hospital is linked to the animal's record, its vaccination history and the patient's dose schedule."
+        actions={<><Btn href="/demo?type=programme">Request a demo</Btn><Btn href="#work" line>How it works</Btn></>}
         art="hospital" cam={[700, 560, 1.25]}
         draw={(m) => { const p = thing(m, "patient"), d = thing(m, "d-hospital-1"), h = thing(m, "hospital"); return <g data-pf="drishti">
           <Zone pts={h.poly as number[][]} />
@@ -126,15 +122,13 @@ export function PublicHealthPage() {
           </ApCard>,
         ]} />
 
-      <ApLayers eyebrow="Four platforms" title="Four layers on one town." art="world" size={W} steps={STEPS} />
+      <ApWork title="From a bite report to a completed course"
+        lede="Animal bite cases involve a hospital, a veterinary programme and a laboratory. The application links their registers by case."
+        steps={STEPS.map((x) => ({ name: x.name!, line: x.line, card: x.card }))}
+        foot={<Availability>Bite care, dose tracking and surveillance run on demonstration data, and no hospital or laboratory uses them yet. The animal records they link to are in use with partners in animal health.</Availability>} />
 
-      <ApWhere stage={["staging", "In staging"]}
-        line="Bite care, dose tracking and surveillance run in staging on demonstration data."
-        note="No hospital or laboratory uses them yet. The animal records underneath are live with partners in animal health."
-        more={<><Go href="/abc-operations">See animal health</Go><Go href="/data-governance">Data governance and security</Go></>} />
-
-      <FxCta title="Start with one hospital." lede="Bring the bite register you keep today.">
-        <Btn href="/demo?type=programme">Request a demo</Btn>
+      <FxCta title="Start with one hospital" lede="A pilot begins with the bite register a hospital keeps today and the animal programme in the same wards.">
+        <Btn href="/demo?type=programme">Request a demo</Btn><Btn href="/abc-operations" line>Animal health</Btn>
       </FxCta>
     </FxPage>
   );

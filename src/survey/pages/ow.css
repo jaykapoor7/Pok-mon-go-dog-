@@ -65,3 +65,17 @@
 @media (prefers-reduced-motion: reduce) {
   .cw-cam.is-in .ow-time li { animation: none; opacity: 1; }
 }
+
+/* ── usage: company figures and partner-record figures, kept apart ─── */
+.ow-figs { display: grid; grid-template-columns: 2fr 3fr; gap: clamp(20px, 3vw, 44px); margin-top: clamp(28px, 3.6vw, 44px); }
+.ow-figs dl { margin: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(14px, 2vw, 28px); border-top: 1px solid var(--sy-line-2); padding-top: 12px; }
+.ow-figs dt { grid-column: 1 / -1; font: 500 0.6875rem/1.2 var(--sy-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sy-ink-3); margin-bottom: 14px; }
+.ow-figs dd { margin: 0; display: grid; gap: 6px; align-content: start; }
+.ow-figs b { font: 600 clamp(2rem, 3.4vw, 2.75rem)/1 var(--sy-sans); letter-spacing: -0.03em; color: var(--sy-ink); font-variant-numeric: tabular-nums; }
+.ow-figs span { font: 500 0.875rem/1.35 var(--sy-sans); color: var(--sy-ink-2); }
+.ow-uses { display: grid; gap: 14px; max-width: 62ch; font: 400 1rem/1.6 var(--sy-sans); color: var(--sy-ink-2); }
+.ow-uses p { margin: 0; }
+.ow-uses-go { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 6px !important; }
+@media (max-width: 760px) {
+  .ow-figs { grid-template-columns: minmax(0, 1fr); }
+}

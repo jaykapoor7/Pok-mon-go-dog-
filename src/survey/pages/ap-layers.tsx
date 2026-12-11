@@ -22,10 +22,9 @@ import { platform, type PlatformId } from "../platforms";
 import { camera, shot, spot, type Cam, type Size } from "./ap-cam";
 
 export type ApPin = { at: number[]; text: string; tone?: "id" | "flame" | "kaju" | "name" };
-export type ApStep = { pf: PlatformId; line: string; cam: Cam; layer: ReactNode; pins?: ApPin[]; card: ReactNode; corner?: "top" | "left" };
+export type ApStep = { pf: PlatformId; name?: string; line: string; cam: Cam; layer: ReactNode; pins?: ApPin[]; card: ReactNode; corner?: "top" | "left" };
 
 const TURN = 7000; // ms each platform stays open while the tabs turn by themselves
-const DOES: Record<PlatformId, string> = { sangam: "Connect", drishti: "Discover", chakra: "Operationalise", kaju: "Intelligence" };
 
 export function ApLayers({ eyebrow, title, art, size, steps, ratio = 4 / 3, name = "Four platforms" }: {
   eyebrow: string; title: string; art: ArtName; size: Size; steps: ApStep[]; ratio?: number; name?: string;
@@ -85,12 +84,12 @@ export function ApLayers({ eyebrow, title, art, size, steps, ratio = 4 / 3, name
         </div>
 
         <div className="ap-lay-tabs">
-          <div className="ap-tabs" ref={row} role="tablist" aria-label="The four platforms">
+          <div className="ap-tabs" ref={row} role="tablist" aria-label="Steps">
             {steps.map((st, i) => { const p = platform(st.pf); return (
               <button key={st.pf} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab" id={`${uid}-t${i}`} aria-controls={`${uid}-p${i}`}
                 aria-selected={i === k} tabIndex={i === k ? 0 : -1} data-pf={st.pf} className="ap-tab"
                 onClick={() => go(i)} onKeyDown={(e) => onKey(e, i)}>
-                <b>{p.name}</b><span>{DOES[st.pf]}</span>
+                <b>{st.name ?? p.name}</b><span>{st.name ? p.name : ""}</span>
                 <i className="ap-tab-bar" aria-hidden>
                   {i === k && motion ? <i key={k}className="ap-tab-fill" style={{ animationDuration: `${TURN}ms`, animationPlayState: playing ? "running" : "paused" }} onAnimationEnd={() => go(k + 1)} /> : null}
                 </i>
@@ -98,7 +97,7 @@ export function ApLayers({ eyebrow, title, art, size, steps, ratio = 4 / 3, name
             ); })}
           </div>
           {motion ? (
-            <button type="button" className="ap-play" onClick={() => setRun(!run)} aria-label={run ? "Pause the platforms" : "Play the platforms"}>
+            <button type="button" className="ap-play" onClick={() => setRun(!run)} aria-label={run ? "Pause the steps" : "Play the steps"}>
               {run ? <Pause size={14} aria-hidden /> : <Play size={14} aria-hidden />}
             </button>
           ) : null}
@@ -108,7 +107,7 @@ export function ApLayers({ eyebrow, title, art, size, steps, ratio = 4 / 3, name
           {steps.map((st, i) => { const p = platform(st.pf); return (
             <div key={st.pf} role="tabpanel" id={`${uid}-p${i}`} aria-labelledby={`${uid}-t${i}`} className={`ap-panel${i === k ? " is-on" : ""}`} inert={i !== k} data-pf={st.pf}>
               <p className="fx-p">{st.line}</p>
-              <Link className="sy-link" href={p.href}>Explore {p.name}<ArrowRight size={15} aria-hidden /></Link>
+              <Link className="sy-link" href={p.href}>{p.name}<ArrowRight size={15} aria-hidden /></Link>
             </div>
           ); })}
         </div>

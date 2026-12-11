@@ -1,19 +1,16 @@
 /* /for-governments: government, in staging.
 
-   A public institution funds work across a city and answers for it. The
-   page says what it needs once, over the ward office with a funded
-   programme drawn around it; then the same four platforms on the city in
-   the connected world: the sources arriving at the office, the work by
-   ward, each claim checked before a person decides, and Kaju answering a
-   commissioner's question. Then how far it has got (in staging, no
-   municipal office uses it yet) and one thing to do. Junewell records
-   the decision and never processes a payment; no empanelment and no
-   accepted package is claimed. Every figure is demonstration data. */
+   What a funding office gets, said once over the ward office; then the
+   application's four steps, each with the product's own card: source
+   registers, work by ward, claim review and a question to Kaju. One
+   availability line: it runs on demonstration records, no municipal
+   office uses it yet, and payments are made outside Junewell. Every
+   figure is sample data. */
 
-import { Btn, FxCta, FxPage, Go } from "../fx/parts";
+import { Btn, FxCta, FxPage } from "../fx/parts";
 import { PASSING } from "../story";
-import { ApCard, ApHero, ApWhere, Area, Bars, Big, KajuCard, Legend, Line, Made, Ring, Rows, Spark, Tick, Zone, man, thing } from "./ap-kit";
-import { ApLayers, type ApStep } from "./ap-layers";
+import { ApCard, ApHero, ApWork, Area, Availability, Bars, Big, KajuCard, Legend, Line, Made, Ring, Rows, Spark, Tick, Zone, man, thing } from "./ap-kit";
+import type { ApStep } from "./ap-layers";
 import "./ap.css";
 
 const W = man("world");
@@ -33,8 +30,8 @@ const SOURCES = ["hospital", "vetcentre", "d-river-1", "d-bridge-1"];
 
 const STEPS: ApStep[] = [
   {
-    pf: "sangam", cam: [1560, 800, 1.75],
-    line: "Records from operators, hospitals and field teams arrive at the office, each with its source.",
+    pf: "sangam", name: "Source registers", cam: [1560, 800, 1.75],
+    line: "Operators' surgery registers, hospital bite registers and field teams' phone records arrive in one store, and each value keeps the register it came from.",
     layer: <>
       <Zone pts={office.poly as number[][]} />
       {SOURCES.map((id, i) => <Line key={id} a={T(id).base} b={office.base} bow={0.1} i={i} />)}
@@ -49,8 +46,8 @@ const STEPS: ApStep[] = [
     ),
   },
   {
-    pf: "drishti", cam: [1600, 860, 1.5], corner: "top",
-    line: "See where funded work was done, ward by ward, and where nobody has worked yet.",
+    pf: "drishti", name: "Work by ward", cam: [1600, 860, 1.5], corner: "top",
+    line: "Units of funded work are counted by ward and by month, and a ward with no recorded work is shown as a gap.",
     layer: <>{WORK.map((w, i) => <Area key={w.ward} m={W} at={w.at} r={27} level={w.level} i={i} />)}</>,
     pins: [{ at: [2160, 1074], text: "Ward 23, no work recorded" }],
     card: (
@@ -61,8 +58,8 @@ const STEPS: ApStep[] = [
     ),
   },
   {
-    pf: "chakra", cam: [1580, 790, 2.3],
-    line: "Each claim arrives checked against its evidence and contract, for a person to accept, query or return.",
+    pf: "chakra", name: "Claim review", cam: [1580, 790, 2.3],
+    line: "Each claim reaches the officer already checked against its contract rate and required evidence. The officer accepts, queries or returns it, and the decision is stored with a name and a reason.",
     layer: <>
       <Zone pts={office.poly as number[][]} />
       <Line a={vet.base} b={office.base} bow={0.3} />
@@ -73,14 +70,14 @@ const STEPS: ApStep[] = [
     card: (
       <ApCard title="September package">
         <Rows rows={[[`${PASSING} claims pass every check`, "Accept", "ok"], ["Release photo missing", "Return", "warn"], ["Amount above contract rate", "Query", "warn"]]} />
-        <p className="ap-note">Accepted is not paid. Junewell does not process payments.</p>
+        <p className="ap-note">Payment is made in the treasury system.</p>
         <Made pf="chakra" name="Approvals" />
       </ApCard>
     ),
   },
   {
-    pf: "kaju", cam: [1920, 980, 2], corner: "top",
-    line: "Ask in plain language. Kaju answers from the records your role may open, and cites each one.",
+    pf: "kaju", name: "Questions about a programme", cam: [1920, 980, 2], corner: "top",
+    line: "An officer asks Kaju which wards are behind plan. The answer is computed from the records that officer's role may read, and it lists them.",
     layer: <>
       {[WORK[3], WORK[4]].map((w, i) => <Ring key={w.ward} m={W} at={w.at} r={27} tone="flame" i={i * 2} />)}
       <Spark at={[1700, 990]} u={u(2)} i={1} />
@@ -96,9 +93,9 @@ export function GovernmentPage() {
   return (
     <FxPage id="government" pf="chakra">
       <ApHero name="Government" field="Government" stage={["staging", "In staging"]}
-        title="See the work your city funds."
-        lede="One record of every funded programme: who did the work, where, and on what evidence."
-        actions={<><Btn href="/demo">Request a demo</Btn><Btn href="/platforms/chakra" line>Explore Chakra</Btn></>}
+        title="Programme oversight for funding offices"
+        lede="A funding office reads each programme it pays for as records: the operator, the place, the date and the evidence for every unit of work."
+        actions={<><Btn href="/demo">Request a demo</Btn><Btn href="#work" line>How it works</Btn></>}
         art="office" cam={[760, 560, 1.08]}
         draw={(m) => { const o = thing(m, "office"); return <g data-pf="sangam">
           <Zone pts={o.poly as number[][]} />
@@ -116,15 +113,13 @@ export function GovernmentPage() {
           </ApCard>,
         ]} />
 
-      <ApLayers eyebrow="Four platforms" title="Four layers on one city." art="world" size={W} steps={STEPS} />
+      <ApWork title="From operator records to a review decision"
+        lede="The office works from the operator's own records, so the claim, the evidence and the decision refer to the same units of work."
+        steps={STEPS.map((x) => ({ name: x.name!, line: x.line, card: x.card }))}
+        foot={<Availability>Programme review runs on demonstration records, and no municipal office uses it yet. Decisions are recorded in Junewell and payments are made in the office&rsquo;s treasury system. The field records beneath it are in use with partner organisations.</Availability>} />
 
-      <ApWhere stage={["staging", "In staging"]}
-        line="Programme review runs in staging on sample records. No municipal office uses it yet."
-        note="The field work under it runs with partner organisations today. Junewell records decisions and never processes payments."
-        more={<Go href="/data-governance">Data governance and security</Go>} />
-
-      <FxCta title="Start with one programme." lede="Bring the operator you already fund.">
-        <Btn href="/demo">Request a demo</Btn>
+      <FxCta title="Start with one funded programme" lede="A pilot begins with a contract the office already holds and the operator who delivers it.">
+        <Btn href="/demo">Request a demo</Btn><Btn href="/data-governance" line>Data governance</Btn>
       </FxCta>
     </FxPage>
   );

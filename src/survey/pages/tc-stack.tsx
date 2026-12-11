@@ -24,6 +24,7 @@ import { arc, lattice, type Area, type Man, type Pt } from "../geo";
 import { Painting } from "../Painting";
 import { Glyph } from "../PlatformBits";
 import { PLATFORMS, type PlatformId } from "../platforms";
+import { PF_DOES, PF_ROLE } from "../platform/lines";
 import { AutoTabs, Hero, pct } from "./cw";
 
 type Thing = { id: string; at: number[]; base: number[]; map: number[]; kind?: string; tag?: string; poly?: number[][] };
@@ -53,7 +54,7 @@ const SPARKS: Pt[] = [[office.base[0], office.base[1]], [subject.base[0], subjec
 
 const ORDER: PlatformId[] = ["sangam", "drishti", "chakra", "kaju"];
 const pf = (id: PlatformId) => PLATFORMS.find((p) => p.id === id)!;
-const verb = (id: PlatformId) => pf(id).verb.replace(/\.$/, "");
+
 
 function Sheet({ id, k, children }: { id: PlatformId; k: number; children: React.ReactNode }) {
   return (
@@ -128,16 +129,16 @@ export function TcStack() {
   const p = pf(on);
   return (
     <Hero name="Platform architecture" className="tc-hero" eyebrow="Platform architecture"
-      title="Four platforms. One foundation."
-      lede="Sangam, Drishti, Chakra and Kaju are four ways of working on one governed record of the real world."
-      actions={<><Btn href="/demo">Request a demo</Btn><a href="#ontology" className="sy-btn is-line">See the ontology</a></>}
-      tabs={<AutoTabs id="tc-pf" label="The four platforms" on={i} set={setI} dur={6500} tabs={ORDER.map((id) => ({ key: id, name: pf(id).name, sub: verb(id), pf: id }))} />}
+      title="Platform architecture"
+      lede="Four platforms read and write one store of typed, permissioned records, so a value entered in the field is the value an analyst maps, a reviewer approves and Kaju cites."
+      actions={<><Btn href="/demo">Request a demo</Btn><a href="#ontology" className="sy-btn is-line">The record model</a></>}
+      tabs={<AutoTabs id="tc-pf" label="The four platforms" on={i} set={setI} dur={6500} tabs={ORDER.map((id) => ({ key: id, name: pf(id).name, sub: PF_ROLE[id], pf: id }))} />}
       art={
         <div className="tc-art">
           <Drawing on={on} />
           <div id="tc-pf-panel" role="tabpanel" aria-labelledby={`tc-pf-t${i}`} className="sy-card tc-card" data-pf={on} key={on}>
-            <header><b><Glyph id={on} size={18} />{p.name}</b><span className="tc-role">{p.role}</span></header>
-            <p>{p.line}</p>
+            <header><b><Glyph id={on} size={18} />{p.name}</b><span className="tc-role">{PF_ROLE[on]}</span></header>
+            <p>{PF_DOES[on]}</p>
             <Link className="sy-link tc-more" href={p.href}>About {p.name}<ArrowRight size={14} aria-hidden /></Link>
           </div>
         </div>

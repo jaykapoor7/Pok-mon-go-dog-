@@ -102,5 +102,362 @@
         "better": "lower"
       }
     ]
+  },
+  "hotspot-getis-ord": {
+    "how": "500 simulated 12 by 12 grids of Poisson counts with mean 5 and one 3 by 3 block at three times that rate, and 500 grids with no block. 95% level. Simulation, not field data.",
+    "metrics": [
+      {
+        "name": "Cells of the planted block flagged hot",
+        "value": 98.7,
+        "unit": "%",
+        "on": "simulated grids, no correction",
+        "better": "higher"
+      },
+      {
+        "name": "Cells of the planted block flagged hot, with the correction",
+        "value": 88.5,
+        "unit": "%",
+        "on": "simulated grids, false discovery rate correction",
+        "better": "higher"
+      },
+      {
+        "name": "Cells away from the block flagged",
+        "value": 1.1,
+        "unit": "%",
+        "on": "cells two or more away from the block, no correction",
+        "better": "lower"
+      },
+      {
+        "name": "Cells away from the block flagged, with the correction",
+        "value": 0,
+        "unit": "%",
+        "on": "cells two or more away from the block",
+        "better": "lower"
+      },
+      {
+        "name": "Cells flagged when there is no pattern",
+        "value": 5.1,
+        "unit": "%",
+        "on": "grids with no block, no correction; 5% is expected",
+        "better": "lower"
+      },
+      {
+        "name": "Cells flagged when there is no pattern, with the correction",
+        "value": 0.1,
+        "unit": "%",
+        "on": "grids with no block",
+        "better": "lower"
+      }
+    ]
+  },
+  "kernel-density": {
+    "how": "300 simulated samples of 200 points from a known mixture of two Gaussian groups (60% with standard deviation 1, 40% with 1.2), bandwidth from Scott's rule. Simulation, not field data.",
+    "metrics": [
+      {
+        "name": "Integrated squared error, as a share of the true density's",
+        "value": 11,
+        "unit": "%",
+        "on": "simulated samples",
+        "better": "lower"
+      },
+      {
+        "name": "Mean distance from the estimated peak to the true mode",
+        "value": 0.23,
+        "unit": "",
+        "on": "in units of the larger group's standard deviation",
+        "better": "lower"
+      },
+      {
+        "name": "Density captured inside the grid",
+        "value": 100,
+        "unit": "%",
+        "on": "simulated samples",
+        "better": "higher"
+      }
+    ]
+  },
+  "proportion-interval": {
+    "how": "76,000 simulated samples of 40 and of 200 units, with true shares from 5% to 95% and a target of 80%. Simulation, not field data.",
+    "metrics": [
+      {
+        "name": "Wilson intervals that contain the true share",
+        "value": 95.2,
+        "unit": "%",
+        "on": "all simulated samples, 95% intervals",
+        "better": "closer-to-95"
+      },
+      {
+        "name": "Beta intervals that contain the true share",
+        "value": 95.1,
+        "unit": "%",
+        "on": "all simulated samples, 95% intervals",
+        "better": "closer-to-95"
+      },
+      {
+        "name": "Wilson intervals that contain the true share, samples of 40",
+        "value": 95.1,
+        "unit": "%",
+        "on": "samples of 40 units",
+        "better": "closer-to-95"
+      },
+      {
+        "name": "Beta intervals that contain the true share, samples of 40",
+        "value": 95.1,
+        "unit": "%",
+        "on": "samples of 40 units",
+        "better": "closer-to-95"
+      },
+      {
+        "name": "Wrong verdicts",
+        "value": 0.2,
+        "unit": "%",
+        "on": "reached called when the true share is below target, or the reverse",
+        "better": "lower"
+      }
+    ]
+  },
+  "abundance-capture-recapture": {
+    "how": "4,000 simulated pairs of samples from a closed population of 2,000, the first catching 20% and the second 25%; repeated with half the units three times as catchable as the rest. Simulation, not field data.",
+    "metrics": [
+      {
+        "name": "Average error of the estimate",
+        "value": -0.2,
+        "unit": "%",
+        "on": "equal catchability",
+        "better": "lower"
+      },
+      {
+        "name": "Intervals that contain the true size",
+        "value": 95.1,
+        "unit": "%",
+        "on": "equal catchability, 95% intervals",
+        "better": "closer-to-95"
+      },
+      {
+        "name": "Average error when catchability is unequal",
+        "value": -19.9,
+        "unit": "%",
+        "on": "half the units three times as catchable",
+        "better": "lower"
+      },
+      {
+        "name": "Intervals that contain the true size when catchability is unequal",
+        "value": 10.2,
+        "unit": "%",
+        "on": "half the units three times as catchable",
+        "better": "closer-to-95"
+      }
+    ]
+  },
+  "mean-interval": {
+    "how": "3,000 simulated samples of 30 values from a normal population, and 3,000 from a log-normal one (strongly right-skewed). 1,000 bootstrap resamples each. Simulation, not field data.",
+    "metrics": [
+      {
+        "name": "t intervals that contain the true mean, normal data",
+        "value": 94.9,
+        "unit": "%",
+        "on": "95% intervals",
+        "better": "closer-to-95"
+      },
+      {
+        "name": "Bootstrap intervals that contain the true mean, normal data",
+        "value": 93.6,
+        "unit": "%",
+        "on": "95% intervals",
+        "better": "closer-to-95"
+      },
+      {
+        "name": "t intervals that contain the true mean, skewed data",
+        "value": 87.8,
+        "unit": "%",
+        "on": "95% intervals, log-normal samples",
+        "better": "closer-to-95"
+      },
+      {
+        "name": "Bootstrap intervals that contain the true mean, skewed data",
+        "value": 87.2,
+        "unit": "%",
+        "on": "95% intervals, log-normal samples",
+        "better": "closer-to-95"
+      }
+    ]
+  },
+  "dbscan": {
+    "how": "500 simulated sets of three Gaussian groups of 40 points (standard deviation 0.5, centres about 5 apart) with 20 uniform background points; radius 0.6, minimum 5. Simulation, not field data.",
+    "metrics": [
+      {
+        "name": "Runs that found exactly three clusters",
+        "value": 99.2,
+        "unit": "%",
+        "on": "simulated point sets",
+        "better": "higher"
+      },
+      {
+        "name": "Group points placed in their group's cluster",
+        "value": 97.1,
+        "unit": "%",
+        "on": "simulated point sets",
+        "better": "higher"
+      },
+      {
+        "name": "Background points labelled noise",
+        "value": 79.2,
+        "unit": "%",
+        "on": "the rest fell inside or beside a group",
+        "better": "higher"
+      },
+      {
+        "name": "Group points labelled noise",
+        "value": 2.9,
+        "unit": "%",
+        "on": "points in the thin edge of a group",
+        "better": "lower"
+      }
+    ]
+  },
+  "kmeans-silhouette": {
+    "how": "300 simulated sets of three Gaussian groups of 40 points with centres about 5 apart, once with standard deviation 0.7 (separated) and once with 1.3 (overlapping). Simulation, not field data.",
+    "metrics": [
+      {
+        "name": "Points placed in their group's cluster, separated groups",
+        "value": 100,
+        "unit": "%",
+        "on": "k set to 3",
+        "better": "higher"
+      },
+      {
+        "name": "Runs where the silhouette was highest at k = 3, separated groups",
+        "value": 100,
+        "unit": "%",
+        "on": "k from 2 to 8",
+        "better": "higher"
+      },
+      {
+        "name": "Mean silhouette, separated groups",
+        "value": 0.74,
+        "unit": "",
+        "on": "k set to 3",
+        "better": "higher"
+      },
+      {
+        "name": "Points placed in their group's cluster, overlapping groups",
+        "value": 95.2,
+        "unit": "%",
+        "on": "k set to 3",
+        "better": "higher"
+      },
+      {
+        "name": "Runs where the silhouette was highest at k = 3, overlapping groups",
+        "value": 100,
+        "unit": "%",
+        "on": "k from 2 to 8",
+        "better": "higher"
+      },
+      {
+        "name": "Mean silhouette, overlapping groups",
+        "value": 0.53,
+        "unit": "",
+        "on": "k set to 3",
+        "better": "higher"
+      }
+    ]
+  },
+  "holt-winters": {
+    "how": "400 simulated monthly series of 60 points with a linear trend, a yearly cycle and normal noise. Fitted on the first 48 points and scored on the 12 held back. Simulation, not field data.",
+    "metrics": [
+      {
+        "name": "Mean absolute percentage error over 12 steps",
+        "value": 3.9,
+        "unit": "%",
+        "on": "held-out points",
+        "better": "lower"
+      },
+      {
+        "name": "Mean absolute error, as a share of the seasonal naive forecast's",
+        "value": 64.2,
+        "unit": "%",
+        "on": "held-out points; below 100% beats repeating last year",
+        "better": "lower"
+      },
+      {
+        "name": "Held-out points inside the interval",
+        "value": 96.1,
+        "unit": "%",
+        "on": "95% prediction intervals, steps 1 to 12",
+        "better": "closer-to-95"
+      },
+      {
+        "name": "Held-out points inside the interval, one step ahead",
+        "value": 95,
+        "unit": "%",
+        "on": "95% prediction intervals",
+        "better": "closer-to-95"
+      },
+      {
+        "name": "Backtest error against the error then realised",
+        "value": 1.17,
+        "unit": "ratio",
+        "on": "mean ratio of backtest MAE to held-out MAE; 1 means the backtest predicted the error"
+      }
+    ]
+  },
+  "budget-allocation": {
+    "how": "1,000 random sets of eight units with budgets of 6 to 23 and targets of 70%, 80% or 90%. Compared with a split in proportion to size, and with every possible choice of units.",
+    "metrics": [
+      {
+        "name": "Extra units reaching the target, against a proportional split",
+        "value": 3.2,
+        "unit": "",
+        "on": "per simulated set",
+        "better": "higher"
+      },
+      {
+        "name": "Sets where it reached the best possible count",
+        "value": 100,
+        "unit": "%",
+        "on": "checked against all 256 choices of units",
+        "better": "higher"
+      },
+      {
+        "name": "Sets where it did worse than a proportional split",
+        "value": 0,
+        "unit": "%",
+        "on": "simulated sets",
+        "better": "lower"
+      }
+    ]
+  },
+  "facility-location-p-median": {
+    "how": "500 random instances of 14 weighted demand points on a 10 by 10 square, placing 3 sites. Compared with all 364 possible choices of sites.",
+    "metrics": [
+      {
+        "name": "Instances where it found the best possible sites",
+        "value": 86.4,
+        "unit": "%",
+        "on": "checked against every choice",
+        "better": "higher"
+      },
+      {
+        "name": "Mean excess distance over the best possible",
+        "value": 0.6,
+        "unit": "%",
+        "on": "simulated instances",
+        "better": "lower"
+      },
+      {
+        "name": "Largest excess distance over the best possible",
+        "value": 17.1,
+        "unit": "%",
+        "on": "the worst of the 500 instances",
+        "better": "lower"
+      },
+      {
+        "name": "Mean excess distance of the greedy pass alone",
+        "value": 8.9,
+        "unit": "%",
+        "on": "before the interchange pass",
+        "better": "lower"
+      }
+    ]
   }
 }

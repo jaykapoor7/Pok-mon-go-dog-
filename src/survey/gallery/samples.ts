@@ -67,8 +67,8 @@ const requestRows = once(() => {
   const dow = [1.25, 1.18, 1.1, 1.05, 1.0, 0.55, 0.4];
   let n = 0;
   for (let w = 0; w < REQUEST_WEEKS; w++) {
-    /* a slow rise, a seasonal swell around week 17 and week-to-week noise */
-    const level = 70 + w * 1.25 + 26 * Math.exp(-(((w - 17) / 3.2) ** 2)) + g.normal() * 5;
+    /* a steady rise, one slow swell across the half year and week-to-week noise */
+    const level = 66 + w * 1.7 + 9 * Math.sin((w / 26) * 2 * Math.PI) + g.normal() * 3;
     for (let d = 0; d < 7; d++) {
       const count = Math.max(0, Math.round((level / 6.53) * dow[d] + g.normal() * 1.6));
       for (let k = 0; k < count; k++) {
@@ -78,7 +78,7 @@ const requestRows = once(() => {
           else p = [g.between(WARDS[8].ring[0][0], WARDS[3].ring[2][0]), g.between(WARDS[8].ring[0][1], WARDS[3].ring[2][1])];
           ward = wardAt(p);
         }
-        const category = g.weighted(REQUEST_CATEGORIES, w >= 14 && w <= 20 ? [26, 18, 16, 14, 34] : [30, 22, 17, 19, 12]);
+        const category = g.weighted(REQUEST_CATEGORIES, w >= 4 && w <= 10 ? [26, 18, 16, 14, 34] : [30, 22, 17, 19, 12]);
         const typical = { "Waste collection": 2.2, "Street lighting": 6.5, "Water leak": 3.4, "Road surface": 14, Drainage: 8.5 }[category];
         const days = Math.max(0, Math.round(typical * Math.exp(g.normal() * 0.55)));
         const age = (REQUEST_WEEKS - w) * 7 - d;

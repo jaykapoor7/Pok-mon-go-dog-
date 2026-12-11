@@ -1,11 +1,48 @@
-/* /roadmap on the survey site (Roadmap.tsx): a sentence-case eyebrow,
-   then three hairline columns, now, next and later, numbered in the one
-   order they are built. Stacked on a phone. */
+/* /roadmap on the survey site (Roadmap.tsx): a summary table, every
+   feature by platform with its state, then three hairline columns, now,
+   next and later, numbered in the one order they are built. Stacked on
+   a phone. */
 
 .fx[data-page="roadmap"] { --fx-accent: var(--sy-blue); }
 .fx[data-page="roadmap"] .fx-eyebrow { text-transform: none; letter-spacing: -0.004em; font: 500 0.9375rem/1.2 var(--sy-sans); }
 .fx[data-page="roadmap"] .fx-eyebrow .pf-eb { font-weight: 400; }
-.rm-hero-sc { --card-w: 280px; }
+
+/* the summary beside the title: counts by platform and state, and what each state means */
+.fx-hero-visual:has(> .rm-sum) { margin-right: 0; }
+.rm-sum { display: grid; gap: 22px; padding: clamp(18px, 2.2vw, 28px); border: 1px solid var(--sy-line-2); border-radius: 10px; background: var(--sy-card); }
+.rm-sum table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.rm-sum caption { text-align: left; padding-bottom: 12px; font: 600 1.0625rem/1.3 var(--sy-sans); color: var(--sy-ink); }
+.rm-sum thead th { padding: 0 6px 8px; font: 500 0.625rem/1.25 var(--sy-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--sy-ink-3); text-align: right; vertical-align: bottom; }
+.rm-sum thead th:first-child, .rm-sum tbody th { text-align: left; padding-left: 0; }
+.rm-sum tbody th, .rm-sum tbody td { padding: 10px 6px; border-top: 1px solid var(--sy-line); }
+.rm-sum tbody th a { font-weight: 600; color: var(--sy-ink); text-decoration: underline; text-decoration-color: var(--sy-line-2); text-underline-offset: 3px; }
+.rm-sum tbody td { text-align: right; font-variant-numeric: tabular-nums; color: var(--sy-ink); }
+.rm-sum tbody td span { color: var(--sy-ink-3); }
+.rm-sum dl { margin: 0; display: grid; gap: 6px; }
+.rm-sum dl div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 12px; font-size: 0.8125rem; line-height: 1.45; }
+.rm-sum dt { font-weight: 600; color: var(--sy-ink); }
+.rm-sum dd { margin: 0; color: var(--sy-ink-2); }
+
+/* every feature, by platform */
+.rm-pfs { display: grid; gap: clamp(36px, 4.4vw, 60px); margin-top: clamp(36px, 4.6vw, 64px); }
+.rm-pf { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: clamp(20px, 3vw, 48px); padding-top: 18px; border-top: 2px solid var(--sy-ink); scroll-margin-top: 120px; }
+.rm-pf header h3 { margin: 0; font: 600 clamp(1.5rem, 2.1vw, 1.875rem)/1.1 var(--sy-sans); letter-spacing: -0.022em; }
+.rm-pf header h3 a { color: var(--sy-ink); }
+.rm-pf header h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rm-pf header p { margin: 8px 0 0; font-size: 0.9375rem; line-height: 1.4; color: var(--sy-ink-3); }
+.rm-pf ul { list-style: none; margin: 0; padding: 0; }
+.rm-pf li { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 12.5em) minmax(0, 1fr); gap: 4px 20px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--sy-line); }
+.rm-pf li:first-child { padding-top: 0; }
+.rm-pf li b { font: 600 0.9375rem/1.35 var(--sy-sans); color: var(--sy-ink); }
+.rm-pf li > span:last-child { font: 400 0.9375rem/1.5 var(--sy-sans); color: var(--sy-ink-2); text-wrap: pretty; }
+.rm-state { display: inline-flex; align-items: center; gap: 8px; font: 500 0.8125rem/1.3 var(--sy-sans); color: var(--sy-ink-2); white-space: nowrap; }
+.rm-state i { flex: none; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--sy-ink-3); }
+.rm-state.is-product { color: var(--sy-ink); }
+.rm-state.is-product i { background: var(--sy-neem); border-color: var(--sy-neem); }
+.rm-state.is-site i { background: linear-gradient(90deg, var(--sy-neem) 50%, transparent 50%); border-color: var(--sy-neem); }
+.rm-state.is-build i { border-color: var(--sy-blue); background: var(--sy-blue); }
+.rm-state.is-research i { border-style: dotted; }
+.rm-col-s { font: 500 0.8125rem/1.3 var(--sy-sans); color: var(--sy-ink-3); }
 
 .rm-head { max-width: 46rem; }
 .rm-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 56px); margin-top: clamp(36px, 4.6vw, 64px); }
@@ -13,7 +50,6 @@
 .rm-col-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--sy-ink); }
 .rm-col.is-now .rm-col-h { border-bottom-color: var(--fx-accent, var(--sy-blue)); }
 .rm-col-h h3 { margin: 0; font: 600 clamp(1.5rem, 2.1vw, 1.875rem)/1.1 var(--sy-sans); letter-spacing: -0.022em; color: var(--sy-ink); }
-.rm-col-h .sy-st { flex: none; transform: translateY(-3px); }
 .rm-col-l { margin: 12px 0 6px; min-height: 3em; font: 400 0.9375rem/1.5 var(--sy-sans); color: var(--sy-ink-3); text-wrap: pretty; }
 
 .rm-items { list-style: none; margin: 0; padding: 0; }
@@ -27,7 +63,16 @@
 @media (max-width: 1100px) and (min-width: 761px) {
   .rm-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 960px) {
+  .rm-pf { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .rm-pf li { grid-template-columns: minmax(0, 1fr) auto; }
+  .rm-pf li > span:last-child { grid-column: 1 / -1; }
+}
 @media (max-width: 760px) {
+  .rm-sum thead th { font-size: 0.5625rem; letter-spacing: 0; padding-inline: 3px; }
+  .rm-sum dl div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rm-pf li { grid-template-columns: minmax(0, 1fr); }
+  .rm-pf li > span:last-child { font-size: 0.875rem; }
   .rm-cols { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .rm-col-l { min-height: 0; }
   .rm-name { font-size: 1rem; }
