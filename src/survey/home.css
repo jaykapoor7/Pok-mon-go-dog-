@@ -740,6 +740,6 @@
 @media (prefers-reduced-motion: reduce) { .sy-k-pulse { animation: none; stroke-dasharray: none; opacity: 0.4; } }
 .sy .sy-city-name { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font: 600 1.25rem/1 var(--sy-sans); letter-spacing: -0.015em; color: var(--pf, var(--sy-blue)); }
 .sy-city-steps li[data-pf="sangam"] { --pf: #0756d6; }
-.sy-city-steps li[data-pf="drishti"] { --pf: #007c78; }
+.sy-city-steps li[data-pf="drishti"] { --pf: #00665f; }
 .sy-city-steps li[data-pf="chakra"] { --pf: #4338ca; }
 .sy-city-steps li[data-pf="kaju"] { --pf: #0e7490; }
