@@ -68,6 +68,7 @@ earlier).
 | 15.3 million street dogs in India in 2019 | 20th Livestock Census 2019, Ministry of Fisheries, Animal Husbandry and Dairying (PIB) |
 | Vaccinating at least 70% of dogs in a community interrupts transmission; coverage of 30 to 50% is common and too low | WHO, animal rabies and veterinary vaccines pages |
 | Zero human deaths from dog-mediated rabies by 2030 | Global goal set in 2015; adopted in India's NAPRE, 2021 |
+| Outbreak timeline (Nipah 1999 and 2018, West Nile 1999, SARS 2003, H5N1 2004 and 2024, H1N1 2009, MERS 2012, Ebola 2014, COVID-19 2020, lumpy skin disease in India 2022, mpox 2022) and which were WHO emergencies | WHO Disease Outbreak News and IHR emergency committee statements |
 
 Junewell figures, labelled as such: 20 NGOs onboarded and three organisations
 using it daily (founder-reported); about 30,000 animal records across 28 cities
@@ -83,24 +84,25 @@ health." Two actions: Explore our platforms, Work with us. The connected-world
 painting fills the frame (city, river, farms, laboratory, hospital) with no
 cards over it; a faint line of data travels between institutions once on load.
 
-**02 The problem.** "The living world is connected. Its data isn't." A held
-drawing on the right, six short steps on the left. The drawing changes scale:
-1. Microscopic: rabies virions at a cell membrane, ink and wash, 100 nm scale
-   bar. Most human infections begin in animals (60% and 75%).
-2. One animal and one person: an archived register photograph in a lens.
-   59,000 deaths a year; up to 99% from dog bites.
-3. A population: the lens shrinks into one dot among 1,530 (one per 10,000 of
-   India's 15.3 million street dogs). Dots fill to show 30 to 50% coverage
-   against the 70% threshold.
-4. A city: the dots settle into Coimbatore's real localities from one
-   partner's register, sized by open requests.
-5. A country: India's outline, the partner cities, and a timeline of the
-   sourced milestones (2015, 2019, 2021, 2030). India carries about 36% of
-   deaths.
-6. Fragmented: the layers separate into the institutions that hold them
-   (hospital registers, municipal records, field spreadsheets, laboratories,
-   the census), with nothing joining them. The last frame narrows to one ward,
-   which is where section 03 opens.
+**02 The problem.** Rebuilt on the blueprint of BlueDot's second homepage
+section (a 20-second film that autoplays in view and loops), with our own
+content and drawing:
+1. "The living world is connected. Its data isn't." is written word by word,
+   its subject in teal.
+2. It steps back and underlines its subject; the UNEP statistic appears; a
+   rule draws under it.
+3. The rule becomes a time axis, 1998 to 2025, and the years are typed in.
+4. The headline leaves, a playhead rises and sweeps the years. Twelve
+   outbreaks that began in animals surface as it passes, each with where it
+   was first recognised and the animal it came from. Dark circles were
+   declared WHO emergencies; blue haze marks the two pandemics. The title
+   names the outbreaks of each chapter.
+5. Our addition: rabies lights the whole axis, about 59,000 deaths every year.
+Then four forces cycle over greyscale paintings (Spillover, Persistence,
+Amplification, Fragmentation), as BlueDot's four themes do, ending on "No
+institution sees the whole picture" and a link down to the platforms.
+Pause and replay controls; pauses out of view; reduced motion shows the final
+frame with the headline above it.
 
 **03 Our infrastructure.** "Four platforms. A shared understanding." The
 painted ward and its four layers, unchanged in motion, with the brief's names:
