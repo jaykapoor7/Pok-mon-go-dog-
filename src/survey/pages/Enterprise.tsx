@@ -6,7 +6,7 @@
    scoped. */
 
 import { Btn, FxCta, FxDark, FxHero, FxPage, FxPoints, FxSec, FxWindow, Go, Wrap } from "../fx/parts";
-import { Availability } from "./ap-kit";
+import { Availability } from "./avail";
 import { EnControl } from "./en-control";
 import { EnScope } from "./en-scope";
 import "../platform/pf-ui.css";

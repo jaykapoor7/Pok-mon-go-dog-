@@ -8,7 +8,7 @@
 
 import Link from "next/link";
 import { Btn, FxCta, FxHero, FxPage } from "../fx/parts";
-import { AdFarm } from "./ad-scenes";
+import { AdDesk } from "./ad-scenes";
 import { BuilderBlock } from "./BuilderBlock";
 import "../platform/pf-shared.css";
 import "../platform/pf-arch.css";
@@ -21,7 +21,7 @@ export function AppDevPage() {
         title="Applications on Chakra"
         lede="An application on Chakra is a form, a workflow and a set of approvals over shared records. Field staff collect with the form, the workflow routes each record to its reviewer, and a named person accepts or returns it."
         actions={<><Btn href="#builder">Open the builder preview</Btn><Btn href="/platforms/chakra" line>Chakra</Btn></>}
-        visual={<AdFarm />} />
+        visual={<AdDesk />} />
 
       <section className="ad-build" id="builder" aria-labelledby="ad-build-h" data-sy-sheet="" data-sy-name="Builder preview">
         <div className="sy-wrap ad-build-head">

@@ -21,3 +21,8 @@
   .ad-build-frame { margin-top: 30px; padding-inline: max(12px, calc(var(--sy-gut) * 0.6)); }
   .ad-wait { min-height: 1500px; }
 }
+
+/* hero: the desk painting with one record card over its lower right */
+.ad-desk { position: relative; padding-bottom: clamp(28px, 4vw, 56px); }
+.ad-desk-card { position: absolute; right: clamp(24px, 5vw, 72px); bottom: 0; width: min(320px, 62%); }
+@media (max-width: 700px) { .ad-desk { padding-bottom: 0; } .ad-desk-card { position: relative; width: auto; margin-top: -48px; } }

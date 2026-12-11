@@ -1,0 +1,4 @@
+/* The roadmap link that ends a page's one availability sentence. */
+.sy .ap-go { display: inline; white-space: normal; font-weight: 550; color: color-mix(in srgb, var(--sy-blue) 82%, #000); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--sy-blue) 35%, transparent); text-underline-offset: 3px; }
+.sy .ap-go svg { display: inline; vertical-align: -1px; margin-left: 4px; }
+.sy .ap-go:hover { text-decoration-color: currentColor; }

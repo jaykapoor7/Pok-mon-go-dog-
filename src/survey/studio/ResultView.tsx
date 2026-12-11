@@ -111,8 +111,10 @@ function Group({ value, dict, path, depth, onPin }: { value: Record<string, unkn
             return (
               <div key={k}>
                 <dt>{label}</dt>
-                <dd className={typeof v === "string" && v.length > 14 ? "is-text" : ""}>{sayValue(v, f)}</dd>
-                {onPin && typeof v === "number" ? <button type="button" className="st-btn is-quiet is-icon is-sm" aria-label={`Pin ${label} to a dashboard as a figure`} title="Pin as a figure" onClick={() => onPin(p, label)}><Pin size={14} aria-hidden /></button> : null}
+                <dd className={typeof v === "string" && v.length > 14 ? "is-text" : ""}>
+                  {sayValue(v, f)}
+                  {onPin && typeof v === "number" ? <button type="button" className="st-btn is-quiet is-icon is-sm" aria-label={`Pin ${label} to a dashboard as a figure`} title="Pin as a figure" onClick={() => onPin(p, label)}><Pin size={14} aria-hidden /></button> : null}
+                </dd>
               </div>
             );
           })}

@@ -8,7 +8,7 @@ import type { CSSProperties } from "react";
 import { PROJECTS, STATUS_LABEL, type Status } from "@/sp4/research/catalogue";
 import { Btn, FxCta, FxHero, FxPage, FxSec, Go, Wrap } from "../fx/parts";
 import { Scene } from "../fx/Scene";
-import { Availability } from "./ap-kit";
+import { Availability } from "./avail";
 import { Rows } from "./cw";
 import { RsAnatomy } from "./rs-anatomy";
 import { RsChart } from "./rs-chart";

@@ -14,9 +14,8 @@
    it. Every number on a card is demonstration data and says so.
    ════════════════════════════════════════════════════════════════════ */
 
-import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowRight, Check, Sparkle, TriangleAlert } from "lucide-react";
+import { Check, Sparkle, TriangleAlert } from "lucide-react";
 import banyan from "../art/banyan.json";
 import centre from "../art/centre.json";
 import farm from "../art/farm.json";
@@ -218,10 +217,7 @@ export function ApWork({ title, lede, steps, foot, id = "work" }: { title: strin
   );
 }
 
-/** The page's one availability statement, with the link to the roadmap. */
-export function Availability({ children }: { children: ReactNode }) {
-  return <>{children} <Link href="/roadmap" className="ap-go">Availability by feature is on the roadmap<ArrowRight size={13} aria-hidden /></Link></>;
-}
+export { Availability } from "./avail";
 
 /** The availability statement as its own short band, for the page that keeps the layered scene. */
 export function ApNote({ children, more }: { children: ReactNode; more?: ReactNode }) {

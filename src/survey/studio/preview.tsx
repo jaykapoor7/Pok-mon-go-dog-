@@ -104,7 +104,7 @@ export function SqlExample() {
     <div ref={ref} className="st st-pv-sql">
       <div className="st-pv-card">
         <p className="st-pv-cap"><Database size={13} aria-hidden />Query<em>Sample data</em></p>
-        <pre><code>{ok?.sql ?? "SELECT …"}</code></pre>
+        <pre tabIndex={0} aria-label="The query"><code>{ok?.sql ?? "SELECT …"}</code></pre>
       </div>
       {ok ? (
         <>
@@ -128,7 +128,7 @@ export function ModelExample() {
   return (
     <div className="st st-pv-model">
       <div className="st-pv-card">
-        <p className="st-pv-cap"><Cpu size={13} aria-hidden />{run.spec.name}<em>Example input</em></p>
+        <h3 className="st-pv-cap"><Cpu size={13} aria-hidden />{run.spec.name}<em>Example input</em></h3>
         <p className="st-pv-q">{run.spec.question}</p>
         <ResultView output={run.output} spec={run.spec} />
         <p className="st-pv-foot">Version {run.version} · {run.spec.method.name}</p>

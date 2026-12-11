@@ -98,3 +98,9 @@
   .pfu-kj-tasks li { grid-template-columns: minmax(0, 1fr) auto; }
   .pfu-kj-tasks em { display: none; }
 }
+
+/* the capabilities heading sits beside the platform's own painting */
+.pfu-sec .pfu-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 80px); align-items: center; max-width: none; }
+.pfu-art { width: 100%; }
+@media (max-width: 860px) { .pfu-sec .pfu-head { grid-template-columns: minmax(0, 1fr); } .pfu-art { order: -1; } }
+.pfu-head > div { display: grid; gap: 14px; }

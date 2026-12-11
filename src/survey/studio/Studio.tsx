@@ -62,6 +62,7 @@ export function Studio() {
 
   return (
     <div className={`st st-shell${present ? " is-present" : ""}`} data-section={at}>
+      <h1 className="st-vh">Junewell Studio</h1>
       {present ? null : (
         <header className="st-top">
           <Link href="/" className="st-brand" aria-label="Junewell home"><Mark size={24} /><span>Studio</span></Link>

@@ -30,7 +30,7 @@ export type Platform = {
 
 export const PLATFORMS: Platform[] = [
   {
-    id: "sangam", name: "Sangam", means: "Confluence", role: "Data infrastructure", verb: "Connect data.", href: "/platforms/sangam", art: "tank",
+    id: "sangam", name: "Sangam", means: "Confluence", role: "Data integration and ontology", verb: "Data integration and ontology", href: "/platforms/sangam", art: "tank",
     line: "Ingest, integrate, structure and verify information across fragmented sources.",
     lede: "Sangam brings fragmented sources into one connected record. It resolves them to the same real-world things, keeps the origin of every value, and delivers them to each institution under its own permissions.",
     with: { takes: "Chakra and field work write into Sangam as work is done.", gives: "Sangam supplies governed records to Drishti.", kaju: "In Sangam, Kaju investigates records, finds inconsistencies and prepares corrections for a person to confirm." },
@@ -50,7 +50,7 @@ export const PLATFORMS: Platform[] = [
     ],
   },
   {
-    id: "drishti", name: "Drishti", means: "Vision", role: "Spatial and scientific intelligence", verb: "Discover intelligence.", href: "/platforms/drishti", art: "banyan",
+    id: "drishti", name: "Drishti", means: "Vision", role: "Spatial and scientific analysis", verb: "Spatial and scientific analysis", href: "/platforms/drishti", art: "banyan",
     line: "Explore spatial patterns, scientific data, relationships, models and outcomes.",
     lede: "Drishti turns connected records into maps, charts and analysis an institution can act on. Explore by place and over time, investigate what changed, and plan with the uncertainty stated.",
     with: { takes: "Drishti reads governed records from Sangam.", gives: "What Drishti finds informs the decisions Chakra carries out.", kaju: "In Drishti, Kaju builds map layers and charts, runs analytical tools and reports what it did." },
@@ -70,7 +70,7 @@ export const PLATFORMS: Platform[] = [
     ],
   },
   {
-    id: "chakra", name: "Chakra", means: "Wheel", role: "Institutional operations", verb: "Operationalise intelligence.", href: "/platforms/chakra", art: "office",
+    id: "chakra", name: "Chakra", means: "Wheel", role: "Operational applications", verb: "Operational applications", href: "/platforms/chakra", art: "office",
     line: "Translate information into institutional workflows, coordination, verification and decisions.",
     lede: "Chakra runs institutional operations end to end. Set what is to be done and on what evidence, send teams into the field, and verify every unit of work before it is accepted.",
     with: { takes: "Chakra acts on what Drishti shows.", gives: "Work done in Chakra is recorded into Sangam as it happens.", kaju: "In Chakra, Kaju checks claims against contracts, prepares packages and drafts documents for an officer." },
@@ -90,7 +90,7 @@ export const PLATFORMS: Platform[] = [
     ],
   },
   {
-    id: "kaju", name: "Kaju", means: "Our AI", role: "Artificial intelligence", verb: "Intelligence across everything.", href: "/platforms/kaju", art: "centre",
+    id: "kaju", name: "Kaju", means: "Our AI", role: "AI orchestration", verb: "AI orchestration", href: "/platforms/kaju", art: "centre",
     line: "AI that understands authorised data, prepares decisions and assists institutional execution.",
     lede: "Kaju puts AI to work across your data, maps and operations. It investigates, checks and drafts with the permissions of the person asking, cites every record, and waits for a person before anything changes.",
     with: { takes: "Kaju reads what the person asking may read, and nothing else.", gives: "What Kaju prepares becomes a change only when a person confirms it.", kaju: "Kaju is a platform of its own and the intelligence layer inside Sangam, Drishti and Chakra." },

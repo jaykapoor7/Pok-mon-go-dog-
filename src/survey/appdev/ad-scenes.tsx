@@ -8,6 +8,7 @@
 import { Poly, Ring, base, man, polyOf, top } from "../platform/pf-marks";
 import { PfScene } from "../platform/pf-scene";
 import { PfCard, PfRows } from "../platform/pf-shared";
+import { Crop } from "../fx/parts";
 
 const F = man("farm");
 export function AdFarm() {
@@ -27,5 +28,24 @@ export function AdFarm() {
           ]} />
         </PfCard>
       } />
+  );
+}
+
+/* The hero: the field-office desk, with one record as the review queue holds it. */
+export function AdDesk() {
+  return (
+    <div className="ad-desk">
+      <Crop art="desk" focus={[0.5, 0.5]} zoom={1.04} ratio="15 / 11" />
+      <div className="ad-desk-card">
+        <PfCard title="Premises inspection" sub="REC-0042, Block C dairy" tag={<em className="pf-demo">Sample data</em>}>
+          <PfRows rows={[
+            ["Collect", "Inspector, offline", "ok"],
+            ["Review", "Coordinator, done", "ok"],
+            ["Approve", "Waiting for the veterinarian", "warn"],
+            ["Report", "Record extract"],
+          ]} />
+        </PfCard>
+      </div>
+    </div>
   );
 }

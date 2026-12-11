@@ -7,7 +7,7 @@
 
 import { Check, TriangleAlert } from "lucide-react";
 import { FxCta, FxHero, FxPage, FxSec, FxWindow, Btn, Go, Wrap } from "../fx/parts";
-import { Availability } from "./ap-kit";
+import { Availability } from "./avail";
 import { Scene, thing } from "../fx/Scene";
 import { CLAIMS, EVIDENCE, FLAGGED, PACKAGE, PASSING, RATE, rupees } from "../story";
 import { bend } from "./ph-bend";

@@ -174,10 +174,10 @@ const PF_TILE: Record<PlatformId, { art: ArtName; focus: [number, number]; zoom:
   kaju: { art: "centre", focus: [0.5, 0.5], zoom: 1.5 },
 };
 const PF_LINE: Record<PlatformId, string> = {
-  sangam: "Connect every source into one governed record.",
-  drishti: "See it by place and over time. Find what changed.",
-  chakra: "Plan the work, run it, and verify it was done.",
-  kaju: "Put AI to work on your own data, with people in control.",
+  sangam: "Ingests files and registers, resolves rows to shared entities and keeps the source of every value.",
+  drishti: "Draws records as maps and time series and runs versioned models on them.",
+  chakra: "Runs field collection, workflows, approvals and verification against the same record.",
+  kaju: "Queries, analyses and drafts through the product's tools, with the asker's permissions.",
 };
 /* What each platform does to the picture, drawn over its tile: sources meeting, areas shaded, a route run, records read. */
 function Motif({ id }: { id: PlatformId }) {

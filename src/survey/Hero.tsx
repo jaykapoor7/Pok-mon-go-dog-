@@ -260,10 +260,10 @@ export function Hero() {
    layer and moves the camera to where that layer is busiest.
    ════════════════════════════════════════════════════════════════════ */
 const STORY: { id: "sangam" | "drishti" | "chakra" | "kaju"; verb: string; body: string; href: string }[] = [
-  { id: "sangam", verb: "Connect data.", body: "Sangam ingests files, registers and field records, resolves them to shared entities and keeps the source of every value.", href: "/platforms/sangam" },
-  { id: "drishti", verb: "Discover intelligence.", body: "Drishti maps and analyses those records, runs statistical and spatial models on them and reports the uncertainty of each result.", href: "/platforms/drishti" },
-  { id: "chakra", verb: "Operationalise intelligence.", body: "Chakra turns results into assigned work: field tasks, approvals and verification, all recorded against the same entities.", href: "/platforms/chakra" },
-  { id: "kaju", verb: "Intelligence across everything.", body: "Kaju answers questions over the data a user is authorised to see, runs models and drafts plans for a person to confirm.", href: "/platforms/kaju" },
+  { id: "sangam", verb: "Data integration and ontology", body: "Sangam ingests files, registers and field records, resolves them to shared entities and keeps the source of every value.", href: "/platforms/sangam" },
+  { id: "drishti", verb: "Spatial and scientific analysis", body: "Drishti maps and analyses those records, runs statistical and spatial models on them and reports the uncertainty of each result.", href: "/platforms/drishti" },
+  { id: "chakra", verb: "Operational applications", body: "Chakra turns results into assigned work: field tasks, approvals and verification, all recorded against the same entities.", href: "/platforms/chakra" },
+  { id: "kaju", verb: "AI orchestration", body: "Kaju answers questions over the data a user is authorised to see, runs models and drafts plans for a person to confirm.", href: "/platforms/kaju" },
 ];
 
 export function CityStory() {

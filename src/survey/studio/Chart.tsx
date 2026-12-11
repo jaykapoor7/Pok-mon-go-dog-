@@ -2,7 +2,7 @@
 
 /* A bar or line chart of one aggregate by one column. The same component draws charts in SQL results and on dashboards. */
 
-import { useMemo } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { niceMax, ticks } from "../explorer/data";
 import { aggLabel, blank, colIndex, column, fmtNum, num } from "./data";
 import type { Agg, Cell, Column, Loaded } from "./model";
@@ -40,21 +40,32 @@ export function series(ds: Loaded, x: string, y: string | null, agg: Agg, kind: 
 
 export function Chart({ ds, x, y, agg, kind, height = 260 }: { ds: Loaded; x: string; y: string | null; agg: Agg; kind: "bar" | "line"; height?: number }) {
   const s = useMemo(() => series(ds, x, y, agg, kind), [ds, x, y, agg, kind]);
+  /* The drawing is laid out at the width it is shown at, so its labels stay the same size on a phone and on a wide tile. */
+  const [W, setW] = useState(640);
+  const seen = useRef<ResizeObserver | null>(null);
+  const fig = useCallback((el: HTMLElement | null) => {
+    seen.current?.disconnect();
+    seen.current = null;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(([e]) => { const w = Math.round(Math.max(260, Math.min(960, e.contentRect.width))); setW((was) => (Math.abs(was - w) > 4 ? w : was)); });
+    ro.observe(el);
+    seen.current = ro;
+  }, []);
   if (!s) return <p className="st-chart-none">Choose the columns to chart.</p>;
   if (!s.points.length) return <p className="st-chart-none">There is nothing to draw: no row has a value in both columns.</p>;
-  const W = 640, H = height, L = 52, R = 12, T = 12, B = 54;
+  const H = height, L = 52, R = 12, T = 12, B = 54;
   const lo = Math.min(0, ...s.points.map((p) => p.v));
   const max = niceMax(Math.max(...s.points.map((p) => p.v), 0) - lo) + lo;
   const tk = ticks(max - lo, 4).map((t) => t + lo);
   const Y = (v: number) => T + (H - T - B) * (1 - (v - lo) / (max - lo || 1));
   const n = s.points.length, band = (W - L - R) / n;
   const X = (i: number) => L + band * (i + 0.5);
-  const every = Math.ceil(n / 8);
+  const every = Math.ceil(n / Math.max(3, Math.floor((W - L - R) / 72)));
   const cut = (t: string) => (t.length > 14 ? `${t.slice(0, 13)}…` : t);
   const top = [...s.points].sort((a, b) => b.v - a.v)[0];
   const desc = `${s.yLabel} by ${s.xLabel.toLowerCase()}, ${n} ${n === 1 ? "value" : "values"}. Highest: ${top.x}, ${fmtNum(top.v)}.`;
   return (
-    <figure className="st-chart">
+    <figure className="st-chart" ref={fig}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={desc}>
         {tk.map((t) => <g key={t}><line x1={L} x2={W - R} y1={Y(t)} y2={Y(t)} className="st-chart-grid" /><text x={L - 8} y={Y(t)} dy="0.34em" textAnchor="end" className="st-chart-tick">{fmtNum(t)}</text></g>)}
         {kind === "bar"

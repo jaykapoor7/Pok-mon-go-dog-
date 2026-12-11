@@ -8,7 +8,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { fieldPartnerStrip } from "@/sp3/customers";
 import { Btn, FxCta, FxHero, FxPage } from "../fx/parts";
-import { Availability } from "./ap-kit";
+import { Availability } from "./avail";
 import "./vs.css";
 
 const DOMAINS: { name: string; href: string; line: string }[] = [

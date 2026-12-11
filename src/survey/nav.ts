@@ -24,18 +24,18 @@ export const MENUS: NavMenu[] = [
     id: "platforms", label: "Platforms",
     cols: [
       { title: "Data and intelligence", links: [
-        { href: "/platforms/sangam", label: "Sangam", hint: "Connect data" },
-        { href: "/platforms/drishti", label: "Drishti", hint: "Discover intelligence" },
+        { href: "/platforms/sangam", label: "Sangam", hint: "Data integration and ontology" },
+        { href: "/platforms/drishti", label: "Drishti", hint: "Spatial and scientific analysis" },
       ] },
       { title: "Operations and AI", links: [
-        { href: "/platforms/chakra", label: "Chakra", hint: "Operationalise intelligence" },
-        { href: "/platforms/kaju", label: "Kaju", hint: "Intelligence across everything" },
+        { href: "/platforms/chakra", label: "Chakra", hint: "Operational applications" },
+        { href: "/platforms/kaju", label: "Kaju", hint: "AI orchestration" },
       ] },
       { title: "One foundation", links: [
         { href: "/platform", label: "Platform architecture", hint: "One ontology, identity and permission model" },
       ] },
     ],
-    aside: { art: "banyan", line: "Four platforms share one data model, identity system and permission model.", href: "/platform", cta: "See how they fit together" },
+    aside: { art: "loom", line: "Four platforms share one data model, identity system and permission model.", href: "/platform", cta: "See how they fit together" },
   },
   {
     id: "capabilities", label: "Capabilities",
@@ -50,7 +50,7 @@ export const MENUS: NavMenu[] = [
         { href: "/gallery", label: "Data gallery", hint: "Interactive datasets, maps, analyses and models" },
       ] },
     ],
-    aside: { art: "lab", line: "The workspace opens in the browser with sample data or your own file.", href: "/studio", cta: "Try Junewell" },
+    aside: { art: "bench", line: "The workspace opens in the browser with sample data or your own file.", href: "/studio", cta: "Try Junewell" },
   },
   {
     id: "industries", label: "Industries",
@@ -69,10 +69,10 @@ export const MENUS: NavMenu[] = [
     cols: [
       { title: "In the field", links: [
         { href: "/our-work", label: "Current deployments", hint: "Animal health and rabies prevention" },
-        { href: "/customers", label: "Case studies", hint: "Partner programmes, from their own records" },
+        { href: "/customers", label: "Case studies", hint: "Partner programmes and their recorded figures" },
       ] },
       { title: "Science", links: [
-        { href: "/research", label: "Research and partnerships", hint: "Governed datasets and a place to work on them" },
+        { href: "/research", label: "Research and partnerships", hint: "Dataset catalogue and access requests" },
       ] },
     ],
     aside: { art: "plot", line: "Programmes running on Junewell today, and what their records make possible.", href: "/our-work", cta: "Where we are at work" },
@@ -89,12 +89,12 @@ export const MENUS: NavMenu[] = [
         { href: "/roadmap", label: "Product roadmap", hint: "Availability by feature" },
       ] },
       { title: "Company", links: [
-        { href: "/our-story", label: "About Junewell", hint: "Who we are and how we work" },
-        { href: "/vision", label: "Vision", hint: "Where the infrastructure goes" },
+        { href: "/our-story", label: "About Junewell", hint: "The company and its history" },
+        { href: "/vision", label: "Vision", hint: "Domains the infrastructure is intended for" },
         { href: "/contact", label: "Contact", hint: "Partnerships, pilots and questions" },
       ] },
     ],
-    aside: { art: "tank", line: "Where the infrastructure is going over the next few years.", href: "/vision", cta: "Read the vision" },
+    aside: { art: "lantern", line: "The domains Junewell is built for.", href: "/vision", cta: "Read the vision" },
   },
 ];
 

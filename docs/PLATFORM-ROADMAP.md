@@ -1,5 +1,7 @@
 # Junewell platform: capability audit and roadmap
 
+> Website availability detail: the public per-feature state (in the product, on this site, in build, planned, research) and the Now / Next / Later horizons are published on `/roadmap` from `src/survey/roadmap/features.ts`. The marketing pages carry no per-feature status; each links to `/roadmap` with one sentence. When a state changes here, change it in that file too.
+
 Written 10 December 2026. Sources: a read-only audit of this repository, and a study of felt.com (home, platform, Felt AI, cloud sources, gallery) and palantir.com (Foundry, AIP, offerings, health, model integration and Model Studio documentation).
 
 ## 1. Direction

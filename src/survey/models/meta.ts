@@ -16,7 +16,7 @@ export const FAMILY_LINE: Record<Family, string> = {
 };
 
 /** The single painted slot on the library page. A dedicated modelling illustration replaces `lab` when it is registered. */
-export const HERO_ART: { art: ArtName; focus: [number, number]; zoom: number } = { art: "lab", focus: [0.5, 0.5], zoom: 1.08 };
+export const HERO_ART: { art: ArtName; focus: [number, number]; zoom: number } = { art: "bench", focus: [0.5, 0.5], zoom: 1.04 };
 
 /** Where a model runs, in one plain line. */
 export function whereItRuns(spec: ModelSpec): string {

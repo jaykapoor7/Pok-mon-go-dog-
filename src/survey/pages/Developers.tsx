@@ -5,7 +5,7 @@
    File shapes follow src/lib/files. */
 
 import { FxCta, FxHero, FxPage, FxPoints, FxSec, Btn, Go, Wrap } from "../fx/parts";
-import { Availability } from "./ap-kit";
+import { Availability } from "./avail";
 import { DvFiles } from "./dv-files";
 import { DvRoles } from "./dv-roles";
 import "./dv.css";
