@@ -28,7 +28,7 @@ export function AppDevPage() {
           <div className="pf-copy">
             <h2 id="ad-build-h" className="pf-h2">Builder preview</h2>
             <p className="pf-lede">Choose a template, then change its fields, steps and approvers. The form and the review queue follow each change, and the report is generated from the records that pass review.</p>
-            <p className="ad-note">The preview runs in your browser on sample data and is not saved or sent to a server. In the product today, forms and workflows are fixed templates. <Link href="/roadmap" className="pf-parts-go">Availability by feature is on the roadmap</Link>.</p>
+            <p className="ad-note">The preview runs in your browser on sample data and is not saved or sent to a server. In the product today, forms and workflows are fixed templates. <Link href="/roadmap" className="pf-parts-go">Availability by feature is on the roadmap</Link></p>
           </div>
         </div>
         <div className="sy-wrap ad-build-frame"><BuilderBlock /></div>

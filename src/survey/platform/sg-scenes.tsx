@@ -22,106 +22,8 @@ import { Check, Lock } from "lucide-react";
 import { StageMark } from "../PlatformBits";
 import { CLAIMS, DOG, RATE, rupees } from "../story";
 import { Dot, Flow, Line, Poly, Ring, arc, at, base, man, polyOf, top } from "./pf-marks";
-import { vignettes } from "./pf-next";
 import { PfNext, PfScene, PfStory, useOnScreen } from "./pf-scene";
 import { PfCard, PfRows, ShownHere } from "./pf-shared";
-
-/* ── Hero: four sources, one record ─────────────────────────────────── */
-const W = man("world");
-const SUBJ = base(W, "d-bridge-1");
-const SRC: { id: string; name: string; tip: [number, number] }[] = [
-  { id: "hospital", name: "Hospital register", tip: top(W, "hospital", 12) },
-  { id: "vetcentre", name: "Surgery register", tip: top(W, "vetcentre", 4) },
-  { id: "office", name: "Claim sheet", tip: top(W, "office", 10) },
-  { id: "market", name: "Field photo", tip: top(W, "market", 6) },
-];
-
-export function SgHero() {
-  const paths = SRC.map((s) => arc(base(W, s.id), SUBJ, s.id === "market" ? 0.16 : 0.24));
-  return (
-    <PfScene art="world" eager ratio={[1.1, 0.98]} cardAt="br" sizes="(max-width: 960px) 200vw, 1500px"
-      label="A painted city, its hospital, government office, veterinary centre and market street. A line runs from each to one animal by the bridge, where four sources join one record."
-      cams={[[1720, 880, 1420]]} camsPhone={[[1682, 840, 1300]]}
-      layers={[<>
-        {SRC.map((s, k) => <Ring key={s.id} c={base(W, s.id)} r={30} i={k} />)}
-        {paths.map((d, k) => <Line key={k} d={d} i={k} />)}
-        {paths.map((d, k) => <Flow key={`f${k}`} d={d} i={k} />)}
-        <Ring c={SUBJ} r={70} i={6} />
-        <Ring c={SUBJ} r={26} i={7} fill />
-      </>]}
-      pins={[...SRC.map((s, k) => ({ at: s.tip, text: s.name, i: k })), { at: [SUBJ[0], SUBJ[1] - 30], text: DOG.id, tone: "pf" as const, i: 5 }]}
-      card={
-        <PfCard title={<span className="sy-code">{DOG.id}</span>} className="sg-rec" sub="One record, four sources">
-          <PfRows rows={[
-            ["Field photo", "Seen 28 Aug, 6:58 am"],
-            ["Hospital register", "Bite report, to confirm", "warn"],
-            ["Surgery register", "Sterilised 2 Sep"],
-            ["Claim sheet", `${CLAIMS[3].ref}, ${rupees(RATE)}`],
-          ]} />
-          <p className="pf-card-foot"><span>Each value names its source</span></p>
-        </PfCard>
-      } />
-  );
-}
-
-/* ── What it does: four capabilities on the ward ────────────────────── */
-const V = man("ward");
-const DOGP = base(V, "d-banyan-1");
-const LINKS: { id: string; name: string; when: string; who: string; tone?: "warn" }[] = [
-  { id: "team-1", name: "Field visit", when: "28 Aug", who: "Field team" },
-  { id: "hospital", name: "Bite report", when: "30 Aug", who: "Hospital", tone: "warn" },
-  { id: "abc", name: "Sterilised", when: "2 Sep", who: "Birth control centre" },
-  { id: "office", name: CLAIMS[3].ref, when: "30 Sep", who: "Ward office" },
-];
-
-export function SgStory() {
-  const reg = top(V, "abc", 20), mid = [(base(V, "abc")[0] + DOGP[0]) / 2 + 60, (base(V, "abc")[1] + DOGP[1]) / 2];
-  return (
-    <PfStory id="does" eyebrow="What it does" title="One record from many sources."
-      lede="Four capabilities, the same in any field, turn what institutions already keep into one governed record."
-      note={<ShownHere />}
-      steps={[
-        { name: "Ingest", line: "Registers, spreadsheets, photos and lab exports come in as they are.", card: (
-          <PfCard title="Read in" sub="Four sources, each as it is kept">
-            <PfRows rows={[["Surgery register", "Paper, 214 lines"], ["Hospital register", "Paper, 38 lines"], ["Claim sheets", "Spreadsheet, 3 sheets"], ["Field photos", "Phone, 96 photos"]]} />
-            <p className="pf-card-foot"><span>Every value keeps the line it came from</span></p>
-          </PfCard>) },
-        { name: "Resolve", line: "The same animal written down twice is recognised, and a person confirms it.", card: (
-          <PfCard title="Suggested match" tag={<StageMark stage="research" />} sub="Register, line 3, and a field record, 28 Aug">
-            <PfRows rows={[["Coat", <><Check size={12} className="pf-ok" aria-hidden />Brown, white chest</>, "ok"], ["Sex and age", <><Check size={12} className="pf-ok" aria-hidden />Female, adult</>, "ok"], ["Place", <><Check size={12} className="pf-ok" aria-hidden />The banyan</>, "ok"], ["Ear-notch photo", "Not in the register", "none"]]} />
-            <p className="pf-card-note"><b>3 of 4 signals agree.</b> Nothing is joined until a coordinator decides. Merging by a person works today.</p>
-          </PfCard>) },
-        { name: "Link", line: "Animals, events, places and institutions join into one history.", card: (
-          <PfCard title={<span className="sy-code">{DOG.id}</span>} sub="One history, four institutions">
-            <ul className="pf-list">{LINKS.map((l) => <li key={l.id} className={l.tone ? "is-warn" : undefined}><time>{l.when}</time><span>{l.name}</span><small>{l.who}</small></li>)}</ul>
-          </PfCard>) },
-        { name: "Govern", line: "Each institution opens only what it is allowed to, and every value keeps its source.", card: (
-          <PfCard title="Viewing as the hospital" sub="The same record, opened by one institution">
-            <PfRows rows={[["Animal", "Dog, female, adult", "ok"], ["Rabies vaccine", DOG.vaccinated, "ok"], ["Bite report", "30 Aug, to confirm", "ok"], ["Field visit", <><Lock size={11} aria-hidden />Not open</>, "shut"], ["Claim", <><Lock size={11} aria-hidden />Not open</>, "shut"]]} />
-            <p className="pf-card-foot"><span><b>3 of 5</b> fields open. The record does not change.</span></p>
-          </PfCard>) },
-      ]}
-      scene={{
-        art: "ward", ratio: [1.28, 1.02], sizes: "(max-width: 960px) 220vw, 1600px", cardAt: "br",
-        label: "The painted ward. Each capability adds its own layer: the places where sources are kept, a suggested match, the links of one animal's history, and what the hospital may open.",
-        cams: [[1240, 930, 1900], [1240, 980, 1150], [1160, 900, 1500], [1300, 980, 1900]],
-        camsPhone: [[1160, 820, 1700], [1140, 950, 900], [1158, 860, 1300], [1290, 860, 1600]],
-        layers: [
-          <>{["abc", "hospital", "office"].map((id, k) => <Poly key={id} pts={polyOf(V, id)} i={k} />)}<Ring c={base(V, "team-1")} r={34} i={3} /></>,
-          <><Ring c={base(V, "abc")} r={40} /><Ring c={DOGP} r={30} i={1} /><Line d={arc(base(V, "abc"), DOGP, 0.32)} dash /></>,
-          <>{LINKS.map((l, k) => <Line key={l.id} d={arc(DOGP, base(V, l.id), 0.22)} i={k} w="thin" />)}{LINKS.map((l, k) => <Dot key={`d${l.id}`} c={base(V, l.id)} r={11} i={k + 2} />)}<Ring c={DOGP} r={26} fill i={1} /></>,
-          <><Poly pts={polyOf(V, "hospital")} dash={false} /><Poly pts={polyOf(V, "office")} tone="mute" i={1} /><Poly pts={polyOf(V, "abc")} tone="mute" i={2} /></>,
-        ],
-        pins: [
-          { at: top(V, "abc", 30), text: "Surgery register", l: 0 }, { at: top(V, "hospital", 40), text: "Hospital register", l: 0 },
-          { at: top(V, "office", 20), text: "Claim sheets", l: 0 }, { at: top(V, "team-1", 10), text: "Field photos", l: 0 },
-          { at: [reg[0] - 120, reg[1] + 70], text: "Register, line 3", tone: "pf", l: 1, below: true }, { at: [DOGP[0], DOGP[1] - 26], text: "Field record, 28 Aug", tone: "pf", l: 1 }, { at: mid, text: "Same animal?", tone: "pf", l: 1, below: true },
-          { at: [DOGP[0], DOGP[1] - 22], text: DOG.id, tone: "pf", l: 2 },
-          { at: top(V, "hospital", 40), text: "Viewing as: the hospital", tone: "pf", l: 3 }, { at: [base(V, "office")[0] + 130, top(V, "office", 10)[1]], text: <><Lock size={10} aria-hidden />Claims: closed</>, l: 3 },
-        ],
-      }} />
-  );
-}
 
 /* ── At work today: the centre's own register, read in ──────────────── */
 const C = man("centre");
@@ -178,13 +80,4 @@ export function SgToday() {
       pins={[{ at: top(C, "abc", 70), text: "Animal birth control centre", tone: "name" }, { at: top(C, "vet", 12), text: "Surgery register, kept here", tone: "pf" }]}
       card={<Register />} />
   );
-}
-
-/* ── Where it goes next ─────────────────────────────────────────────── */
-export function SgNext() {
-  return <PfNext items={vignettes({
-    livestock: { tag: "Emerging", pin: "Herd register", line: "A herd register and a laboratory's results could resolve to the same animals, each value naming its source." },
-    health: { tag: "Emerging", pin: "Batch 0417", line: "Vaccine batches could be followed from store to clinic, with every temperature reading attached." },
-    research: { tag: "Research opportunity", pin: "Three datasets, one study", line: "Datasets held by several institutions could be studied together, each under its owner's rules." },
-  })} />;
 }

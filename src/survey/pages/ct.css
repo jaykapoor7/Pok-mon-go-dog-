@@ -91,3 +91,5 @@
   .ctp-box .s4-form-grid, .ctp-box .ct-pair { grid-template-columns: minmax(0, 1fr); }
   .sy .ctp-tabs a { padding: 0 12px; }
 }
+/* the routes as plain links, without pictures */
+.sy .ctp-routes.is-plain a { grid-template-columns: minmax(0, 1fr); padding: 18px 20px; }

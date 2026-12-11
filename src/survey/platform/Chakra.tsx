@@ -15,7 +15,7 @@ export function ChakraPage() {
     <PfPage pf="chakra" title="Operational applications"
       lede="Chakra runs the work an institution assigns, checks and signs off: field collection, task workflows, approvals, verification against contract terms and reporting."
       visual={<CkWindow />}
-      does={{ title: "What Chakra does", lede: "Every step writes to the same records Sangam governs, so a report is generated from the work and is not typed up after it." }}
+      does={{ title: "What Chakra does", lede: "Every step writes to the same records Sangam governs, so a report is generated directly from the recorded work." }}
       caps={[
         { name: "Field collection", line: "Field staff record visits on a phone with photographs, location and time. Records are encrypted on the device, queued while there is no signal and sent once through an idempotent sync." },
         { name: "Workflows", line: "Tasks, handoffs, work zones and missions move through defined states, and the database enforces which transitions are allowed." },

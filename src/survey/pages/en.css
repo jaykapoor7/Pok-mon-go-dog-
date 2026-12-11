@@ -198,3 +198,7 @@
 }
 @media (max-width: 420px) { .en-ct-parts { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .en-cn .en-cn-wire .is-pulse { animation: none !important; } }
+
+/* the hero's work-order window, and the one availability line */
+.en-win .fx-win-body { padding: 0 4px 6px; }
+.en-avail { margin: clamp(22px, 2.6vw, 34px) 0 0; padding-top: 18px; border-top: 1px solid var(--sy-line); font: 400 0.9375rem/1.55 var(--sy-sans); color: var(--sy-ink-2); max-width: 62em; }

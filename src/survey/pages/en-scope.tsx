@@ -2,8 +2,7 @@
 
 /* How a first engagement is scoped. Three choices (one operation, the
    sources that exist today, who should see it first) write a short
-   scope note as they are made. It commits nobody to anything: it is the
-   conversation a design partnership starts with. */
+   scope note as they are made. */
 
 import Link from "next/link";
 import { useState } from "react";
@@ -40,15 +39,14 @@ export function EnScope() {
         </fieldset>
       </div>
       <article className="en-sc-note" aria-live="polite">
-        <Crop art="banyan" focus={[0.62, 0.42]} zoom={1.25} ratio="7 / 2" />
         <div>
           <p className="en-sc-k">Scope note, first engagement</p>
           <h3>{o.name}, across a few of your sites</h3>
           <ul>
-            <li><b>Connect</b><span>{src.length ? `${list(src)}, read in and labelled by source.` : "Nothing yet. We start with capture in the field."}</span></li>
-            <li><b>Run</b><span>One team records {o.noun} in the field, with the evidence each one needs.</span></li>
-            <li><b>See</b><span>{WHO[who]} {who === 0 ? "sees" : "see"} {o.view}.</span></li>
-            <li><b>Agree first</b><span>Scope, roles, what success means and price, before any work begins.</span></li>
+            <li><b>Sources</b><span>{src.length ? `${list(src)}, imported and labelled by source.` : "No existing source, so the engagement starts with field capture."}</span></li>
+            <li><b>Field work</b><span>One team records {o.noun} in the field, with the evidence each one needs.</span></li>
+            <li><b>Review</b><span>{WHO[who]} {who === 0 ? "sees" : "see"} {o.view}.</span></li>
+            <li><b>Agree first</b><span>Scope, roles, success measure and price.</span></li>
           </ul>
           <Link className="sy-btn is-ink" href={`/demo?type=demo`} prefetch={false}>Talk through this scope<ArrowRight size={16} aria-hidden /></Link>
         </div>

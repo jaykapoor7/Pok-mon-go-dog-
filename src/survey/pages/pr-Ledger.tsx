@@ -17,7 +17,7 @@ type Entry = { date: string; lane: "operator" | "kaju" | "office"; verb: string;
 const N = CLAIMS.length;
 const LEDGER: Entry[] = [
   { date: "1 Oct", lane: "operator", verb: "Submitted", what: `${PACKAGE.ref}, ${N} claims`, who: "A. Thomas, coordinator", accepted: 0, open: N },
-  { date: "1 Oct", lane: "kaju", verb: "Checked", what: `Eight checks a claim. ${PASSING} pass, ${N - PASSING} flagged.`, who: "Kaju, for the officer", accepted: 0, open: N },
+  { date: "1 Oct", lane: "kaju", verb: "Checked", what: `Eight checks on each claim: ${PASSING} pass and ${N - PASSING} are flagged`, who: "Kaju, for the officer", accepted: 0, open: N },
   { date: "3 Oct", lane: "office", verb: "Accepted", what: `The ${PASSING} claims that pass`, who: "R. Nair, reviewing officer", accepted: PASSING, open: N - PASSING },
   { date: "3 Oct", lane: "office", verb: "Queried and returned", what: "ABC-0927 queried. ABC-0924 and ABC-0931 returned.", who: "R. Nair, reviewing officer", accepted: PASSING, open: N - PASSING },
   { date: "5 Oct", lane: "operator", verb: "Answered", what: `ABC-0927 corrected to ${rupees(RATE)}`, who: "A. Thomas, coordinator", accepted: PASSING, open: N - PASSING },
@@ -62,7 +62,7 @@ export function PrLedger() {
           </li>
         ))}
         <li className="is-out" style={{ ["--i" as string]: LEDGER.length }}>
-          <div><time>Later</time><b>Paid</b><span>In the office&apos;s own system. Not recorded here.</span></div>
+          <div><time>Later</time><b>Paid</b><span>In the office&apos;s treasury system</span></div>
           <i aria-hidden />
         </li>
       </ol>

@@ -208,3 +208,6 @@
   .rs-ac-card { position: static; width: auto; }
   .rs-ac-rail span { font-size: 0.875rem; }
 }
+/* the four release steps, and the page's one availability line */
+.rs-steps { margin-top: clamp(24px, 3vw, 40px); }
+.rs-avail { margin: clamp(22px, 2.6vw, 34px) 0 0; padding-top: 18px; border-top: 1px solid var(--sy-line); font: 400 0.9375rem/1.55 var(--sy-sans); color: var(--sy-ink-2); max-width: 62em; }

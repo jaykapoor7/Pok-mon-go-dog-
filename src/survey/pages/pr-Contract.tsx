@@ -72,7 +72,7 @@ export function PrContract() {
       <div className="pr-doc-contract">
         <p className="pr-doc-kind">Contract</p>
         <h3>Animal birth control programme</h3>
-        <p className="pr-doc-parties">Ward office and the operator it funds. One ward, one year.</p>
+        <p className="pr-doc-parties">Between a ward office and the operator it funds, for one ward and one year.</p>
         <ol>
           {CLAUSES.map((c, i) => (
             <li key={c.n}>
@@ -99,7 +99,7 @@ export function PrContract() {
             </li>
           ); })}
         </ol>
-        <p className="pr-doc-sum"><b>{CHECKS.length - 1} of {CHECKS.length} pass.</b> The claim waits for the reviewing officer with the reason attached.</p>
+        <p className="pr-doc-sum"><b>{CHECKS.length - 1} of {CHECKS.length} checks pass.</b> The claim goes to the reviewing officer with the failed check attached.</p>
       </div>
 
       {lines.length ? (

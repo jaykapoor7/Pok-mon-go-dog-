@@ -16,12 +16,12 @@ import { EVIDENCE, RATE, rupees } from "../story";
 const STEPS = ["Submitted", "Flagged", "Resolved"];
 const EV_ICON = [Camera, FileText, Camera, Camera, MapPin];
 const CASES: { id: string; title: string; line: string; said: string[] }[] = [
-  { id: "photo", title: "A missing photograph", line: "Five pieces of evidence are required. The check names the one that is absent.",
-    said: ["ABC-0924 arrives with four of its five pieces.", "Release photo is not on record. The officer returns it with a note Kaju drafted.", "The operator adds the photo. Five of five on record."] },
-  { id: "amount", title: "A wrong amount", line: "Units times the contract rate is the only amount that passes.",
+  { id: "photo", title: "A missing photograph", line: "The contract requires five pieces of evidence, and the check names the absent one.",
+    said: ["ABC-0924 arrives with four of its five pieces.", "The release photo is not on record, and the officer returns the claim with a note drafted by Kaju.", "The operator adds the photo, and all five pieces are on record."] },
+  { id: "amount", title: "A wrong amount", line: "The claimed amount must equal the number of units multiplied by the contract rate.",
     said: [`ABC-0927 claims ${rupees(1800)} for one unit.`, `One unit at ${rupees(RATE)} is ${rupees(RATE)}. The claim is ${rupees(1800 - RATE)} over, and the officer queries it.`, `The operator corrects the amount to ${rupees(RATE)}.`] },
-  { id: "twice", title: "One animal, claimed twice", line: "One sterilisation for each animal, once in each package.",
-    said: ["Two claims arrive a fortnight apart.", "Both name SP-D-9T3HXA for the same procedure. The second is returned.", "The operator withdraws ABC-0931. One claim stands."] },
+  { id: "twice", title: "A duplicate claim", line: "A sterilisation can be claimed once for each animal.",
+    said: ["Two claims arrive a fortnight apart.", "Both name SP-D-9T3HXA for the same procedure, and the second is returned.", "The operator withdraws ABC-0931 and the first claim stands."] },
 ];
 
 function Stage({ id, p }: { id: string; p: number }) {
@@ -77,7 +77,7 @@ export function PrCases() {
           <h3 className="fx-h3">{c.title}</h3>
           <p className="pr-c-line">{c.line}</p>
           <p className="pr-c-said" aria-live="polite">{c.said[phase[i]]}</p>
-          <button type="button" onClick={() => run(i)}><RotateCcw size={14} aria-hidden />Play it again</button>
+          <button type="button" onClick={() => run(i)}><RotateCcw size={14} aria-hidden />Replay</button>
         </li>
       ))}
     </ul>

@@ -1,85 +1,76 @@
-/* /solutions/enterprise. The same four platforms, for any organisation
-   whose work spans many sites, teams and systems. Junewell has no
-   enterprise customers: its deployments are in animal health and public
-   programmes, with partner organisations. So this page shows the
-   technology and how it would be applied, in general operational terms,
-   says once where Junewell runs today, and invites design partners. No
-   industries, customers or figures are claimed; every panel is demo data. */
+/* /solutions/enterprise. For an organisation whose work spans several
+   sites, teams and contractors. Junewell has no enterprise customers,
+   and the page says so once, in the design-partner section. The hero is
+   a work-order list on sample data; then what can be connected today,
+   how roles, audit and export work, and how a first engagement is
+   scoped. */
 
-import Link from "next/link";
-import type { CSSProperties } from "react";
-import { arc } from "../geo";
-import { Btn, FxCta, FxDark, FxHero, FxPage, FxSec, Wrap } from "../fx/parts";
-import { Scene, thing } from "../fx/Scene";
-import { EnConnect } from "./en-connect";
+import { Btn, FxCta, FxDark, FxHero, FxPage, FxPoints, FxSec, FxWindow, Go, Wrap } from "../fx/parts";
+import { Availability } from "./ap-kit";
 import { EnControl } from "./en-control";
 import { EnScope } from "./en-scope";
+import "../platform/pf-ui.css";
 import "./en.css";
 
-const OPEN: [string, number][] = [["Site A", 3], ["Site B", 5], ["Depot", 2], ["In the field", 4]];
-const i = (n: number) => ({ "--i": n } as CSSProperties);
+type Row = [id: string, site: string, task: string, due: string, state: "open" | "returned" | "accepted", note: string];
+const ORDERS: Row[] = [
+  ["WO-1042", "Site B", "Inspect pump P-07", "3 Sep", "returned", "Returned: photograph missing"],
+  ["WO-1041", "Depot", "Monthly fire-safety check", "5 Sep", "accepted", "Verified by site manager"],
+  ["WO-1039", "Site A", "Replace filter, line 2", "6 Sep", "open", "With contractor"],
+  ["WO-1038", "Site B", "Inspect pump P-07", "28 Aug", "open", "Overdue, with field team"],
+  ["WO-1036", "Site A", "Calibrate scale 4", "9 Sep", "accepted", "Verified by site manager"],
+];
 
-function OpsCard() {
-  const total = OPEN.reduce((n, [, v]) => n + v, 0);
+function Orders() {
   return (
-    <div className="sy-card en-card">
-      <header><b>Operations today</b><span className="en-card-tag">Demo data</span></header>
-      <p className="en-card-big"><b>{total}</b><span>work orders open</span></p>
-      <ul>{OPEN.map(([n, v], k) => <li key={n}><span>{n}</span><i style={{ "--v": v / 5, "--i": k } as CSSProperties} /><b>{v}</b></li>)}</ul>
-      <p className="en-card-foot"><span>3 inspections due</span><span>2 approvals waiting</span></p>
-    </div>
+    <FxWindow title="Work orders, all sites" tag="Sample data" className="pfu en-win">
+      <table className="pfu-q">
+        <thead><tr><th scope="col">Order</th><th scope="col">Site</th><th scope="col">Due</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          {ORDERS.map(([id, site, task, due, state, note]) => (
+            <tr key={id} className={`is-${state}`}>
+              <th scope="row">{id}<small>{task}</small></th><td>{site}</td><td>{due}</td><td><i aria-hidden />{note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </FxWindow>
   );
 }
 
 export function EnterprisePage() {
   return (
     <FxPage id="enterprise">
-      <FxHero name="Enterprise" eyebrow="Junewell for enterprise"
-        title="One foundation for complex operations."
-        lede="Sites, assets, field teams and the systems that track them, connected into one record your whole organisation can see, run and ask."
-        actions={<><Btn href="#design-partner">Become a design partner</Btn><Btn href="/platform" line>How it is built</Btn></>}
-        visual={
-          <Scene art="plate" eager sizes="(max-width: 960px) 120vw, 64vw" className="en-hero" card={<OpsCard />}
-            pins={(m) => [
-              { at: [thing(m, "office").at[0], thing(m, "office").at[1] - 8], text: "Site A", tone: "id", i: 1 },
-              { at: [thing(m, "hospital").at[0], thing(m, "hospital").at[1] - 8], text: "Site B", tone: "id", i: 2 },
-              { at: [thing(m, "abc").at[0] + 60, thing(m, "abc").at[1] - 6], text: "Depot", tone: "id", i: 3 },
-              { at: [thing(m, "team-1").at[0], thing(m, "team-1").at[1] - 8], text: "Field team", i: 6 },
-              { at: [thing(m, "market").at[0] + 20, thing(m, "market").at[1] - 22], text: "Inspection due", tone: "flame", i: 8 },
-            ]}>
-            {(m) => { const van = thing(m, "van"), team = thing(m, "team-1"), mk = thing(m, "market"), bus = thing(m, "bus"), abc = thing(m, "abc"); return <>
-              <polygon className="en-fence" points={(abc.poly ?? []).map((p) => p.join(",")).join(" ")} />
-              <path className="fx-route is-blue" pathLength={1} d={arc(van.base, team.base, 0.2)} />
-              <path className="fx-route is-blue" style={i(2)} pathLength={1} d={arc(team.base, bus.base, 0.24)} />
-              <path className="fx-route is-blue" style={i(4)} pathLength={1} d={arc(team.base, mk.base, 0.22)} />
-              <ellipse className="fx-ring is-fill" style={i(2)} cx={van.base[0]} cy={van.base[1]} rx="9" ry="5.6" />
-              <ellipse className="fx-ring" style={i(6)} cx={team.base[0]} cy={team.base[1]} rx="30" ry="18.6" />
-              <ellipse className="fx-ring" style={i(10)} cx={bus.base[0]} cy={bus.base[1]} rx="26" ry="16" />
-              <ellipse className="fx-ring is-flame" style={i(14)} cx={mk.base[0]} cy={mk.base[1]} rx="30" ry="18.6" />
-            </>; }}
-          </Scene>
-        } />
+      <FxHero name="Enterprise" eyebrow="Enterprise"
+        title="Junewell for multi-site operations"
+        lede="An operations team records inspections, work orders and contractor work against the sites and assets they concern, with the photograph, location and sign-off each task requires. Managers review the same records by site, and auditors read them with their history."
+        actions={<><Btn href="#design-partner">Become a design partner</Btn><Btn href="/platform" line>Platform architecture</Btn></>}
+        visual={<Orders />} />
 
-      <FxSec name="Connected" tone="night" eyebrow="Your systems, connected" title="Every source. One record. Four ways to use it."
-        lede="Keep the systems you run. Junewell reads them into one governed record, and every map, work order and answer is built on it.">
-        <Wrap><EnConnect /></Wrap>
-        <div className="sy-wrap"><p className="fx-cap"><span>Spreadsheet and register imports run today</span><span>Connectors to other systems are built with each design partner</span></p></div>
+      <FxSec name="Sources" tone="tint" eyebrow="Sources" title="What can be connected"
+        more={<Go href="/platforms/sangam">Sangam</Go>}>
+        <Wrap>
+          <FxPoints cols={3} items={[
+            ["Spreadsheets and registers", "Excel and CSV files such as site lists, asset registers and rate cards pass through a staged import that labels every row with its file and batch."],
+            ["Field capture", "Teams record inspections on a phone with a photograph, a location and a time. Records are held on the device and synchronised when it has signal."],
+            ["Matching across sources", "Rows that carry the same identifier are resolved to one record on import, and each value keeps the source it came from."],
+          ]} />
+          <p className="en-avail"><Availability>Read-only connections to databases such as maintenance, ticketing and finance systems are planned and are built with a design partner.</Availability></p>
+        </Wrap>
       </FxSec>
 
-
-      <FxDark name="Control" eyebrow="Deployment and control" title="Your data stays yours. Here is how."
-        lede="Roles decide who opens what, every change is kept, and the whole record exports in open formats. Junewell holds no ISO 27001 or SOC 2 report and has had no external audit yet. What is in place today is drawn below."
+      <FxDark name="Control" eyebrow="Roles, audit and export" title="Roles, audit trail and export"
+        lede="An administrator assigns each member a role, and the database checks that role on every read and write. Changes are appended to a history with the person and the time, and the full record can be exported in open formats."
         more={<><Btn href="/data-governance" night line>Data governance and security</Btn></>}>
         <EnControl />
       </FxDark>
 
-      <FxSec name="Design partners" id="design-partner" eyebrow="Start as a design partner" title="Begin with one operation, not a transformation."
-        lede="Junewell runs today with partner organisations in animal health and public programmes. For other kinds of operation we work with design partners, starting narrow and proving it on real work.">
+      <FxSec name="Design partners" id="design-partner" eyebrow="Design partnership" title="Scope of a first engagement"
+        lede="Junewell is deployed in animal health and has no enterprise customers. A design partner starts with one operation at a few sites, and the scope, roles, success measure and price are agreed before work begins.">
         <Wrap><EnScope /></Wrap>
       </FxSec>
 
-
-      <FxCta title="Bring us your hardest operation." lede="Tell us where the work is scattered across sites, teams and systems. We will show you what one record would look like.">
+      <FxCta title="Describe the operation you would start with" lede="Tell us which sites, teams and systems hold the work today.">
         <Btn href="/demo">Request a demo</Btn><Btn href="/contact?subject=Design%20partner" line>Write to us</Btn>
       </FxCta>
     </FxPage>

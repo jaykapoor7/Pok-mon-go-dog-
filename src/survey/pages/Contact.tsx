@@ -1,86 +1,52 @@
 /* /demo and /contact: one page, two forms. The forms are the existing
    working components (DemoForm, ContactForm), which post to the existing
    /api/contact route; nothing about what they ask or how they send is
-   changed here. Around them: what happens after you press send, in three
-   steps, a painted scene of who to bring or who reads it, and the
-   quicker ways in for things a form is wrong for. Classes are `ctp-`
-   because the contact form itself already owns `ct-`. */
+   changed here. Around them: what happens after the form is sent, in
+   three steps, and the direct routes for requests a form does not suit.
+   Classes are `ctp-` because the contact form itself already owns `ct-`. */
 
 import Link from "next/link";
 import { Suspense, type CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { DemoForm } from "@/sp3/site/DemoForm";
-import { arc } from "../geo";
-import { Btn, Crop, FxCta, FxPage } from "../fx/parts";
+import { FxPage } from "../fx/parts";
 import { Reveal } from "../fx/Reveal";
-import { Scene, thing } from "../fx/Scene";
-import type { ArtName } from "../art";
 import "./ct.css";
 
 const COPY = {
   demo: {
     name: "Request a demo", eyebrow: "Request a demo",
-    title: "See it on a programme like yours.",
-    lede: "Thirty minutes with the people who build it. We start from the work your institution does, not from a script.",
+    title: "Request a demo",
+    lede: "A demo is a thirty-minute call with the people who build Junewell, and it follows the work your institution does.",
     box: "Demo request",
     steps: [
-      ["Send the request", "It reaches the Junewell team by email."],
-      ["Get times for a call", "We reply within two working days."],
-      ["Walk through your workflow", "From capture, or a bite at the desk, to the report. A pilot is scoped in writing before anything starts."],
+      ["Send the request", "The form is delivered to the Junewell team by email."],
+      ["Choose a time", "We reply within two working days with times for a call."],
+      ["Walk through your workflow", "It helps to bring a coordinator and someone who does the field or desk work. A pilot is scoped in writing before any work starts."],
     ] as [string, string][],
-    under: "We reply by email within two working days with times for a call.",
-    scene: "Bring the people who do the work: a coordinator, a veterinarian or clinician, and someone from the field team.",
+    under: "We reply by email within two working days.",
   },
   contact: {
     name: "Contact", eyebrow: "Contact",
-    title: "Write to us.",
-    lede: "Questions, partnerships, corrections, or how a record is kept. A person reads every message.",
+    title: "Contact Junewell",
+    lede: "Use this form for questions, partnerships, corrections to a record and security reports. Each message is read by a member of the Junewell team.",
     box: "Message",
     steps: [
-      ["Say who and where", "Your organisation and city send it to the right person."],
-      ["Name the record", "For a correction, include the page or the record identifier."],
-      ["A person replies", "By email. For a security report we reply, fix, and credit you if you wish."],
+      ["Give your organisation and city", "They route the message to the right person."],
+      ["Name the record", "For a correction, include the page address or the record identifier."],
+      ["Receive a reply by email", "For a security report we reply, fix the issue and credit you if you wish."],
     ] as [string, string][],
-    under: "Your name and email are used only to handle your message.",
-    scene: "Every message is read by a person on the Junewell team.",
+    under: "Your name and email address are used to handle your message.",
   },
 };
 
-const ROUTES: [string, string, string, ArtName, [number, number]][] = [
-  ["Report an animal", "No account needed. For an animal that needs help now.", "/community/report", "banyan", [0.5, 0.52]],
-  ["Apply for a workspace", "For organisations that run or fund programmes.", "/partner-apply", "centre", [0.45, 0.42]],
-  ["Report a record or photograph", "Ask for something public to be reviewed or taken down.", "/report-content", "plot", [0.55, 0.56]],
-  ["Request research data", "A stated purpose, and the owner's approval.", "/research/access", "tank", [0.52, 0.5]],
+const ROUTES: [string, string, string][] = [
+  ["Report an animal", "For an animal that needs help now. No account is required.", "/community/report"],
+  ["Apply for a workspace", "For organisations that run or fund programmes.", "/partner-apply"],
+  ["Report a record or photograph", "Ask for a public record or photograph to be reviewed or removed.", "/report-content"],
+  ["Request research data", "State the purpose, and the data owner decides the request.", "/research/access"],
 ];
-
-function Who({ mode }: { mode: "demo" | "contact" }) {
-  if (mode === "demo") return (
-    <Scene art="centre" sizes="(max-width: 960px) 100vw, 40vw" className="ctp-scene"
-      pins={(m) => [
-        { at: [thing(m, "vet").at[0] - 46, thing(m, "vet").at[1] - 30], text: "A veterinarian", tone: "id" },
-        { at: [thing(m, "handler").at[0] + 70, thing(m, "handler").at[1] + 34], text: "The field team", tone: "id" },
-        { at: [thing(m, "abc").at[0] + 70, thing(m, "abc").at[1] - 20], text: "A coordinator", tone: "id" },
-      ]}>
-      {(m) => <>
-        {["vet", "handler"].map((id, i) => <ellipse key={id} className="fx-ring" style={{ "--i": i } as CSSProperties} cx={thing(m, id).base[0]} cy={thing(m, id).base[1]} rx="34" ry="21" />)}
-        <path className="fx-route is-blue" pathLength={1} d={arc(thing(m, "vet").base, thing(m, "handler").base, 0.3)} />
-      </>}
-    </Scene>
-  );
-  return (
-    <Scene art="office" sizes="(max-width: 960px) 100vw, 40vw" className="ctp-scene"
-      pins={(m) => [
-        { at: [thing(m, "feeder").at[0] + 10, thing(m, "feeder").at[1] - 12], text: "Your message", tone: "id" },
-        { at: [thing(m, "clerk").at[0], thing(m, "clerk").at[1] - 12], text: "Read by a person", tone: "id" },
-      ]}>
-      {(m) => <>
-        <ellipse className="fx-ring" cx={thing(m, "clerk").base[0]} cy={thing(m, "clerk").base[1]} rx="34" ry="21" />
-        <path className="fx-route is-blue" pathLength={1} d={arc(thing(m, "feeder").base, thing(m, "clerk").base, 0.24)} />
-      </>}
-    </Scene>
-  );
-}
 
 export function ContactPage({ mode }: { mode: "demo" | "contact" }) {
   const c = COPY[mode];
@@ -99,10 +65,6 @@ export function ContactPage({ mode }: { mode: "demo" | "contact" }) {
               <p className="fx-eyebrow">What happens next</p>
               <ol>{c.steps.map(([t, d], i) => <li key={t} style={{ "--i": i } as CSSProperties}><i aria-hidden>{i + 1}</i><b>{t}</b><span>{d}</span></li>)}</ol>
             </Reveal>
-            <figure className="ctp-fig">
-              <Who mode={mode} />
-              <figcaption>{c.scene}</figcaption>
-            </figure>
           </div>
           <div className="ctp-side">
             <div className="ctp-box">
@@ -117,24 +79,18 @@ export function ContactPage({ mode }: { mode: "demo" | "contact" }) {
       <section className="fx-sec is-tint" data-sy-sheet="" data-sy-name="Other routes" aria-labelledby="ctp-routes-h">
         <div className="sy-wrap">
           <div className="fx-head">
-            <p className="fx-eyebrow">Other ways in</p>
-            <h2 id="ctp-routes-h" className="fx-h2">Some things have a quicker route.</h2>
+            <p className="fx-eyebrow">Other requests</p>
+            <h2 id="ctp-routes-h" className="fx-h2">Direct routes for specific requests</h2>
           </div>
-          <ul className="ctp-routes">
-            {ROUTES.map(([t, d, href, art, focus]) => (
+          <ul className="ctp-routes is-plain">
+            {ROUTES.map(([t, d, href]) => (
               <li key={href}><Link href={href}>
-                <Crop art={art} focus={focus} zoom={2.2} ratio="1 / 1" />
                 <span><b>{t}<ArrowRight size={16} aria-hidden /></b><small>{d}</small></span>
               </Link></li>
             ))}
           </ul>
         </div>
       </section>
-
-      <FxCta title="Rather look around first?" lede="The public map, the four platforms and the way records are governed are all open to read.">
-        <Btn href="/platform">How the platform works</Btn><Btn href="/data-governance" line>How records are kept</Btn>
-        {mode === "contact" ? <Btn href="/demo" line>Request a demo</Btn> : null}
-      </FxCta>
     </FxPage>
   );
 }

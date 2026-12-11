@@ -26,8 +26,8 @@ const ITEMS: Item[] = [
     rows: [["From", "Government hospital"], ["About", "A bite reported on market street"], ["Animal", `${DOG.id}, to be confirmed on the visit`, "warn"], ["Nearest team", "Field team, vacant plot"]],
     act: "Assign to the field team", done: "Assigned. It is first on tomorrow's route." },
   { id: "package", title: "Month's package", sub: `${PASSING} of ${CLAIMS.length} units pass every check`, tag: "Prepared", tone: "is-ok", kind: "Package", code: PACKAGE.ref, kaju: true,
-    rows: [["Period", PACKAGE.period], ["Passing", `${PASSING} units, evidence complete`, "ok"], ["Held back", `${FLAGGED} units, each with its reason`, "warn"], ["Goes to", "The office that funds the programme"]],
-    act: `Submit the ${PASSING} that pass`, done: `${PASSING} units submitted. ${FLAGGED} stay with you until they are fixed.` },
+    rows: [["Period", PACKAGE.period], ["Passing", `${PASSING} units, evidence complete`, "ok"], ["Held back", `${FLAGGED} units, with the reason for each`, "warn"], ["Goes to", "The office that funds the programme"]],
+    act: `Submit the ${PASSING} that pass`, done: `${PASSING} units submitted. ${FLAGGED} remain open until their evidence is complete.` },
 ];
 
 export function OpDesk() {
@@ -42,7 +42,7 @@ export function OpDesk() {
     if (any >= 0) window.setTimeout(() => setAt(any), 1100);
   };
   return (
-    <FxWindow title="Today, coordinator's desk" className="op-desk">
+    <FxWindow title="Today, coordinator's queue" tag="Sample data" className="op-desk">
       <div className="op-desk-in">
         <div className="op-desk-q">
           <p className="op-desk-h"><b>Queue</b><span aria-live="polite">{done.length} of {ITEMS.length} cleared</span></p>
@@ -65,7 +65,7 @@ export function OpDesk() {
           <dl>{it.rows.map(([k, v, t]) => <div key={k}><dt>{k}</dt><dd className={t ? `is-${t}` : undefined}>{t === "warn" ? <AlertTriangle size={13} aria-hidden /> : t === "ok" ? <Check size={13} aria-hidden /> : null}{v}</dd></div>)}</dl>
           <div className="op-desk-act" aria-live="polite">
             {isDone ? <p className="op-desk-done"><Check size={15} aria-hidden />{it.done}</p> : <button type="button" className="sy-btn is-ink" onClick={act}>{it.act}<ArrowRight size={16} aria-hidden /></button>}
-            {isDone ? null : <span>One action. Kept in the record with your name and the time.</span>}
+            
           </div>
         </div>
       </div>

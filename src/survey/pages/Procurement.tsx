@@ -1,17 +1,15 @@
-/* /solutions/procurement: procurement and verification. A contract
-   becomes a checklist that every claim is read against, automatically:
-   claims arriving at the office and being stamped, the contract's clauses
-   turning into checks, a month to review by hand, three things a check
-   catches, and the ledger a package leaves behind. What Junewell does
-   not do (pay), and where review by a paying office stands (staging), is
-   said once, in the dark card. */
+/* /solutions/procurement: claim verification. A contract's clauses are
+   encoded as checks that every claim is read against: claims arriving at
+   the office, the clauses and their checks, three failures a check
+   reports, and the ledger a package leaves behind. The example is the
+   first deployment's sterilisation contract. Where review stands and the
+   fact that payment happens elsewhere are said once, with the ledger. */
 
 import { Check, TriangleAlert } from "lucide-react";
-import { FxCta, FxDark, FxHero, FxPage, FxPoints, FxSec, FxWindow, Btn, Go, Wrap } from "../fx/parts";
+import { FxCta, FxHero, FxPage, FxSec, FxWindow, Btn, Go, Wrap } from "../fx/parts";
+import { Availability } from "./ap-kit";
 import { Scene, thing } from "../fx/Scene";
-import { Review } from "../Review";
 import { CLAIMS, EVIDENCE, FLAGGED, PACKAGE, PASSING, RATE, rupees } from "../story";
-import "../review.css";
 import { bend } from "./ph-bend";
 import { PrCases } from "./pr-Cases";
 import { PrContract } from "./pr-Contract";
@@ -47,9 +45,9 @@ export function ProcurementPage() {
   return (
     <FxPage id="procurement" pf="chakra">
       <FxHero name="Procurement" eyebrow="Procurement and verification"
-        title="Every claim, read against its contract."
-        lede="Turn a contract into a checklist. Each claimed unit is checked against the agreed rate, evidence and sign-off before an officer opens it, and every decision carries a name and a reason."
-        actions={<><Btn href="/demo?type=pilot">Request a demo</Btn><Btn href="/platforms/chakra" line>Explore Chakra</Btn></>}
+        title="Claim verification against contract terms"
+        lede="The rate, the required evidence and the sign-off in a contract are encoded as checks. Each claimed unit is run through them before an officer opens it, and each decision is stored with the officer's name and reason. The example on this page is a sterilisation contract from animal health, the first deployment."
+        actions={<><Btn href="/demo?type=pilot">Request a demo</Btn><Btn href="/platforms/chakra" line>Chakra</Btn></>}
         visual={
           <Scene art="office" eager sizes="(max-width: 960px) 110vw, 62vw" className="pr-hero" card={<ContractCard />}
             pins={(m) => { const to = thing(m, "clerk").base; return [
@@ -68,37 +66,24 @@ export function ProcurementPage() {
           </Scene>
         } />
 
-      <FxSec name="The contract" eyebrow="Contract to checklist" title="Agree the terms once. Apply them to every claim."
-        lede="Point at a clause to see the checks it becomes. This claim fails one of them, and says which.">
+      <FxSec name="Contract checks" eyebrow="Contract" title="Contract clauses and the checks they produce"
+        lede="Point at a clause to see its checks. The claim shown fails one check, and the failure names the missing item.">
         <Wrap><PrContract /></Wrap>
       </FxSec>
 
-
-      <FxSec name="What a check catches" eyebrow="Three problems, caught early" title="Problems surface before the officer opens the file."
-        lede="Each check is a rule from the contract. When one fails, the claim says which, and the people involved put it right."
-        more={<Go href="/platforms/kaju">How Kaju drafts the note</Go>}>
+      <FxSec name="Failures" eyebrow="Failed checks" title="Three failures a check reports"
+        lede="A failed check names the rule and the value that broke it, and the claim returns to the operator for correction.">
         <PrCases />
       </FxSec>
 
-      <FxSec name="The ledger" tone="deep" eyebrow="The record it leaves" title="Every decision keeps its name and its date."
-        lede="Submissions, queries, answers and decisions are stored in order. Step through a package and watch what was accepted, and when."
-        more={<><Go href="/platforms/sangam">How Sangam keeps the record</Go><Go href="/for-governments">For government</Go></>}>
-        <Wrap><FxWindow title={`${PACKAGE.ref}, ${PACKAGE.period}: decision ledger`}><PrLedger /></FxWindow></Wrap>
+      <FxSec name="Decision ledger" tone="deep" eyebrow="Audit" title="Decision ledger for a package"
+        lede={<>Submissions, queries, answers and decisions are stored in order with a name and a date. Payment is made in the office&apos;s treasury system and is outside Junewell. <Availability>Evidence checks and the audit history are in use with partner organisations, and review by a funding office runs on demonstration records.</Availability></>}
+        more={<Go href="/for-governments">Government</Go>}>
+        <Wrap><FxWindow title={`${PACKAGE.ref}, ${PACKAGE.period}: decision ledger`} tag="Sample data"><PrLedger /></FxWindow></Wrap>
       </FxSec>
 
-      <FxDark name="Limits" eyebrow="Where Junewell stops" title="Accepted is not the same as paid."
-        lede="Junewell records what was claimed, what was checked and what an officer decided. The payment is made in the office's own treasury system."
-        more={<Btn href="/data-governance" night line>Data governance and security</Btn>}>
-        <FxPoints cols={3} items={[
-          ["No payments", "Junewell does not hold money, issue a payment or confirm that one was made."],
-          ["No municipality yet", "No municipal office has accepted a package on Junewell. Review by a paying office runs in staging, on demonstration data."],
-          ["Live, and still to come", "Evidence checks and the audit history are live in field operations with partner organisations. Contract management, work orders and tenders are in development."],
-        ]} />
-      </FxDark>
-
-
-      <FxCta title="Check one month of one contract." lede="Bring the contract and the operator you already fund.">
-        <Btn href="/demo?type=pilot">Request a demo</Btn><Btn href="/abc-operations" line>How the work is recorded</Btn>
+      <FxCta title="Check one month of one contract" lede="Bring the contract and the records of an operator you already fund.">
+        <Btn href="/demo?type=pilot">Request a demo</Btn><Btn href="/abc-operations" line>Animal health</Btn>
       </FxCta>
     </FxPage>
   );

@@ -4,8 +4,7 @@
    inside the line is the organisation's own record. People come in
    through roles (choose one to see what it opens), every change lands on
    the history along the bottom, and the record leaves through the
-   export on the right whenever its owner wants. Junewell sits outside
-   the line: it hosts the record and does not own it. The roles are an
+   export on the right. Junewell sits outside the line as the host. The roles are an
    example of the permission model, which is set per organisation. */
 
 import { useState, type CSSProperties } from "react";
@@ -18,8 +17,8 @@ const ROLES: { id: string; name: string; note: string; see: See[] }[] = [
   { id: "admin", name: "Administrator", note: "Adds each member by email and assigns the role.", see: ["edit", "edit", "edit", "edit", "edit", "edit"] },
   { id: "site", name: "Site manager", note: "Runs the work at the sites assigned to them.", see: ["edit", "edit", "read", "read", "edit", "none"] },
   { id: "field", name: "Field team", note: "Records the work and its evidence on a phone.", see: ["read", "own", "edit", "none", "none", "none"] },
-  { id: "vendor", name: "Contractor", note: "Sees only the work issued to them.", see: ["none", "own", "own", "own", "none", "none"] },
-  { id: "audit", name: "Auditor", note: "Reads everything. Changes nothing.", see: ["read", "read", "read", "read", "read", "read"] },
+  { id: "vendor", name: "Contractor", note: "Opens the work orders issued to them, with their evidence and contract terms.", see: ["none", "own", "own", "own", "none", "none"] },
+  { id: "audit", name: "Auditor", note: "Has read access to every part and no write access.", see: ["read", "read", "read", "read", "read", "read"] },
 ];
 const LABEL: Record<See, string> = { edit: "Can change", read: "Read only", own: "Own work only", none: "Not shown" };
 const TRAIL = ["Created", "Evidence added", "Verified", "Approved", "Exported"];
@@ -30,7 +29,7 @@ export function EnControl() {
   return (
     <Reveal className="en-ct">
       <div className="en-ct-roles" role="group" aria-label="Open the record as">
-        <p>Open it as</p>
+        <p>Role</p>
         {ROLES.map((x, k) => <button key={x.id} type="button" aria-pressed={k === role} onClick={() => setRole(k)}>{x.name}</button>)}
       </div>
       <div className="en-ct-box">
@@ -45,17 +44,17 @@ export function EnControl() {
         </ul>
         <p className="en-ct-note">{r.note}</p>
         <div className="en-ct-trail">
-          <span>Every change kept, with who and when</span>
+          <span>Each change is stored with the person and the time</span>
           <ol aria-hidden>{TRAIL.map((t, k) => <li key={t} style={{ "--i": k } as CSSProperties}><i />{t}</li>)}</ol>
         </div>
       </div>
       <div className="en-ct-out">
         <Download size={18} aria-hidden />
-        <b>Leaves when you say</b>
+        <b>Export</b>
         <ul><li>Spreadsheet</li><li>CSV</li><li>PDF</li><li>GeoJSON</li></ul>
-        <span>With sources attached</span>
+        <span>Source of each value included</span>
       </div>
-      <p className="en-ct-host"><i aria-hidden />Junewell hosts the record, outside this line. Hosting gives it no ownership and no right to sell or share. Kaju opens only what the person asking may open.</p>
+      <p className="en-ct-host"><i aria-hidden />Junewell hosts the record outside this boundary. Kaju reads with the permissions of the person who asks.</p>
     </Reveal>
   );
 }

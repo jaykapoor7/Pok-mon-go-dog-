@@ -23,7 +23,7 @@ export function Phone({ children, className = "", label }: { children: ReactNode
 /** The hero's phone: one visit being captured. Photo, place, status, saved. */
 export function CapturePhone() {
   return (
-    <Phone label="A visit being recorded on a phone. Demo data." className="op-cap">
+    <Phone label="A visit being recorded on a phone. Sample data." className="op-cap">
       <div className="op-ph-bar"><b>New visit</b><span className="op-chip is-ok"><Wifi size={11} aria-hidden />Online</span></div>
       <Crop art="plot" focus={focusOf("plot", "d-plot-1", 8)} zoom={5.2} ratio="4 / 3" className="op-shot"><span className="op-shot-tag"><Camera size={11} aria-hidden />Photo</span></Crop>
       <ul className="op-ticks">
@@ -60,15 +60,15 @@ const STOPS: [string, string, string, string][] = [
 export function MorningQueue() {
   return (
     <div className="op-morn">
-      <Phone label="The day's stops on a field team's phone. Demo data.">
+      <Phone label="The day's stops on a field team's phone. Sample data.">
         <div className="op-ph-bar"><b>Today</b><span className="op-chip">3 stops</span></div>
         <ol className="op-stops">{STOPS.map(([t, r, n, c], k) => <li key={t} style={i(k)}><i aria-hidden>{k + 1}</i><span><b>{t}</b><small>{r}</small></span><em className={`sy-v ${c}`}>{n}</em></li>)}</ol>
         <p className="op-saved op-start"><span>Start the route</span><b>8:30 am</b></p>
       </Phone>
       <ul className="op-morn-side" aria-hidden>
-        <li style={i(3)}><b>Sorted overnight</b>Due checks first, then drafts, then requests.</li>
-        <li style={i(4)}><b>Each stop has a reason</b>The record opens with what to capture when you arrive.</li>
-        <li style={i(5)}><b>The office sees the same list</b>Nothing is phoned in or typed twice.</li>
+        <li style={i(3)}><b>Priority order</b>Due checks are listed first, followed by drafts and then requests.</li>
+        <li style={i(4)}><b>Reason for each stop</b>The record opens with the fields to capture on arrival.</li>
+        <li style={i(5)}><b>Shared with the office</b>The coordinator works from the same list as the field team.</li>
       </ul>
     </div>
   );
@@ -106,7 +106,7 @@ const SHOTS: { art: Exclude<ArtName, "panorama">; focus: [number, number]; zoom:
 export function SyncPhone() {
   return (
     <Reveal className="op-sync">
-      <Phone label="A phone saving records without signal, then sending them. Demo data.">
+      <Phone label="A phone saving records without signal, then sending them. Sample data.">
         <div className="op-ph-bar"><b>Visits</b>
           <span className="op-swap"><span className="op-chip is-warn op-s-off"><CloudOff size={11} aria-hidden />No signal</span><span className="op-chip is-blue op-s-syn"><RefreshCw size={11} aria-hidden />Sending</span><span className="op-chip is-ok op-s-ok"><Wifi size={11} aria-hidden />All sent</span></span>
         </div>
@@ -116,12 +116,12 @@ export function SyncPhone() {
           ))}
         </ul>
         <div className="op-sync-bar" aria-hidden><i /></div>
-        <p className="op-sync-say"><span className="op-s-off">3 records kept on this phone.</span><span className="op-s-ok">3 records in the office, in the order they happened.</span></p>
+        <p className="op-sync-say"><span className="op-s-off">3 records are stored on this phone.</span><span className="op-s-ok">3 records have reached the office in the order they were made.</span></p>
       </Phone>
       <div className="op-sync-side" aria-hidden>
         <span className="op-tower"><i /><i /><i /></span>
-        <p><b>9:12</b>Out of range. The phone keeps working.</p>
-        <p><b>10:05</b>Back in range. Everything sends itself.</p>
+        <p><b>9:12</b>The phone is out of range and saves records locally.</p>
+        <p><b>10:05</b>The phone is back in range and synchronises the saved records.</p>
       </div>
     </Reveal>
   );
