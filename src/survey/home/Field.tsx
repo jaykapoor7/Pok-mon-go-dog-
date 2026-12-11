@@ -27,14 +27,14 @@ export function Field() {
       more={<><Go href="/our-work">Current deployments</Go><Go href="/customers">Case studies</Go></>}
       side={<div className="fd-stage"><Crop art="plot" focus={[0.5, 0.5]} zoom={1.25} ratio="5 / 4" className="fd-ground" /><Phones /></div>} flush>
       <div className="sy-wrap">
-        <dl className="fd-figs">
-          <div><dt>Field partners</dt><dd>{n(partners.length)}</dd><p>Organisations confirmed to work with us</p></div>
-          <div><dt>Cities</dt><dd>{n(cities)}</dd><p>{cities > 3 ? `${places.slice(0, 3).join(", ")} and ${cities - 3} more` : places.join(", ")}</p></div>
-          {lead && requests ? <div><dt>Rescue requests documented</dt><dd>{n(requests.n)}</dd><p>{lead.name}, {lead.city}, from its own register</p></div> : null}
-          <div><dt>Municipal verification</dt><dd className="is-word">In staging</dd><p>Claims checked against evidence before a city pays</p></div>
-        </dl>
+        <ul className="fd-figs">
+          <li><b>{n(partners.length)}</b><span>Field partners</span><small>Organisations confirmed to work with us</small></li>
+          <li><b>{n(cities)}</b><span>Cities</span><small>{cities > 3 ? `${places.slice(0, 3).join(", ")} and ${cities - 3} more` : places.join(", ")}</small></li>
+          {lead && requests ? <li><b>{n(requests.n)}</b><span>Rescue requests documented</span><small>{lead.name}, {lead.city}, from its own register</small></li> : null}
+          <li><b className="is-word">In staging</b><span>Municipal verification</span><small>Claims checked against evidence before a city pays</small></li>
+        </ul>
       </div>
-      <div className="sy-belt" aria-label={`Field partners: ${partners.map((p) => `${p.name}, ${p.city}`).join("; ")}`}>
+      <div className="sy-belt" role="group" aria-label={`Field partners: ${partners.map((p) => `${p.name}, ${p.city}`).join("; ")}`}>
         <div className="sy-belt-run">
           {[0, 1].map((k) => (
             <ul key={k} aria-hidden>
