@@ -48,7 +48,7 @@ const office = by(M.people, "clerk"), centre = by(M.places, "abc"), patient = by
 const HOUSES = ["office", "hospital", "abc"].map((id) => by(M.places, id)).filter((p) => p?.poly);
 
 const LAYERS = [
-  { name: "The world", line: "A city as it is: animals, people, clinics, vehicles and offices, most of it on no register.", st: null },
+  { name: "The ward", line: "", st: null },
   { name: "Sangam", line: "Data infrastructure. Every animal, place and event as one record, with where it came from and what is still unknown.", st: "/platforms/sangam" },
   { name: "Drishti", line: "Spatial and scientific intelligence. The record read by place and over time. What nobody has surveyed is drawn as unknown, never as zero.", st: "/platforms/drishti" },
   { name: "Chakra", line: "Institutional operations. Teams sent where the record says they are due, and work verified before it is accepted.", st: "/platforms/chakra" },
@@ -73,17 +73,16 @@ export function Stack() {
       <div className="sy-stack-pin">
         <div className="sy-wrap sy-stack-grid">
           <div className="sy-stack-copy">
-            <p className="fx-eyebrow">The foundation</p>
-            <h2 id="sy-stack-h" className="sy-h2">One foundation, from the street to the decision.</h2>
-            <p className="sy-p is-lg">Four platforms on one record. Every number opens down to the street.</p>
+            <h3 id="sy-stack-h" className="sy-h3 sy-stack-h">The same ward, as each platform holds it</h3>
+            <p className="sy-p">Records, analysis and decisions are layers over one set of entities, so a figure in a report can be traced to the records and the place it came from. Kaju reads across all of them.</p>
             <ol className="sy-stack-list">
               {LAYERS.map((l, i) => (
                 <li key={l.name} className={step === i ? "is-on" : undefined}>
                   <button type="button" onClick={() => go(i)} aria-current={step === i ? "step" : undefined} tabIndex={live ? 0 : -1}><b>{i + 1}</b>{l.name}</button>
-                  <div><div><p>{l.line}</p>{l.st ? <Link className="sy-link is-sm" href={l.st} tabIndex={live && step !== i ? -1 : 0}>About {l.name}<ArrowRight size={14} aria-hidden /></Link> : null}</div></div>
                 </li>
               ))}
             </ol>
+            <Link className="sy-link" href="/platform">Platform architecture<ArrowRight size={15} aria-hidden /></Link>
           </div>
 
           <div className="sy-stack-art">

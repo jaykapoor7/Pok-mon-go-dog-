@@ -30,3 +30,6 @@
 }
 
 .sy-foot-col { display: grid; gap: 30px; align-content: start; min-width: 0; }
+
+/* the quiet demo link beside Try Junewell: only where the bar has room */
+@media (max-width: 1240px) { .sy-head .sy-end-demo { display: none; } }

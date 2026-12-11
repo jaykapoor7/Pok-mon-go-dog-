@@ -14,8 +14,8 @@ export type NavMenu = { id: "platforms" | "capabilities" | "industries" | "work"
 const sol = (key: string, label?: string, hint?: string): NavLink => { const s = SOLUTIONS.find((x) => x.key === key)!; return { href: s.href, label: label ?? s.name, hint: hint ?? s.line }; };
 
 const CAP = {
-  explore: { href: "/capabilities/data-exploration", label: "Data exploration", hint: "Open a dataset, then map, chart and filter it" },
-  models: { href: "/capabilities/applied-models", label: "Applied models", hint: "Run versioned models with their assumptions stated" },
+  explore: { href: "/capabilities/data-exploration", label: "Data exploration", hint: "Datasets, map layers, SQL and dashboards" },
+  models: { href: "/capabilities/applied-models", label: "Applied models", hint: "Spatial, statistical, forecasting and optimisation models" },
   apps: { href: "/capabilities/application-development", label: "Application development", hint: "Build forms, workflows and approvals on Chakra" },
 };
 
@@ -35,18 +35,22 @@ export const MENUS: NavMenu[] = [
         { href: "/platform", label: "Platform architecture", hint: "One ontology, identity and permission model" },
       ] },
     ],
-    aside: { art: "banyan", line: "Four platforms. One foundation.", href: "/platform", cta: "See how they fit together" },
+    aside: { art: "banyan", line: "Four platforms share one data model, identity system and permission model.", href: "/platform", cta: "See how they fit together" },
   },
   {
     id: "capabilities", label: "Capabilities",
     cols: [
-      { title: "Working demonstrations", lead: true, links: [CAP.explore, CAP.models, CAP.apps] },
+      { title: "Capabilities", lead: true, links: [CAP.explore, CAP.models, CAP.apps] },
       { title: "On the platforms", links: [
         { href: "/platforms/sangam", label: "Data integration", hint: "Sources resolved into one governed record" },
-        { href: "/platforms/kaju", label: "AI orchestration", hint: "AI prepares the work, a person decides" },
+        { href: "/platforms/kaju", label: "AI orchestration", hint: "Questions, analyses and drafts over authorised data" },
+      ] },
+      { title: "See it", links: [
+        { href: "/studio", label: "Try Junewell", hint: "The workspace, in your browser" },
+        { href: "/gallery", label: "Data gallery", hint: "Interactive datasets, maps, analyses and models" },
       ] },
     ],
-    aside: { art: "lab", line: "Each one runs in your browser, on sample data.", href: CAP.models.href, cta: "Open the model library" },
+    aside: { art: "lab", line: "The workspace opens in the browser with sample data or your own file.", href: "/studio", cta: "Try Junewell" },
   },
   {
     id: "industries", label: "Industries",
@@ -58,7 +62,7 @@ export const MENUS: NavMenu[] = [
         { href: "/applications/livestock", label: "Livestock", hint: "Herd health and disease surveillance" },
       ] },
     ],
-    aside: { art: "centre", line: "Animal health is where it works first.", href: "/abc-operations", cta: "See the first application" },
+    aside: { art: "centre", line: "Animal health is the first deployed application.", href: "/abc-operations", cta: "See the first application" },
   },
   {
     id: "work", label: "Our work",
@@ -71,7 +75,7 @@ export const MENUS: NavMenu[] = [
         { href: "/research", label: "Research and partnerships", hint: "Governed datasets and a place to work on them" },
       ] },
     ],
-    aside: { art: "plot", line: "Our deployments show the infrastructure, not its limits.", href: "/our-work", cta: "Where we are at work" },
+    aside: { art: "plot", line: "Programmes running on Junewell today, and what their records make possible.", href: "/our-work", cta: "Where we are at work" },
   },
   {
     id: "resources", label: "Resources",
@@ -81,8 +85,8 @@ export const MENUS: NavMenu[] = [
         { href: "/capabilities/applied-models/contribute", label: "Model contribution", hint: "Bring a model under one contract" },
       ] },
       { title: "Trust and direction", links: [
-        { href: "/data-governance", label: "Data governance and security", hint: "Your data stays yours" },
-        { href: "/roadmap", label: "Product roadmap", hint: "Now, next and later, in plain words" },
+        { href: "/data-governance", label: "Data governance and security", hint: "Ownership, access and audit" },
+        { href: "/roadmap", label: "Product roadmap", hint: "Availability by feature" },
       ] },
       { title: "Company", links: [
         { href: "/our-story", label: "About Junewell", hint: "Who we are and how we work" },
@@ -90,7 +94,7 @@ export const MENUS: NavMenu[] = [
         { href: "/contact", label: "Contact", hint: "Partnerships, pilots and questions" },
       ] },
     ],
-    aside: { art: "tank", line: "Make the world's data work.", href: "/vision", cta: "Read the vision" },
+    aside: { art: "tank", line: "Where the infrastructure is going over the next few years.", href: "/vision", cta: "Read the vision" },
   },
 ];
 
@@ -98,7 +102,7 @@ export const MENUS: NavMenu[] = [
 export type FootGroup = [title: string, links: NavLink[]];
 export const FOOT_COLS: FootGroup[][] = [
   [["Platforms", [{ href: "/platforms/sangam", label: "Sangam" }, { href: "/platforms/drishti", label: "Drishti" }, { href: "/platforms/chakra", label: "Chakra" }, { href: "/platforms/kaju", label: "Kaju" }, { href: "/platform", label: "Platform architecture" }]]],
-  [["Capabilities", [{ href: CAP.explore.href, label: CAP.explore.label }, { href: CAP.models.href, label: CAP.models.label }, { href: CAP.apps.href, label: CAP.apps.label }, { href: "/platforms/sangam", label: "Data integration" }, { href: "/platforms/kaju", label: "AI orchestration" }]]],
+  [["Capabilities", [{ href: "/studio", label: "Try Junewell" }, { href: "/gallery", label: "Data gallery" }, { href: CAP.explore.href, label: CAP.explore.label }, { href: CAP.models.href, label: CAP.models.label }, { href: CAP.apps.href, label: CAP.apps.label }, { href: "/platforms/sangam", label: "Data integration" }, { href: "/platforms/kaju", label: "AI orchestration" }]]],
   [["Industries", [{ href: "/abc-operations", label: "Animal health" }, { href: "/for-governments", label: "Government" }, { href: "/for-hospitals", label: "Public health" }, { href: "/applications/life-sciences", label: "Life sciences" }, { href: "/applications/livestock", label: "Livestock" }, { href: "/solutions/procurement", label: "Verification" }, { href: "/for-ngos", label: "Field operators" }, { href: "/solutions/enterprise", label: "Enterprise" }]]],
   [
     ["Our work", [{ href: "/our-work", label: "Current deployments" }, { href: "/customers", label: "Case studies" }, { href: "/research", label: "Research and partnerships" }]],

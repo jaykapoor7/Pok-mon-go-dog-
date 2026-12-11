@@ -25,8 +25,8 @@ import "./survey.css";
 import "./home.css";
 
 export const metadata = {
-  title: "Junewell · Make the world\u2019s data work",
-  description: "Junewell builds infrastructure to connect real-world data, uncover intelligence and turn it into institutional action, starting with animal and public health. Four platforms on one foundation: Sangam for data, Drishti for spatial intelligence, Chakra for operations, and Kaju for AI.",
+  title: "Junewell · Data infrastructure for the real world",
+  description: "Junewell connects fragmented datasets, applies scientific and computational models to them, and turns the results into the daily operations of institutions. Four platforms share one data model: Sangam, Drishti, Chakra and Kaju.",
 };
 
 export default function SurveyHome() {
@@ -40,9 +40,8 @@ export default function SurveyHome() {
 
         {/* 2. four interconnected platforms */}
         <div className="sy-wrap sy-city-head">
-          <p className="fx-eyebrow">Four platforms</p>
-          <h2 id="sy-city-h" className="fx-h2">One world. Four ways to understand it.</h2>
-          <p className="sy-shown"><i aria-hidden />Shown here: animal health, our first deployment</p>
+          <h2 id="sy-city-h" className="fx-h2">Four platforms on one data model</h2>
+          <p className="fx-p sy-city-lede">Each platform does one job and shares the same entities, identities and permissions. The example follows a single city ward from our first deployment, in animal health.</p>
         </div>
         <CityStory />
         <Stack />
@@ -60,8 +59,8 @@ export default function SurveyHome() {
         <AppSwitch />
 
         {/* 7. work with Junewell */}
-        <FxCta title="Work with Junewell." lede="Run a programme, bring a dataset or contribute a model. The institution that records data owns it.">
-          <Btn href="/contact">Work with us</Btn><Btn href="/demo" line>Request a demo</Btn>
+        <FxCta title="Start with your own data" lede="Open a dataset in the browser workspace, or talk to us about a deployment for your institution.">
+          <Btn href="/studio">Try Junewell</Btn><Btn href="/demo" line>Request a demo</Btn>
         </FxCta>
       </main>
       <SurveyFooter />

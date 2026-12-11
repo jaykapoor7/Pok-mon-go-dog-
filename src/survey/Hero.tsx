@@ -241,12 +241,11 @@ export function Hero() {
     <section className="sy-hero sy-wh" data-sy-sheet="1" data-sy-name="Junewell" aria-labelledby="sy-hero-h">
       <div className="sy-wrap sy-hero-top">
         <div className="sy-hero-copy">
-          <h1 id="sy-hero-h" className="sy-h1 fx-h1">Make the world&rsquo;s data work.</h1>
-          <p className="fx-lede">Junewell builds infrastructure to connect real-world data, uncover intelligence and turn it into institutional action.</p>
-          <p className="sy-hero-start">Starting with animal and public health.</p>
+          <h1 id="sy-hero-h" className="sy-h1 fx-h1">Data infrastructure for the real world.</h1>
+          <p className="fx-lede">Junewell connects fragmented datasets, applies scientific and computational models to them, and turns the results into the daily operations of institutions.</p>
           <div className="sy-acts">
-            <Link href="/platform" className="sy-btn is-ink">Explore our platforms<ArrowRight size={16} aria-hidden /></Link>
-            <Link href="/contact" className="sy-btn is-line">Work with us</Link>
+            <Link href="/studio" className="sy-btn is-ink">Try Junewell<ArrowRight size={16} aria-hidden /></Link>
+            <Link href="/platform" className="sy-btn is-line">See the platform</Link>
           </div>
         </div>
       </div>
@@ -261,10 +260,10 @@ export function Hero() {
    layer and moves the camera to where that layer is busiest.
    ════════════════════════════════════════════════════════════════════ */
 const STORY: { id: "sangam" | "drishti" | "chakra" | "kaju"; verb: string; body: string; href: string }[] = [
-  { id: "sangam", verb: "Connect data.", body: "Every record, register and field visit, resolved into one.", href: "/platforms/sangam" },
-  { id: "drishti", verb: "Discover intelligence.", body: "Coverage, patterns and change. Gaps stay visible.", href: "/platforms/drishti" },
-  { id: "chakra", verb: "Operationalise intelligence.", body: "Teams, programmes and decisions. Work verified before it counts.", href: "/platforms/chakra" },
-  { id: "kaju", verb: "Intelligence across everything.", body: "Ask. Kaju finds the gap, cites the evidence, drafts the plan.", href: "/platforms/kaju" },
+  { id: "sangam", verb: "Connect data.", body: "Sangam ingests files, registers and field records, resolves them to shared entities and keeps the source of every value.", href: "/platforms/sangam" },
+  { id: "drishti", verb: "Discover intelligence.", body: "Drishti maps and analyses those records, runs statistical and spatial models on them and reports the uncertainty of each result.", href: "/platforms/drishti" },
+  { id: "chakra", verb: "Operationalise intelligence.", body: "Chakra turns results into assigned work: field tasks, approvals and verification, all recorded against the same entities.", href: "/platforms/chakra" },
+  { id: "kaju", verb: "Intelligence across everything.", body: "Kaju answers questions over the data a user is authorised to see, runs models and drafts plans for a person to confirm.", href: "/platforms/kaju" },
 ];
 
 export function CityStory() {
@@ -281,7 +280,7 @@ export function CityStory() {
   }, []);
   const next = () => root.current?.querySelector<HTMLElement>(`[data-step="${lens === 4 ? 1 : lens + 1}"]`)?.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   return (
-    <section ref={root} id="city" className="sy-hero sy-city" data-lens={lens} data-pf={STORY[lens - 1].id} data-sy-sheet="2" data-sy-name="One world, four ways" aria-labelledby="sy-city-h">
+    <section ref={root} id="city" className="sy-hero sy-city" data-lens={lens} data-pf={STORY[lens - 1].id} data-sy-sheet="2" data-sy-name="Four platforms" aria-labelledby="sy-city-h">
       <div className="sy-wrap sy-city-grid">
         <ol className="sy-city-steps">
           {STORY.map((s, i) => (

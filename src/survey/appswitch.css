@@ -83,3 +83,5 @@
   .ap-pf li, .ap-pf li + li { padding: 12px 0 4px; border-left: 0; }
   .ap-pf li + li { border-top: 1px solid var(--sy-line); }
 }
+
+.ap-line { margin: 18px 0 0; max-width: 46em; font-size: 1.0625rem; line-height: 1.55; color: var(--sy-ink-2); }

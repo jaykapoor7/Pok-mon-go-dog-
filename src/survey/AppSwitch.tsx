@@ -15,18 +15,15 @@ import { useState, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import type { ArtName } from "./art";
 import { Crop, FxSec } from "./fx/parts";
-import { Glyph } from "./PlatformBits";
 import type { PlatformId } from "./platforms";
 import "./appswitch.css";
 
 type App = {
   id: string; name: string; stage: string; now: boolean; href: string;
   art: ArtName; focus: [number, number]; zoom: number;
-  fig: ReactNode; does: Record<PlatformId, string>;
+  fig: ReactNode; line: string;
 };
 
-const PF: PlatformId[] = ["sangam", "drishti", "chakra", "kaju"];
-const PF_NAME: Record<PlatformId, string> = { sangam: "Sangam", drishti: "Drishti", chakra: "Chakra", kaju: "Kaju" };
 
 /* ── the small figures, one per application, all demonstration data ── */
 function Bars() {
@@ -100,26 +97,26 @@ function Funnel() {
 }
 
 const APPS: App[] = [
-  { id: "animal", name: "Animal health", stage: "Live with partners", now: true, href: "/abc-operations", art: "centre", focus: [0.46, 0.46], zoom: 1.15, fig: <Bars />,
-    does: { sangam: "Every animal, clinic visit and field capture on one record.", drishti: "Vaccination and sterilisation coverage, ward by ward.", chakra: "Programmes, teams and evidence checks in the field.", kaju: "Finds the gaps and drafts the next round." } },
-  { id: "gov", name: "Government", stage: "In staging. Ready for a first pilot.", now: false, href: "/for-governments", art: "office", focus: [0.5, 0.5], zoom: 1.15, fig: <Claims />,
-    does: { sangam: "Contracts, claims and evidence from every operator.", drishti: "What each funded programme achieved, by area.", chakra: "Every claimed unit checked before it is accepted.", kaju: "Prepares review packages for an officer to decide." } },
-  { id: "health", name: "Public health", stage: "In staging", now: false, href: "/for-hospitals", art: "hospital", focus: [0.52, 0.5], zoom: 1.15, fig: <Course />,
-    does: { sangam: "Each bite linked to the animal and the vaccine course.", drishti: "Where cases cluster and who missed a dose.", chakra: "Follow-ups assigned, tracked and closed.", kaju: "Flags overdue courses for a person to act on." } },
+  { id: "animal", name: "Animal health", stage: "Deployed", now: true, href: "/abc-operations", art: "centre", focus: [0.46, 0.46], zoom: 1.15, fig: <Bars />,
+    line: "Animal records, clinic visits and field captures are held as one record per animal. Coverage is analysed by ward and the next vaccination round is planned from it." },
+  { id: "gov", name: "Government", stage: "In development", now: false, href: "/for-governments", art: "office", focus: [0.5, 0.5], zoom: 1.15, fig: <Claims />,
+    line: "Operators submit claims with evidence against a contract. Each claimed unit is checked against its records before an officer accepts or returns it." },
+  { id: "health", name: "Public health", stage: "In development", now: false, href: "/for-hospitals", art: "hospital", focus: [0.52, 0.5], zoom: 1.15, fig: <Course />,
+    line: "A bite report is linked to the animal and to the patient's vaccine course, so missed doses and clusters of cases can be followed up by area." },
   { id: "research", name: "Scientific research", stage: "In development", now: false, href: "/research", art: "lab", focus: [0.5, 0.5], zoom: 1.1, fig: <Funnel />,
-    does: { sangam: "Governed datasets that keep their provenance.", drishti: "Cohorts, maps and models on the same records.", chakra: "Field studies run across sites, with evidence.", kaju: "Analysis cited to the records it used." } },
-  { id: "livestock", name: "Livestock health", stage: "Emerging application", now: false, href: "/applications/livestock", art: "farm", focus: [0.5, 0.5], zoom: 1.1, fig: <Signal />,
-    does: { sangam: "Herd registers and laboratory results as one record.", drishti: "Signals by block, against what is expected.", chakra: "Visits, vaccination rounds and samples tracked.", kaju: "Summarises a block's week for the veterinary officer." } },
-  { id: "pharma", name: "Vaccine and pharmaceutical intelligence", stage: "Research opportunity", now: false, href: "/applications/life-sciences", art: "world", focus: [0.58, 0.36], zoom: 2.2, fig: <Swimmers />,
-    does: { sangam: "Doses, batches and outcomes linked where they happen.", drishti: "Coverage and outcomes over time, with uncertainty.", chakra: "Field studies run and verified.", kaju: "Evidence summaries under agreed access." } },
+    line: "Datasets keep their provenance and access terms. Researchers build cohorts and run models on the same records the programmes produce." },
+  { id: "livestock", name: "Livestock health", stage: "Research", now: false, href: "/applications/livestock", art: "farm", focus: [0.5, 0.5], zoom: 1.1, fig: <Signal />,
+    line: "Herd registers, visits and laboratory results are joined by herd and block, and weekly case counts are compared with what is expected." },
+  { id: "pharma", name: "Vaccine and pharmaceutical intelligence", stage: "Research", now: false, href: "/applications/life-sciences", art: "world", focus: [0.58, 0.36], zoom: 2.2, fig: <Swimmers />,
+    line: "Doses, batches and outcomes are linked where they are given, which supports coverage and outcome analysis over time under agreed access." },
 ];
 
 export function AppSwitch() {
   const [on, setOn] = useState(0);
   const a = APPS[on];
   return (
-    <FxSec name="Industries" eyebrow="Industries" title="Different industries. The same infrastructure."
-      lede="Animal health runs today. Each of the others says exactly how far it has got.">
+    <FxSec name="Industries" eyebrow="Industries" title="The same infrastructure in other industries"
+      lede="Animal health is deployed. The others are in development or at the research stage, and each uses the same four platforms.">
       <div className="sy-wrap ap">
         <ul className="ap-list" aria-label="Applications">
           {APPS.map((x, i) => (
@@ -141,15 +138,8 @@ export function AppSwitch() {
             ))}
             <div className="ap-card" key={a.id}>{a.fig}<p className="ap-demo">Demo data</p></div>
           </div>
-          <ol className="ap-pf" aria-label={`The four platforms in ${a.name}`}>
-            {PF.map((p) => (
-              <li key={p} data-pf={p}>
-                <Link href={`/platforms/${p}`}><Glyph id={p} size={20} /><b>{PF_NAME[p]}</b></Link>
-                <span key={a.id}>{a.does[p]}</span>
-              </li>
-            ))}
-          </ol>
-          <Link className="sy-link ap-go" href={a.href}>{a.now ? "See it at work" : "Read more"}: {a.name}<ArrowRight size={15} aria-hidden /></Link>
+          <p className="ap-line" key={a.id}>{a.line}</p>
+          <Link className="sy-link ap-go" href={a.href}>{a.name}<ArrowRight size={15} aria-hidden /></Link>
         </div>
       </div>
     </FxSec>

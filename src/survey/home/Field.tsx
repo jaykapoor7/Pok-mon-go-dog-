@@ -22,16 +22,16 @@ export function Field() {
   const lead = STORIES.find((s) => s.relationship === "operational");
   const requests = lead?.results[0];
   return (
-    <FxSec name="Our work" tone="tint" eyebrow="Our work" title="Animal health, first."
-      lede="Our first implementation is rabies prevention and humane population management, run with partner organisations in the field."
+    <FxSec name="Our work" tone="tint" eyebrow="Our work" title="First deployment: animal health"
+      lede="Partner organisations run rabies prevention and dog population programmes on Junewell. Each visit adds a dated, located record of the same animals and sites, and that longitudinal record is what coverage analysis, research and commercial evidence work are built on."
       more={<><Go href="/our-work">Current deployments</Go><Go href="/customers">Case studies</Go></>}
       side={<div className="fd-stage"><Crop art="plot" focus={[0.5, 0.5]} zoom={1.25} ratio="5 / 4" className="fd-ground" /><Phones /></div>} flush>
       <div className="sy-wrap">
         <ul className="fd-figs">
-          <li><b>{n(partners.length)}</b><span>Field partners</span><small>Organisations confirmed to work with us</small></li>
-          <li><b>{n(cities)}</b><span>Cities</span><small>{cities > 3 ? `${places.slice(0, 3).join(", ")} and ${cities - 3} more` : places.join(", ")}</small></li>
+          <li><b>20</b><span>NGOs onboarded</span><small>Company figure</small></li>
+          <li><b>3</b><span>Daily users</span><small>Company figure</small></li>
+          <li><b>{n(partners.length)}</b><span>Partners with verified records</span><small>In {n(cities)} cities, including {places.slice(0, 2).join(" and ")}</small></li>
           {lead && requests ? <li><b>{n(requests.n)}</b><span>Rescue requests documented</span><small>{lead.name}, {lead.city}, from its own register</small></li> : null}
-          <li><b className="is-word">In staging</b><span>Municipal verification</span><small>Claims checked against evidence before a city pays</small></li>
         </ul>
       </div>
       <div className="sy-belt" role="group" aria-label={`Field partners: ${partners.map((p) => `${p.name}, ${p.city}`).join("; ")}`}>

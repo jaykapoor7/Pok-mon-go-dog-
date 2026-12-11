@@ -54,7 +54,7 @@ const ROUTES: { path: string; priority: number; freq: MetadataRoute.Sitemap[numb
 
 /** Pages that exist only in the Junewell marketing experience. */
 const SURVEY_ROUTES: typeof ROUTES = ["/platforms/sangam", "/platforms/drishti", "/platforms/chakra", "/platforms/kaju", "/platform", "/developers", "/solutions/procurement", "/solutions/enterprise", "/abc-operations", "/research", "/our-work", "/vision", "/applications/life-sciences", "/applications/livestock", "/customers",
-  "/capabilities/data-exploration", "/capabilities/applied-models", "/capabilities/application-development", "/capabilities/applied-models/contribute",
+  "/studio", "/gallery", "/capabilities/data-exploration", "/capabilities/applied-models", "/capabilities/application-development", "/capabilities/applied-models/contribute",
   ...MODELS.map((m) => `/capabilities/applied-models/${m.id}`), "/roadmap"].map((path) => ({ path, priority: 0.8, freq: "monthly" as const }));
 
 /* Animal records are the atomic unit of this product and the thing worth

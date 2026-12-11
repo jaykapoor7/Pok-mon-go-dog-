@@ -54,7 +54,6 @@ const XS = Array.from({ length: 24 }, (_, k) => -130 + k * 10);
 const BAND = [...XS.map((x) => P(x, sBank(x) + 2)), ...[...XS].reverse().map((x) => P(x, sBank(x) + 100))];
 
 type Stage = "live" | "emerging" | "staging" | "building";
-const STAGE: Record<Stage, string> = { live: "Live", emerging: "Emerging", staging: "In staging", building: "In development" };
 type Key = "area" | "dot" | "route" | "ok" | "flag";
 type Scene = {
   key: string; app: string; stage: Stage; ask: string; tone: "blue" | "amber" | "flame" | "neem";
@@ -131,8 +130,10 @@ const SCENES: Scene[] = [
     </>,
   },
 ];
+/* the opening question is not about dogs: animal health comes round third */
+SCENES.splice(2, 0, SCENES.shift() as Scene);
+
 const N = SCENES.length;
-const STAGE_CLASS: Record<Stage, string> = { live: "is-live", emerging: "is-ahead", staging: "is-ahead", building: "is-ahead" };
 
 export function WorldArt({ eager = false, className = "" }: { eager?: boolean; className?: string }) {
   const [i, setI] = useState(0);
@@ -155,7 +156,7 @@ export function WorldArt({ eager = false, className = "" }: { eager?: boolean; c
   const choose = (k: number) => {
     const n = (k + N) % N, s = SCENES[n];
     setI(n);
-    setSaid(`${s.app}, ${STAGE[s.stage].toLowerCase()}. ${s.ask} ${s.card.k}: ${s.card.v}. Demo data.`);
+    setSaid(`${s.app}. ${s.ask} ${s.card.k}: ${s.card.v}. Demo data.`);
   };
   const s = SCENES[i];
 
@@ -201,7 +202,7 @@ export function WorldArt({ eager = false, className = "" }: { eager?: boolean; c
             </li>
           ))}
         </ol>
-        <p className="sy-wa-app">{s.app}<span className={`sy-st ${STAGE_CLASS[s.stage]}`}>{STAGE[s.stage]}</span></p>
+        <p className="sy-wa-app">{s.app}</p>
       </div>
       <p className="sy-wa-sr" aria-live="polite">{said}</p>
     </div>
