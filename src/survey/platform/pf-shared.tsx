@@ -6,9 +6,10 @@
    not the edge of the platform. PfSec: a section, words on the left
    (5 of 12 columns), the painting on the right, bleeding toward the
    edge; on a phone the painting comes first. PfNextSec: where it goes
-   next, three painted vignettes, then every application of the platform
-   grouped by the stage platforms.ts gives it, as hairline rows. PfCard:
-   the one white card a painting may carry. */
+   next, three painted vignettes. PfStages: every application of a
+   platform by the stage platforms.ts gives it (no longer on the
+   platform pages, which state their parts in pf-arch.tsx). PfCard: the
+   one white card a painting may carry. */
 
 import type { ReactNode } from "react";
 import { StageMark } from "../PlatformBits";
@@ -60,8 +61,8 @@ export function PfStages({ pf }: { pf: PlatformId }) {
   );
 }
 
-/** Where it goes next: a short head, three painted vignettes, then every application by stage. */
-export function PfNextSec({ pf, title, lede, children }: { pf: PlatformId; title: ReactNode; lede: ReactNode; children: ReactNode }) {
+/** Where it goes next: a short head and three painted vignettes. How far each part of the platform has got is said once, higher up (pf-arch.tsx). */
+export function PfNextSec({ title, lede, children }: { pf: PlatformId; title: ReactNode; lede: ReactNode; children: ReactNode }) {
   return (
     <section className="pf-sec pf-nextsec" id="next" aria-labelledby="pf-next-h" data-sy-sheet="" data-sy-name="Where it goes next">
       <div className="sy-wrap">
@@ -72,7 +73,6 @@ export function PfNextSec({ pf, title, lede, children }: { pf: PlatformId; title
         </div>
         {children}
         <p className="pf-foot">{NEXT_NOTE}</p>
-        <PfStages pf={pf} />
       </div>
     </section>
   );

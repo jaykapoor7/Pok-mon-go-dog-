@@ -1,0 +1,42 @@
+/* Chapter 4, applied intelligence (Applied.tsx). Words left with the
+   questions under them; the painted city right, bleeding toward the
+   edge, with the answer's card on it. On a phone: the city, the
+   questions as a row to swipe, the answer, then the words. */
+
+.mh { --mh-bleed: calc(var(--sy-gut) * -1 - max(0px, (100vw - var(--sy-max) - var(--sy-gut) * 2) / 2) * 0.5); }
+.mh-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "copy art" "tabs art"; grid-template-rows: auto auto; column-gap: clamp(28px, 4.4vw, 72px); align-content: center; }
+.mh-copy { grid-area: copy; align-self: end; display: grid; gap: clamp(14px, 1.6vw, 20px); justify-items: start; }
+.mh-copy .fx-p { max-width: 27em; }
+.mh-tabs { grid-area: tabs; align-self: start; margin-top: clamp(32px, 4vw, 56px); min-width: 0; }
+.mh-art { grid-area: art; align-self: center; position: relative; min-width: 0; margin-right: var(--mh-bleed); }
+.mh .mh-art .mcam-box { aspect-ratio: auto; height: clamp(520px, 44vw, 660px); }
+
+/* the answer: one small white card on the painting's lower right, where the wash fades it out,
+   rising 8px into place when the question changes; the camera keeps the answer's place clear of it */
+.mh-card { grid-area: art; align-self: end; justify-self: end; position: relative; z-index: 3; width: min(318px, 46%); margin: 0 clamp(-12px, -1vw, 0px) clamp(-96px, -6vw, -24px) 0; padding: 13px 15px 12px; font-size: 0.8125rem; animation: mh-rise 0.7s var(--sy-ease-out) 0.2s both; }
+@keyframes mh-rise { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+.mh-card-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 10px; padding-bottom: 9px; border-bottom: 1px solid var(--sy-line); }
+.mh-card-h b { font: 600 0.84375rem/1.2 var(--sy-ui); margin-right: auto; }
+.mh-ver { font: 500 0.6875rem/1 var(--sy-mono); color: var(--sy-ink-3); }
+.sy .mh-open { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-top: 8px; font: 550 0.8125rem/1.2 var(--sy-ui); color: var(--sy-blue); text-decoration: underline; text-decoration-color: rgba(7, 86, 214, 0.35); text-underline-offset: 3px; }
+.sy .mh-open:hover { text-decoration-color: currentColor; }
+.mh-card .mo-rows > li:first-child { border-top: 0; padding-top: 2px; }
+
+@media (max-width: 1180px) {
+  .mh-card { width: min(300px, 52%); }
+}
+@media (max-width: 960px) {
+  .mh-in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "art" "tabs" "card" "copy"; grid-template-rows: none; row-gap: 20px; }
+  .mh-art { margin-inline: calc(var(--sy-gut) * -0.5); }
+  .mh-tabs { margin-top: 0; }
+  .mh .mh-art .mcam-box { height: auto; aspect-ratio: 4 / 3; }
+  .mh-card { grid-area: card; justify-self: stretch; width: auto; margin: 0; }
+  .mh-copy { margin-top: 12px; }
+}
+/* on a phone the plan's labels name the ward only; the card lists the team-days */
+@media (max-width: 560px) {
+  .mh .mh-more { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mh-card { animation: none; }
+}

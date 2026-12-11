@@ -11,6 +11,7 @@
 import { FxCta, FxHero, FxPage, Btn } from "../fx/parts";
 import { platform } from "../platforms";
 import { DrHero, DrNext, DrStory, DrToday } from "./dr-scenes";
+import { PfArch } from "./pf-arch";
 import { PfNextSec, PfSec, ShownHere } from "./pf-shared";
 import "./drishti.css";
 
@@ -26,7 +27,9 @@ export function DrishtiPage() {
 
       <DrStory />
 
-      <PfSec id="today" name="In use today" eyebrow="In use today" title="At work in animal health."
+      <PfArch pf="drishti" name="Drishti" title="What Drishti is made of." lede="Seven parts, each marked for how far it has got today." />
+
+      <PfSec id="today" name="In use today" eyebrow="In use today" title="Animal health, the first application."
         lede="Coverage counted from the animals on record, area by area and month by month."
         art={<DrToday />} />
 

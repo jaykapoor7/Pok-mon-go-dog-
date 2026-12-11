@@ -1,0 +1,24 @@
+/* /capabilities/application-development (AppDev.tsx). The sections reuse
+   the platform pages' kit (pf-shared.css, pf-arch.css); this adds the
+   opening's sentence-case eyebrow and the builder's stage: words and the
+   farm side by side, the frame rising over the painting's lower edge. */
+
+.fx[data-page="appdev"] .fx-eyebrow { text-transform: none; letter-spacing: -0.004em; font: 500 0.9375rem/1.2 var(--sy-sans); }
+.fx[data-page="appdev"] .fx-eyebrow .pf-eb { font-weight: 400; }
+
+.ad-build { position: relative; padding-block: clamp(84px, 10vw, 150px) clamp(72px, 8vw, 120px); border-top: 1px solid var(--sy-line); overflow-x: clip; }
+.ad-build-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4.4vw, 76px); align-items: center; }
+.ad-build-art { position: relative; min-width: 0; margin-right: calc(var(--sy-gut) * -1 - max(0px, (100vw - var(--sy-max) - var(--sy-gut) * 2) / 2) * 0.5); }
+.ad-build-frame { position: relative; z-index: 2; margin-top: clamp(-150px, -9vw, -64px); }
+.ad-note { margin: 0; max-width: 30em; font: 400 0.9375rem/1.5 var(--sy-sans); color: var(--sy-ink-3); text-wrap: pretty; }
+.ad-wait { min-height: 860px; border: 1px solid var(--sy-line-2); border-radius: 8px; background: var(--sy-card, #fcfbf7); }
+.ad-office-sc { --card-w: 318px; }
+.ad-hero-sc { --card-w: 290px; }
+#today .pf-copy > .sy-link { margin-top: 6px; }
+
+@media (max-width: 960px) {
+  .ad-build-head { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ad-build-art { order: -1; margin: 0 calc(var(--sy-gut) * -1) 26px; }
+  .ad-build-frame { margin-top: 30px; padding-inline: max(12px, calc(var(--sy-gut) * 0.6)); }
+  .ad-wait { min-height: 1500px; }
+}

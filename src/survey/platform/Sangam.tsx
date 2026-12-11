@@ -11,6 +11,7 @@
 
 import { FxCta, FxHero, FxPage, Btn } from "../fx/parts";
 import { platform } from "../platforms";
+import { PfArch } from "./pf-arch";
 import { PfNextSec, PfSec, ShownHere } from "./pf-shared";
 import { SgHero, SgNext, SgStory, SgToday } from "./sg-scenes";
 import "./sangam.css";
@@ -27,7 +28,9 @@ export function SangamPage() {
 
       <SgStory />
 
-      <PfSec id="today" name="In use today" eyebrow="In use today" title="At work in animal health."
+      <PfArch pf="sangam" name="Sangam" title="What Sangam is made of." lede="Seven parts, each marked for how far it has got today." />
+
+      <PfSec id="today" name="In use today" eyebrow="In use today" title="Animal health, the first application."
         lede="A birth control centre's own surgery register, read in line by line. Choose a line to see where it went."
         art={<SgToday />} />
 

@@ -1,0 +1,32 @@
+/* What each platform is made of (pf-arch.tsx): the painting on the left,
+   bleeding toward the edge, the words and a hairline list on the right. */
+
+@media (min-width: 961px) {
+  .pf-split.is-flip { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: center; }
+  .pf-split.is-flip > .pf-art { order: -1; margin-right: 0; margin-left: calc(var(--sy-gut) * -1 - max(0px, (100vw - var(--sy-max) - var(--sy-gut) * 2) / 2) * 0.5); }
+}
+
+.pf-parts { list-style: none; margin: clamp(6px, 1vw, 14px) 0 0; padding: 0; width: 100%; border-bottom: 1px solid var(--sy-line); }
+.pf-parts li { display: grid; gap: 4px; padding: 12px 0 11px; border-top: 1px solid var(--sy-line); }
+.pf-parts-k { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; }
+.pf-parts-k b { font: 600 1.0625rem/1.3 var(--sy-sans); letter-spacing: -0.012em; color: var(--sy-ink); }
+.pf-parts-k .sy-st { flex: none; }
+.pf-parts-l { margin: 0; font: 400 0.9375rem/1.5 var(--sy-sans); color: var(--sy-ink-2); max-width: 40em; text-wrap: pretty; }
+.sy .pf-parts-go { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; font-weight: 550; color: color-mix(in srgb, var(--fx-accent, var(--sy-blue)) 82%, #000); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--fx-accent, var(--sy-blue)) 40%, transparent); text-underline-offset: 3px; white-space: nowrap; }
+.sy .pf-parts-go:hover { text-decoration-color: currentColor; }
+.sy .pf-parts-go:focus-visible { outline: 2px solid var(--fx-accent, var(--sy-blue)); outline-offset: 2px; border-radius: 2px; }
+
+/* the key the painting carries */
+.pf-arch-sc { --card-w: 318px; }
+.pf-key-rows { margin: 8px 0 0; display: grid; }
+.pf-key-rows > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--sy-line); font-size: 0.78125rem; line-height: 1.32; }
+.pf-key-rows dt { line-height: 1; }
+.pf-key-rows dd { margin: 0; color: var(--sy-ink-2); }
+.pf-key-rows dd b { color: var(--sy-ink); font-weight: 600; margin-right: 2px; }
+.pf-key .sy-st { font-size: 0.5625rem; padding: 4px 6px 3px; }
+
+@media (max-width: 960px) {
+  .pf-parts-k b { font-size: 1rem; }
+  .pf-parts-l { font-size: 0.875rem; }
+  .pf-arch .pf-sc-card { margin-top: -64px; }
+}

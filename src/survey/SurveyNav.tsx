@@ -4,12 +4,14 @@
    The survey site's header, on every public page: the sheet's margin
    (SurveyRail) and, under it, the navigation.
 
-   Five words: Platform, Solutions, Kaju, Research, Company. Three open a
-   sheet of links (a title and one quiet line each); two are pages. Then
-   Sign in (Open app for someone signed in) and one button, Request a demo.
-   The margin stays while the page is read; the navigation steps out of
-   the way going down and comes back on the first move up. On a phone the
-   five words open as one sheet that holds the keyboard until it closes.
+   Five words: Platforms, Capabilities, Industries, Our work, Resources.
+   Each opens a sheet of links (a title and one quiet line each) with a
+   painting and a line beside them; a lead column is set larger. Then
+   Sign in (Open app for someone signed in) and one button, Request a
+   demo. The margin stays while the page is read; the navigation steps
+   out of the way going down and comes back on the first move up. On a
+   phone the five words open as one sheet that holds the keyboard until
+   it closes.
    ════════════════════════════════════════════════════════════════════ */
 
 import Link from "next/link";
@@ -22,6 +24,7 @@ import { SV_FONTS } from "./fonts";
 import { Lockup } from "./Mark";
 import { MENUS, type NavMenu } from "./nav";
 import "./survey.css";
+import "./nav.css";
 
 const CTA = DEMO_SITE ? { href: "/try?go=1", label: "Start the live demo" } : { href: "/demo", label: "Request a demo" };
 /* the order the five words are read in */
@@ -99,7 +102,7 @@ export function SurveyNav() {
                 <div id={`sy-dd-${x.id}`} className={`sy-dd${menu === x.id ? " is-open" : ""}`} inert={menu === x.id ? undefined : true}>
                   <div className="sy-wrap sy-dd-in">
                     {x.cols.map((c) => (
-                      <div key={c.title} className="sy-dd-col">
+                      <div key={c.title} className={`sy-dd-col${c.lead ? " is-lead" : ""}`}>
                         <p className="sy-m">{c.title}</p>
                         <ul>{c.links.map((l) => <li key={l.href + l.label}><Link href={l.href} aria-current={here(l.href) ? "page" : undefined}><b>{l.label}</b>{l.hint ? <small>{l.hint}</small> : null}</Link></li>)}</ul>
                       </div>
@@ -129,9 +132,9 @@ export function SurveyNav() {
               <summary>{x.label}<Plus size={20} aria-hidden /></summary>
               <div className="sy-sheet-group">
                 {x.cols.map((c) => (
-                  <div key={c.title}>
+                  <div key={c.title} className={c.lead ? "is-lead" : undefined}>
                     <p className="sy-m" style={{ margin: 0 }}>{c.title}</p>
-                    <ul>{c.links.map((l) => <li key={l.href + l.label}><Link href={l.href} aria-current={here(l.href) ? "page" : undefined}>{l.label}</Link></li>)}</ul>
+                    <ul>{c.links.map((l) => <li key={l.href + l.label}><Link href={l.href} aria-current={here(l.href) ? "page" : undefined}>{c.lead ? <><b>{l.label}</b>{l.hint ? <small>{l.hint}</small> : null}</> : l.label}</Link></li>)}</ul>
                   </div>
                 ))}
               </div>

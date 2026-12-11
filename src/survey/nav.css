@@ -1,0 +1,32 @@
+/* The header's menus and the footer's columns: only what nav.ts's
+   structure adds to survey.css. A lead column spans two tracks and sets
+   its links larger, with a hairline between them; the aside always sits
+   in the last track; the footer stacks two groups in one column. */
+
+.sy-dd-col.is-lead { grid-column: span 2; }
+.sy-dd-col.is-lead ul { gap: 0; }
+.sy-dd-col.is-lead li + li { border-top: 1px solid var(--sy-line); }
+.sy-dd-col.is-lead a { padding: 13px 10px 12px; }
+.sy-dd-col.is-lead a b { font: 600 1.125rem/1.25 var(--sy-sans); letter-spacing: -0.014em; }
+.sy-dd-col.is-lead a small { font-size: 0.875rem; margin-top: 3px; }
+.sy-head .sy-dd-aside { grid-column: -2 / -1; }
+
+/* five words fit beside the buttons down to the width where the phone sheet takes over */
+@media (min-width: 981px) and (max-width: 1140px) {
+  .sy-head .sy-links > a, .sy-head .sy-links > .sy-item > button { padding: 0 9px; }
+  .sy-head .sy-nav-in { gap: 18px; }
+}
+@media (min-width: 981px) and (max-width: 1060px) {
+  .sy-head .sy-links > a, .sy-head .sy-links > .sy-item > button { padding: 0 6px; font-size: 0.875rem; }
+  .sy-head .sy-signin { padding: 0 8px; }
+  .sy-head .sy-nav-in { gap: 12px; }
+}
+
+@media (max-width: 980px) {
+  .sy-sheet-group .is-lead li a { display: grid; align-content: center; gap: 2px; min-height: 60px; padding-block: 8px; }
+  .sy-sheet-group .is-lead li a b { font: 600 1.0625rem/1.3 var(--sy-sans); color: var(--sy-ink); }
+  .sy-sheet-group .is-lead li a small { font: 400 0.875rem/1.35 var(--sy-sans); color: var(--sy-ink-3); }
+  .sy-sheet-group .is-lead li + li { border-top: 1px solid var(--sy-line); }
+}
+
+.sy-foot-col { display: grid; gap: 30px; align-content: start; min-width: 0; }

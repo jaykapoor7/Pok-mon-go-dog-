@@ -11,6 +11,7 @@
 import { FxCta, FxHero, FxPage, Btn } from "../fx/parts";
 import { platform } from "../platforms";
 import { CkHero, CkNext, CkStory, CkToday } from "./ck-scenes";
+import { PfArch } from "./pf-arch";
 import { PfNextSec, PfSec, ShownHere } from "./pf-shared";
 import "./chakra.css";
 
@@ -26,7 +27,9 @@ export function ChakraPage() {
 
       <CkStory />
 
-      <PfSec id="today" name="In use today" eyebrow="In use today" title="At work in animal health."
+      <PfArch pf="chakra" name="Chakra" title="What Chakra is made of." lede="Six parts, each marked for how far it has got today." />
+
+      <PfSec id="today" name="In use today" eyebrow="In use today" title="Animal health, the first application."
         lede="A month of sterilisation claims, each checked against its evidence before the office decides."
         art={<CkToday />} />
 

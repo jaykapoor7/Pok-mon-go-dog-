@@ -37,7 +37,7 @@ const NUM = /^-?(\d{1,3}(,\d{3})+|\d+)?(\.\d+)?%?$/;
 const toNum = (s: string) => (s !== "" && s !== "-" && NUM.test(s) ? Number(s.replace(/[,%]/g, "")) : NaN);
 
 /** A month ordinal (year × 12 + month) from the common written forms, or −1. */
-function toMonth(s: string): number {
+export function toMonth(s: string): number {
   let m = /^(\d{4})[-/.](\d{1,2})(?:[-/.](\d{1,2}))?(?:[T ].*)?$/.exec(s);
   let y = 0, mo = 0;
   if (m) { y = +m[1]; mo = +m[2]; }

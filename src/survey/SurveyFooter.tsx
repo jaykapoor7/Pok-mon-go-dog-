@@ -7,11 +7,13 @@ import { Lockup } from "./Mark";
 import { FOOT_COLS } from "./nav";
 import { Painting } from "./Painting";
 import "./survey.css";
+import "./nav.css";
 
 /* What closes every public page of the survey site: the ward once more,
    as a line drawing at night (the same painting file, turned to ink by a
-   filter), the site's index, the legal strip, and the sheet's last
-   margin, which says plainly where the pictures come from. */
+   filter), the site's index in five columns that mirror the header, the
+   legal strip, and the sheet's last margin, which says plainly where the
+   pictures come from. */
 export function SurveyFooter() {
   return (
     <footer className={`sy sy-foot ${SV_FONTS}`}>
@@ -26,11 +28,15 @@ export function SurveyFooter() {
             <Link href="/contact" className="sy-link" style={{ color: "var(--sy-on-night)" }}>Work with us<ArrowRight size={14} aria-hidden /></Link>
             <div className="sy-foot-controls"><LanguageSwitcher /></div>
           </div>
-          {FOOT_COLS.map(([h, links]) => (
-            <nav key={h} aria-label={h}>
-              <h3>{h}</h3>
-              <ul>{links.map((l) => <li key={l.href + l.label}><Link href={l.href}>{l.label}</Link></li>)}</ul>
-            </nav>
+          {FOOT_COLS.map((col) => (
+            <div key={col[0][0]} className="sy-foot-col">
+              {col.map(([h, links]) => (
+                <nav key={h} aria-label={h}>
+                  <h3>{h}</h3>
+                  <ul>{links.map((l) => <li key={l.href + l.label}><Link href={l.href}>{l.label}</Link></li>)}</ul>
+                </nav>
+              ))}
+            </div>
           ))}
         </div>
         <div className="sy-foot-base">

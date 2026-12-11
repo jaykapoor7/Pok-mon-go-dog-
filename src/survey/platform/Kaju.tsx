@@ -11,6 +11,7 @@
 import { FxCta, FxHero, FxPage, Btn } from "../fx/parts";
 import { platform } from "../platforms";
 import { KjHero, KjNext, KjStory, KjToday } from "./kj-scenes";
+import { PfArch } from "./pf-arch";
 import { PfNextSec, PfSec, ShownHere } from "./pf-shared";
 import "./kaju.css";
 
@@ -26,7 +27,9 @@ export function KajuPage() {
 
       <KjStory />
 
-      <PfSec id="today" name="In use today" eyebrow="In use today" title="At work in animal health."
+      <PfArch pf="kaju" name="Kaju" title="What Kaju is made of." lede="Six parts, each marked for how far it has got today." />
+
+      <PfSec id="today" name="In use today" eyebrow="In use today" title="Animal health, the first application."
         lede="A hospital's question, answered with the records behind it, and nothing linked without a person."
         art={<KjToday />} />
 
