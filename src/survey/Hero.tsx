@@ -21,7 +21,7 @@ import { LIVE_DEMO_PUBLIC, LIVE_DEMO_URL } from "@/lib/demo-site";
 import wardJson from "./art/ward.json";
 import { arc, at, lattice, projector, ring, type Area, type Man } from "./geo";
 import { Painting } from "./Painting";
-import { WorldArt } from "./WorldArt";
+import { WorldQuiet } from "./WorldArt";
 import { CLAIMS, DOG, FLAGGED, PACKAGE, PASSING } from "./story";
 
 type Thing = { id: string; at: number[]; base: number[]; map: number[]; kind?: string; tag?: string; label?: string; role?: string };
@@ -235,21 +235,21 @@ function useArrival(root: React.RefObject<HTMLElement | null>, onSeen = false) {
   }, [root, onSeen]);
 }
 
-/* The opening: the words, and the world painting asked five questions (WorldArt.tsx). */
+/* The opening: the words, and the world painting with its institutions joined (WorldArt.tsx). */
 export function Hero() {
   return (
     <section className="sy-hero sy-wh" data-sy-sheet="1" data-sy-name="Junewell" aria-labelledby="sy-hero-h">
       <div className="sy-wrap sy-hero-top">
         <div className="sy-hero-copy">
-          <h1 id="sy-hero-h" className="sy-h1 fx-h1">Data infrastructure for the real world.</h1>
-          <p className="fx-lede">Junewell connects fragmented datasets, applies scientific and computational models to them, and turns the results into the daily operations of institutions.</p>
+          <h1 id="sy-hero-h" className="sy-h1 fx-h1">A better understanding of life.</h1>
+          <p className="fx-lede">Data and intelligence infrastructure for animal welfare, scientific research and public health.</p>
           <div className="sy-acts">
-            <Link href="/studio" className="sy-btn is-ink">Try Junewell<ArrowRight size={16} aria-hidden /></Link>
-            <Link href="/platform" className="sy-btn is-line">See the platform</Link>
+            <Link href="#city" className="sy-btn is-ink">Explore our platforms<ArrowRight size={16} aria-hidden /></Link>
+            <Link href="/contact" className="sy-btn is-line">Work with us</Link>
           </div>
         </div>
       </div>
-      <WorldArt eager />
+      <WorldQuiet eager />
     </section>
   );
 }
@@ -260,10 +260,10 @@ export function Hero() {
    layer and moves the camera to where that layer is busiest.
    ════════════════════════════════════════════════════════════════════ */
 const STORY: { id: "sangam" | "drishti" | "chakra" | "kaju"; verb: string; body: string; href: string }[] = [
-  { id: "sangam", verb: "Data integration and ontology", body: "Sangam ingests files, registers and field records, resolves them to shared entities and keeps the source of every value.", href: "/platforms/sangam" },
-  { id: "drishti", verb: "Spatial and scientific analysis", body: "Drishti maps and analyses those records, runs statistical and spatial models on them and reports the uncertainty of each result.", href: "/platforms/drishti" },
-  { id: "chakra", verb: "Operational applications", body: "Chakra turns results into assigned work: field tasks, approvals and verification, all recorded against the same entities.", href: "/platforms/chakra" },
-  { id: "kaju", verb: "AI orchestration", body: "Kaju answers questions over the data a user is authorised to see, runs models and drafts plans for a person to confirm.", href: "/platforms/kaju" },
+  { id: "sangam", verb: "Data infrastructure", body: "Connect, integrate, structure and govern information from fragmented sources. Each record keeps its source and every change since.", href: "/platforms/sangam" },
+  { id: "drishti", verb: "Spatial and scientific intelligence", body: "Explore datasets, discover patterns and apply scientific and computational models, with the uncertainty of every result.", href: "/platforms/drishti" },
+  { id: "chakra", verb: "Institutional operations", body: "Translate intelligence into operational applications, programmes and interventions, verified in the field.", href: "/platforms/chakra" },
+  { id: "kaju", verb: "Artificial intelligence", body: "Bring intelligent assistance, analysis and agents across the whole infrastructure, within each person's permissions.", href: "/platforms/kaju" },
 ];
 
 export function CityStory() {

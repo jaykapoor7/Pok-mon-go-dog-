@@ -4,10 +4,10 @@
 import type { PlatformId } from "../platforms";
 
 export const PF_ROLE: Record<PlatformId, string> = {
-  sangam: "Data integration and ontology",
-  drishti: "Spatial and scientific analysis",
-  chakra: "Operational applications",
-  kaju: "AI orchestration",
+  sangam: "Data infrastructure",
+  drishti: "Spatial and scientific intelligence",
+  chakra: "Institutional operations",
+  kaju: "Artificial intelligence",
 };
 
 export const PF_DOES: Record<PlatformId, string> = {

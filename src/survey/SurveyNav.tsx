@@ -120,8 +120,7 @@ export function SurveyNav() {
           </nav>
           <div className="sy-end">
             <Link href={user ? "/app" : "/sign-in"} className="sy-signin">{user ? "Open app" : "Sign in"}</Link>
-            <Link href={CTA.href} className="sy-signin sy-end-demo">{CTA.label}</Link>
-            <Link href="/studio" className="sy-btn is-ink is-sm">Try Junewell</Link>
+            <Link href="/contact" className="sy-btn is-ink is-sm">Work with us</Link>
             <button type="button" className="sy-burger" aria-label={sheet ? "Close menu" : "Open menu"} aria-expanded={sheet} aria-controls="sy-sheet" onClick={() => setSheet((v) => !v)}>{sheet ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}</button>
           </div>
         </div>
@@ -143,7 +142,7 @@ export function SurveyNav() {
           ) : <Link key={x.href} href={x.href} className="sy-sheet-solo" aria-current={here(x.href) ? "page" : undefined}>{x.label}<ArrowRight size={20} aria-hidden /></Link>)}
         </nav>
         <div className="sy-sheet-end">
-          <Link href="/studio" className="sy-btn is-ink">Try Junewell</Link>
+          <Link href="/contact" className="sy-btn is-ink">Work with us</Link>
           <Link href={CTA.href} className="sy-btn is-line">{CTA.label}</Link>
           <Link href={user ? "/app" : "/sign-in"} className="sy-btn is-line">{user ? "Open app" : "Sign in"}</Link>
         </div>

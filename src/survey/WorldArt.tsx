@@ -135,6 +135,26 @@ SCENES.splice(2, 0, SCENES.shift() as Scene);
 
 const N = SCENES.length;
 
+/* the quiet hero: the whole world, and the institutions in it joined once by lines that draw themselves in */
+const LINKS: [string, string][] = [["farm-dairy", "vetcentre"], ["vetcentre", "lab"], ["lab", "hospital"], ["hospital", "office"], ["office", "city"], ["village", "hospital"], ["farm-fields", "lab"]];
+export function WorldQuiet({ eager = false }: { eager?: boolean }) {
+  return (
+    <div className="sy-wa is-blue is-quiet" aria-hidden>
+      <div className="sy-wa-stage">
+        <div className="sy-wa-cam" style={{ "--fx": 0.5, "--fy": 0.5, "--z": 1.04, "--zp": 1.45, "--sxd": 0.5, "--syd": 0.5 } as CSSProperties}>
+          <Painting name="world" sizes="(max-width: 1020px) 230vw, 100vw" eager={eager} scale={false} />
+          <svg viewBox={`0 0 ${M.w} ${M.h}`} focusable="false">
+            <g className="sy-wa-g is-blue is-on">
+              {LINKS.map(([a, b], k) => <Route key={a + b} a={place(a).base} b={place(b).base} bow={0.25} i={k + 2} />)}
+              {[...new Set(LINKS.flat())].map((id, k) => <Pin key={id} p={place(id).at} i={k + 1} />)}
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function WorldArt({ eager = false, className = "" }: { eager?: boolean; className?: string }) {
   const [i, setI] = useState(0);
   const [held, setHeld] = useState(false);

@@ -1,4 +1,4 @@
-/* /platforms/drishti. Spatial and scientific analysis.
+/* /platforms/drishti. Spatial and scientific intelligence.
 
    Opens on a sample dataset drawn with the explorer's own map and
    series, then states what Drishti does capability by capability, as the
@@ -12,7 +12,7 @@ import "./drishti.css";
 
 export function DrishtiPage() {
   return (
-    <PfPage pf="drishti" title="Spatial and scientific analysis"
+    <PfPage pf="drishti" title="Spatial and scientific intelligence"
       lede="Drishti presents the records Sangam holds as maps, time series and model results, and every figure opens the records it was computed from."
       visual={<DrWindow />}
       does={{ title: "What Drishti does", lede: "Analysis runs on governed records, so a map or a model result respects the same permissions as the rows beneath it." }}

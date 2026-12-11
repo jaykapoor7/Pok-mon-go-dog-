@@ -1,4 +1,4 @@
-/* /platforms/sangam. Data integration and ontology.
+/* /platforms/sangam. Data infrastructure.
 
    Opens on the product's own ontology registry, then states what Sangam
    does capability by capability, as the audit in
@@ -21,7 +21,7 @@ const TYPES: OgType[] = ONTOLOGY.map((t) => {
 
 export function SangamPage() {
   return (
-    <PfPage pf="sangam" title="Data integration and ontology"
+    <PfPage pf="sangam" title="Data infrastructure"
       lede="Sangam reads records from spreadsheets, field devices and documents into one typed store, resolves them to shared entities, and keeps the source and the read permission of every value."
       visual={<SgOntology types={TYPES} first="claim" />}
       does={{ title: "What Sangam does", lede: "Six capabilities sit between a source file and a record that another application, an analyst or Kaju can rely on." }}

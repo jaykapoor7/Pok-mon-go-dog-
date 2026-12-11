@@ -1,0 +1,14 @@
+/* Section 07 (home/Pathways.tsx): the closing line, four ways in, over the far edge of the world painting. */
+
+.pw { position: relative; overflow: hidden; padding: clamp(120px, 18vh, 220px) 0 clamp(80px, 12vh, 140px); background: var(--sy-paper); isolation: isolate; }
+.pw-art { position: absolute; inset: 0; z-index: -1; opacity: 0.22; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 45%, #000 100%); }
+.pw-art picture, .pw-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+.pw-in { display: grid; gap: clamp(40px, 6vh, 64px); }
+.pw-h { margin: 0; max-width: 13em; font: 600 clamp(2.4rem, 1.2rem + 4vw, 4.6rem)/1.02 var(--sy-sans); letter-spacing: -0.03em; color: var(--sy-ink); text-wrap: balance; }
+.pw-ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+.pw-ways li { display: grid; gap: 10px; align-content: start; justify-items: start; padding-top: 18px; border-top: 1px solid var(--sy-ink); }
+.pw-ways h3 { margin: 0; font: 600 1.125rem/1.25 var(--sy-sans); color: var(--sy-ink); }
+.pw-ways p { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--sy-ink-2); }
+.pw-acts { display: flex; gap: 12px; }
+@media (max-width: 960px) { .pw-ways { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 520px) { .pw-ways { grid-template-columns: minmax(0, 1fr); } }

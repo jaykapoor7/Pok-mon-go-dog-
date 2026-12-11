@@ -12,7 +12,7 @@ import "./kaju.css";
 
 export function KajuPage() {
   return (
-    <PfPage pf="kaju" title="AI orchestration"
+    <PfPage pf="kaju" title="Artificial intelligence"
       lede="Kaju answers questions from the records the signed-in person may read, runs analyses and models as tools, and drafts tasks and changes that take effect when a person confirms them."
       visual={<KjWindow />}
       does={{ title: "What Kaju does", lede: "Kaju works through the product's own tools, so its reads and writes pass the same checks as a person's." }}

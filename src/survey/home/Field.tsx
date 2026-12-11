@@ -22,14 +22,14 @@ export function Field() {
   const lead = STORIES.find((s) => s.relationship === "operational");
   const requests = lead?.results[0];
   return (
-    <FxSec name="Our work" tone="tint" eyebrow="Our work" title="First deployment: animal health"
-      lede="Partner organisations run rabies prevention and dog population programmes on Junewell. Each visit adds a dated, located record of the same animals and sites, and that longitudinal record is what coverage analysis, research and commercial evidence work are built on."
-      more={<><Go href="/our-work">Current deployments</Go><Go href="/customers">Case studies</Go></>}
+    <FxSec name="Our work" tone="tint" title="Putting intelligence to work"
+      lede="We started in India with canine health and rabies prevention. Field organisations run vaccination, sterilisation and rescue programmes on Junewell. Municipal programme verification and research collaborations are the opportunities we are pursuing next."
+      more={<><Go href="/our-work">Deployments</Go><Go href="/customers">Case studies</Go><Go href="/our-work#partners">Partners</Go></>}
       side={<div className="fd-stage"><Crop art="plot" focus={[0.5, 0.5]} zoom={1.25} ratio="5 / 4" className="fd-ground" /><Phones /></div>} flush>
       <div className="sy-wrap">
         <ul className="fd-figs">
           <li><b>20</b><span>NGOs onboarded</span><small>Company figure</small></li>
-          <li><b>3</b><span>Daily users</span><small>Company figure</small></li>
+          <li><b>3</b><span>Organisations using it daily</span><small>Company figure</small></li>
           <li><b>{n(partners.length)}</b><span>Partners with verified records</span><small>In {n(cities)} cities, including {places.slice(0, 2).join(" and ")}</small></li>
           {lead && requests ? <li><b>{n(requests.n)}</b><span>Rescue requests documented</span><small>{lead.name}, {lead.city}, from its own register</small></li> : null}
         </ul>

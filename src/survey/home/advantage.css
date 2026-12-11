@@ -1,0 +1,60 @@
+/* Section 04 (home/Advantage.tsx): the data loop, the commercial chain, the conditions of use. */
+
+.av { padding: clamp(96px, 13vh, 160px) 0; background: var(--sy-paper); }
+.av-head { display: grid; gap: 18px; max-width: 46rem; }
+.av-loop { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 80px); align-items: start; margin-top: clamp(40px, 6vh, 72px); }
+
+.av-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sy-line-2); }
+.av-steps li { border-bottom: 1px solid var(--sy-line-2); }
+.av-steps button { width: 100%; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto; align-items: baseline; gap: 14px; padding: 18px 0; border: 0; background: none; text-align: left; cursor: pointer; color: var(--sy-ink-3); }
+.av-steps button:focus-visible { outline: 2px solid var(--sy-blue); outline-offset: 3px; border-radius: 2px; }
+.av-n { font: 600 0.9375rem/1 var(--sy-sans); font-variant-numeric: tabular-nums; }
+.av-step-h { font: 600 clamp(1.125rem, 1rem + 0.4vw, 1.35rem)/1.25 var(--sy-sans); letter-spacing: -0.01em; }
+.av-by { font-size: 0.8125rem; }
+.av-steps li.is-on button { color: var(--sy-ink); }
+.av-steps li.is-on .av-n { color: var(--sy-blue); }
+.av-p { margin: -4px 0 0; padding: 0 0 20px calc(2.2rem + 14px); max-width: 38rem; font-size: 1rem; line-height: 1.55; color: var(--sy-ink-2); }
+
+.av-ring { position: relative; width: min(100%, 520px); justify-self: center; aspect-ratio: 1; }
+.av-ring svg { display: block; width: 100%; height: 100%; overflow: visible; font-family: var(--sy-sans); }
+.av-track { fill: rgba(0, 124, 120, 0.05); stroke: var(--sy-line); stroke-width: 1.5; }
+.av-arc { fill: none; stroke: var(--sy-line-2); stroke-width: 3; stroke-linecap: round; }
+.av-arc.is-on { stroke: var(--sy-blue); }
+.av-node circle { fill: var(--sy-card); stroke: var(--sy-ink); stroke-width: 2; }
+.av-node text { text-anchor: middle; font: 600 20px var(--sy-sans); fill: var(--sy-ink); }
+.av-node.is-on circle { fill: var(--sy-blue); stroke: var(--sy-blue); }
+.av-node.is-on text { fill: #fff; }
+.av-core { position: absolute; inset: 32%; display: grid; place-content: center; gap: 8px; text-align: center; }
+.av-core b { font: 600 clamp(1.25rem, 1rem + 0.8vw, 1.75rem)/1.15 var(--sy-sans); letter-spacing: -0.015em; color: var(--sy-ink); }
+.av-core span { font-size: 0.875rem; line-height: 1.35; color: var(--sy-ink-3); }
+
+.av-chain { margin-top: clamp(56px, 8vh, 96px); padding-top: 28px; border-top: 1px solid var(--sy-ink); }
+.av-chain-line { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 18px; align-items: start; }
+.av-chain-line > svg { margin-top: 4px; color: var(--sy-ink-3); }
+.av-chain-line span { font-size: 0.9375rem; line-height: 1.5; color: var(--sy-ink-2); }
+.av-chain-line b { display: block; margin-bottom: 6px; font: 600 1.25rem/1.2 var(--sy-sans); letter-spacing: -0.01em; color: var(--sy-ink); }
+.av-scale { margin: 28px 0 0; font-size: 0.9375rem; color: var(--sy-ink-2); }
+.av-scale b { color: var(--sy-ink); }
+
+.av-trust { list-style: none; margin: clamp(48px, 7vh, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+.av-trust li { padding-top: 16px; border-top: 1px solid var(--sy-line-2); }
+.av-trust h3 { margin: 0 0 8px; font: 600 1.0625rem/1.2 var(--sy-sans); color: var(--sy-ink); }
+.av-trust p { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--sy-ink-2); }
+.av-more { margin-top: 28px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .av-arc, .av-node circle { transition: stroke 0.3s, fill 0.3s, r 0.35s var(--sy-ease-out); }
+  .av-steps button { transition: color 0.25s; }
+}
+
+@media (max-width: 960px) {
+  .av-loop { grid-template-columns: minmax(0, 1fr); }
+  .av-ring { order: -1; width: min(100%, 360px); }
+  .av-steps button { grid-template-columns: 2rem minmax(0, 1fr); }
+  .av-by { grid-column: 2; }
+  .av-p { padding-left: calc(2rem + 14px); }
+  .av-chain-line { grid-template-columns: minmax(0, 1fr); }
+  .av-chain-line > svg { transform: rotate(90deg); }
+  .av-trust { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 520px) { .av-trust { grid-template-columns: minmax(0, 1fr); } }

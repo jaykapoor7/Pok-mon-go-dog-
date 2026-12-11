@@ -12,7 +12,7 @@ import "./chakra.css";
 
 export function ChakraPage() {
   return (
-    <PfPage pf="chakra" title="Operational applications"
+    <PfPage pf="chakra" title="Institutional operations"
       lede="Chakra runs the work an institution assigns, checks and signs off: field collection, task workflows, approvals, verification against contract terms and reporting."
       visual={<CkWindow />}
       does={{ title: "What Chakra does", lede: "Every step writes to the same records Sangam governs, so a report is generated directly from the recorded work." }}
