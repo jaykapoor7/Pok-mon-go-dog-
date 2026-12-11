@@ -12,10 +12,10 @@ import { ACCESS_LABEL, DATASETS, type Access } from "@/sp4/research/catalogue";
 
 type Part = "provenance" | "coverage" | "limits" | "access";
 const PARTS: { id: Part; mark: string; name: string; line: string }[] = [
-  { id: "provenance", mark: "A", name: "Provenance", line: "Who holds it and how it reached the catalogue. Imported rows keep their file and batch." },
-  { id: "coverage", mark: "B", name: "Coverage", line: "The places and the kind of record. History is labelled as history, never as current work." },
-  { id: "access", mark: "C", name: "Access terms", line: "Open, from its publisher, or by approved request. Third-party data is credited, never redistributed." },
-  { id: "limits", mark: "D", name: "Limits", line: "What the data cannot show, written by the people who know it best." },
+  { id: "provenance", mark: "A", name: "Provenance", line: "The holder of the data and the route by which it reached the catalogue. Imported rows keep their file and batch." },
+  { id: "coverage", mark: "B", name: "Coverage", line: "The places and the kind of record. Historical data is labelled as historical." },
+  { id: "access", mark: "C", name: "Access terms", line: "Open, available from its publisher, or released by approved request. Third-party data is credited and obtained from its publisher." },
+  { id: "limits", mark: "D", name: "Limits", line: "What the data cannot show, as stated by its holder." },
 ];
 const SHORT: Record<Access, string> = { open: "Open", request: "From its publisher", restricted: "By approved request" };
 const TAB: Record<string, string> = { "published-surveys": "Published surveys", "jamshedpur-cnvr": "Jamshedpur clinic records", "ranchi-mission-rabies": "Ranchi vaccination drive", "iiser-kolkata": "West Bengal observations", "partner-operations": "Partner programme records" };

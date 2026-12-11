@@ -1,8 +1,8 @@
 /* ════════════════════════════════════════════════════════════════════
    SQL over a project's datasets, in the browser.
 
-   Each dataset is a table named after it. The engine is AlaSQL, loaded
-   only when the first query runs. A statement is checked before it
+   Each dataset is a table named after it. The engine is AlaSQL, added to the
+   page with a script tag when the SQL screen first opens. A statement is checked before it
    reaches the engine: one statement, SELECT or WITH, no writes and no
    file or URL sources. The engine runs in its own database object that
    holds copies of the rows, so a query cannot change a dataset.
@@ -69,8 +69,21 @@ export function refuse(sql: string): string | null {
 
 type Db = { exec: (sql: string) => unknown; tables: Record<string, { data: unknown[] }> };
 type Engine = { Database: new () => Db };
+declare global { interface Window { alasql?: Engine } }
+
+/** AlaSQL's browser build, served from /vendor (docs/WORKSPACE.md) and added to the page the first time SQL is used. */
+export const ENGINE_SRC = "/vendor/alasql.min.js";
 let engine: Promise<Engine> | null = null;
-const load = () => (engine ??= import("alasql").then((m) => ((m as unknown as { default?: Engine }).default ?? (m as unknown as Engine))));
+export function loadEngine(): Promise<Engine> {
+  return (engine ??= new Promise<Engine>((resolve, reject) => {
+    if (window.alasql) { resolve(window.alasql); return; }
+    const s = document.createElement("script");
+    s.src = ENGINE_SRC; s.async = true;
+    s.onload = () => (window.alasql ? resolve(window.alasql) : reject(new Error("The SQL engine did not start.")));
+    s.onerror = () => reject(new Error("The SQL engine could not be loaded."));
+    document.head.appendChild(s);
+  }).catch((e) => { engine = null; throw e; }));
+}
 
 export type SqlResult =
   | { ok: true; columns: string[]; rows: Record<string, unknown>[]; total: number; ms: number }
@@ -93,7 +106,7 @@ export async function runSql(sql: string, datasets: Loaded[]): Promise<SqlResult
   const no = refuse(sql);
   if (no) return { ok: false, message: no };
   let lib: Engine;
-  try { lib = await load(); } catch { return { ok: false, message: "The SQL engine could not be loaded. Check the connection and run the query again." }; }
+  try { lib = await loadEngine(); } catch { return { ok: false, message: "The SQL engine could not be loaded. Check the connection and run the query again." }; }
   const names = tableNames(datasets.map((d) => d.meta));
   const t0 = performance.now();
   try {

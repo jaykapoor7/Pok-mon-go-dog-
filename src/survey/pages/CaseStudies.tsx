@@ -47,8 +47,8 @@ export function CaseStudiesPage() {
   return (
     <FxPage id="case-studies">
       <FxHero name="Case studies" eyebrow="Case studies"
-        title="From their own records."
-        lede="Partner organisations brought years of registers onto Junewell. These are their programmes, read from what they recorded."
+        title="Case studies"
+        lede="Two partner organisations imported several years of programme registers into Junewell. Each figure on this page is a count from those registers."
         actions={<><Btn href="/our-work">Current deployments</Btn><Btn href="/contact" line>Work with us</Btn></>}
         visual={
           <div className="cs-hero">
@@ -57,8 +57,8 @@ export function CaseStudiesPage() {
           </div>
         } />
 
-      <FxSec name="Stories" eyebrow="Stories" title="Two programmes on the record."
-        lede="Each figure is a count of what the organisation recorded, with the register it came from.">
+      <FxSec name="Stories" eyebrow="Programmes" title="Partner programmes"
+        lede="Each case study describes the records the organisation kept before, how it uses Junewell, and the programmes now on record.">
         <Wrap className="cs-list">
           {STORIES.map((s) => (
             <article key={s.slug} className="cs-row">
@@ -74,8 +74,8 @@ export function CaseStudiesPage() {
         </Wrap>
       </FxSec>
 
-      <FxSec name="Partners" tone="tint" eyebrow="In the field" title={`${all.length} partner organisations, ${cities} cities.`}
-        lede="Every organisation working with Junewell today, and how.">
+      <FxSec name="Partners" tone="tint" eyebrow="Partners" title={`${all.length} partner organisations in ${cities} cities`}
+        lede="Each organisation is listed with its relationship to Junewell as our partner records state it.">
         <Wrap>
           <ul className="cs-ledger">
             {all.map((p) => {
@@ -95,7 +95,7 @@ export function CaseStudiesPage() {
         </Wrap>
       </FxSec>
 
-      <FxCta title="Bring your programme." lede="Start with the register you already keep.">
+      <FxCta title="Import your own registers" lede="A first import takes the register you already keep, in the format it is in.">
         <Btn href="/contact">Work with us</Btn><Btn href="/demo" line>Request a demo</Btn>
       </FxCta>
     </FxPage>
@@ -110,7 +110,7 @@ export function CaseStudyPage({ s }: { s: Story }) {
         actions={<p className="cs-rel">{s.city} · {RELATIONSHIP_LABEL[s.relationship]}</p>}
         visual={<div className="cs-hero is-figs"><Figures s={s} big /></div>} />
 
-      <FxSec name="The problem" eyebrow="Before" title="The problem." lede={s.problem}>
+      <FxSec name="The problem" eyebrow="Before Junewell" title="Records before Junewell" lede={s.problem}>
         <Wrap>
           <div className="cs-how">
             <h3 className="sy-h3">How Junewell is used</h3>
@@ -119,10 +119,10 @@ export function CaseStudyPage({ s }: { s: Story }) {
         </Wrap>
       </FxSec>
 
-      <FxSec name="Programmes" tone="tint" eyebrow="On the record" title="Programmes on the record."
-        lede="Published with their dates and what was recorded.">
+      <FxSec name="Programmes" tone="tint" eyebrow="Programmes" title="Programmes on record"
+        lede="Each programme is listed with its period and the number of animals recorded.">
         <Wrap>
-          <div className="cs-table" role="region" aria-label="Programmes on the record" tabIndex={0}>
+          <div className="cs-table" role="region" aria-label="Programmes on record" tabIndex={0}>
             <table>
               <thead><tr><th scope="col">Programme</th><th scope="col">Period</th><th scope="col">Animals recorded</th></tr></thead>
               <tbody>{s.programmes.map((p) => (
@@ -138,7 +138,7 @@ export function CaseStudyPage({ s }: { s: Story }) {
         </Wrap>
       </FxSec>
 
-      <FxCta title="Bring your programme." lede="Start with the register you already keep.">
+      <FxCta title="Import your own registers" lede="A first import takes the register you already keep, in the format it is in.">
         <Btn href="/contact">Work with us</Btn><Btn href="/customers" line>All case studies</Btn>
       </FxCta>
     </FxPage>

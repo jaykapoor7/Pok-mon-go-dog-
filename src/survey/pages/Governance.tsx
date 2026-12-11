@@ -1,12 +1,8 @@
-/* /data-governance: data governance and security, on one page. Who owns
-   a record (the organisation that recorded it, not Junewell), who may
-   open which part of it, how every change is kept, how records leave,
-   how AI reads them, and what is published about people. Then the one
-   place on the site where what is in place and what is not are set side
-   by side. Every fact is carried from the previous page. /security leads
-   here in the survey build. */
+/* /data-governance: who may read which part of a record, who owns it,
+   how every change is kept, and the security controls in operation with
+   their current limits. This page and /our-work are the two places the
+   site states record ownership. /security leads here in the survey build. */
 
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import { FxCta, FxDark, FxHero, FxPage, FxSec, Btn, Wrap } from "../fx/parts";
 import { Reveal } from "../fx/Reveal";
@@ -18,9 +14,9 @@ import "./gn.css";
 const V = (i: number) => ({ "--i": i }) as CSSProperties;
 
 const GATES: [string, string, string][] = [
-  ["Reviewing office", "you submit a package", "Sees the records inside that package, and nothing else."],
-  ["Researcher", "you approve a request", "Receives a de-identified extract, by area."],
-  ["Public", "you publish", "Sees the animal, its care and a locality."],
+  ["Reviewing office", "the owner submits a package", "Reads the records inside that package."],
+  ["Researcher", "the owner approves a request", "Receives a de-identified extract, generalised to areas."],
+  ["Public", "the owner publishes", "Sees the published part of the record and a locality."],
 ];
 
 function Own() {
@@ -30,20 +26,20 @@ function Own() {
         <div className="gn-own-you">
           <p className="gn-own-k">Owner</p>
           <b>The organisation that recorded it</b>
-          <div className="sy-card"><header><b className="sy-code">{DOG.id}</b><span className="gn-lock">Yours</span></header><p className="sy-card-sub">Registers, evidence and reports. Export them in open formats at any time.</p></div>
+          <div className="sy-card"><header><b className="sy-code">{DOG.id}</b><span className="gn-lock">Owner</span></header><p className="sy-card-sub">Registers, evidence and reports can be exported in open formats at any time.</p></div>
         </div>
         <ul className="gn-own-gates">
           {GATES.map(([who, when, what], i) => (
             <li key={who} style={V(i)}>
-              <span className="gn-gate"><i aria-hidden /><em>Only when {when}</em></span>
+              <span className="gn-gate"><i aria-hidden /><em>After {when}</em></span>
               <span className="gn-own-who"><b>{who}</b><small>{what}</small></span>
             </li>
           ))}
         </ul>
       </div>
       <div className="gn-own-host">
-        <b>Junewell hosts it</b>
-        <span>No right to sell it, license it or reuse it. Junewell cannot release a record on its own.</span>
+        <b>Junewell hosts the record</b>
+        <span>A release to any other party is made by the owner.</span>
         <i aria-hidden />
       </div>
     </Reveal>
@@ -51,50 +47,48 @@ function Own() {
 }
 
 const IN_PLACE: [string, string][] = [
-  ["Permissions in the database", "Row-level security decides every read and write, by organisation and role. Hiding a button is never the guard."],
-  ["Organisation isolation", "An organisation's records are readable only by its own members. A reviewer sees only the packages submitted to their office."],
-  ["Roles are assigned", "An administrator adds each member with an email and a role. Sign-in is by emailed code. No passwords are stored."],
-  ["Provenance", "Imported, community-reported and operator-created records are labelled, and are never mixed."],
-  ["AI under the same rules", "Kaju reads with the signed-in person's session and saves nothing without their confirmation."],
-  ["Hosting", "Managed Postgres and a hosted web application, both over TLS."],
+  ["Permissions in the database", "Postgres row-level security evaluates every read and write against the member's organisation and role."],
+  ["Organisation isolation", "An organisation's records are readable by its own members. A reviewer reads the packages submitted to their office."],
+  ["Assigned roles", "An administrator adds each member with an email address and a role. Sign-in is by emailed code, so no passwords are stored."],
+  ["Provenance labels", "Imported, community-reported and operator-created records are labelled by source and kept as separate classes."],
+  ["Kaju access", "Kaju reads with the signed-in person's session, and a change it drafts is saved after that person confirms it."],
+  ["Hosting", "The database is managed Postgres and the web application is hosted, both served over TLS."],
 ];
-const NOT_YET: [string, string][] = [
-  ["No certifications", "Junewell holds no ISO 27001, no SOC 2 and no government empanelment."],
-  ["No India residency guarantee", "The database is not hosted in an Indian region today. Say so if a contract requires it."],
-  ["No external audit yet", "No independent security review has been done. When one is, it will be published. Today the controls are reviewed by the team that builds them."],
+const LIMITS: [string, string][] = [
+  ["Certifications", "Junewell holds no ISO 27001 or SOC 2 certification and no government empanelment."],
+  ["Data residency", "The database is not hosted in an Indian region today, which matters where a contract requires residency."],
+  ["External audit", "No independent security review has been carried out. The controls are reviewed by the team that builds them."],
 ];
 
 export function GovernancePage() {
   return (
     <FxPage id="governance">
       <FxHero name="Data governance and security" eyebrow="Data governance and security"
-        title="Your records stay yours."
-        lede="Junewell hosts records for institutions. Hosting gives it no ownership and no commercial right. Who may open each part is decided by the owner and enforced in the database. Choose a reader and see."
-        actions={<><Btn href="/demo">Request a demo</Btn><a href="#today" className="sy-btn is-line">What is in place today</a></>}
+        title="Data governance and security"
+        lede="Each part of a record has a rule for who may read it, set by the organisation that owns the record and enforced in the database. Choose a reader to see which parts of one record that role can open."
+        actions={<><Btn href="/demo">Request a demo</Btn><a href="#today" className="sy-btn is-line">Security controls</a></>}
         visual={<GnAccess />} />
 
-      <FxSec name="Ownership" tone="tint" eyebrow="Ownership" title="Recorded by you. Owned by you. Shared only by you."
-        lede="A funder, a reviewing office or a researcher sees a record only when its owner submits or releases it. What Junewell may do with a record is set by contract with its owner.">
+      <FxSec name="Ownership" tone="tint" eyebrow="Ownership" title="Record ownership"
+        lede="The organisation that records data owns it. Junewell hosts the records under a contract with that owner, and the contract gives Junewell no right to sell, license or reuse them. A funder, a reviewing office or a researcher reads a record after its owner submits or releases it.">
         <Wrap><Own /></Wrap>
       </FxSec>
 
-      <FxSec name="Audit" eyebrow="Audit" title="Every change has a name on it." flip
-        lede="Submissions, sign-offs, queries and decisions are kept in order, with who made them and when. A correction is a new line. The old one stays."
+      <FxSec name="Audit" eyebrow="Audit" title="Audit trail" flip
+        lede="Submissions, sign-offs, queries and decisions are stored in order with the person who made each one and the time. A correction is written as a new entry that points to the entry it corrects, and the earlier entry remains readable."
         side={<GnLedger />} />
 
-
-      <FxDark name="Today" id="today" eyebrow="Security, stated plainly" title="What is in place today. What is not yet."
-        lede="A security claim is only useful if it is true. These controls run now, on real records. The ones not made are stated in any procurement."
+      <FxDark name="Security controls" id="today" eyebrow="Security" title="Security controls and current limits"
+        lede="The controls on the left are in operation on partner records. The limits on the right are the ones a procurement or compliance review usually asks about."
         more={<><Btn href="/security/summary" night line>Security summary</Btn><Btn href="/data-processing" night line>Data processing</Btn><Btn href="/status" night line>Live status</Btn></>}>
         <div className="gn-pair">
-          <div className="is-yes"><p><i aria-hidden />In place today</p><ul>{IN_PLACE.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div>
-          <div className="is-no"><p><i aria-hidden />Not yet</p><ul>{NOT_YET.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div>
+          <div className="is-yes"><p><i aria-hidden />In operation</p><ul>{IN_PLACE.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div>
+          <div className="is-no"><p><i aria-hidden />Current limits</p><ul>{LIMITS.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div>
         </div>
       </FxDark>
 
-
-      <FxCta title="Ask how a record is kept." lede="For procurement and compliance review, or to report a vulnerability, write to us with the details.">
-        <Btn href="/contact?subject=Data%20governance%20question">Write to us</Btn><Btn href="/platform" line>The shared foundation</Btn>
+      <FxCta title="Send a security or procurement question" lede="Write to us for a procurement or compliance review, or to report a vulnerability.">
+        <Btn href="/contact?subject=Data%20governance%20question">Write to us</Btn><Btn href="/platform" line>Platform architecture</Btn>
       </FxCta>
     </FxPage>
   );

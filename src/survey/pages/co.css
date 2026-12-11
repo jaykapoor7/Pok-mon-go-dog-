@@ -1,17 +1,7 @@
-/* /our-story. The connected world with the company beside it, the plot
-   where it began, and where it stands. Layout, camera and rows come from
-   cw.css; this file places the two cards. */
+/* /our-story. The plot where the product began, and its history.
+   Layout, camera and rows come from cw.css; this file places the card. */
 
-.co-card { left: 2%; bottom: 4%; width: min(320px, 44%); display: grid; gap: 6px; }
-.co-card header { width: 100%; margin: 0; }
-.co-card header b { font: 600 0.9375rem/1.2 var(--sy-ui); }
-.co-card dl { margin: 0; }
-.co-card dd { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; text-align: right; }
 .co-plot-card { right: 3%; bottom: 5%; width: min(260px, 40%); display: grid; gap: 6px; }
 .co-plot-card header { width: 100%; margin: 0; }
 .co-plot-card dl { margin: 0; }
 
-@media (max-width: 560px) {
-  /* on a phone the painting is small: name only the first domain */
-  .co-cam .co-minor { display: none; }
-}

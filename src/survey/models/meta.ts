@@ -12,7 +12,7 @@ export const FAMILY_LINE: Record<Family, string> = {
   clustering: "Finds groups in point data, either by local density with unassigned noise or as a fixed number of compact clusters.",
   forecasting: "Projects a regularly spaced series forward with prediction intervals and reports the error measured on its own history.",
   optimisation: "Chooses how to split a fixed budget or where to place a fixed number of sites against a stated objective.",
-  identity: "Ranks existing records by how well they agree with a new observation, for a reviewer to confirm or reject.",
+  identity: "Ranks existing records by how closely their recorded attributes and location agree with a new observation.",
 };
 
 /** The single painted slot on the library page. A dedicated modelling illustration replaces `lab` when it is registered. */

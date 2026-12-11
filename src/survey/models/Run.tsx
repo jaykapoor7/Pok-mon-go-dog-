@@ -252,7 +252,7 @@ function Control({ id, f, value, set, label, issue, describedBy, inCell = false 
   }
   if (PASTED.has(f.type)) {
     const lines = value.split("\n").length;
-    return <textarea {...common} className={`${common.className} is-paste`} rows={f.type === "series" ? 5 : Math.max(4, Math.min(10, lines))} spellCheck={false} autoComplete="off" value={value} onChange={(e) => set(e.target.value)} />;
+    return <textarea {...common} className={`${common.className} is-paste${f.type === "series" ? " is-wrap" : ""}`} rows={f.type === "series" ? 5 : Math.max(4, Math.min(10, lines))} spellCheck={false} autoComplete="off" value={value} onChange={(e) => set(e.target.value)} />;
   }
   if (f.type === "boolean") {
     return (
@@ -421,7 +421,7 @@ function Runnable({ spec }: { spec: ModelSpec }) {
           <div className="std-form-h">
             <h2 className="std-h" id={`std-out-${spec.id}`}>Result</h2>
             <p className="std-note">
-              {r.ok ? <>Version {r.version}, computed in {r.ms < 1 ? "under 1" : Math.round(r.ms)} ms on {done.key === sampleKey ? "the sample data" : "the inputs entered"}.</> : "The model did not run on these inputs."}
+              {r.ok ? <>Version {r.version}{done.mine ? `, computed in ${r.ms < 1 ? "under 1" : Math.round(r.ms)} ms` : ""} on {done.key === sampleKey ? "the sample data" : "the inputs entered"}.</> : "The model did not run on these inputs."}
               {stale ? <b className="std-stale"> The inputs have changed since; run again to update.</b> : null}
             </p>
           </div>

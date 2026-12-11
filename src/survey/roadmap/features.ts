@@ -36,9 +36,11 @@ export const FEATURES: Record<PlatformId, Feature[]> = {
     { name: "Fixed transformations", state: "product", line: "Import stages and roll-ups of located records to H3 cells." },
     { name: "Lineage and audit", state: "product", line: "Each value keeps its source and import batch, and changes are appended to an audit log." },
     { name: "Governance", state: "product", line: "Row-level security, roles, small-count suppression, governed data requests and extracts." },
+    { name: "Open dataset and embed", state: "product", line: "Published survey results as an open CSV, and a public widget of an organisation's recorded work by rounded area." },
     { name: "Entity types you define", state: "planned", line: "Object types stored in the database and defined by each organisation, with actions on them." },
     { name: "Transformations you define", state: "planned", line: "Transformations written by users and kept under version control." },
     { name: "Database connections", state: "planned", line: "Read-only connections to Postgres, BigQuery and Sheets, refreshed on a schedule." },
+    { name: "Public API and event delivery", state: "planned", line: "A versioned API with keys, and delivery of record events to other systems. The application's endpoints are internal today, and no webhook, SDK or government system integration exists." },
   ],
   drishti: [
     { name: "Maps", state: "product", line: "MapLibre maps with H3 aggregation at resolution 8 and three fixed layers." },

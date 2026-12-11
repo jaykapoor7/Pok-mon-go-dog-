@@ -2,13 +2,13 @@
 
 /* SQL over the project's datasets. Each dataset is a table; a result can be kept as a dataset, charted, or pinned. */
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BarChart3, Database, Pin, Play, Save, Table2, Trash2 } from "lucide-react";
 import { Chart } from "./Chart";
 import { DataTable } from "./DataTable";
 import { fromObjects } from "./data";
 import { COL_WORD, freeName, now, uid, type ChartSpec, type Loaded, type SavedQuery } from "./model";
-import { MAX_RESULT_ROWS, runSql, sqlName, tableNames } from "./sql";
+import { MAX_RESULT_ROWS, loadEngine, runSql, sqlName, tableNames } from "./sql";
 import { ChartControls, firstChart } from "./Tiles";
 import { Btn, Empty, Note, count } from "./ui";
 import type { Studio } from "./useStudio";
@@ -27,6 +27,7 @@ export function SqlPanel({ studio, draft, setDraft, go }: { studio: Studio; draf
   const [said, setSaid] = useState<string | null>(null);
   const [naming, setNaming] = useState<string | null>(null);
   const area = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => { void loadEngine().catch(() => { /* reported when a query runs */ }); }, []);
   const names = useMemo(() => tableNames(datasets.map((d) => d.meta)), [datasets]);
   const first = datasets[0] ? names.get(datasets[0].meta.id) : null;
   const sql = draft.sql ?? (first ? `SELECT *\nFROM ${first}\nLIMIT 100` : "");

@@ -10,11 +10,11 @@ import { useState, type ReactNode } from "react";
 
 type FileId = "csv" | "xlsx" | "pdf" | "geo" | "open";
 const FILES: { id: FileId; name: string; ext: string; what: string; note: string }[] = [
-  { id: "xlsx", name: "abc-register", ext: "XLSX", what: "Spreadsheet", note: "Every spreadsheet opens on an About sheet that says what it holds, who made it and when." },
-  { id: "csv", name: "open-cases", ext: "CSV", what: "Plain rows", note: "Two lines name the report and when it was generated. The header row follows a blank line." },
-  { id: "pdf", name: "september-report", ext: "PDF", what: "Report", note: "Built from the signed-in person's own records, ready for the file." },
-  { id: "geo", name: "animals", ext: "GeoJSON", what: "Map layer", note: "Only records with real coordinates are written. An unknown status is exported as unknown, never as a negative." },
-  { id: "open", name: "published-surveys", ext: "CSV", what: "Open dataset", note: "Aggregate rows only, with a citation line. No personal data, no exact coordinates, and no rows until an organisation chooses to publish." },
+  { id: "xlsx", name: "abc-register", ext: "XLSX", what: "Spreadsheet", note: "A spreadsheet opens on an About sheet that states what it holds, who generated it and when." },
+  { id: "csv", name: "open-cases", ext: "CSV", what: "Plain rows", note: "The first two lines name the report and the time it was generated, and the header row follows a blank line." },
+  { id: "pdf", name: "september-report", ext: "PDF", what: "Report", note: "A report is generated from the records the signed-in person may read." },
+  { id: "geo", name: "animals", ext: "GeoJSON", what: "Map layer", note: "Records with recorded coordinates are written as point features. An unknown status is exported as unknown." },
+  { id: "open", name: "published-surveys", ext: "CSV", what: "Open dataset", note: "The open dataset contains aggregate rows for surveys an organisation has chosen to publish, with a citation line." },
 ];
 const COLS = ["survey_id", "organisation", "city", "state", "survey", "method", "area", "starts_on", "ends_on", "animals", "sterilised", "not_sterilised", "sterilisation_unknown", "vaccinated", "not_vaccinated", "vaccination_unknown", "sterilised_pct_of_checked", "vaccinated_pct_of_checked", "observations", "collectors", "published_at"];
 
@@ -72,7 +72,7 @@ export function DvFiles() {
         ))}
       </ul>
       <div className="dv-open-pane" aria-live="polite">
-        <div className="dv-pane-bar"><b>{f.name}.{f.ext.toLowerCase()}</b><span>{f.id === "open" ? "Open data" : "Placeholder values"}</span></div>
+        <div className="dv-pane-bar"><b>{f.name}.{f.ext.toLowerCase()}</b><span>{f.id === "open" ? "Open data" : "Sample data"}</span></div>
         <div className="dv-pane-body" key={sel}><View id={sel} /></div>
         <p className="dv-pane-note">{f.note}</p>
       </div>

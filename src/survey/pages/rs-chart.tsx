@@ -36,7 +36,7 @@ export function RsChart() {
           <button type="button" aria-pressed={mode === "records"} onClick={() => setMode("records")}>Count of records</button>
           <button type="button" aria-pressed={mode === "estimate"} onClick={() => setMode("estimate")}>Estimate<small>Research</small></button>
         </div>
-        <span className="rs-ch-demo">Demo data</span>
+        <span className="rs-ch-demo">Sample data</span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={mode === "records" ? `Records on file by month, rising from ${BY_MONTH[0]} in April to ${BY_MONTH[5]} in September.` : `An illustration of a population estimate as a range, from ${LO[0]} to ${HI[0]} in April narrowing to ${LO[5]} to ${HI[5]} in September. Not available today.`}>
         <defs>
@@ -47,7 +47,7 @@ export function RsChart() {
           <path className="rs-ch-band" d={BAND} />
           <path className="rs-ch-mid" d={LINE} />
           {MID.map((v, i) => <g key={i} className={i === m ? "is-on" : undefined}><line className="rs-ch-whisk" x1={x(i)} x2={x(i)} y1={y(HI[i])} y2={y(LO[i])} /><circle cx={x(i)} cy={y(v)} r="4" /></g>)}
-          <text className="rs-ch-stamp" x={x(1) - 26} y={y(HI[0]) - 14}>Research. Not available today.</text>
+          <text className="rs-ch-stamp" x={x(1) - 26} y={y(HI[0]) - 14}>Illustration of a method under research</text>
         </g>
         <g className="rs-ch-bars" aria-hidden>
           <g className="rs-ch-squash" style={{ transformOrigin: `0 ${y(0)}px`, ["--k" as string]: Math.round((TOP_R / TOP) * 1000) / 1000 }}>
@@ -62,8 +62,8 @@ export function RsChart() {
       </div>
       <p className="rs-ch-read" aria-live="polite">
         {mode === "records"
-          ? <><b>{BY_MONTH[m]} records</b> on file by the end of {MONTH_NAMES[m]}. Each one opens to its source. {UNSURVEYED.length} areas were not surveyed and are not counted as zero.</>
-          : <><b>{LO[m]} to {HI[m]} animals</b> is how an estimate for {MONTH_NAMES[m]} would read: a range with its method, never one confident number. Junewell does not publish estimates today.</>}
+          ? <><b>{BY_MONTH[m]} records</b> on file by the end of {MONTH_NAMES[m]}, each linked to its source. {UNSURVEYED.length} areas were not surveyed and are excluded from the count.</>
+          : <><b>{LO[m]} to {HI[m]} animals</b> is how an estimate for {MONTH_NAMES[m]} would be reported: a range, with its method stated.</>}
       </p>
     </div>
   );

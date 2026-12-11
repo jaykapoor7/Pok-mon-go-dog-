@@ -263,6 +263,7 @@
 .ch-tip[data-side="left"] { margin-left: 0; translate: calc(-100% - 10px) 0; }
 .ch-tip b { display: block; color: var(--sy-ink); font-weight: 600; }
 
+.ch-line.is-compact .ch-tick { font-size: 15px; }
 .ch.is-compact .ch-key { margin-top: 8px; font-size: 0.75rem; }
 .ch.is-compact .ch-plot { max-width: none; }
 @media (max-width: 560px) {

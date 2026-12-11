@@ -24,26 +24,26 @@ export function GnLedger() {
   const [fixed, setFixed] = useState(false);
   return (
     <div ref={root} className={`gn-led${seen ? " is-in" : ""}${fixed ? " is-fixed" : ""}`}>
-      <div className="gn-led-bar"><b><span className="sy-code">{DOG.id}</span> history</b><span>Demo data</span></div>
+      <div className="gn-led-bar"><b><span className="sy-code">{DOG.id}</span> history</b><span>Sample data</span></div>
       <ol>
         {ROWS.map(([t, who, when], i) => (
           <li key={t} style={{ "--i": i } as CSSProperties} className={fixed && i === 4 ? "is-old" : undefined}>
             <i aria-hidden>{String(i + 1).padStart(2, "0")}</i>
             <span><b>{t}</b><small>{who}</small></span>
             <time>{when}</time>
-            {fixed && i === 4 ? <em>Corrected by 06. Kept.</em> : null}
+            {fixed && i === 4 ? <em>Corrected by entry 06</em> : null}
           </li>
         ))}
         {fixed ? (
           <li className="is-fix">
             <i aria-hidden>06</i>
-            <span><b><CornerDownRight size={14} aria-hidden />Correction to 05: released 5 Sep, not 6 Sep</b><small>Coordinator, operator</small></span>
+            <span><b><CornerDownRight size={14} aria-hidden />Correction to 05: release date is 5 Sep</b><small>Coordinator, operator</small></span>
             <time>7 Sep, 11:02</time>
           </li>
         ) : null}
       </ol>
       <div className="gn-led-foot">
-        <span aria-live="polite">{fixed ? "6 entries. Entry 05 is still there." : "5 entries. None can be edited."}</span>
+        <span aria-live="polite">{fixed ? "6 entries, including the corrected entry 05" : "5 entries in the order they were made"}</span>
         <button type="button" onClick={() => setFixed(!fixed)}>{fixed ? "Reset the example" : <><Plus size={15} aria-hidden />Correct an entry</>}</button>
       </div>
     </div>

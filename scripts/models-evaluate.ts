@@ -32,7 +32,7 @@ const out: Record<string, { metrics: Metric[]; how: string }> = {};
   }
   widths.sort((a, b) => a - b);
   out["population-mark-resight"] = {
-    how: "4,000 simulated sighting surveys of 600 dogs, 150 of them marked, each dog seen with probability 0.35. Simulation, not field data.",
+    how: "4,000 simulated sighting surveys of 600 dogs, 150 of them marked, each dog seen with probability 0.35. Simulated data.",
     metrics: [
       { name: "Average error of the estimate", value: pct(bias / reps), unit: "%", on: "simulated surveys", better: "lower" },
       { name: "Intervals that contain the true number", value: pct(inside / reps), unit: "%", on: "simulated surveys, 95% intervals", better: "closer-to-95" },
@@ -55,7 +55,7 @@ const out: Record<string, { metrics: Metric[]; how: string }> = {};
     }
   }
   out["vaccination-coverage"] = {
-    how: "18,000 simulated surveys of 150 dogs each, with true coverage from 50% to 90%. Simulation, not field data.",
+    how: "18,000 simulated surveys of 150 dogs each, with true coverage from 50% to 90%. Simulated data.",
     metrics: [
       { name: "Intervals that contain the true coverage", value: pct(inside / total), unit: "%", on: "simulated surveys, 95% intervals", better: "closer-to-95" },
       { name: "Wrong verdicts", value: pct(wrong / total), unit: "%", on: "reached called when not, or the reverse", better: "lower" },
@@ -120,7 +120,7 @@ const out: Record<string, { metrics: Metric[]; how: string }> = {};
     falseLikely += o.rows.filter((x) => x.id !== d.id && x.band === "likely").length;
   }
   out["reidentification-traits"] = {
-    how: "2,000 simulated sightings of 1,500 dogs spread over 2 km × 2 km, about 375 dogs per km², with traits misrecorded 10 to 20% of the time and places off by about 150 m. Simulation, not field data.",
+    how: "2,000 simulated sightings of 1,500 dogs spread over 2 km × 2 km, about 375 dogs per km², with traits misrecorded 10 to 20% of the time and places off by about 150 m. Simulated data.",
     metrics: [
       { name: "Right animal ranked first", value: pct(top1 / reps), unit: "%", on: "simulated sightings", better: "higher" },
       { name: "Right animal in the top five", value: pct(top5 / reps), unit: "%", on: "simulated sightings", better: "higher" },
@@ -149,7 +149,7 @@ const out: Record<string, { metrics: Metric[]; how: string }> = {};
     nullFlag += n0.hot + n0.cold; nullFlagFdr += n1.hot + n1.cold;
   }
   out["hotspot-getis-ord"] = {
-    how: "500 simulated 12 by 12 grids of Poisson counts with mean 5 and one 3 by 3 block at three times that rate, and 500 grids with no block. 95% level. Simulation, not field data.",
+    how: "500 simulated 12 by 12 grids of Poisson counts with mean 5 and one 3 by 3 block at three times that rate, and 500 grids with no block. 95% level. Simulated data.",
     metrics: [
       { name: "Cells of the planted block flagged hot", value: pct(found / (reps * 9)), unit: "%", on: "simulated grids, no correction", better: "higher" },
       { name: "Cells of the planted block flagged hot, with the correction", value: pct(foundFdr / (reps * 9)), unit: "%", on: "simulated grids, false discovery rate correction", better: "higher" },
@@ -175,7 +175,7 @@ const out: Record<string, { metrics: Metric[]; how: string }> = {};
     peakErr += Math.hypot(o.peak.x - 3, o.peak.y - 6);
   }
   out["kernel-density"] = {
-    how: "300 simulated samples of 200 points from a known mixture of two Gaussian groups (60% with standard deviation 1, 40% with 1.2), bandwidth from Scott's rule. Simulation, not field data.",
+    how: "300 simulated samples of 200 points from a known mixture of two Gaussian groups (60% with standard deviation 1, 40% with 1.2), bandwidth from Scott's rule. Simulated data.",
     metrics: [
       { name: "Integrated squared error, as a share of the true density's", value: pct(ise / truthSq), unit: "%", on: "simulated samples", better: "lower" },
       { name: "Mean distance from the estimated peak to the true mode", value: Math.round((peakErr / reps) * 100) / 100, unit: "", on: "in units of the larger group's standard deviation", better: "lower" },
@@ -199,7 +199,7 @@ const out: Record<string, { metrics: Metric[]; how: string }> = {};
     }
   }
   out["proportion-interval"] = {
-    how: "76,000 simulated samples of 40 and of 200 units, with true shares from 5% to 95% and a target of 80%. Simulation, not field data.",
+    how: "76,000 simulated samples of 40 and of 200 units, with true shares from 5% to 95% and a target of 80%. Simulated data.",
     metrics: [
       { name: "Wilson intervals that contain the true share", value: pct(wIn / total), unit: "%", on: "all simulated samples, 95% intervals", better: "closer-to-95" },
       { name: "Beta intervals that contain the true share", value: pct(bIn / total), unit: "%", on: "all simulated samples, 95% intervals", better: "closer-to-95" },
@@ -225,7 +225,7 @@ const out: Record<string, { metrics: Metric[]; how: string }> = {};
     biasH += (h.estimate - N) / N; if (h.lower <= N && N <= h.upper) insideH++;
   }
   out["abundance-capture-recapture"] = {
-    how: "4,000 simulated pairs of samples from a closed population of 2,000, the first catching 20% and the second 25%; repeated with half the units three times as catchable as the rest. Simulation, not field data.",
+    how: "4,000 simulated pairs of samples from a closed population of 2,000, the first catching 20% and the second 25%; repeated with half the units three times as catchable as the rest. Simulated data.",
     metrics: [
       { name: "Average error of the estimate", value: pct(bias / reps), unit: "%", on: "equal catchability", better: "lower" },
       { name: "Intervals that contain the true size", value: pct(inside / reps), unit: "%", on: "equal catchability, 95% intervals", better: "closer-to-95" },
@@ -246,7 +246,7 @@ const out: Record<string, { metrics: Metric[]; how: string }> = {};
     if (b.t.lower <= skewMean && skewMean <= b.t.upper) tS++; if (b.bootstrap.lower <= skewMean && skewMean <= b.bootstrap.upper) bS++;
   }
   out["mean-interval"] = {
-    how: "3,000 simulated samples of 30 values from a normal population, and 3,000 from a log-normal one (strongly right-skewed). 1,000 bootstrap resamples each. Simulation, not field data.",
+    how: "3,000 simulated samples of 30 values from a normal population, and 3,000 from a log-normal one (strongly right-skewed). 1,000 bootstrap resamples each. Simulated data.",
     metrics: [
       { name: "t intervals that contain the true mean, normal data", value: pct(tN / reps), unit: "%", on: "95% intervals", better: "closer-to-95" },
       { name: "Bootstrap intervals that contain the true mean, normal data", value: pct(bN / reps), unit: "%", on: "95% intervals", better: "closer-to-95" },
@@ -287,7 +287,7 @@ function agreement(labels: number[], truth: number[]) {
     groupedAsNoise += o.labels.filter((l, i) => truth[i] !== -1 && l === -1).length / 120;
   }
   out["dbscan"] = {
-    how: "500 simulated sets of three Gaussian groups of 40 points (standard deviation 0.5, centres about 5 apart) with 20 uniform background points; radius 0.6, minimum 5. Simulation, not field data.",
+    how: "500 simulated sets of three Gaussian groups of 40 points (standard deviation 0.5, centres about 5 apart) with 20 uniform background points; radius 0.6, minimum 5. Simulated data.",
     metrics: [
       { name: "Runs that found exactly three clusters", value: pct(three / reps), unit: "%", on: "simulated point sets", better: "higher" },
       { name: "Group points placed in their group's cluster", value: pct(agree / reps), unit: "%", on: "simulated point sets", better: "higher" },
@@ -309,7 +309,7 @@ function agreement(labels: number[], truth: number[]) {
     if (h.scan.reduce((x, y) => (y.silhouette > x.silhouette ? y : x)).k === 3) pickedHard++;
   }
   out["kmeans-silhouette"] = {
-    how: "300 simulated sets of three Gaussian groups of 40 points with centres about 5 apart, once with standard deviation 0.7 (separated) and once with 1.3 (overlapping). Simulation, not field data.",
+    how: "300 simulated sets of three Gaussian groups of 40 points with centres about 5 apart, once with standard deviation 0.7 (separated) and once with 1.3 (overlapping). Simulated data.",
     metrics: [
       { name: "Points placed in their group's cluster, separated groups", value: pct(agree / reps), unit: "%", on: "k set to 3", better: "higher" },
       { name: "Runs where the silhouette was highest at k = 3, separated groups", value: pct(picked / reps), unit: "%", on: "k from 2 to 8", better: "higher" },
@@ -338,7 +338,7 @@ function agreement(labels: number[], truth: number[]) {
     mae += e; bt += o.backtest!.mae / (e / 12);
   }
   out["holt-winters"] = {
-    how: "400 simulated monthly series of 60 points with a linear trend, a yearly cycle and normal noise. Fitted on the first 48 points and scored on the 12 held back. Simulation, not field data.",
+    how: "400 simulated monthly series of 60 points with a linear trend, a yearly cycle and normal noise. Fitted on the first 48 points and scored on the 12 held back. Simulated data.",
     metrics: [
       { name: "Mean absolute percentage error over 12 steps", value: pct(mape / n), unit: "%", on: "held-out points", better: "lower" },
       { name: "Mean absolute error, as a share of the seasonal naive forecast's", value: pct(mae / naive), unit: "%", on: "held-out points; below 100% beats repeating last year", better: "lower" },

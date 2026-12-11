@@ -123,10 +123,10 @@ function ContractFigure() {
   const tool = kajuTool(spec);
   const shown = {
     id: spec.id, family: spec.family, version: spec.versions.at(-1)?.version,
-    method: spec.method,
-    inputs: spec.inputs.map((f) => ({ key: f.key, type: f.type, ...(f.optional ? { optional: true } : {}) })),
-    outputs: spec.outputs.map((f) => f.key),
-    assumptions: spec.assumptions.length, limits: spec.limits.length,
+    method: spec.method.name,
+    inputs: Object.fromEntries(spec.inputs.map((f) => [f.key, f.optional ? `${f.type}, optional` : f.type])),
+    outputs: Object.fromEntries(spec.outputs.map((f) => [f.key, f.type])),
+    assumptions: `${spec.assumptions.length} stated`, limits: `${spec.limits.length} stated`,
     kajuTool: tool.name,
   };
   return (

@@ -1,6 +1,6 @@
 {
   "population-mark-resight": {
-    "how": "4,000 simulated sighting surveys of 600 dogs, 150 of them marked, each dog seen with probability 0.35. Simulation, not field data.",
+    "how": "4,000 simulated sighting surveys of 600 dogs, 150 of them marked, each dog seen with probability 0.35. Simulated data.",
     "metrics": [
       {
         "name": "Average error of the estimate",
@@ -26,7 +26,7 @@
     ]
   },
   "vaccination-coverage": {
-    "how": "18,000 simulated surveys of 150 dogs each, with true coverage from 50% to 90%. Simulation, not field data.",
+    "how": "18,000 simulated surveys of 150 dogs each, with true coverage from 50% to 90%. Simulated data.",
     "metrics": [
       {
         "name": "Intervals that contain the true coverage",
@@ -71,7 +71,7 @@
     ]
   },
   "reidentification-traits": {
-    "how": "2,000 simulated sightings of 1,500 dogs spread over 2 km × 2 km, about 375 dogs per km², with traits misrecorded 10 to 20% of the time and places off by about 150 m. Simulation, not field data.",
+    "how": "2,000 simulated sightings of 1,500 dogs spread over 2 km × 2 km, about 375 dogs per km², with traits misrecorded 10 to 20% of the time and places off by about 150 m. Simulated data.",
     "metrics": [
       {
         "name": "Right animal ranked first",
@@ -104,7 +104,7 @@
     ]
   },
   "hotspot-getis-ord": {
-    "how": "500 simulated 12 by 12 grids of Poisson counts with mean 5 and one 3 by 3 block at three times that rate, and 500 grids with no block. 95% level. Simulation, not field data.",
+    "how": "500 simulated 12 by 12 grids of Poisson counts with mean 5 and one 3 by 3 block at three times that rate, and 500 grids with no block. 95% level. Simulated data.",
     "metrics": [
       {
         "name": "Cells of the planted block flagged hot",
@@ -151,7 +151,7 @@
     ]
   },
   "kernel-density": {
-    "how": "300 simulated samples of 200 points from a known mixture of two Gaussian groups (60% with standard deviation 1, 40% with 1.2), bandwidth from Scott's rule. Simulation, not field data.",
+    "how": "300 simulated samples of 200 points from a known mixture of two Gaussian groups (60% with standard deviation 1, 40% with 1.2), bandwidth from Scott's rule. Simulated data.",
     "metrics": [
       {
         "name": "Integrated squared error, as a share of the true density's",
@@ -177,7 +177,7 @@
     ]
   },
   "proportion-interval": {
-    "how": "76,000 simulated samples of 40 and of 200 units, with true shares from 5% to 95% and a target of 80%. Simulation, not field data.",
+    "how": "76,000 simulated samples of 40 and of 200 units, with true shares from 5% to 95% and a target of 80%. Simulated data.",
     "metrics": [
       {
         "name": "Wilson intervals that contain the true share",
@@ -217,7 +217,7 @@
     ]
   },
   "abundance-capture-recapture": {
-    "how": "4,000 simulated pairs of samples from a closed population of 2,000, the first catching 20% and the second 25%; repeated with half the units three times as catchable as the rest. Simulation, not field data.",
+    "how": "4,000 simulated pairs of samples from a closed population of 2,000, the first catching 20% and the second 25%; repeated with half the units three times as catchable as the rest. Simulated data.",
     "metrics": [
       {
         "name": "Average error of the estimate",
@@ -250,7 +250,7 @@
     ]
   },
   "mean-interval": {
-    "how": "3,000 simulated samples of 30 values from a normal population, and 3,000 from a log-normal one (strongly right-skewed). 1,000 bootstrap resamples each. Simulation, not field data.",
+    "how": "3,000 simulated samples of 30 values from a normal population, and 3,000 from a log-normal one (strongly right-skewed). 1,000 bootstrap resamples each. Simulated data.",
     "metrics": [
       {
         "name": "t intervals that contain the true mean, normal data",
@@ -283,7 +283,7 @@
     ]
   },
   "dbscan": {
-    "how": "500 simulated sets of three Gaussian groups of 40 points (standard deviation 0.5, centres about 5 apart) with 20 uniform background points; radius 0.6, minimum 5. Simulation, not field data.",
+    "how": "500 simulated sets of three Gaussian groups of 40 points (standard deviation 0.5, centres about 5 apart) with 20 uniform background points; radius 0.6, minimum 5. Simulated data.",
     "metrics": [
       {
         "name": "Runs that found exactly three clusters",
@@ -316,7 +316,7 @@
     ]
   },
   "kmeans-silhouette": {
-    "how": "300 simulated sets of three Gaussian groups of 40 points with centres about 5 apart, once with standard deviation 0.7 (separated) and once with 1.3 (overlapping). Simulation, not field data.",
+    "how": "300 simulated sets of three Gaussian groups of 40 points with centres about 5 apart, once with standard deviation 0.7 (separated) and once with 1.3 (overlapping). Simulated data.",
     "metrics": [
       {
         "name": "Points placed in their group's cluster, separated groups",
@@ -363,7 +363,7 @@
     ]
   },
   "holt-winters": {
-    "how": "400 simulated monthly series of 60 points with a linear trend, a yearly cycle and normal noise. Fitted on the first 48 points and scored on the 12 held back. Simulation, not field data.",
+    "how": "400 simulated monthly series of 60 points with a linear trend, a yearly cycle and normal noise. Fitted on the first 48 points and scored on the 12 held back. Simulated data.",
     "metrics": [
       {
         "name": "Mean absolute percentage error over 12 steps",

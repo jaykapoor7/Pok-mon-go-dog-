@@ -1,18 +1,15 @@
-/* /research. Data a researcher can cite: every dataset arrives with
-   where it came from, what it covers and what it does not. The page
-   shows a dataset drawn on the ground with its unsurveyed areas left
-   empty, takes a catalogue entry apart, draws a count beside an
-   estimate, runs an analysis cell by cell, and walks a request for
-   restricted data to the organisation that owns it. Catalogue entries
-   are read from the catalogue itself; everything else is demo data. */
+/* /research. Research on programme records: a dataset drawn on the
+   ground with its unsurveyed areas left empty, a catalogue entry taken
+   apart, a count beside an estimate, and the four steps by which a
+   restricted extract is released. Catalogue entries are read from the
+   catalogue itself; everything else is sample data. */
 
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import { PROJECTS, STATUS_LABEL, type Status } from "@/sp4/research/catalogue";
-import { Btn, FxCta, FxDark, FxHero, FxPage, FxSec, Go, Wrap } from "../fx/parts";
+import { Btn, FxCta, FxHero, FxPage, FxSec, Go, Wrap } from "../fx/parts";
 import { Scene } from "../fx/Scene";
-import { STAGES, platform, type PlatformId, type Stage } from "../platforms";
-import { RsAccess } from "./rs-access";
+import { Availability } from "./ap-kit";
+import { Rows } from "./cw";
 import { RsAnatomy } from "./rs-anatomy";
 import { RsChart } from "./rs-chart";
 import { AREA_R, CELLS, RECORDS, SURVEYED, UNSURVEYED } from "./rs-data";
@@ -25,33 +22,25 @@ function DatasetCard() {
   return (
     <div className="sy-card rs-card">
       <header><b>Ward survey, lake side</b><span className="rs-chip">Dataset</span></header>
-      <p className="rs-card-big"><b>{RECORDS}</b><span>records, each with its source</span></p>
+      <p className="rs-card-big"><b>{RECORDS}</b><span>records, each linked to its source</span></p>
       <dl>
         <div><dt>Coverage</dt><dd><i className="rs-meter" style={{ "--v": SURVEYED.length / CELLS.length } as CSSProperties} aria-hidden />{SURVEYED.length} of {CELLS.length} areas</dd></div>
         <div><dt>Period</dt><dd>Apr to Sep 2026</dd></div>
         <div><dt>Sources</dt><dd>2 field teams, 1 register</dd></div>
         <div><dt>Licence</dt><dd>Reuse with attribution</dd></div>
       </dl>
-      <p className="rs-card-foot">Demo dataset</p>
+      <p className="rs-card-foot">Sample data</p>
     </div>
   );
 }
-
-const WORK: [PlatformId, string][] = [
-  ["sangam", "Dataset Catalog"], ["sangam", "Evidence and Provenance"], ["drishti", "Analytics"],
-  ["drishti", "Research Workspace"], ["drishti", "Spatial Analysis"], ["sangam", "Data Exchange and Governed APIs"],
-  ["sangam", "Entity Resolution"], ["drishti", "Model Lab and Digital Twins"], ["drishti", "Outcome Evaluation"],
-];
-const APPS = WORK.map(([pf, name]) => { const a = platform(pf).apps.find((x) => x.name === name); if (!a) throw new Error(`No application "${name}"`); return a; });
-const SHOW: Stage[] = ["live", "building", "research"];
 
 export function ResearchPage() {
   const count = (s: Status) => PROJECTS.filter((p) => p.status === s).length;
   return (
     <FxPage id="research" pf="sangam">
       <FxHero name="Research" eyebrow="Research and partnerships"
-        title="Data you can cite."
-        lede="Every dataset arrives with where it came from, what it covers and what it does not. Today that means animal populations, rabies and the programmes that address them. We partner with research groups on what comes next."
+        title="Research on programme records"
+        lede="Junewell catalogues datasets from the first deployment, animal health, with the holder, coverage, access terms and known limits of each. Research groups request extracts for epidemiology, ecology and programme evaluation."
         actions={<><Btn href="/research/access">Request data access</Btn><Btn href="/research/catalogue" line>Browse the catalogue</Btn></>}
         visual={
           <Scene art="tank" eager sizes="(max-width: 960px) 110vw, 62vw" className="rs-hero" card={<DatasetCard />}
@@ -63,39 +52,32 @@ export function ResearchPage() {
           </Scene>
         } />
 
-      <FxSec name="Anatomy" eyebrow="Inside a dataset" title="Four things travel with every dataset." center
-        lede="Pick an entry from the catalogue and point at a part. The sheet is the real entry, limits included.">
+      <FxSec name="Catalogue entry" eyebrow="Dataset catalogue" title="What a catalogue entry carries" center
+        lede="Each entry states provenance, coverage, access terms and limits. The sheet below shows entries from the live catalogue; choose one and point at a part.">
         <Wrap><RsAnatomy /></Wrap>
       </FxSec>
 
-      <FxSec name="Honest numbers" tone="tint" eyebrow="Counts and estimates" title="A count is a count. An estimate says so."
-        lede="Junewell reports records as records. A population estimate is a different claim, so it comes as a range with its method and validation, or it does not ship."
+      <FxSec name="Counts and estimates" tone="tint" eyebrow="Reporting" title="How counts and estimates are reported"
+        lede="A figure counted from records is reported as a count, and areas that were not surveyed are excluded from it. A population estimate is reported as a range with its method and validation. Junewell does not publish estimates today."
         more={<Go href="/research-standards">Research standards</Go>}
         side={<RsChart />} />
 
-
-      <FxSec name="Access" eyebrow="Restricted data" title="The owner of the data decides who studies it."
-        lede="Junewell hosts partner records and does not own them. A request goes to the organisation that recorded the data, and only an agreed extract leaves."
-        more={<><Go href="/research/access">Start a request</Go><Go href="/data-governance">Data governance</Go></>}>
-        <Wrap><RsAccess /></Wrap>
+      <FxSec name="Access" eyebrow="Restricted data" title="How a restricted extract is released"
+        lede="Partner programme records are longitudinal: the same animals and sites observed at each visit, with the source of every value kept. A request to study them is decided by the organisation that recorded them."
+        more={<><Go href="/research/access">Start a request</Go><Go href="/research/projects">Research in progress</Go><Go href="/our-work">How deployments produce these records</Go></>}>
+        <Wrap>
+          <Rows cols={4} className="rs-steps" items={[
+            { key: "request", name: "1. Request", line: "The researcher states the question, the fields and the period." },
+            { key: "review", name: "2. Owner review", line: "The recording organisation approves, narrows or declines the request." },
+            { key: "agreement", name: "3. Agreement", line: "A data-sharing agreement is signed. Ethics approval is required where people are involved." },
+            { key: "extract", name: "4. Extract", line: "A de-identified extract is released, with exact locations generalised to areas and provenance attached." },
+          ]} />
+          <p className="rs-avail"><Availability>No Junewell paper has been published. Of the studies on the projects page, {count("in_progress")} are {STATUS_LABEL.in_progress.toLowerCase()} and {count("proposed")} are {STATUS_LABEL.proposed.toLowerCase()}. The catalogue and extract requests are available now, and an analysis workspace is in development.</Availability></p>
+        </Wrap>
       </FxSec>
 
-      <FxDark name="Maturity" eyebrow="Where it stands" title="Catalogue and extracts today. A workspace next."
-        lede={<>No Junewell paper is published. Of the studies on the projects page, {count("in_progress")} are {STATUS_LABEL.in_progress.toLowerCase()} and {count("proposed")} are {STATUS_LABEL.proposed.toLowerCase()}. Methods that need scientific work stay marked as research until they are validated.</>}
-        more={<><Btn href="/research/projects" night line>Research in progress</Btn></>}>
-        <div className="fx-ship">
-          {STAGES.filter((s) => SHOW.includes(s.id)).map((s) => (
-            <div key={s.id} className={`fx-ship-col is-${s.id}`}>
-              <p className="fx-ship-h"><i aria-hidden />{s.label}</p>
-              <ul>{APPS.filter((a) => a.stage === s.id).map((a) => <li key={a.name}><b>{a.name}</b><span>{a.line}</span></li>)}</ul>
-            </div>
-          ))}
-        </div>
-      </FxDark>
-
-
-      <FxCta title="Bring a question the records might answer." lede="Propose a study, ask about a de-identified extract, or work with us on a method.">
-        <Btn href="/research/access">Request data access</Btn><Btn href="/platforms/sangam" line>Explore Sangam</Btn><Btn href="/platforms/drishti" line>Explore Drishti</Btn>
+      <FxCta title="Propose a study" lede="Describe the question, the records it needs and the institution that would hold the agreement.">
+        <Btn href="/research/access">Request data access</Btn><Btn href="/research/catalogue" line>Browse the catalogue</Btn>
       </FxCta>
     </FxPage>
   );

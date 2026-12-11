@@ -24,6 +24,7 @@
 .mdl-applied { margin: 26px 0 0; padding: 0 4px 8px; border-bottom: 1px solid var(--sy-line-2); font: 500 0.75rem/1.3 var(--sy-mono); letter-spacing: 0.02em; color: var(--sy-ink-3); }
 .sy .mdl-row { display: grid; grid-template-columns: minmax(0, 1fr) 24px; grid-template-areas: "name go" "method go" "where go"; column-gap: clamp(16px, 2vw, 32px); row-gap: 10px; align-items: start; padding: 20px 4px 22px; color: inherit; text-decoration: none; transition: background-color 0.18s; }
 .mdl-rows > li:first-child .mdl-row { padding-top: 2px; }
+.mdl-applied + .mdl-rows > li:first-child .mdl-row { padding-top: 16px; }
 .sy .mdl-row:hover { background: rgba(17, 36, 63, 0.03); }
 .sy .mdl-row:focus-visible { outline: 2px solid var(--sy-blue); outline-offset: 2px; }
 .mdl-name { grid-area: name; display: grid; gap: 6px; }
@@ -114,6 +115,7 @@ select.std-c { padding-right: 6px; text-align: left; }
 td[data-k="area"], td[data-k="name"], td[data-k="group"], td[data-k="unit"] { min-width: 100px; }
 td[data-k="n"], td[data-k="k"], td[data-k="size"], td[data-k="current"] { min-width: 70px; }
 textarea.std-c.is-paste { min-height: 96px; padding: 10px 12px; font: 400 0.8125rem/1.5 var(--sy-mono); text-align: left; resize: vertical; white-space: pre; overflow: auto; }
+textarea.std-c.is-paste.is-wrap { white-space: pre-wrap; }
 .std-paste { margin-bottom: 18px; }
 .std-paste .std-in { display: block; }
 td[data-k="id"] { min-width: 100px; }
