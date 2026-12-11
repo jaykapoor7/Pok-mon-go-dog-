@@ -11,11 +11,11 @@
    ════════════════════════════════════════════════════════════════════ */
 
 import { PageView } from "@/components/analytics/PageView";
-import { ExplorerBlock } from "./ExplorerSection";
 import { SV_FONTS } from "./fonts";
-import { Btn, FxCta, FxSec, Go } from "./fx/parts";
+import { Btn, FxCta } from "./fx/parts";
 import { AppSwitch } from "./AppSwitch";
 import { CityStory, Hero } from "./Hero";
+import { Capabilities } from "./home/Capabilities";
 import { Field } from "./home/Field";
 import { Stack } from "./Stack";
 import { SurveyFooter } from "./SurveyFooter";
@@ -47,11 +47,7 @@ export default function SurveyHome() {
         <Stack />
 
         {/* 3. explore the capabilities */}
-        <FxSec name="Explore" eyebrow="Capabilities" title="Bring your own data. See what it knows."
-          lede="Switch datasets, filter by place and time, build a cohort. Or read your own spreadsheet, here in your browser."
-          more={<Go href="/capabilities/data-exploration">Data exploration</Go>}>
-          <ExplorerBlock />
-        </FxSec>
+        <Capabilities />
 
         {/* 4. applied intelligence: placed when the chapter lands */}
 

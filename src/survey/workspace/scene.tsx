@@ -58,7 +58,7 @@ export function WardCells({ quiet = false }: { quiet?: boolean }) {
 export function WardVerdicts() {
   if (!COVERAGE?.ok) return null;
   const by = new Map(COVERAGE.output.rows.map((r) => [r.area, r.verdict]));
-  return <>{WARDS.map((w, k) => <Ring key={w.a.id} c={w.c} r={RX * 0.72} k={RY / RX} tone={VERDICT[by.get(w.a.id) ?? "uncertain"]} fill i={k} />)}</>;
+  return <>{WARDS.map((w, k) => <Ring key={w.a.id} c={w.c} r={RX * 0.72} k={RY / RX} tone={VERDICT[by.get(w.a.id) ?? "uncertain"]} i={k} />)}</>;
 }
 export function WardPlan() {
   if (!PLAN?.ok) return null;

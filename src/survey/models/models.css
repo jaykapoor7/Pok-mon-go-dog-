@@ -82,7 +82,7 @@
 
 /* rows: an area, a track from 0 to 100%, a value, a verdict */
 .mo-rows { list-style: none; margin: 0; padding: 0; display: grid; }
-.mo-rows > li { display: grid; grid-template-columns: 6.2em minmax(0, 1fr) 4.4em 9.4em; align-items: center; column-gap: 14px; row-gap: 4px; padding: 11px 0; border-top: 1px solid var(--sy-line); }
+.mo-rows > li { display: grid; grid-template-columns: 6.2em minmax(0, 1fr) minmax(4.4em, auto) 9.4em; align-items: center; column-gap: 14px; row-gap: 4px; padding: 11px 0; border-top: 1px solid var(--sy-line); }
 .mo-rows > li:last-child { border-bottom: 1px solid var(--sy-line); }
 .mo-rows-name { font: 600 0.875rem/1.25 var(--sy-ui); overflow-wrap: anywhere; }
 .mo-rows-v { display: grid; justify-items: end; gap: 2px; text-align: right; }

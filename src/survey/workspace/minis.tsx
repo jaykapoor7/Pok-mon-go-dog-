@@ -115,7 +115,7 @@ export const VERDICT_TONE = { reached: "is-ok", uncertain: "is-mid", "not-reache
 export function MiniCoverage({ out, rows: cap, big = false }: { out: CoverageOut; rows?: number; big?: boolean }) {
   const data = [...out.rows].sort((a, b) => b.coverage - a.coverage);
   const shown = cap ? data.slice(0, cap) : data;
-  const rh = big ? 22 : 15, lw = big ? 74 : 54, W = 420, top = 20, H = top + rh * shown.length + 6;
+  const rh = big ? 22 : 15, lw = big ? 74 : 54, W = big ? 680 : 320, top = 20, H = top + rh * shown.length + 6;
   const x = (v: number) => lw + (W - lw - 10) * v;
   const desc = `Coverage in each of ${data.length} areas with its 95% interval, against a target of ${pct(out.target)}. ${out.reached} reached.`;
   return (

@@ -5,9 +5,15 @@ import { ROADMAP } from "@/sp4/site/res/content";
 import { DemoBand, ResHero } from "@/sp4/site/res/ResKit";
 import "@/sp4/site/res/res.css";
 
-export const metadata = { title: "Roadmap, Junewell", description: "What Junewell has shipped and what comes next: Kaju, ABC operations, government, a national register, research and education." };
+/* The survey site has its own page here (bundled only in that build, see next.config.mjs). */
+const Survey: typeof import("@/survey/roadmap/Roadmap").RoadmapPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/roadmap/Roadmap").RoadmapPage : null;
+
+export const metadata = Survey
+  ? { title: "Roadmap · Junewell", description: "What Junewell is building now, next and later, in plain words and in order, without dates." }
+  : { title: "Roadmap, Junewell", description: "What Junewell has shipped and what comes next: Kaju, ABC operations, government, a national register, research and education." };
 
 export default function RoadmapPage() {
+  if (Survey) return <Survey />;
   return (
     <S4Page className="r7" close={false}>
       <ResHero title={<>Junewell roadmap<br />& releases</>} lede="What has shipped and what comes next, up to one national record of India's street animals." art={false} />

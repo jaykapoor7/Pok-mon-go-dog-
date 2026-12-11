@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site-url";
 import { getPartnerDirectory } from "@/lib/partners";
 import { getSupabase } from "@/lib/supabase";
+import { MODELS } from "@/lib/models/registry";
 const SITE = SITE_URL;
 
 // A sitemap must not turn deployment into a full-register export. The public
@@ -52,7 +53,9 @@ const ROUTES: { path: string; priority: number; freq: MetadataRoute.Sitemap[numb
 ];
 
 /** Pages that exist only in the Junewell marketing experience. */
-const SURVEY_ROUTES: typeof ROUTES = ["/platforms/sangam", "/platforms/drishti", "/platforms/chakra", "/platforms/kaju", "/platform", "/developers", "/solutions/procurement", "/solutions/enterprise", "/abc-operations", "/research", "/our-work", "/vision", "/applications/life-sciences", "/applications/livestock", "/customers"].map((path) => ({ path, priority: 0.8, freq: "monthly" as const }));
+const SURVEY_ROUTES: typeof ROUTES = ["/platforms/sangam", "/platforms/drishti", "/platforms/chakra", "/platforms/kaju", "/platform", "/developers", "/solutions/procurement", "/solutions/enterprise", "/abc-operations", "/research", "/our-work", "/vision", "/applications/life-sciences", "/applications/livestock", "/customers",
+  "/capabilities/data-exploration", "/capabilities/applied-models", "/capabilities/application-development", "/capabilities/applied-models/contribute",
+  ...MODELS.map((m) => `/capabilities/applied-models/${m.id}`), "/roadmap"].map((path) => ({ path, priority: 0.8, freq: "monthly" as const }));
 
 /* Animal records are the atomic unit of this product and the thing worth
    citing, so each one belongs in the sitemap rather than being reachable

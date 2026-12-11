@@ -16,6 +16,8 @@ import "./models.css";
 
 const n0 = (v: number) => Math.round(v).toLocaleString("en-GB");
 export const pc = (v: number, dp = 1) => `${(v * 100).toFixed(dp).replace(/\.0$/, "")}%`;
+/** A chance, without rounding a tiny one to zero or a near-certain one to a hundred. */
+const chance = (v: number) => (v < 0.001 ? "under 0.1%" : v > 0.999 ? "over 99.9%" : pc(v));
 const at = (v: number, lo: number, hi: number) => `${Math.max(0, Math.min(100, ((v - lo) / (hi - lo)) * 100))}%`;
 const L = (v: string) => ({ "--at": v }) as CSSProperties;
 
@@ -72,7 +74,7 @@ export function CoverageRows({ o, compact = false }: { o: CoverageOut; compact?:
             <Track v={r.coverage} lower={compact ? undefined : r.lower} upper={compact ? undefined : r.upper} target={o.target} />
             <span className="mo-rows-v"><b>{pc(r.coverage)}</b>{compact ? null : <small>{pc(r.lower)} to {pc(r.upper)}</small>}</span>
             <span className="mo-verdict"><i aria-hidden />{VERDICT_WORD[r.verdict]}</span>
-            {compact ? null : <span className="mo-rows-more">Chance reached {pc(r.chance)}{r.toTarget === null ? "" : r.toTarget > 0 ? ` · ${n0(r.toTarget)} dogs still to vaccinate` : " · none still to vaccinate"}</span>}
+            {compact ? null : <span className="mo-rows-more">Chance reached {chance(r.chance)}{r.toTarget === null ? "" : r.toTarget > 0 ? ` · ${n0(r.toTarget)} dogs still to vaccinate` : " · none still to vaccinate"}</span>}
           </li>
         ))}
         {compact ? null : (

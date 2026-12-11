@@ -471,7 +471,7 @@ function Explore({ uid, ds, f, m, rows, narrow, setF, setMid, view: wanted, setV
         </div>
       </div>
       <div className="ws-explore-foot">
-        <p className="ws-cohort"><span>{filterLine(ds, f)}</span><span>{int(n)} {n === 1 ? ds.records.replace(/s$/, "") : ds.records}</span></p>
+        <p className="ws-cohort"><span>{active ? filterLine(ds, f) : "No filters"}</span><span>{int(n)} {n === 1 ? ds.records.replace(/s$/, "") : ds.records}</span></p>
         <div className="ws-acts"><PinBtn spec={spec} label={`Pin this ${view === "table" ? "filtered view" : VIEW_META.find((v) => v.id === view)!.label.toLowerCase()}`} /></div>
       </div>
       <div className="ws-pad-x"><Next>Next: apply a model</Next></div>
@@ -480,7 +480,7 @@ function Explore({ uid, ds, f, m, rows, narrow, setF, setMid, view: wanted, setV
 }
 
 /* ── 4. Models ────────────────────────────────────────────────────────── */
-function Models({ uid, ds, e, f, many, modelFits, plan, setPlan, runs, setRuns, PinBtn, Next, announce }: Ctx) {
+function Models({ uid, ds, e, f, many, narrow, modelFits, plan, setPlan, runs, setRuns, PinBtn, Next, announce }: Ctx) {
   const rowsAll = useMemo(() => applyFilters(ds, f, { area: true }), [ds, f]);
   const d = useMemo(() => deriveCoverage(ds, e, rowsAll), [ds, e, rowsAll]);
   const cov = useMemo(() => (runs.cov && d ? runCoverage(d) : null), [runs.cov, d]);
@@ -513,7 +513,7 @@ function Models({ uid, ds, e, f, many, modelFits, plan, setPlan, runs, setRuns, 
                   <p className="ws-run-h"><b>{spec.name} {cov.version}</b><span>{KIND_WORD[spec.kind]} · ran in your browser in {cov.ms < 1 ? "under 1" : Math.round(cov.ms)} ms · {scope}</span></p>
                   <dl className="ws-how">{d.how.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
                   <p className="ws-run-sum"><b>{cov.output.reached} of {cov.output.rows.length}</b> {ds.nouns} {cov.output.reached === 1 ? "has" : "have"} reached {pct(cov.output.target)}. Overall {pct(cov.output.pooled.coverage)}, 95% interval {pct(cov.output.pooled.lower)} to {pct(cov.output.pooled.upper)}.</p>
-                  <MiniCoverage out={cov.output} big />
+                  <MiniCoverage out={cov.output} big={!narrow} />
                   <VerdictKey out={cov.output} />
                   {cov.warnings.length ? <ul className="ws-warn">{cov.warnings.slice(0, 3).map((w, i) => <li key={i}>{w.message}</li>)}{cov.warnings.length > 3 ? <li>And {cov.warnings.length - 3} more like these.</li> : null}</ul> : null}
                   <Assumptions a={spec.assumptions} l={spec.limits} />
