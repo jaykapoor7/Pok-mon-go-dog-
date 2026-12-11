@@ -713,3 +713,28 @@
 .sy-city-head .fx-h2 { max-width: 22ch; }
 .sy-stack-h { margin: 0 0 12px; font: 600 clamp(1.5rem, 2.4vw, 2rem)/1.15 var(--sy-serif); letter-spacing: -0.02em; color: var(--sy-ink); max-width: 16em; }
 .sy-stack-copy > .sy-link { margin-top: 18px; }
+
+/* ── the stack, alone: no copy beside it; the layer names are the links ── */
+.sy-stack-grid.is-solo { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.sy-stack-grid.is-solo .sy-stack-art { width: 100%; }
+.sy .sy-stack-name { pointer-events: auto; font: 600 0.9375rem/1 var(--sy-sans); letter-spacing: -0.01em; text-transform: none; color: var(--sy-ink); gap: 6px; align-items: center; padding: 8px 0; text-decoration: none; }
+.sy .sy-stack-name.is-n0 { color: var(--sy-ink-3); font-weight: 500; pointer-events: none; }
+.sy a.sy-stack-name:hover { color: var(--sy-blue); }
+.sy-stack-name.is-kaju { transform: translate(-50%, calc(-100% - 14px)); color: #0e7490; opacity: clamp(0, calc(var(--e3) * 3 - 2), 1); }
+.sy .sy-stack-name.is-kaju { color: #0e7490; }
+.sy-ly.is-k { opacity: clamp(0, calc((var(--e1) + var(--e2) + var(--e3)) * 2 - 0.4), 1); }
+.sy-ly.is-k line { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(calc((var(--e1) + var(--e2) + var(--e3)) / 3)); vector-effect: non-scaling-stroke; }
+.sy-k-thread { stroke: #0e7490; stroke-width: 2px; stroke-dasharray: 2 5; stroke-linecap: round; }
+.sy-k-pulse { stroke: #22b8cf; stroke-width: 4px; stroke-linecap: round; stroke-dasharray: 0.08 0.92; animation: sy-k-rise 3.2s linear infinite; }
+@keyframes sy-k-rise { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1; } }
+.sy-kn.is-1 { transform: translateY(calc(-300px * var(--e1))); opacity: clamp(0, calc(var(--e1) * 4 - 2.8), 1); }
+.sy-kn.is-2 { transform: translateY(calc(-300px * (var(--e1) + var(--e2)))); opacity: clamp(0, calc(var(--e2) * 4 - 2.8), 1); }
+.sy-kn.is-3 { transform: translateY(calc(-300px * (var(--e1) + var(--e2) + var(--e3)))); opacity: clamp(0, calc(var(--e3) * 4 - 2.8), 1); }
+.sy-k-spark { fill: #22b8cf; stroke: #0e7490; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.sy-k-reach { fill: none; stroke: #0e7490; stroke-width: 1.6px; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
+.sy-stack-links { display: none; }
+@media (max-width: 960px) {
+  .sy-stack-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; list-style: none; margin: 14px 0 0; padding: 0; width: 100%; }
+  .sy-stack-links a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid var(--sy-line-2); font: 600 1rem/1 var(--sy-sans); color: var(--sy-ink); text-decoration: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sy-k-pulse { animation: none; stroke-dasharray: none; opacity: 0.4; } }

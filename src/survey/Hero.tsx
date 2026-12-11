@@ -260,10 +260,10 @@ export function Hero() {
    layer and moves the camera to where that layer is busiest.
    ════════════════════════════════════════════════════════════════════ */
 const STORY: { id: "sangam" | "drishti" | "chakra" | "kaju"; verb: string; body: string; href: string }[] = [
-  { id: "sangam", verb: "Data infrastructure", body: "Connect clinic registers, laboratory results, livestock censuses, field surveys and hospital records into one governed model of animals, herds, places and events. Every value keeps its source.", href: "/platforms/sangam" },
-  { id: "drishti", verb: "Spatial and scientific intelligence", body: "Map, query and model those records: disease clusters, population estimates, vaccination coverage, forecasts and cohorts, each with its uncertainty.", href: "/platforms/drishti" },
-  { id: "chakra", verb: "Institutional operations", body: "Turn results into programmes: vaccination rounds, surveillance follow-ups, inspections and verified claims, assigned and checked in the field.", href: "/platforms/chakra" },
-  { id: "kaju", verb: "Artificial intelligence", body: "Ask across everything you are permitted to see. Kaju runs the analysis, calls the models and drafts the next action for a person to approve.", href: "/platforms/kaju" },
+  { id: "sangam", verb: "Data infrastructure.", body: "Connect fragmented sources into reliable, structured data.", href: "/platforms/sangam" },
+  { id: "drishti", verb: "Spatial and scientific intelligence.", body: "Explore patterns, analyse populations and apply scientific models.", href: "/platforms/drishti" },
+  { id: "chakra", verb: "Institutional operations.", body: "Turn intelligence into applications, decisions and coordinated action.", href: "/platforms/chakra" },
+  { id: "kaju", verb: "Artificial intelligence.", body: "Work with data, models and operations through intelligent agents.", href: "/platforms/kaju" },
 ];
 
 export function CityStory() {
@@ -281,12 +281,13 @@ export function CityStory() {
   const next = () => root.current?.querySelector<HTMLElement>(`[data-step="${lens === 4 ? 1 : lens + 1}"]`)?.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   return (
     <section ref={root} id="city" className="sy-hero sy-city" data-lens={lens} data-pf={STORY[lens - 1].id} data-sy-sheet="2" data-sy-name="Four platforms" aria-labelledby="sy-city-h">
+      <h2 id="sy-city-h" className="sy-vh">Four platforms. A shared understanding.</h2>
       <div className="sy-wrap sy-city-grid">
         <ol className="sy-city-steps">
           {STORY.map((s, i) => (
             <li key={s.id} data-step={i + 1} data-pf={s.id} className={lens === i + 1 ? "is-on" : undefined}>
               <p className="fx-eyebrow"><Glyph id={s.id} size={18} />{s.id.charAt(0).toUpperCase() + s.id.slice(1)}</p>
-              <h3 className="fx-h2">{s.verb}</h3>
+              <h3 className="fx-h2 sy-city-verb">{s.verb}</h3>
               <p className="fx-p">{s.body}</p>
               <Link href={s.href} className="sy-link">Explore<ArrowRight size={15} aria-hidden /></Link>
             </li>

@@ -1,6 +1,6 @@
 # Junewell homepage: references, storyboard and build plan
 
-Brief of December 2026. Supersedes the earlier landing briefs.
+Final creative direction, 11 December 2026. Supersedes every earlier landing brief. Six sections, no more.
 
 Junewell is a data and intelligence company for animal welfare, scientific
 research and public health. Canine health and rabies prevention are where it
@@ -81,79 +81,99 @@ in the historical dataset, including imported records (founder-reported; the
 archived public register shows 30,288); partner count and cities computed from
 verified partner records; Coimbatore areas from one partner's register.
 
-## 3. Storyboard
+## 3. References added for the final direction
 
-**01 Hero.** "A better understanding of life." One sentence: "Data and
-intelligence infrastructure for animal welfare, scientific research and public
-health." Two actions: Explore our platforms, Work with us. The connected-world
-painting fills the frame (city, river, farms, laboratory, hospital) with no
-cards over it; a faint line of data travels between institutions once on load.
+- **Felt web GIS and cloud sources.** Each capability is one sentence and one
+  piece of real software: sources drawn as named connectors running into a
+  map, a SQL panel whose result becomes a layer, a spatial-analysis dialog
+  sitting on the map it changes. Applied: section 04 shows Junewell's own
+  workspace doing those things, limited to what Studio really does.
+- **Owkin data access.** Data is sold as products: a named cohort, how many
+  records, which modalities, where it comes from, and a path to scope a
+  bespoke one. "Most data" against "our data" in four plain attributes.
+  Applied: section 04's real-world data panel lists our data as products, with
+  the public reference data we connect to it named as public.
+- **Palantir ontology.** Data, logic, action and security as layers of one
+  system, drawn as a single object rather than four boxes. Applied: section
+  03's exploded stack, with Kaju drawn as a thread through every layer.
 
-**02 The problem.** Rebuilt on the blueprint of BlueDot's second homepage
-section (a 20-second film that autoplays in view and loops), with our own
-content and drawing:
-1. "The living world is connected. Its data isn't." is written word by word,
-   its subject in teal.
-2. It steps back and underlines its subject; the UNEP statistic appears; a
-   rule draws under it.
-3. The rule becomes a time axis, 1998 to 2025, and the years are typed in.
-4. The headline leaves, a playhead rises and sweeps the years. Twelve
-   outbreaks that began in animals surface as it passes, each with where it
-   was first recognised and the animal it came from. Dark circles were
-   declared WHO emergencies; blue haze marks the two pandemics. The title
-   names the outbreaks of each chapter.
-5. Our addition: endemic animal disease lights the whole axis: over 20% of
-   animal production lost every year.
-Under the film, four sourced figures (WOAH animal production losses, FAO
-livestock livelihoods, WHO antimicrobial resistance deaths, WOAH share of
-health spending), then one line on who holds the record and a link down to the
-platforms. The earlier four-forces panel was removed: it repeated the film.
+## 4. Storyboard
 
-Positioning rule for the homepage: Junewell is the company, the four
-platforms are the infrastructure, canine health is the first applied use case.
-Dogs are the subject only in section 06, Our work.
-Pause and replay controls; pauses out of view; reduced motion shows the final
-frame with the headline above it.
+One camera, one geography. The world, lab and farm paintings share ground
+coordinates (src/survey/art/*.json), so the opening can fly from the whole
+world into one building and back out to a herd without changing place.
 
-**03 Our infrastructure.** "Four platforms. A shared understanding." The
-painted ward and its four layers, unchanged in motion, with the brief's names:
-Sangam, data infrastructure; Drishti, spatial and scientific intelligence;
-Chakra, institutional operations; Kaju, artificial intelligence. Each links to
-its page. Ends on the exploded view. Not repeated later.
+**01 Company identity** (shares a pinned stage with 02)
+- Full-bleed world painting, cropped past its ragged edge so it fills the
+  screen. The headline sits on the open sand at top left, on a soft paper mist,
+  not in a box. Ambient motion: light moving down the river, cloud shadows,
+  data moving along the routes between institutions. Off with reduced motion.
+- Scroll pushes the camera into the research campus; the lab painting, drawn
+  at four times the detail and aligned to the same ground, takes over; a
+  circular lens closes on the main building.
 
-**04 Our data and scientific advantage.** "Intelligence grounded in the real
-world." Five steps of a loop (access, connected longitudinal records, model
-development and evaluation, real-world application and validation, continued
-evidence), drawn as a single ring that the reader can step through. Beside it,
-the conditions that make it trustworthy: permission, provenance, quality,
-validation. The relationship is stated directly: government software is the
-entry, longitudinal data the asset, scientific and commercial intelligence the
-product.
+**02 The scientific problem** (same stage)
+1. Inside the lens: a watercolour field of cells and virus particles.
+   Headline: "The living world is connected. Its data isn't."
+2. The lens shrinks onto a cow in the farm painting: animals, people, water and
+   fields. 75%: of emerging human infectious diseases originate in animals.
+3. Pull back through the farm to the whole world painting, every animal and
+   institution marked. 20%+: of global animal production losses are linked to
+   disease.
+4. The painting gives way to a real map (MapLibre, Natural Earth with India's
+   official boundaries) centred on India, then the world. 0.6%: as little as
+   this share of global health spending goes towards animal health.
+5. Data and time: livestock populations by country from FAOSTAT, and animal
+   disease events from WOAH WAHIS once that data is cleared for use. Species,
+   disease, region and period controls; map, chart and timeline move together.
+   No value is drawn as hatching, never as zero. Regional totals use only
+   countries with a value in every year of the period, and say how many.
+6. Closing line on its own: "Understanding life requires connecting the
+   information that describes it." Fragments of record (a register, a lab
+   sheet, a census table, a field form) drift together into one point, which
+   becomes the ward painting of section 03.
 
-**05 Applied intelligence.** "Questions we're working to answer." Five
-questions as an open list. Each opens to the dataset it needs, the method, the
-workflow it serves, its domains, and its status (result on sample data,
-evaluated on simulation, research direction). Model outputs come from the
-model library and run in the page.
+**03 Our platforms**
+- No introduction. The ward painting holds still while four statements pass:
+  Sangam, Drishti, Chakra, Kaju, in the brief's words, each switching on its
+  own layer over the same streets.
+- The ward then lifts into the exploded plate: ground, Sangam's records,
+  Drishti's areas, Chakra's decisions. Kaju is a cyan thread through all four,
+  touching each layer where it reads, models or drafts. Each layer's name is a
+  link to its platform page. No other copy.
 
-**06 Our work and partners.** "Putting intelligence to work." India, canine
-health and rabies prevention first. Company figures and verified figures kept
-apart, partner logos, the phones, links to deployments, case studies and
-partners. Municipal pilots are described as opportunities.
+**04 From data to discovery**
+- One stage that changes as the page scrolls through three offerings (tabs on
+  a phone): connected records, then analytical outputs, then the workspace.
+- Real-world data: observations from five kinds of source joining into three
+  longitudinal histories (a herd, a dog, a ward), with sources and coverage;
+  a drop zone reads a visitor's CSV in the browser and shows how its columns
+  would become entities, places and dates. Data products listed Owkin-style.
+- Scientific models: choose a sample dataset, a model and its parameters; the
+  model runs in the browser (src/lib/models) and redraws.
+- Institutional software: a Felt-style workspace with layers, a filter, a
+  chart, a model run and a Kaju question that visibly changes the map and
+  drafts a plan for a person to approve, then a field form.
 
-**07 Work with us.** "Let's build a better understanding of life." Four
-pathways: governments and institutions, scientific collaborators,
-pharmaceutical and commercial data partners, animal health and field
-organisations.
+**05 Our work**
+- "Putting intelligence to work." A portfolio with one entry, "01 / Canine
+  health", built to hold more. Three figures with plain descriptions and one
+  quiet source line. Product screens, the field painting, partner logos in a
+  measured grid, and the current initiatives stated as what they are.
 
-## 4. Components
+**06 Work with us**
+- One line, one sentence, two buttons, a quiet painted horizon, the footer.
 
-- Preserve: `Hero` (copy and actions change; the world painting stays, its
-  question cards come off), `CityStory`, `Stack`, the partner belt, `Phones`,
-  the model library and charts.
-- New: `home/Problem.tsx` (section 02), `home/Advantage.tsx` (04),
-  `home/Questions.tsx` (05), `home/Pathways.tsx` (07).
-- Replace on the homepage: `Capabilities`, `Applied`, `AppSwitch`, `FxCta`
-  (their pages and routes stay).
-- Navigation: Platforms; Data and models; Solutions; Our work; Company; then
-  Sign in and Work with us.
+## 5. Components
+
+| Section | Component | Status |
+|---|---|---|
+| 01 and 02 | home/Opening.tsx (camera, scenes), home/Micro.tsx, home/Explorer.tsx | New; replaces Hero, Problem |
+| 03 | Hero.tsx CityStory, Stack.tsx | Kept; copy moved into the animation, Kaju thread added |
+| 04 | home/Discovery.tsx | New; replaces Advantage and Questions |
+| 05 | home/Field.tsx | Reworked |
+| 06 | home/Pathways.tsx | Reworked |
+
+Data: public/data/one-health/world.geojson (Natural Earth 1:10m, India point
+of view, simplified with mapshaper), livestock.json (FAOSTAT QCL stocks,
+2005 to 2024, with FAO's own flags).

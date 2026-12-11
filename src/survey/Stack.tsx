@@ -48,11 +48,13 @@ const office = by(M.people, "clerk"), centre = by(M.places, "abc"), patient = by
 const HOUSES = ["office", "hospital", "abc"].map((id) => by(M.places, id)).filter((p) => p?.poly);
 
 const LAYERS = [
-  { name: "The ward", line: "", st: null },
-  { name: "Sangam", line: "Data infrastructure. Every animal, place and event as one record, with where it came from and what is still unknown.", st: "/platforms/sangam" },
-  { name: "Drishti", line: "Spatial and scientific intelligence. The record read by place and over time. What nobody has surveyed is drawn as unknown, never as zero.", st: "/platforms/drishti" },
-  { name: "Chakra", line: "Institutional operations. Teams sent where the record says they are due, and work verified before it is accepted.", st: "/platforms/chakra" },
+  { name: "Ground", href: "" },
+  { name: "Sangam", href: "/platforms/sangam" },
+  { name: "Drishti", href: "/platforms/drishti" },
+  { name: "Chakra", href: "/platforms/chakra" },
 ] as const;
+/* Kaju's thread: it rises from the ground through every layer, touching each where it reads, models and drafts */
+const K = [office.base[0] + 150, office.base[1] + 70];
 
 export function Stack() {
   const root = useRef<HTMLElement>(null);
@@ -61,30 +63,11 @@ export function Stack() {
   useEffect(() => { const on = !window.matchMedia("(prefers-reduced-motion: reduce)").matches; setLive(on); if (on) setStep(0); }, []);
   useProgress(root, { steps: 4, onStep: setStep });
 
-  const go = (i: number) => {
-    const el = root.current;
-    if (!el || !live) return;
-    const top = el.getBoundingClientRect().top + window.scrollY, span = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + span * Math.min(0.97, (i + 0.62) / 4), behavior: "smooth" });
-  };
 
   return (
-    <section ref={root} className={`sy-stack${live ? " is-live" : ""}`} data-step={step} data-sy-sheet="3" data-sy-name="The platform" aria-labelledby="sy-stack-h">
+    <section ref={root} className={`sy-stack${live ? " is-live" : ""}`} data-step={step} data-sy-sheet="3" data-sy-name="The platform" aria-label="The four platforms over one ward">
       <div className="sy-stack-pin">
-        <div className="sy-wrap sy-stack-grid">
-          <div className="sy-stack-copy">
-            <h3 id="sy-stack-h" className="sy-h3 sy-stack-h">The same ward, as each platform holds it</h3>
-            <p className="sy-p">Records, analysis and decisions are layers over one set of entities, so a figure in a report can be traced to the records and the place it came from. Kaju reads across all of them.</p>
-            <ol className="sy-stack-list">
-              {LAYERS.map((l, i) => (
-                <li key={l.name} className={step === i ? "is-on" : undefined}>
-                  <button type="button" onClick={() => go(i)} aria-current={step === i ? "step" : undefined} tabIndex={live ? 0 : -1}><b>{i + 1}</b>{l.name}</button>
-                </li>
-              ))}
-            </ol>
-            <Link className="sy-link" href="/platform">Platform architecture<ArrowRight size={15} aria-hidden /></Link>
-          </div>
-
+        <div className="sy-wrap sy-stack-grid is-solo">
           <div className="sy-stack-art">
             <div className="sy-stack-box" style={{ aspectRatio: `${BOX.w} / ${BOX.h}` }}>
               <Painting name="plate" sizes="(max-width: 960px) 100vw, 56vw" className="sy-stack-plate" />
@@ -124,19 +107,35 @@ export function Stack() {
                   <circle className="sy-end" cx={subject.base[0] + 14} cy={subject.base[1]} r="11" />
                   <circle className="sy-end is-flame" cx={plot.base[0] + 30} cy={plot.base[1] + 30} r="11" />
                 </g>
+                {/* Kaju: one thread through every layer */}
+                <g className="sy-ly is-k">
+                  <line className="sy-k-thread" x1={K[0]} y1={K[1]} x2={K[0]} y2={K[1] - 3 * LIFT} />
+                  <line className="sy-k-pulse" x1={K[0]} y1={K[1]} x2={K[0]} y2={K[1] - 3 * LIFT} pathLength={1} />
+                </g>
+                {[1, 2, 3].map((n) => (
+                  <g key={n} className={`sy-ly sy-kn is-${n}`}>
+                    <path className="sy-k-reach" d={arc(K, n === 1 ? [subject.base[0], subject.base[1]] : n === 2 ? [M.plate[1][0] - 180, M.plate[1][1] + 150] : [plot.base[0] + 30, plot.base[1] + 30], n === 2 ? -0.25 : 0.25)} />
+                    <path className="sy-k-spark" transform={`translate(${K[0]} ${K[1]})`} d="M0 -19 L4 -4 L19 0 L4 4 L0 19 L-4 4 L-19 0 L-4 -4 Z" />
+                  </g>
+                ))}
               </svg>
 
               {/* what each layer says, pinned to its own height */}
               <div className="sy-stack-notes" aria-hidden>
-                <span className="sy-tag is-n0" style={{ left: `${(by(M.places, "banyan").at[0] / BOX.w) * 100}%`, top: `${((by(M.places, "banyan").at[1] + TOP - 6) / BOX.h) * 100}%` }}>The banyan</span>
                 <span className="sy-tag is-n1 is-id" style={{ left: `${(subject.base[0] / BOX.w) * 100}%`, top: `${((subject.base[1] + TOP - 16) / BOX.h) * 100}%` }}>One record per animal</span>
                 <span className="sy-tag is-n2" style={{ left: `${(M.plate[1][0] / BOX.w) * 100 - 15}%`, top: `${((M.plate[1][1] + TOP - 120) / BOX.h) * 100}%` }}>Hatched: not surveyed</span>
                 <span className="sy-tag is-n3" style={{ left: `${(office.base[0] / BOX.w) * 100}%`, top: `${((office.base[1] + TOP - 16) / BOX.h) * 100}%` }}>Accept {PASSING}, return {FLAGGED}</span>
                 <span className="sy-tag is-n3 is-flame" style={{ left: `${((plot.base[0] + 30) / BOX.w) * 100}%`, top: `${((plot.base[1] + TOP + 14) / BOX.h) * 100}%` }}>Round due</span>
-                {LAYERS.map((l, i) => <span key={l.name} className={`sy-stack-name is-n${i}`} style={{ left: `${(M.plate[3][0] / BOX.w) * 100}%`, top: `${((M.plate[3][1] + TOP) / BOX.h) * 100}%`, "--k": i } as CSSProperties}><b>{i + 1}</b>{l.name}</span>)}
+                {LAYERS.map((l, i) => i === 0
+                  ? <span key={l.name} className="sy-stack-name is-n0" style={{ left: `${(M.plate[3][0] / BOX.w) * 100}%`, top: `${((M.plate[3][1] + TOP) / BOX.h) * 100}%`, "--k": i } as CSSProperties}>{l.name}</span>
+                  : <Link key={l.name} href={l.href} className={`sy-stack-name is-n${i}`} style={{ left: `${(M.plate[3][0] / BOX.w) * 100}%`, top: `${((M.plate[3][1] + TOP) / BOX.h) * 100}%`, "--k": i } as CSSProperties}>{l.name}<ArrowRight size={14} aria-hidden /></Link>)}
+                <Link href="/platforms/kaju" className="sy-stack-name is-kaju" style={{ left: `${(K[0] / BOX.w) * 100}%`, top: `${((K[1] + TOP - 3 * LIFT) / BOX.h) * 100}%` }}>Kaju<ArrowRight size={14} aria-hidden /></Link>
               </div>
             </div>
           </div>
+          <ul className="sy-stack-links">
+            {[...LAYERS.slice(1), { name: "Kaju", href: "/platforms/kaju" }].map((l) => <li key={l.name}><Link href={l.href}>{l.name}<ArrowRight size={14} aria-hidden /></Link></li>)}
+          </ul>
         </div>
       </div>
     </section>
