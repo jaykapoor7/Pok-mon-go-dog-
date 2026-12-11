@@ -110,7 +110,7 @@ function Pins({ k }: { k: Key }) {
 
     {COV.out.rows.map((r, i) => AREAS[r.area] ? <Pin key={r.area} at={AREAS[r.area].label} w={PW} h={PH} on={is("coverage")} i={i + 1} className={`mo-pin ${verdictClass(r.verdict)}`}>{r.area} · {pc(r.coverage, 0)}</Pin> : null)}
 
-    {PLAN.out.rows.map((r, i) => AREAS[r.area] ? <Pin key={r.area} at={AREAS[r.area].label} w={PW} h={PH} on={is("planning")} i={i + 1} className={`mo-pin ${r.teamDays ? "is-plan" : "is-calm"}`}>{r.area}<span className="mh-more"> · {r.teamDays ? `${r.teamDays} ${r.teamDays === 1 ? "team-day" : "team-days"}` : "at target"}</span></Pin> : null)}
+    {PLAN.out.rows.map((r, i) => AREAS[r.area] ? <Pin key={r.area} at={AREAS[r.area].label} w={PW} h={PH} on={is("planning")} i={i + 1} className={`mo-pin ${r.teamDays ? "is-plan" : "is-calm"}`}>{r.area}<span className="mo-more"> · {r.teamDays ? `${r.teamDays} ${r.teamDays === 1 ? "team-day" : "team-days"}` : "at target"}</span></Pin> : null)}
     <Pin at={[BASE[0], BASE[1] - 24]} w={PW} h={PH} name on={is("planning")} i={8}>Teams start here</Pin>
 
     <Pin at={[RP.sighting[0], RP.sighting[1] - 34]} w={PW} h={PH} tone="id" on={is("reid")} i={1}>New sighting</Pin>

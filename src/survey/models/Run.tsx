@@ -289,11 +289,11 @@ function Runnable({ spec }: { spec: ModelSpec }) {
   const [say, setSay] = useState("");
   const [runs, setRuns] = useState(0);
 
-  const { byField, issues } = useMemo(() => check(spec, form, draft), [spec, form, draft]);
+  const { byField } = useMemo(() => check(spec, form, draft), [spec, form, draft]);
   const key = stripKeys(draft);
   const isSample = key === sampleKey;
   const stale = key !== done.key;
-  const errors = issues.filter((i) => i.severity === "error").length;
+  const errors = [...byField.values()].filter((i) => i.severity === "error").length;
   const set = (k: string, v: Draft[string]) => setDraft((d) => ({ ...d, [k]: v }));
 
   const run = () => {

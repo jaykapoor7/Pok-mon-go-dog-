@@ -79,16 +79,18 @@ function Library() {
 function HowArt() {
   const spec = getModel("intervention-planning")!;
   const r = runModel(spec, spec.example);
-  if (!r.ok) return <Crop art="office" focus={[0.52, 0.5]} zoom={1.1} ratio="4 / 3" className="mdl-how-art" />;
+  const art = <Crop art="office" focus={[0.52, 0.5]} zoom={1.1} ratio="4 / 3" />;
+  if (!r.ok) return art;
   const o = r.output as PlanOut, t = o.tasks[0], n = o.rows.length;
   return (
-    <Crop art="office" focus={[0.52, 0.5]} zoom={1.1} ratio="4 / 3" className="mdl-how-art">
+    <div className="mdl-how-art">
+      {art}
       <div className="sy-card mdl-flow" aria-hidden>
         <header><code>{spec.connects.kaju}</code><span className="sy-st is-demo">Sample data</span></header>
         <p><b>{t.area} first, {t.teamDays} team-days.</b> {o.reaching} of {n} wards reach {Math.round(o.target * 100)}% with this plan; {o.baseline.reaching} if the days were split by population.</p>
         <p className="mdl-flow-draft"><span>Draft for Chakra</span>{o.tasks.length} field tasks, waiting for a person to approve.</p>
       </div>
-    </Crop>
+    </div>
   );
 }
 

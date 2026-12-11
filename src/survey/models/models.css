@@ -174,3 +174,8 @@
 .mo-plan.is-compact .mo-draft-h { font-size: 0.75rem; }
 .mo-plan.is-compact .mo-draft li { font-size: 0.78rem; padding: 6px 0; }
 .mo-pop.is-compact .mo-line { margin-top: 8px; height: 70px; }
+
+/* on a phone a label on the painting names the place only; the card beside it carries the figure */
+@media (max-width: 560px) {
+  .mcam .mo-more { display: none; }
+}

@@ -57,8 +57,8 @@ export function LibraryArt() {
   );
   const pins = (
     <>
-      <Pin at={AREAS[short.area].label} w={PW} h={PH} i={1} className={`mo-pin ${verdictClass(short.verdict)}`}>{short.area} · {pc(short.coverage, 0)} vaccinated</Pin>
-      <Pin at={AREAS[first.area].label} w={PW} h={PH} i={2} className="mo-pin is-plan">{first.area} · {first.teamDays} team-days first</Pin>
+      <Pin at={AREAS[short.area].label} w={PW} h={PH} i={1} className={`mo-pin ${verdictClass(short.verdict)}`}>{short.area}<span className="mo-more"> · {pc(short.coverage, 0)} vaccinated</span></Pin>
+      <Pin at={AREAS[first.area].label} w={PW} h={PH} i={2} className="mo-pin is-plan">{first.area}<span className="mo-more"> · {first.teamDays} team-days first</span></Pin>
       <Pin at={[RP.sighting[0], RP.sighting[1] - 34]} w={PW} h={PH} i={3} tone="id">New sighting</Pin>
     </>
   );

@@ -7,7 +7,7 @@
    The model.json shown is a real model's own description, the
    population estimate's, without its code. */
 
-import { getModel } from "@/lib/models/registry";
+import { MODELS, getModel } from "@/lib/models/registry";
 import { Btn, Crop, FxCta, FxPage, Go } from "../fx/parts";
 import { Hero, Rows, Sec } from "../pages/cw";
 import "./studio.css";
@@ -30,7 +30,12 @@ export function ContributePage() {
 
       <Sec name="What you send" id="folder" eyebrow="What you send" title="One folder."
         lede="Everything the library needs to run, check and explain your model, in one place."
-        art={<pre className="ctb-json" tabIndex={0} aria-label="An example model.json: the population estimate's own description"><code>{modelJson()}</code></pre>}>
+        art={(
+          <figure className="ctb-file">
+            <figcaption className="ctb-file-bar"><b>model.json</b><span>The population estimate&apos;s own description, as a contributor would write it</span></figcaption>
+            <pre className="ctb-json" tabIndex={0} aria-label="An example model.json"><code>{modelJson()}</code></pre>
+          </figure>
+        )}>
         <Rows items={[
           { name: "model.json", line: "The question, inputs, outputs, assumptions, limits, method, versions, contributor and licence." },
           { name: "model.py or model.R", line: "A run function that takes the inputs and returns the outputs. Nothing else." },
@@ -54,7 +59,7 @@ export function ContributePage() {
         lede="TypeScript models run today. Python and R models wait for the runner."
         more={<Go href="/capabilities/applied-models">See every model and its stage</Go>}>
         <Rows cols={3} items={[
-          { name: "TypeScript models", line: "Four run in the library today, in the browser, on sample data.", tag: <span className="sy-st is-demo">In the demo</span> },
+          { name: "TypeScript models", line: `${["None", "One", "Two", "Three", "Four", "Five", "Six"][MODELS.filter((m) => m.run).length] ?? MODELS.filter((m) => m.run).length} run in the library today, in the browser, on sample data.`, tag: <span className="sy-st is-demo">In the demo</span> },
           { name: "The Python and R runner", line: "One runner built on the AnimalID worker's job queue.", tag: <span className="sy-st is-ahead">Planned</span> },
           { name: "Outside contributions", line: "Submission, shared evaluation, reviewer sign-off, release.", tag: <span className="sy-st is-ahead">Planned</span> },
         ]} />

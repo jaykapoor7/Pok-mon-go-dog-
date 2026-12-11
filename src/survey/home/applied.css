@@ -33,10 +33,6 @@
   .mh-card { grid-area: card; justify-self: stretch; width: auto; margin: 0; }
   .mh-copy { margin-top: 12px; }
 }
-/* on a phone the plan's labels name the ward only; the card lists the team-days */
-@media (max-width: 560px) {
-  .mh .mh-more { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
   .mh-card { animation: none; }
 }
