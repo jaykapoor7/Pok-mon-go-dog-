@@ -18,12 +18,9 @@
    tally is counted from its lines. */
 
 import { useRef, useState, type CSSProperties } from "react";
-import { Check, Lock } from "lucide-react";
-import { StageMark } from "../PlatformBits";
-import { CLAIMS, DOG, RATE, rupees } from "../story";
-import { Dot, Flow, Line, Poly, Ring, arc, at, base, man, polyOf, top } from "./pf-marks";
-import { PfNext, PfScene, PfStory, useOnScreen } from "./pf-scene";
-import { PfCard, PfRows, ShownHere } from "./pf-shared";
+import { Check } from "lucide-react";
+import { Poly, Ring, at, base, man, polyOf, top } from "./pf-marks";
+import { PfScene, useOnScreen } from "./pf-scene";
 
 /* ── At work today: the centre's own register, read in ──────────────── */
 const C = man("centre");

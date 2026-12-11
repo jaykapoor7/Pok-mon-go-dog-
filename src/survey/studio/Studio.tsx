@@ -58,10 +58,10 @@ export function Studio() {
 
   const at: Section = project ? section : "projects";
 
-  if (!ready) return <div className="st st-boot" role="status"><span>Opening the Studio</span></div>;
+  if (!ready) return <div className="st st-shell st-boot" role="status"><span>Opening the Studio</span></div>;
 
   return (
-    <div className={`st${present ? " is-present" : ""}`} data-section={at}>
+    <div className={`st st-shell${present ? " is-present" : ""}`} data-section={at}>
       {present ? null : (
         <header className="st-top">
           <Link href="/" className="st-brand" aria-label="Junewell home"><Mark size={24} /><span>Studio</span></Link>

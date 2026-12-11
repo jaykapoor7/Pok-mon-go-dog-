@@ -11,12 +11,11 @@
    laboratory. Every figure is demonstration data and the cards say so;
    the counts in the world are counted from the painted animals. */
 
-import { useState } from "react";
-import { ArrowUp, Check, Lock } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { CLAIMS, DOG, PACKAGE } from "../story";
-import { Dot, Line, Poly, Ring, arc, base, man, polyOf, through, top } from "./pf-marks";
-import { PfNext, PfScene, PfStory } from "./pf-scene";
-import { PfCard, PfRows, ShownHere } from "./pf-shared";
+import { Line, Ring, arc, base, man, top } from "./pf-marks";
+import { PfScene } from "./pf-scene";
+import { PfCard } from "./pf-shared";
 
 function Prompt({ q }: { q: string }) {
   return <div className="kj-prompt"><span>{q}</span><i aria-hidden><ArrowUp size={14} /></i></div>;

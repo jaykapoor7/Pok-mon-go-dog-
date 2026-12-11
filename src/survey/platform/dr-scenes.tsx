@@ -10,12 +10,9 @@
    Every figure is demonstration data and the cards say so; the counts on
    the ward are counted from the painted animals themselves. */
 
-import { StageMark } from "../PlatformBits";
-import { DOG } from "../story";
-import { lattice, type Area } from "../geo";
-import { Cell, Line, Poly, Ring, base, ground, man, top } from "./pf-marks";
-import { PfNext, PfScene, PfStory } from "./pf-scene";
-import { PfCard, PfRows, ShownHere } from "./pf-shared";
+import { Cell, Ring, base, man } from "./pf-marks";
+import { PfScene } from "./pf-scene";
+import { PfCard, PfRows } from "./pf-shared";
 
 type Lv = 0 | 1 | 2 | 3;
 const LEGEND: [string, Lv][] = [["70% and above", 3], ["40 to 69%", 2], ["Below 40%", 1]];

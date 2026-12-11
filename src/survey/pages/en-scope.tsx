@@ -7,7 +7,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
-import { Crop } from "../fx/parts";
 
 const OPS = [
   { id: "inspect", name: "Inspections", noun: "inspections", view: "what is due, what was done and the evidence for each" },

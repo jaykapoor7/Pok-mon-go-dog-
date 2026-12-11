@@ -10,12 +10,10 @@
    Every figure is demonstration data and the cards say so; the review
    counts are counted from the claims in story.ts. */
 
-import { Check, X } from "lucide-react";
-import { StageMark } from "../PlatformBits";
-import { CHECKS, CLAIMS, DOG, FLAGGED, PACKAGE, PASSING, RATE, rupees } from "../story";
-import { Dot, Line, Poly, Ring, arc, base, ground, man, polyOf, projector, through, top } from "./pf-marks";
-import { PfNext, PfScene, PfStory } from "./pf-scene";
-import { PfCard, PfRows, ShownHere } from "./pf-shared";
+import { CLAIMS, DOG, FLAGGED, PACKAGE, PASSING } from "../story";
+import { Poly, Ring, base, man, polyOf, top } from "./pf-marks";
+import { PfScene } from "./pf-scene";
+import { PfCard, PfRows } from "./pf-shared";
 
 /* ── At work today: a month of claims, reviewed at the office ────────── */
 const O = man("office");

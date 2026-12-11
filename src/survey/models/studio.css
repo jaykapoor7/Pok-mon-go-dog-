@@ -239,6 +239,7 @@ td[data-k="seen"], td[data-k="marked"], td[data-k="population"], td[data-k="cove
   .std-form, .std-out { padding: 16px 14px; }
   .std-grid { grid-template-columns: minmax(0, 1fr); }
   .std-metrics li { grid-template-columns: 4.4em minmax(0, 1fr); }
+  .std-fields table { min-width: 440px; }
   .std-versions li { grid-template-columns: auto minmax(0, 1fr); }
   .std-versions li span { grid-column: 1 / -1; }
 }

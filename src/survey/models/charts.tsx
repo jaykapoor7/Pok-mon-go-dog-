@@ -37,7 +37,7 @@ const BLUES = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac",
 
 function Fig({ kind, compact, children, say }: { kind: string; compact: boolean; children: ReactNode; say: string }) {
   return (
-    <figure className={`ch ch-${kind}${compact ? " is-compact" : ""}`}>
+    <figure className={`ch ch-k-${kind}${compact ? " is-compact" : ""}`}>
       {children}
       {compact ? <figcaption className="sy-vh">{say}</figcaption> : <figcaption className="mo-say">{say}</figcaption>}
     </figure>
@@ -322,7 +322,7 @@ export function forecastSentence(o: ForecastOut) {
 export function ForecastChart({ o, series, compact = false }: { o: ForecastOut; series: number[]; compact?: boolean }) {
   const [hover, setHover] = useState<number | null>(null);
   const n = series.length, H = o.forecast.length, total = n + H;
-  const W = 640, Ht = compact ? 240 : 300, m = { l: 46, r: 14, t: 14, b: 28 };
+  const W = 640, Ht = compact ? 240 : 300, m = { l: 60, r: 14, t: 16, b: 34 };
   const all = [...series, ...o.forecast.flatMap((f) => [f.lower, f.upper])];
   const { ticks } = ticksFor(Math.min(...all), Math.max(...all), 4);
   const y0 = Math.min(ticks[0], Math.min(...all)), y1 = Math.max(ticks.at(-1)!, Math.max(...all));

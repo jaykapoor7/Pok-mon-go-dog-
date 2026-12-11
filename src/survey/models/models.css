@@ -214,7 +214,7 @@
 /* the grid of z-scores */
 .ch-cell-t { font-size: 11px; font-weight: 500; fill: var(--sy-ink); pointer-events: none; }
 .ch-cell-t.is-on-dark { fill: #fff; }
-.ch-cells rect:hover, .ch-dot:hover, .ch-val:hover { stroke: var(--sy-ink); stroke-width: 1.5; }
+.ch-k-cells rect:hover, .ch-dot:hover, .ch-val:hover { stroke: var(--sy-ink); stroke-width: 1.5; }
 
 /* density */
 .ch-pt { fill: var(--sy-ink); stroke: #fff; stroke-width: 1.2; }
@@ -263,11 +263,12 @@
 .ch-tip[data-side="left"] { margin-left: 0; translate: calc(-100% - 10px) 0; }
 .ch-tip b { display: block; color: var(--sy-ink); font-weight: 600; }
 
-.ch-line.is-compact .ch-tick { font-size: 15px; }
+.ch-k-line.is-compact .ch-tick { font-size: 15px; }
 .ch.is-compact .ch-key { margin-top: 8px; font-size: 0.75rem; }
 .ch.is-compact .ch-plot { max-width: none; }
 @media (max-width: 560px) {
   .ch-tick, .ch-lab, .ch-cell-t { font-size: 13px; }
-  .ch-line .ch-tick { font-size: 16px; }
-  .ch-line .ch-lab { font-size: 15px; }
+  .ch-k-line .ch-tick, .ch-k-line.is-compact .ch-tick { font-size: 21px; }
+  .ch-k-line .ch-lab { font-size: 19px; }
+  .ch-k-mean .ch-tick, .ch-k-mean .ch-lab { font-size: 19px; }
 }

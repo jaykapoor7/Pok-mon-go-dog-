@@ -17,10 +17,10 @@
   --st-top: 52px; --st-rail: 76px; --st-r: 10px;
   --st-shadow: 0 1px 2px rgba(17, 36, 63, 0.06), 0 12px 32px -12px rgba(17, 36, 63, 0.22);
   --st-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  display: grid; grid-template-columns: var(--st-rail) minmax(0, 1fr); grid-template-rows: var(--st-top) minmax(0, 1fr);
-  height: 100dvh; background: var(--st-bg); color: var(--st-ink); font: 400 0.875rem/1.45 var(--sy-sans); letter-spacing: -0.003em;
+  color: var(--st-ink); font: 400 0.875rem/1.45 var(--sy-sans); letter-spacing: -0.003em;
 }
-.st.is-present { display: block; height: auto; min-height: 100dvh; }
+.st-shell { display: grid; grid-template-columns: var(--st-rail) minmax(0, 1fr); grid-template-rows: var(--st-top) minmax(0, 1fr); height: 100dvh; background: var(--st-bg); }
+.st-shell.is-present { display: block; height: auto; min-height: 100dvh; }
 .st h2, .st h3, .st h4, .st p, .st ul, .st ol, .st dl, .st dd, .st figure { margin: 0; padding: 0; }
 .st ul, .st ol { list-style: none; }
 .st input, .st select, .st textarea { font: inherit; color: inherit; }
@@ -400,7 +400,7 @@
 
 /* ── a narrow window: the rail moves to the bottom, columns stack ────── */
 @media (max-width: 860px) {
-  .st { --st-rail: 0px; --st-bottom: 60px; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--st-top) minmax(0, 1fr) calc(var(--st-bottom) + env(safe-area-inset-bottom, 0px)); }
+  .st-shell { --st-rail: 0px; --st-bottom: 60px; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--st-top) minmax(0, 1fr) calc(var(--st-bottom) + env(safe-area-inset-bottom, 0px)); }
   .st-wide-only { display: none; }
   .st-brand img { margin-left: 14px; }
   .st .st-brand { padding-right: 12px; }
