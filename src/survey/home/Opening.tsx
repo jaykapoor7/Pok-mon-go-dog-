@@ -3,7 +3,7 @@
 /* ════════════════════════════════════════════════════════════════════
    Sections 01 and 02 share one stage and one camera.
 
-   The world, lab and farm paintings are views of the same ground: each
+   The landscape, lab and farm paintings are views of the same ground: each
    manifest (src/survey/art/*.json) maps metres to its own pixels with the
    same projection and a different scale. So every painting is placed in
    the world painting's pixel space by one offset and one scale, and a
@@ -15,18 +15,20 @@
    The scroll position is the camera's clock: `u` counts stops, one per
    step of text. Between stops the camera eases, zooming around whichever
    point it is heading for. With reduced motion it cuts from stop to stop.
-   Nothing here plays by itself except the slow ambient motion (light on
-   the river, cloud shadows, the cells drifting), which reduced motion
-   stops.
+   Nothing here plays by itself.
+
+   The hero is the world painting and the words, nothing else. The
+   painter leaves the left of the sheet almost bare (scripts/survey-art,
+   `calm`), so the headline stands on the painting's own paper margin
+   and the camera frames that margin under it.
    ════════════════════════════════════════════════════════════════════ */
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import farmJson from "../art/farm.json";
 import labJson from "../art/lab.json";
-import worldJson from "../art/world.json";
-import { arc, projector, ring, type Man } from "../geo";
+import worldJson from "../art/landscape.json";
+import { ring, type Man } from "../geo";
 import { Painting } from "../Painting";
 import { Explorer } from "./Explorer";
 import { MicroField } from "./Micro";
@@ -44,15 +46,7 @@ const O_FARM = [MW.ox - R_FARM * MF.ox, MW.oy - R_FARM * MF.oy];
 
 const LAB = place("lab").at;
 const COW = (MW.animals.find((a) => a.id === "cow-1") as Thing).base;
-const P = projector(MW);
 
-/* the hero's routes between institutions, as before */
-const LINKS: [string, string][] = [["farm-dairy", "vetcentre"], ["vetcentre", "lab"], ["lab", "hospital"], ["hospital", "office"], ["office", "city"], ["village", "hospital"], ["farm-fields", "lab"]];
-/* the river's centre line, from the painter's own bank formula (WorldArt.tsx) */
-const smooth = (a: number, b: number, v: number) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
-const sBank = (x: number) => 3.4 * Math.sin(x / 60) + 1.6 * (Math.sin(x / 19 + 1.3) - Math.sin(1.3)) + 9 * smooth(-110, -280, x) * Math.sin((x + 110) / 46) + (22.5 + 2.4 * Math.sin(x / 41 + 0.7) + 5 * smooth(-150, -300, x)) / 2;
-const RIVER = Array.from({ length: 70 }, (_, k) => -330 + k * 10).map((x) => P(x, sBank(x) - 11.5)).filter(([x, y]) => x > -40 && x < MW.w + 40 && y > -40 && y < MW.h + 40);
-const RIVER_D = RIVER.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join("");
 /* who holds which part of the record: the institutions marked when the camera is back out */
 const HOLDERS: { id: string; text: string }[] = [
   { id: "vetcentre", text: "Veterinary centre" }, { id: "lab", text: "Laboratory" }, { id: "hospital", text: "Hospital" },
@@ -60,14 +54,22 @@ const HOLDERS: { id: string; text: string }[] = [
 ];
 
 type Key = { u: number; c: number[]; z: number; a: number[] };
-/** The camera's stops for this screen. a: where c lands on screen, as fractions. */
-function stops(vw: number, vh: number): Key[] {
-  const narrow = vw < 760;
-  const cover = Math.max(vw / MW.w, vh / MW.h);
+/** Phones and portrait tablets stack the words above the picture (opening.css uses the same query). */
+const STACKED = "(max-width: 759px), (orientation: portrait) and (max-width: 1199px)";
+
+/** The camera's stops for this screen. a: where c lands on screen, as fractions.
+    clear and right: how far down and how far across the screen the hero's words reach. */
+function stops(vw: number, vh: number, narrow: boolean, clear: number, right: number): Key[] {
   const fit = Math.min(vw / MW.w, vh / MW.h);
+  /* the hero: close enough to read a building, the sheet's bare margin under the headline, and the
+     picture running off the other three edges */
+  const hz = Math.max(vw / 1800, vh / 1125);
+  /* where the painting turns solid (about 900px into the sheet) lands a little right of the words */
+  const x0 = 900 - (right + 120) / hz;
   const lensA = narrow ? [0.5, 0.36] : [0.66, 0.5];
   return narrow ? [
-    { u: 0, c: [1330, 760], z: Math.max(cover * 1.12, (vh * 0.62) / MW.h * 1.6), a: [0.5, 0.66] },
+    /* the top of the painting, where its washes thin into paper, just under the buttons */
+    { u: 0, c: [1450, 150], z: Math.max(0.5, vw / 1100), a: [0.5, Math.min(0.8, (clear + 8) / vh)] },
     { u: 1, c: LAB, z: 1.5, a: lensA },
     { u: 1.9, c: [LAB[0] - 6, LAB[1] + 6], z: 3.1, a: lensA },
     { u: 2.25, c: [LAB[0] - 6, LAB[1] + 6], z: 3.2, a: lensA },
@@ -76,7 +78,7 @@ function stops(vw: number, vh: number): Key[] {
     { u: 4, c: [1250, 900], z: fit * 0.92, a: [0.5, 0.38] },
     { u: 4.75, c: [1250, 900], z: fit * 0.4, a: [0.5, 0.38] },
   ] : [
-    { u: 0, c: [1180, 800], z: cover * 1.16, a: [0.55, 0.52] },
+    { u: 0, c: [x0 + vw / 2 / hz, 90 + vh / 2 / hz], z: hz, a: [0.5, 0.5] },
     { u: 1, c: LAB, z: 1.45, a: lensA },
     { u: 1.9, c: [LAB[0] - 6, LAB[1] + 6], z: 2.9, a: lensA },
     { u: 2.25, c: [LAB[0] - 6, LAB[1] + 6], z: 3, a: lensA },
@@ -131,8 +133,14 @@ export function Opening() {
     const layers = {
       world: st.querySelector<HTMLElement>("[data-l='world']"), lab: st.querySelector<HTMLElement>("[data-l='lab']"), farm: st.querySelector<HTMLElement>("[data-l='farm']"),
     };
-    let vw = 0, vh = 0, keys: Key[] = [], unit = 1, raf = 0, on = false, lastU = -1, snapped = 0;
-    const measure = () => { vw = st.clientWidth; vh = st.clientHeight; keys = stops(vw, vh); unit = el.offsetHeight / (U_END + 1); lastU = -1; };
+    const stacked = window.matchMedia(STACKED);
+    const copy = el.querySelector<HTMLElement>(".op-hero-copy");
+    let vw = 0, vh = 0, narrow = false, keys: Key[] = [], unit = 1, raf = 0, on = false, lastU = -1, snapped = 0;
+    const measure = () => {
+      vw = st.clientWidth; vh = st.clientHeight; narrow = stacked.matches;
+      const box = copy?.getBoundingClientRect(), at = el.getBoundingClientRect();
+      keys = stops(vw, vh, narrow, box ? box.bottom - at.top : vh * 0.5, box ? box.right - at.left : vw * 0.45); unit = el.offsetHeight / (U_END + 1); lastU = -1;
+    };
     const place = (node: HTMLElement | null, s: number[], k: number[], z: number, off: number[], r: number) => {
       if (!node) return;
       const x = s[0] + z * (off[0] - k[0]), y = s[1] + z * (off[1] - k[1]);
@@ -154,11 +162,10 @@ export function Opening() {
       place(layers.world, cam.s, cam.k, cam.z, [0, 0], 1);
       place(layers.lab, cam.s, cam.k, cam.z, O_LAB, R_LAB);
       place(layers.farm, cam.s, cam.k, cam.z, O_FARM, R_FARM);
-      const narrow = vw < 760;
       const lens = narrow ? [0.5 * vw, 0.36 * vh] : [0.66 * vw, 0.5 * vh];
       const R0 = narrow ? Math.min(vw * 0.42, vh * 0.26) : Math.min(vw, vh) * 0.34;
       /* the lens closes on the lab, then the field shrinks into the cow */
-      const close = ramp(u, 1.15, 1.9);
+      const close = ramp(u, 1.1, 1.6);
       const lensR = R0 + (Math.hypot(vw, vh) - R0) * (1 - close);
       const shrink = ramp(u, 2.3, 2.95);
       const cowS = [cam.s[0] + cam.z * (COW[0] - cam.k[0]), cam.s[1] + cam.z * (COW[1] - cam.k[1])];
@@ -166,11 +173,14 @@ export function Opening() {
       const mr = R0 * (1 - shrink) + 5 * shrink;
       st.style.setProperty("--r0", `${R0}px`);
       const v = st.style;
-      v.setProperty("--o-world", f3(Math.max(1 - ramp(u, 0.55, 0.95), band(u, 3.2, 3.6, 4.35, 4.75))));
+      /* the close-up is laid over the landscape, not crossfaded with it: same ground, more detail */
+      v.setProperty("--o-world", f3(Math.max(1 - ramp(u, 1.5, 1.62), band(u, 3.2, 3.6, 4.35, 4.75))));
       v.setProperty("--o-lab", f3(band(u, 0.5, 0.9, 2.2, 2.25)));
       v.setProperty("--o-farm", f3(band(u, 2.24, 2.26, 3.3, 3.75)));
-      v.setProperty("--o-vig", f3(band(u, 1.15, 1.35, 2.3, 2.62)));
-      v.setProperty("--o-micro", f3(band(u, 1.62, 1.95, 2.85, 3.02)));
+      v.setProperty("--o-vig", f3(band(u, 1.1, 1.3, 2.3, 2.62)));
+      v.setProperty("--o-micro", f3(band(u, 1.45, 1.8, 2.85, 3.02)));
+      /* the problem's headline waits for the paper to close round the lens */
+      el.style.setProperty("--o-title", f3(ramp(u, 1.5, 1.85)));
       v.setProperty("--o-hero", f3(1 - ramp(u, 0.12, 0.55)));
       v.setProperty("--o-mark", f3(band(u, 3.55, 3.95, 4.35, 4.6)));
       v.setProperty("--o-herd", f3(band(u, 2.75, 3, 3.3, 3.5)));
@@ -193,12 +203,14 @@ export function Opening() {
     sync();
     measure();
     const ro = new ResizeObserver(() => { measure(); tick(); });
-    ro.observe(st); ro.observe(el);
+    ro.observe(st); ro.observe(el); if (copy) ro.observe(copy);
     const scroll = () => { if (on) tick(); };
     window.addEventListener("scroll", scroll, { passive: true });
     q.addEventListener("change", sync);
+    const restack = () => { measure(); tick(); };
+    stacked.addEventListener("change", restack);
     tick();
-    return () => { io.disconnect(); ro.disconnect(); window.removeEventListener("scroll", scroll); q.removeEventListener("change", sync); if (raf) cancelAnimationFrame(raf); };
+    return () => { io.disconnect(); ro.disconnect(); window.removeEventListener("scroll", scroll); q.removeEventListener("change", sync); stacked.removeEventListener("change", restack); if (raf) cancelAnimationFrame(raf); };
   }, []);
 
   /* keyboard focus inside the explorer brings it into place */
@@ -214,14 +226,8 @@ export function Opening() {
       <div ref={stage} className="op-stage">
         <div className="op-ground" aria-hidden>
           <div className="op-l" data-l="world" style={{ width: MW.w, height: MW.h }}>
-            <Painting name="world" sizes="(max-width: 760px) 1600px, 2400px" eager scale={false} className="op-art" />
+            <Painting name="landscape" sizes="(max-width: 760px) 1600px, 2400px" eager scale={false} className="op-art" />
             <svg viewBox={`0 0 ${MW.w} ${MW.h}`} className="op-geo" focusable="false">
-              <path className="op-river" d={RIVER_D} pathLength={100} />
-              <path className="op-river is-b" d={RIVER_D} pathLength={100} />
-              <g className="op-links">
-                {LINKS.map(([a, b], k) => <path key={a + b} className="op-route" d={arc(place(a).base, place(b).base, 0.25)} pathLength={1} style={{ "--k": k } as CSSProperties} />)}
-                {[...new Set(LINKS.flat())].map((id) => { const p = place(id).at; return <g key={id} className="op-pin" transform={`translate(${p[0]} ${p[1]})`}><circle r={9} /><circle r={3.6} /></g>; })}
-              </g>
               <g className="op-marks">
                 {MW.animals.map((a) => { const e = ring(MW, 3.2); return <ellipse key={a.id} className="op-ring" cx={a.base[0]} cy={a.base[1]} rx={e.rx} ry={e.ry} />; })}
                 {MW.people.map((a) => <circle key={a.id} className="op-person" cx={a.base[0]} cy={a.base[1]} r={4.5} />)}
@@ -242,10 +248,8 @@ export function Opening() {
               {MF.people.map((a) => { const e = ring(MF, 1.1); return <ellipse key={a.id} className="is-person" cx={a.base[0]} cy={a.base[1]} rx={e.rx} ry={e.ry} />; })}
             </svg>
           </div>
-          <div className="op-clouds"><i /><i /><i /></div>
           <div className="op-vig" />
           <div className="op-micro"><MicroField className="op-micro-svg" /></div>
-          <div className="op-mist" />
         </div>
         <div className="op-map">
           <Explorer near={near} active={live} flight={flight} onFocusIn={toExplorer} />
@@ -257,14 +261,14 @@ export function Opening() {
           <h1 id="op-hero-h" className="op-h1">A better understanding of life.</h1>
           <p className="op-lede">Data and intelligence infrastructure for animal welfare, scientific research and public health.</p>
           <div className="sy-acts">
-            <Link href="#city" className="sy-btn is-ink">Explore our platforms<ArrowRight size={16} aria-hidden /></Link>
-            <Link href="/contact" className="sy-btn is-line op-btn-soft">Work with us</Link>
+            <Link href="#city" className="sy-btn is-ink">Explore our platforms</Link>
+            <Link href="/contact" className="sy-btn is-line">Work with us</Link>
           </div>
         </div></div>
       </section>
 
       <section aria-labelledby="op-problem-h">
-        <div className="op-step" style={{ "--at": 2 } as CSSProperties}>
+        <div className="op-step is-title" style={{ "--at": 2 } as CSSProperties}>
           <div className="sy-wrap"><div className="op-card is-title"><h2 id="op-problem-h" className="op-h2">The living world is connected. <span>Its data isn&rsquo;t.</span></h2></div></div>
         </div>
         <div className="op-step" style={{ "--at": 3 } as CSSProperties}>

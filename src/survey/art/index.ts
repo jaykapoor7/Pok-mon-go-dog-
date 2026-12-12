@@ -3,10 +3,11 @@
    margin's scale bar reads it). Painted by scripts/survey-art; the
    manifests beside this file say where each painted thing sits. */
 
-export type ArtName = "ward" | "plate" | "banyan" | "centre" | "hospital" | "plot" | "office" | "tank" | "panorama" | "world" | "farm" | "lab" | "loom" | "bench" | "desk" | "lantern";
+export type ArtName = "ward" | "plate" | "banyan" | "centre" | "hospital" | "plot" | "office" | "tank" | "panorama" | "world" | "landscape" | "farm" | "lab" | "loom" | "bench" | "desk" | "lantern";
 
 export const ART: Record<ArtName, { w: number; h: number; s: number; widths: number[] }> = {
   ward: { w: 2400, h: 1700, s: 12, widths: [1000, 1600, 2400] },
+  landscape: { w: 2400, h: 1700, s: 5.5, widths: [1000, 1600, 2400] },
   plate: { w: 1900, h: 1320, s: 9, widths: [760, 1200, 1900] },
   banyan: { w: 1500, h: 1100, s: 19, widths: [420, 900, 1500] },
   centre: { w: 1500, h: 1100, s: 15, widths: [420, 900, 1500] },

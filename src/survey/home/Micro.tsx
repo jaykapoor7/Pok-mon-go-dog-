@@ -1,13 +1,12 @@
 /* ════════════════════════════════════════════════════════════════════
    The view down the microscope: a stained field of host cells, a few
-   bacteria and a cluster of virus particles, drawn in the paintings'
-   palette. Everything drifts very slowly; with reduced motion it holds
-   still. Pure SVG, so it stays sharp while the camera pulls back out of
-   it. The layout is fixed (no randomness at render) so server and client
-   draw the same field.
+   bacteria and a cluster of virus particles, in the paintings' palette.
+   One SVG filter gives every shape a watercolour edge (a slight wobble,
+   a darker rim where the pigment pools, paper grain), so the field reads
+   as painted, like the landscape it is found in. It holds still: the
+   scroll is the motion. The layout is fixed so server and client draw
+   the same field.
    ════════════════════════════════════════════════════════════════════ */
-
-import type { CSSProperties } from "react";
 
 /* host cells: centre, radius, nucleus offset */
 const CELLS: [number, number, number, number, number][] = [
@@ -35,66 +34,51 @@ export function MicroField({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 600 600" aria-hidden focusable="false">
       <defs>
-        <radialGradient id="mc-ground" cx="0.46" cy="0.42" r="0.7">
-          <stop offset="0" stopColor="#f3efe2" />
-          <stop offset="0.55" stopColor="#e6ecdf" />
-          <stop offset="1" stopColor="#c9dbd3" />
+        <radialGradient id="mc-ground" cx="0.46" cy="0.42" r="0.72">
+          <stop offset="0" stopColor="#f5f1e4" />
+          <stop offset="0.6" stopColor="#e9ede0" />
+          <stop offset="1" stopColor="#d3ddd2" />
         </radialGradient>
-        <radialGradient id="mc-cell" cx="0.42" cy="0.38" r="0.62">
-          <stop offset="0" stopColor="#f6d9cf" stopOpacity="0.85" />
-          <stop offset="0.7" stopColor="#eab6ab" stopOpacity="0.62" />
-          <stop offset="1" stopColor="#d98f86" stopOpacity="0.55" />
-        </radialGradient>
-        <radialGradient id="mc-nuc" cx="0.4" cy="0.36" r="0.7">
-          <stop offset="0" stopColor="#9c87b8" stopOpacity="0.7" />
-          <stop offset="1" stopColor="#5f4f86" stopOpacity="0.78" />
-        </radialGradient>
-        <radialGradient id="mc-vir" cx="0.38" cy="0.34" r="0.7">
-          <stop offset="0" stopColor="#f59a7a" />
-          <stop offset="1" stopColor="#c2402a" />
-        </radialGradient>
-        <filter id="mc-grain" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n" />
-          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.07  0 0 0 0 0.14  0 0 0 0 0.25  0 0 0 0.09 0" />
+        {/* watercolour: wobble the edge, pool pigment at the rim, lay paper grain over it */}
+        <filter id="mc-paint" x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="11" result="warp" />
+          <feDisplacementMap in="SourceGraphic" in2="warp" scale="9" xChannelSelector="R" yChannelSelector="G" result="wet" />
+          <feMorphology in="wet" operator="erode" radius="2.8" result="core" />
+          <feComposite in="wet" in2="core" operator="out" result="rim" />
+          <feGaussianBlur in="rim" stdDeviation="0.9" result="rimSoft" />
+          <feColorMatrix in="rimSoft" type="matrix" values="0.7 0 0 0 0  0 0.68 0 0 0  0 0 0.72 0 0  0 0 0 0.75 0" result="pool" />
+          <feMerge result="paint"><feMergeNode in="wet" /><feMergeNode in="pool" /></feMerge>
+          <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="5" result="grain" />
+          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.9 0.95" result="tooth" />
+          <feComposite in="paint" in2="tooth" operator="arithmetic" k1="0" k2="1" k3="-0.26" k4="0" />
         </filter>
       </defs>
       <rect width="600" height="600" fill="url(#mc-ground)" />
-      {/* faint fibres of the slide */}
-      <g className="mc-fibre" fill="none" stroke="#7fa69b" strokeOpacity="0.22" strokeWidth="1.4">
-        <path d="M-10 90 C 120 130 220 40 360 80 S 560 150 620 110" />
-        <path d="M-10 470 C 90 430 210 520 330 470 S 520 400 620 450" />
-        <path d="M120 -10 C 160 120 90 240 170 340 S 150 520 210 620" />
-      </g>
-      <g className="mc-cells">
+      <g filter="url(#mc-paint)">
+        {/* faint fibres of the slide */}
+        <g fill="none" stroke="#8fae9f" strokeOpacity="0.3" strokeWidth="2">
+          <path d="M-10 90 C 120 130 220 40 360 80 S 560 150 620 110" />
+          <path d="M-10 470 C 90 430 210 520 330 470 S 520 400 620 450" />
+          <path d="M120 -10 C 160 120 90 240 170 340 S 150 520 210 620" />
+        </g>
         {CELLS.map(([x, y, r, nx, ny], i) => (
-          <g key={i} className="mc-drift" style={{ "--d": `${26 + (i % 4) * 7}s`, "--x": `${(i % 2 ? 1 : -1) * (5 + (i % 3) * 2)}px`, "--y": `${(i % 3 ? -1 : 1) * (4 + (i % 2) * 3)}px` } as CSSProperties}>
-            <circle cx={x} cy={y} r={r} fill="url(#mc-cell)" stroke="#c97f74" strokeOpacity="0.55" strokeWidth="2" />
-            <circle cx={x} cy={y} r={r - 7} fill="none" stroke="#fff" strokeOpacity="0.35" strokeWidth="1.2" />
-            <ellipse cx={x + nx} cy={y + ny} rx={r * 0.34} ry={r * 0.29} fill="url(#mc-nuc)" />
-            <circle cx={x + nx + r * 0.08} cy={y + ny - r * 0.05} r={r * 0.07} fill="#3e3369" fillOpacity="0.6" />
+          <g key={i}>
+            <circle cx={x} cy={y} r={r} fill="#e8b7a8" fillOpacity="0.55" />
+            <circle cx={x - r * 0.12} cy={y - r * 0.1} r={r * 0.7} fill="#f3d6c9" fillOpacity="0.5" />
+            <ellipse cx={x + nx} cy={y + ny} rx={r * 0.33} ry={r * 0.28} fill="#8f7aa8" fillOpacity="0.62" />
+            <circle cx={x + nx + r * 0.07} cy={y + ny - r * 0.04} r={r * 0.08} fill="#5b4d7e" fillOpacity="0.55" />
           </g>
         ))}
-      </g>
-      <g className="mc-rods">
         {RODS.map(([x, y, l, a], i) => (
-          <g key={i} className="mc-drift" style={{ "--d": `${19 + i * 5}s`, "--x": `${i % 2 ? 7 : -6}px`, "--y": `${i % 2 ? -5 : 6}px` } as CSSProperties}>
-            <rect x={x - l / 2} y={y - 7} width={l} height={14} rx={7} transform={`rotate(${a} ${x} ${y})`} fill="#5f9e8f" fillOpacity="0.72" stroke="#2f6f63" strokeOpacity="0.6" strokeWidth="1.4" />
-          </g>
+          <rect key={i} x={x - l / 2} y={y - 7} width={l} height={14} rx={7} transform={`rotate(${a} ${x} ${y})`} fill="#6f9f91" fillOpacity="0.7" />
         ))}
-      </g>
-      <g className="mc-virions">
         {VIRIONS.map(([x, y, r], i) => (
-          <g key={i} className="mc-drift" style={{ "--d": `${14 + (i % 5) * 4}s`, "--x": `${(i % 2 ? 1 : -1) * (6 + (i % 4))}px`, "--y": `${(i % 3 ? 1 : -1) * (5 + (i % 3) * 2)}px` } as CSSProperties}>
-            <g className="mc-spin" style={{ "--d": `${40 + i * 3}s`, transformOrigin: `${x}px ${y}px` } as CSSProperties}>
-              {spikes(r).map(([a, b, c, d], k) => <line key={k} x1={(x + a).toFixed(2)} y1={(y + b).toFixed(2)} x2={(x + c).toFixed(2)} y2={(y + d).toFixed(2)} stroke="#b13b26" strokeWidth="1.6" strokeLinecap="round" />)}
-              {spikes(r).map(([, , c, d], k) => <circle key={k} cx={(x + c).toFixed(2)} cy={(y + d).toFixed(2)} r="2" fill="#c2402a" />)}
-              <circle cx={x} cy={y} r={r} fill="url(#mc-vir)" stroke="#8e2a1b" strokeWidth="1.2" />
-              <circle cx={x - r * 0.3} cy={y - r * 0.32} r={r * 0.28} fill="#fff" fillOpacity="0.35" />
-            </g>
+          <g key={i}>
+            {spikes(r).map(([a, b, c, d], k) => <line key={k} x1={(x + a).toFixed(2)} y1={(y + b).toFixed(2)} x2={(x + c).toFixed(2)} y2={(y + d).toFixed(2)} stroke="#b9553f" strokeOpacity="0.8" strokeWidth="1.5" strokeLinecap="round" />)}
+            <circle cx={x} cy={y} r={r} fill="#c9604a" fillOpacity="0.82" />
           </g>
         ))}
       </g>
-      <rect width="600" height="600" filter="url(#mc-grain)" />
     </svg>
   );
 }

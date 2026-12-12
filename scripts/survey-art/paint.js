@@ -1204,7 +1204,7 @@
   }
 
   /* loose paint at the edge of the sheet */
-  function spatter() { for (let i = 0; i < 520; i++) { const x = rnd(0, W), y = rnd(0, H), rv = regAt(x, y); if (rv > 0.52 || rv < 0.3) continue; wash(blob(x, y, rnd(1, 5) * (S / 12), rnd(1, 4) * (S / 12), 0.4, 6), pick([C.leaf[0], C.leaf[3], C.earth2, C.leaf[1]]), { d: rnd(0.3, 0.7), edge: 0.6, rim: 1.4, soft: 0.5 }); } }
+  function spatter() { for (let i = 0; i < (cfg.spatter ?? 520); i++) { const x = rnd(0, W), y = rnd(0, H), rv = regAt(x, y); if (rv > 0.52 || rv < 0.3) continue; wash(blob(x, y, rnd(1, 5) * (S / 12), rnd(1, 4) * (S / 12), 0.4, 6), pick([C.leaf[0], C.leaf[3], C.earth2, C.leaf[1]]), { d: rnd(0.3, 0.7), edge: 0.6, rim: 1.4, soft: 0.5 }); } }
 
   /*STILL-BEGIN*/
   /* ════════════════════════════ still lifes ══════════════════════════

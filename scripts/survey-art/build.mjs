@@ -43,8 +43,12 @@ export const PAINTINGS = {
   /* The long view that closes the page; the footer shows it again as a pen drawing (a filter, not a second file). */
   panorama: { w: 3200, h: 1000, s: 10, focus: [10, 4], ax: 0.5, ay: 0.56, fade: { l: 0.1, t: 0.34, r: 0.1, b: 0.3 }, fringe: 320, layers: ["full"], widths: [3200, 2000, 1100], keep: ["places"] },
   /* A second model (`model: "world"`): a city, a research campus, a river and the farmland beyond it,
-     joined by roads. `calm` quietens the left of the sheet, where the headline sits. */
+     joined by roads. `calm` quietens the left of the sheet. */
   world: { model: "world", w: 2400, h: 1700, s: 5.5, focus: [0, 0], ax: 0.55, ay: 0.575, fade: { l: 0.3, t: 0.13, r: 0.07, b: 0.11 }, calm: [0.6, 0.06, 0.42], layers: ["full"], widths: [2400, 1600, 1000], keep: ["places", "animals", "people"] },
+  /* The homepage's opening: the same sheet, but the painter thins out across the left half and leaves
+     its margin bare, few stray trees (`fringe`) and few flecks (`spatter`), so the headline stands on
+     the painting's own paper. Same projection as `world`, so the lab and farm close-ups still line up. */
+  landscape: { model: "world", w: 2400, h: 1700, s: 5.5, focus: [0, 0], ax: 0.55, ay: 0.575, fade: { l: 0.56, t: 0.13, r: 0.07, b: 0.11 }, calm: [0.3, 0.12, 0.52], fringe: 40, spatter: 60, layers: ["full"], widths: [2400, 1600, 1000], keep: ["places", "animals", "people"] },
   farm: { model: "world", w: 1500, h: 1100, s: 14, focus: [64, 50], ax: 0.5, ay: 0.52, fade: soft, fringe: 40, layers: ["full"], widths: [1500, 900, 420], keep: ["places", "animals", "people"] },
   lab: { model: "world", w: 1500, h: 1100, s: 11, focus: [-52, -146], ax: 0.5, ay: 0.54, fade: soft, fringe: 40, layers: ["full"], widths: [1500, 900, 420], keep: ["places", "animals", "people"] },
   /* Four still lifes (`model: "still"`): not the city. A tabletop measured in centimetres, `s` pixels to the centimetre;
