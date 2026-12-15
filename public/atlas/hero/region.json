@@ -1,0 +1,34 @@
+{
+ "id": "hero",
+ "label": "Nilgiris escarpment and Bhavani plains, Tamil Nadu",
+ "bbox": [
+  76.66,
+  11.17,
+  77.14,
+  11.6
+ ],
+ "widthKm": 52.38,
+ "depthKm": 47.55,
+ "captured": "2025-02-21",
+ "height": {
+  "w": 384,
+  "h": 351,
+  "min": 241,
+  "max": 2629.9,
+  "encoding": "R*256+G over 65535, metres = min + v*(max-min)"
+ },
+ "data": {
+  "w": 320,
+  "h": 292,
+  "channels": {
+   "r": "NDVI, (x+0.2)/1.2",
+   "g": "NDWI, (x+0.6)/1.2",
+   "b": "NDBI, (x+0.6)/1.2"
+  }
+ },
+ "sources": [
+  "Contains modified Copernicus Sentinel data 2025, processed by Junewell",
+  "Elevation: AWS Terrain Tiles (SRTM and other public sources)",
+  "Map features: © OpenStreetMap contributors, ODbL, via OpenFreeMap"
+ ]
+}

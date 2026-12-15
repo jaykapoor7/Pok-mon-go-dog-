@@ -1,0 +1,34 @@
+{
+ "id": "canine",
+ "label": "Coimbatore, Tamil Nadu",
+ "bbox": [
+  76.88,
+  10.93,
+  77.06,
+  11.09
+ ],
+ "widthKm": 19.67,
+ "depthKm": 17.69,
+ "captured": "2025-02-21",
+ "height": {
+  "w": 384,
+  "h": 348,
+  "min": 365.2,
+  "max": 721.8,
+  "encoding": "R*256+G over 65535, metres = min + v*(max-min)"
+ },
+ "data": {
+  "w": 320,
+  "h": 290,
+  "channels": {
+   "r": "NDVI, (x+0.2)/1.2",
+   "g": "NDWI, (x+0.6)/1.2",
+   "b": "NDBI, (x+0.6)/1.2"
+  }
+ },
+ "sources": [
+  "Contains modified Copernicus Sentinel data 2025, processed by Junewell",
+  "Elevation: AWS Terrain Tiles (SRTM and other public sources)",
+  "Map features: © OpenStreetMap contributors, ODbL, via OpenFreeMap"
+ ]
+}

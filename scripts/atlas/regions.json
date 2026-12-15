@@ -1,0 +1,9 @@
+{
+ "hero":     {"bbox":[76.66,11.17,77.14,11.60], "label":"Nilgiris escarpment and Bhavani plains, Tamil Nadu"},
+ "bovine":   {"bbox":[72.86,22.47,73.06,22.65], "label":"Anand, Gujarat"},
+ "poultry":  {"bbox":[78.06,11.12,78.26,11.30], "label":"Namakkal, Tamil Nadu"},
+ "aquatic":  {"bbox":[81.10,16.45,81.32,16.65], "label":"Kolleru, Andhra Pradesh"},
+ "canine":   {"bbox":[76.88,10.93,77.06,11.09], "label":"Coimbatore, Tamil Nadu"},
+ "ruminant": {"bbox":[70.80,26.80,71.02,26.99], "label":"Jaisalmer, Rajasthan"},
+ "wildlife": {"bbox":[93.20,26.52,93.50,26.75], "label":"Kaziranga, Assam"}
+}
