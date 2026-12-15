@@ -58,8 +58,10 @@
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
+  opacity: calc(1 - var(--hero-in, 1));
   pointer-events: none;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--at-bg, var(--at-mist)) 78%, transparent) 0%, color-mix(in srgb, var(--at-bg, var(--at-mist)) 30%, transparent) 30%, transparent 46%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--at-bg, var(--at-mist)) 90%, transparent) 0%, color-mix(in srgb, var(--at-bg, var(--at-mist)) 80%, transparent) 22%, color-mix(in srgb, var(--at-bg, var(--at-mist)) 40%, transparent) 34%, transparent 50%);
 }
 
 /* ── Labels on the ground ──────────────────────────────────────────── */
@@ -140,9 +142,12 @@
   opacity: var(--hist, 0);
   pointer-events: none;
   color: var(--at-ivory);
+  padding: 8px 16px;
+  background: rgba(18, 26, 24, 0.82);
+  border-radius: 4px;
 }
 .at-history li { display: grid; grid-template-columns: 86px 1fr; column-gap: 14px; padding: 9px 0; border-top: 1px solid rgba(243, 239, 228, 0.14); font-size: 13.5px; }
-.at-history li:last-child { border-bottom: 1px solid rgba(243, 239, 228, 0.14); }
+.at-history li:first-child { border-top: 0; }
 .at-history time { grid-row: span 2; font-family: var(--at-num); font-size: 12px; color: rgba(243, 239, 228, 0.6); padding-top: 1px; }
 .at-history b { font-weight: 500; color: var(--at-glacier); font-size: 12.5px; }
 
@@ -297,11 +302,12 @@
 .at-con-tag { align-self: flex-start; font-size: 11.5px; color: #f0c98a; }
 .at-con-tag.is-quiet { color: rgba(243, 239, 228, 0.55); }
 .at-con-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+.at-con-body > * { flex: none; }
 .at-con-figures { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .at-con-figures b { display: block; font-size: 26px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .at-con-figures span { display: block; color: rgba(243, 239, 228, 0.78); }
 .at-con-figures small { display: block; margin-top: 3px; font-size: 11.5px; color: rgba(243, 239, 228, 0.5); line-height: 1.35; }
-.at-con-chart { width: 100%; height: auto; display: block; }
+.at-con-chart { width: 100%; height: auto; display: block; flex: none; }
 .at-con-chart text { font-size: 9px; fill: rgba(243, 239, 228, 0.5); font-family: var(--at-sans); }
 .at-con-chart .grid { stroke: rgba(243, 239, 228, 0.08); }
 .at-con-chart .now { stroke: var(--at-ivory); stroke-width: 1; }
@@ -386,7 +392,9 @@
     height: 50svh;
     transform: translateY(calc(100% + 20px));
   }
-  .at-console-copy { align-items: flex-start; padding-top: calc(var(--sy-nav-h, 68px) + 12px); }
+  /* Above the console sheet: placed lower and shown for a shorter stretch, so the heading never slides under the bar. */
+  .at-console-copy { align-items: flex-start; padding-top: calc(var(--sy-nav-h, 68px) + 14svh); opacity: clamp(0, calc(1.7 - max(var(--u, 0) - var(--at), var(--at) - var(--u, 0)) * 4.5), 1); }
+  .at-story.is-console .at-stage::after { background: linear-gradient(180deg, color-mix(in srgb, var(--at-bg, var(--at-basalt)) 92%, transparent) 0%, color-mix(in srgb, var(--at-bg, var(--at-basalt)) 70%, transparent) 30%, transparent 44%); }
   .at-console-copy h2 { font-size: 24px; margin-bottom: 8px; }
   .at-console-copy p { font-size: 13.5px; }
   .at-scale { display: none; }

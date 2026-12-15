@@ -100,7 +100,8 @@ export async function startEngine(o: { canvas: HTMLCanvasElement; layer: HTMLDiv
     const W = o.layer.clientWidth, H = o.layer.clientHeight, ph = narrow();
     SLIPS.forEach((s, i) => {
       const el = slipEls[i];
-      const show = band(u, U.records - 0.4 + i * 0.06, U.records + i * 0.06, U.history - 0.55, U.history - 0.3);
+      // A phone has room for four records, not six.
+      const show = ph && i >= 4 ? 0 : band(u, U.records - 0.4 + i * 0.06, U.records + i * 0.06, U.history - 0.55, U.history - 0.3);
       if (!el) return;
       if (show < 0.01) { el.style.opacity = "0"; el.style.visibility = "hidden"; leaderPaths[i].style.opacity = "0"; leaderDots[i].style.opacity = "0"; return; }
       const [fx, fy] = (ph ? SLOT_M : SLOT_D)[i];
@@ -168,7 +169,7 @@ export async function startEngine(o: { canvas: HTMLCanvasElement; layer: HTMLDiv
     stage.setPose(pose);
 
     // Ground: from photograph to computed reading, and from mist to basalt.
-    const dark = ramp(u, U.climate - 0.45, U.climate + 0.15);
+    const dark = ramp(u, U.climate - 0.55, U.climate - 0.2);
     const bg = MIST.clone().lerp(BASALT, dark);
     story.style.setProperty("--at-bg", `#${bg.getHexString()}`);
     story.style.setProperty("--dark", dark.toFixed(3));
