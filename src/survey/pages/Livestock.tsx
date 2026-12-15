@@ -76,7 +76,7 @@ const STEPS: ApStep[] = [
   },
   {
     pf: "kaju", name: "Due lists", cam: [1000, 1150, 2.3], corner: "top",
-    line: "Kaju compares visit records with each herd's schedule and drafts the next round for a veterinary officer to confirm.",
+    line: "The agent compares visit records with each herd's schedule and drafts the next round for a veterinary officer to confirm.",
     layer: <>
       <Ring m={W} at={T("cow-village").base} r={8} tone="flame" />
       <Ring m={W} at={T("orchard").base} r={20} tone="flame" i={2} />

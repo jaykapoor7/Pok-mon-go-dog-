@@ -77,7 +77,7 @@ const STEPS: ApStep[] = [
   },
   {
     pf: "kaju", name: "Questions about a programme", cam: [1920, 980, 2], corner: "top",
-    line: "An officer asks Kaju which wards are behind plan. The answer is computed from the records that officer's role may read, and it lists them.",
+    line: "An officer asks the agent which wards are behind plan. The answer is computed from the records that officer's role may read, and it lists them.",
     layer: <>
       {[WORK[3], WORK[4]].map((w, i) => <Ring key={w.ward} m={W} at={w.at} r={27} tone="flame" i={i * 2} />)}
       <Spark at={[1700, 990]} u={u(2)} i={1} />

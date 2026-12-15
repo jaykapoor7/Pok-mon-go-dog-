@@ -197,7 +197,7 @@ export function toDefinition(def: AppDef, issues = validate(def)) {
   return {
     format: "junewell.chakra.app",
     version: "0.1-preview",
-    note: "A preview of the Chakra application builder, which is in build. This file describes an application; it does not run one.",
+    note: "A preview of the application builder, which is in build. This file describes an application; it does not run one.",
     name: def.name.trim(),
     template: def.template,
     form: {

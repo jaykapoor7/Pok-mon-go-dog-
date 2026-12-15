@@ -178,7 +178,7 @@ export function Story() {
         </div>
       </div>
       {(["see", "act", "ask"] as const).map((k) => (
-        <div key={k} className="at-step is-chapter at-console-copy" style={{ ["--at" as string]: CONSOLE[k].u }}>
+        <div key={k} id={{ see: "outbreak", act: "action", ask: "agent" }[k]} className="at-step is-chapter at-console-copy" style={{ ["--at" as string]: CONSOLE[k].u }}>
           <div className="at-card">
             <h2>{CONSOLE[k].title}</h2>
             <p>{CONSOLE[k].body}</p>

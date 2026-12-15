@@ -18,9 +18,9 @@ export function AppDevPage() {
   return (
     <FxPage id="appdev" pf="chakra">
       <FxHero name="Application development" glyph="chakra" eyebrow="Application development"
-        title="Applications on Chakra"
-        lede="An application on Chakra is a form, a workflow and a set of approvals over shared records. Field staff collect with the form, the workflow routes each record to its reviewer, and a named person accepts or returns it."
-        actions={<><Btn href="#builder">Open the builder preview</Btn><Btn href="/platforms/chakra" line>Chakra</Btn></>}
+        title="Operational applications"
+        lede="An operational application is a form, a workflow and a set of approvals over shared records. Field staff collect with the form, the workflow routes each record to its reviewer, and a named person accepts or returns it."
+        actions={<><Btn href="#builder">Open the builder preview</Btn><Btn href="/technology#operations" line>Operational infrastructure</Btn></>}
         visual={<AdDesk />} />
 
       <section className="ad-build" id="builder" aria-labelledby="ad-build-h" data-sy-sheet="" data-sy-name="Builder preview">

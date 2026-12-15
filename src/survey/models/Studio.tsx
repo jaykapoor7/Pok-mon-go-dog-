@@ -140,14 +140,14 @@ export function StudioPage({ id }: { id: string }) {
               {spec.contributor.kind === "external" ? <p className="std-text"><Link className="sy-link" href="/capabilities/applied-models/contribute">Submission format<ArrowRight size={15} aria-hidden /></Link></p> : null}
             </Part>
             {spec.run ? (
-              <Part title="Kaju tool" wide>
+              <Part title="Agent tool" wide>
                 <p className="std-text">
-                  Registered as the read-only tool <code className="std-code">{tool.name}</code>. Kaju passes figures to it, receives the result with the model&apos;s version, assumptions and limits, and cites this page.
-                  {spec.id === "intervention-planning" ? " Inside a workspace the plan's draft tasks become task proposals in Chakra, each saved when a reviewer confirms it." : ""}
+                  Registered as the read-only tool <code className="std-code">{tool.name}</code>. The agent passes figures to it, receives the result with the model&apos;s version, assumptions and limits, and cites this page.
+                  {spec.id === "intervention-planning" ? " Inside a workspace the plan's draft tasks become task proposals in a workflow, each saved when a reviewer confirms it." : ""}
                 </p>
                 <details className="std-schema">
                   <summary>Tool definition (JSON Schema)</summary>
-                  <pre tabIndex={0} aria-label={`Kaju tool definition for ${tool.name}`}><code>{JSON.stringify(tool, null, 2)}</code></pre>
+                  <pre tabIndex={0} aria-label={`Agent tool definition for ${tool.name}`}><code>{JSON.stringify(tool, null, 2)}</code></pre>
                 </details>
               </Part>
             ) : null}

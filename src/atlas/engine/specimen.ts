@@ -183,12 +183,13 @@ function overlayCanvas(r: Region, w: number): HTMLCanvasElement {
   return c;
 }
 
-export function buildSpecimen(r: Region, opts: { seg: number; overlay: number }): Specimen {
+export function buildSpecimen(r: Region, opts: { seg: number; overlay: number; ex?: number }): Specimen {
   const W = r.widthKm, D = r.depthKm;
   const nx = opts.seg, nz = Math.round((opts.seg * D) / W);
-  const ex = EXAGGERATION * KM;
+  const ex = (opts.ex ?? EXAGGERATION) * KM;
   const y0 = r.height.min;
-  const base = -((r.height.max - r.height.min) * 0.12 + 260) * ex;
+  // Flat ground keeps a slab in proportion to its width, so it still reads as a cut block.
+  const base = opts.ex ? -Math.max(W * 0.035, (r.height.max - r.height.min) * ex * 0.3) : -((r.height.max - r.height.min) * 0.12 + 260) * ex;
   const hw = r.height.w, hh = r.height.h;
   const hAt = (u: number, v: number) => {
     const x = Math.min(Math.max(u * (hw - 1), 0), hw - 1), y = Math.min(Math.max(v * (hh - 1), 0), hh - 1);

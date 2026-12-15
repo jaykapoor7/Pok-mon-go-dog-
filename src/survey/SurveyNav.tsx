@@ -4,13 +4,12 @@
    The survey site's header, on every public page: the sheet's margin
    (SurveyRail) and, under it, the navigation.
 
-   Five words: Platforms, Capabilities, Industries, Our work, Resources.
-   Each opens a sheet of links (a title and one quiet line each) with a
-   painting and a line beside them; a lead column is set larger. Then
-   Sign in (Open app for someone signed in) and one button, Request a
-   demo. The margin stays while the page is read; the navigation steps
+   Four words: Technology, Applications, Science, Company. Each opens a
+   sheet of links (a title and one quiet line each) with a line beside
+   them; a lead column is set larger. Then Sign in (Open app for someone
+   signed in) and one button, Work with us. The margin stays while the page is read; the navigation steps
    out of the way going down and comes back on the first move up. On a
-   phone the five words open as one sheet that holds the keyboard until
+   phone the four words open as one sheet that holds the keyboard until
    it closes.
    ════════════════════════════════════════════════════════════════════ */
 
@@ -26,8 +25,8 @@ import { MENUS, type NavMenu } from "./nav";
 import "./survey.css";
 import "./nav.css";
 
-const CTA = DEMO_SITE ? { href: "/try?go=1", label: "Start the live demo" } : { href: "/demo", label: "Request a demo" };
-/* the order the five words are read in */
+const CTA = DEMO_SITE ? { href: "/try?go=1", label: "Start the live demo" } : { href: "/contact", label: "Work with us" };
+/* the order the four words are read in */
 const ORDER: (NavMenu | { href: string; label: string })[] = MENUS;
 const isMenu = (x: (typeof ORDER)[number]): x is NavMenu => "cols" in x;
 
@@ -109,7 +108,7 @@ export function SurveyNav() {
                     ))}
                     <div className="sy-dd-aside">
                       {/* the painting is fetched the first time its sheet opens */}
-                      {seen.has(x.id) ? <img src={`/survey/art/${x.aside.art}-full-900.avif`} alt="" loading="lazy" decoding="async" /> : null}
+                      {seen.has(x.id) && x.aside.art ? <img src={`/survey/art/${x.aside.art}-full-900.avif`} alt="" loading="lazy" decoding="async" /> : null}
                       <p>{x.aside.line}</p>
                       <Link href={x.aside.href} className="sy-link">{x.aside.cta}<ArrowRight size={14} aria-hidden /></Link>
                     </div>

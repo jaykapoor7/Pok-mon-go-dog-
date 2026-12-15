@@ -60,7 +60,7 @@ export function OpDesk() {
           {done.length ? <button type="button" className="op-desk-reset" onClick={() => { setDone([]); setAt(0); }}><RotateCcw size={13} aria-hidden />Start the day again</button> : null}
         </div>
         <div className="op-desk-r" key={it.id}>
-          <p className="op-desk-kind">{it.kind}<b className="sy-code">{it.code}</b>{it.kaju ? <span className="op-desk-kaju">Prepared by Kaju</span> : null}</p>
+          <p className="op-desk-kind">{it.kind}<b className="sy-code">{it.code}</b>{it.kaju ? <span className="op-desk-kaju">Prepared by the agent</span> : null}</p>
           <h3>{it.title}</h3>
           <dl>{it.rows.map(([k, v, t]) => <div key={k}><dt>{k}</dt><dd className={t ? `is-${t}` : undefined}>{t === "warn" ? <AlertTriangle size={13} aria-hidden /> : t === "ok" ? <Check size={13} aria-hidden /> : null}{v}</dd></div>)}</dl>
           <div className="op-desk-act" aria-live="polite">

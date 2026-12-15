@@ -197,7 +197,7 @@ export default function Builder() {
     <section className={`xp ab ${SV_FONTS}`} aria-label="Application builder. A preview, on sample data">
       <header className="xp-bar-top">
         <span className="xp-mark" aria-hidden><i /><i /><i /></span>
-        <p className="xp-name"><span className="xp-name-k">Chakra · App builder</span><span className="xp-name-d">{s.def.name.trim() || "Untitled application"}</span></p>
+        <p className="xp-name"><span className="xp-name-k">App builder</span><span className="xp-name-d">{s.def.name.trim() || "Untitled application"}</span></p>
         <span className="xp-tags"><span className="xp-tag is-demo">Sample data</span><span className="xp-tag is-file">Preview, in build</span></span>
       </header>
 

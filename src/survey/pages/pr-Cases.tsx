@@ -17,7 +17,7 @@ const STEPS = ["Submitted", "Flagged", "Resolved"];
 const EV_ICON = [Camera, FileText, Camera, Camera, MapPin];
 const CASES: { id: string; title: string; line: string; said: string[] }[] = [
   { id: "photo", title: "A missing photograph", line: "The contract requires five pieces of evidence, and the check names the absent one.",
-    said: ["ABC-0924 arrives with four of its five pieces.", "The release photo is not on record, and the officer returns the claim with a note drafted by Kaju.", "The operator adds the photo, and all five pieces are on record."] },
+    said: ["ABC-0924 arrives with four of its five pieces.", "The release photo is not on record, and the officer returns the claim with a note drafted by the agent.", "The operator adds the photo, and all five pieces are on record."] },
   { id: "amount", title: "A wrong amount", line: "The claimed amount must equal the number of units multiplied by the contract rate.",
     said: [`ABC-0927 claims ${rupees(1800)} for one unit.`, `One unit at ${rupees(RATE)} is ${rupees(RATE)}. The claim is ${rupees(1800 - RATE)} over, and the officer queries it.`, `The operator corrects the amount to ${rupees(RATE)}.`] },
   { id: "twice", title: "A duplicate claim", line: "A sterilisation can be claimed once for each animal.",

@@ -13,7 +13,7 @@ import { DOG } from "../story";
 const ROWS: [string, string, string][] = [
   ["Record created", "Imported from a register, batch 12", "2 Sep, 08:31"],
   ["Surgery signed off", "Veterinarian, operator", "2 Sep, 14:20"],
-  ["Follow-up scheduled", "Prepared by Kaju, confirmed by a coordinator", "3 Sep, 10:05"],
+  ["Follow-up scheduled", "Prepared by the agent, confirmed by a coordinator", "3 Sep, 10:05"],
   ["Post-operative check recorded", "Veterinarian, operator", "4 Sep, 16:40"],
   ["Status changed to Released", "Field staff, operator", "6 Sep, 09:12"],
 ];

@@ -8,8 +8,12 @@ import { SV_FONTS } from "@/survey/fonts";
 import { SurveyNav } from "@/survey/SurveyNav";
 import { SurveyFooter } from "@/survey/SurveyFooter";
 import { Story } from "./Story";
+import { Applications } from "./Applications";
+import { Closing, Evidence, Institutions } from "./Chapters";
 import "@/survey/survey.css";
+import "@/survey/pages/op.css";
 import "./story.css";
+import "./chapters.css";
 
 export const metadata = {
   title: "Junewell · A better understanding of life",
@@ -23,6 +27,10 @@ export default function AtlasHome() {
       <SurveyNav />
       <main id="sy-main">
         <Story />
+        <Applications />
+        <Evidence />
+        <Institutions />
+        <Closing />
       </main>
       <SurveyFooter />
     </div>

@@ -29,9 +29,9 @@ const VACCINATED = dogs(M).filter((d) => d.tag === "notch").length;
 const NOT = GRID.cover((a: Area) => a.n === 0 && a.c[0] > 1750 && a.c[0] < 2150 && a.c[1] > 520 && a.c[1] < 980, 12);
 
 const STATES: { key: string; name: string; sub: string; view: View }[] = [
-  { key: "field", name: "Field capture", sub: "Sangam", view: [(team.base[0] + 20) / W, (team.base[1] + 10) / H, 1.75] },
-  { key: "verify", name: "Claim review", sub: "Chakra", view: [(office.base[0] + centre.base[0]) / 2 / W, (office.base[1] + centre.base[1]) / 2 / H, 1.4] },
-  { key: "cover", name: "Vaccination coverage", sub: "Drishti", view: [0.52, 0.5, 1.08] },
+  { key: "field", name: "Field capture", sub: "Data", view: [(team.base[0] + 20) / W, (team.base[1] + 10) / H, 1.75] },
+  { key: "verify", name: "Claim review", sub: "Operations", view: [(office.base[0] + centre.base[0]) / 2 / W, (office.base[1] + centre.base[1]) / 2 / H, 1.4] },
+  { key: "cover", name: "Vaccination coverage", sub: "Analysis", view: [0.52, 0.5, 1.08] },
 ];
 
 export function OwHero() {

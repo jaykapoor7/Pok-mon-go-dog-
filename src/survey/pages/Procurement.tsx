@@ -47,7 +47,7 @@ export function ProcurementPage() {
       <FxHero name="Procurement" eyebrow="Procurement and verification"
         title="Claim verification against contract terms"
         lede="The rate, the required evidence and the sign-off in a contract are encoded as checks. Each claimed unit is run through them before an officer opens it, and each decision is stored with the officer's name and reason. The example on this page is a sterilisation contract from animal health, the first deployment."
-        actions={<><Btn href="/demo?type=pilot">Request a demo</Btn><Btn href="/platforms/chakra" line>Chakra</Btn></>}
+        actions={<><Btn href="/demo?type=pilot">Request a demo</Btn><Btn href="/technology#operations" line>Operations</Btn></>}
         visual={
           <Scene art="office" eager sizes="(max-width: 960px) 110vw, 62vw" className="pr-hero" card={<ContractCard />}
             pins={(m) => { const to = thing(m, "clerk").base; return [

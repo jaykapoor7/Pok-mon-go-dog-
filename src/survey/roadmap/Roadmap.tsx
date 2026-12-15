@@ -28,7 +28,7 @@ function Summary() {
         <thead><tr><th scope="col">Platform</th>{STATE_ORDER.map((s) => <th key={s} scope="col">{STATE_WORD[s]}</th>)}</tr></thead>
         <tbody>
           {PLATFORMS.map((p) => (
-            <tr key={p.id}><th scope="row"><Link href={`#rm-${p.id}`}>{p.name}</Link></th>{STATE_ORDER.map((s) => <td key={s}>{count(p.id, s) || <span aria-label="none">0</span>}</td>)}</tr>
+            <tr key={p.id}><th scope="row"><Link href={`#rm-${p.id}`}>{p.cap}</Link></th>{STATE_ORDER.map((s) => <td key={s}>{count(p.id, s) || <span aria-label="none">0</span>}</td>)}</tr>
           ))}
         </tbody>
       </table>
@@ -62,7 +62,7 @@ export function RoadmapPage() {
           <div className="rm-pfs">
             {PLATFORMS.map((p) => (
               <section key={p.id} className="rm-pf" id={`rm-${p.id}`} data-pf={p.id} aria-labelledby={`rm-${p.id}-h`}>
-                <header><h3 id={`rm-${p.id}-h`}><Link href={p.href}>{p.name}</Link></h3><p>{PF_ROLE[p.id]}</p></header>
+                <header><h3 id={`rm-${p.id}-h`}><Link href={p.capHref}>{p.cap}</Link></h3><p>{PF_ROLE[p.id]}</p></header>
                 <ul>
                   {FEATURES[p.id].map((f) => (
                     <li key={f.name}>

@@ -141,7 +141,7 @@ export function LibraryPage() {
   const families = FAMILIES.length;
   return (
     <FxPage id="applied-models" pf="drishti">
-      <Hero name="Model library" eyebrow="Drishti" title="Model library"
+      <Hero name="Model library" eyebrow="Scientific intelligence" title="Model library"
         lede={`${cap(say(MODELS.length))} documented models in ${say(families)} capability families, from hotspot detection to facility location. Each states its method, assumptions, limits and measured error.`}
         actions={<><Btn href="#library">Browse the models</Btn><Btn href="/capabilities/applied-models/contribute" line>Contribute a model</Btn></>}
         art={<Crop art={HERO_ART.art} focus={HERO_ART.focus} zoom={HERO_ART.zoom} ratio="4 / 3" />} className="mdl-hero" />
@@ -149,14 +149,14 @@ export function LibraryPage() {
       <Library />
 
       <Sec name="Model contract" id="contract" title="Model contract"
-        lede="Every model implements the same TypeScript type, ModelSpec. The Model Studio form, the Kaju tool definition and the documentation on each page are generated from it."
+        lede="Every model implements the same TypeScript type, ModelSpec. The Model Studio form, the agent's tool definition and the documentation on each page are generated from it."
         art={<ContractFigure />} flip>
         <Rows items={[
           { name: "Typed inputs with validation", line: "A model declares its fields and returns errors and warnings for a given input before it runs." },
           { name: "Method and reference", line: "The estimator or algorithm is named with the publication it comes from." },
-          { name: "Assumptions and limits", line: "Stated per model and returned with every result, including results Kaju reports." },
+          { name: "Assumptions and limits", line: "Stated per model and returned with every result, including results the agent reports." },
           { name: "Evaluation by seeded simulation", line: "One script regenerates every published metric, such as interval coverage or the gap to an exhaustive optimum." },
-          { name: "Read-only Kaju tools", line: "Each runnable model is registered as a tool that computes from the figures passed to it and writes no records." },
+          { name: "Read-only agent tools", line: "Each runnable model is registered as a tool that computes from the figures passed to it and writes no records." },
           { name: "Domain presets", line: "A preset fixes the vocabulary and defaults of a general model for one field. Vaccination coverage in animal health, the first deployment, calls the proportion model." },
         ]} />
       </Sec>

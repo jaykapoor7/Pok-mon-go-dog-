@@ -76,7 +76,7 @@ const STEPS: ApStep[] = [
   },
   {
     pf: "kaju", name: "Missed visits", cam: [1000, 1080, 2.6],
-    line: "Kaju lists the subjects that missed a scheduled visit and drafts a revisit list for the field team.",
+    line: "The agent lists the subjects that missed a scheduled visit and drafts a revisit list for the field team.",
     layer: <>
       <Ring m={W} at={T("village").base} r={22} tone="quiet" />
       <Spark at={[T("d-village-1").at[0], T("d-village-1").at[1] - 24]} u={u(2.6)} i={1} />

@@ -85,7 +85,7 @@ const STEPS: ApStep[] = [
   },
   {
     pf: "kaju", name: "Weekly review", cam: [1680, 1000, 2.6],
-    line: "Kaju counts the week's reports in each ward against a review threshold set by the health team, and flags a ward above it for the health officer with the reports it counted.",
+    line: "The agent counts the week's reports in each ward against a review threshold set by the health team, and flags a ward above it for the health officer with the reports it counted.",
     layer: <>
       <Ring m={W} at={[1685, 1015]} r={14} tone="flame" />
       <Spark at={[1640, 960]} u={u(2.6)} i={1} />

@@ -192,7 +192,7 @@ function Motif({ id }: { id: PlatformId }) {
 }
 export function FxPlatforms({ except }: { except?: PlatformId }) {
   const list = PLATFORMS.filter((p) => p.id !== except);
-  return <FxTiles cols={list.length === 4 ? 4 : 3} items={list.map((p) => ({ ...PF_TILE[p.id], title: p.name, line: PF_LINE[p.id], href: p.href, pf: p.id, over: <Motif id={p.id} /> }))} />;
+  return <FxTiles cols={list.length === 4 ? 4 : 3} items={list.map((p) => ({ ...PF_TILE[p.id], title: p.cap, line: PF_LINE[p.id], href: p.capHref, pf: p.id, over: <Motif id={p.id} /> }))} />;
 }
 
 /** What a platform ships, by maturity, said once and compactly. Read from platforms.ts. */

@@ -51,7 +51,7 @@ const IN_PLACE: [string, string][] = [
   ["Organisation isolation", "An organisation's records are readable by its own members. A reviewer reads the packages submitted to their office."],
   ["Assigned roles", "An administrator adds each member with an email address and a role. Sign-in is by emailed code, so no passwords are stored."],
   ["Provenance labels", "Imported, community-reported and operator-created records are labelled by source and kept as separate classes."],
-  ["Kaju access", "Kaju reads with the signed-in person's session, and a change it drafts is saved after that person confirms it."],
+  ["Agent access", "The agent reads with the signed-in person's session, and a change it drafts is saved after that person confirms it."],
   ["Hosting", "The database is managed Postgres and the web application is hosted, both served over TLS."],
 ];
 const LIMITS: [string, string][] = [

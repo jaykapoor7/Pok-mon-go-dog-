@@ -54,7 +54,7 @@ export function EnControl() {
         <ul><li>Spreadsheet</li><li>CSV</li><li>PDF</li><li>GeoJSON</li></ul>
         <span>Source of each value included</span>
       </div>
-      <p className="en-ct-host"><i aria-hidden />Junewell hosts the record outside this boundary. Kaju reads with the permissions of the person who asks.</p>
+      <p className="en-ct-host"><i aria-hidden />Junewell hosts the record outside this boundary. The agent reads with the permissions of the person who asks.</p>
     </Reveal>
   );
 }

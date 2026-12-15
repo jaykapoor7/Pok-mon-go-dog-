@@ -1,101 +1,84 @@
-/* The survey site's navigation, as data: Platforms, Capabilities,
-   Industries, Our work, Resources. Each opens a sheet of columns and an
-   aside (a painting, a line, a link). A column marked `lead` is set
-   larger and wider: Capabilities leads with its three working
-   demonstrations. A plain module, so the header and the footer read the
-   same lists. Industry lines are read from platforms.ts. */
-
-import { SOLUTIONS } from "./platforms";
+/* The site's navigation, as data: Technology, Applications, Science,
+   Company. Each opens a sheet of columns and an aside (a line and a link).
+   A column marked `lead` is set larger. A plain module, so the header and
+   the footer read the same lists. */
 
 export type NavLink = { href: string; label: string; hint?: string };
 export type NavCol = { title: string; links: NavLink[]; lead?: boolean };
-export type NavMenu = { id: "platforms" | "data" | "solutions" | "work" | "company"; label: string; cols: NavCol[]; aside: { art: string; line: string; href: string; cta: string } };
+export type NavMenu = { id: "technology" | "applications" | "science" | "company"; label: string; cols: NavCol[]; aside: { art?: string; line: string; href: string; cta: string } };
 
-const sol = (key: string, label?: string, hint?: string): NavLink => { const s = SOLUTIONS.find((x) => x.key === key)!; return { href: s.href, label: label ?? s.name, hint: hint ?? s.line }; };
-
-const CAP = {
-  explore: { href: "/capabilities/data-exploration", label: "Data Explorer", hint: "Map, query and model a dataset in the browser" },
-  catalogue: { href: "/gallery", label: "Data Catalogue", hint: "Interactive datasets, maps and analyses" },
-  models: { href: "/capabilities/applied-models", label: "Model Library", hint: "Spatial, statistical, forecasting and optimisation models" },
-  methods: { href: "/research", label: "Research and Methods", hint: "Studies, methods and how models are evaluated" },
-  partners: { href: "/applications/life-sciences", label: "Data Partnerships", hint: "Real-world evidence under owner permission" },
+/* One system, explained by what it does: no product names. Applications are
+   marked by whether they are in use. */
+export const LINKS = {
+  overview: { href: "/technology", label: "Overview", hint: "One system, from observation to action" },
+  architecture: { href: "/technology#architecture", label: "Data and intelligence architecture", hint: "Records, entities, provenance and permissions" },
+  science: { href: "/technology#science", label: "Scientific intelligence", hint: "Spatial analysis, epidemiology and models" },
+  operations: { href: "/technology#operations", label: "Operational infrastructure", hint: "Programmes, field teams and verification" },
+  ai: { href: "/technology#ai", label: "Integrated AI", hint: "An agent that works through the same data and permissions" },
+  animal: { href: "/our-work", label: "Animal health", hint: "Canine health and rabies prevention, in use" },
+  livestock: { href: "/applications/livestock", label: "Livestock and animal agriculture", hint: "Herd and flock health" },
+  surveillance: { href: "/#outbreak", label: "Disease prevention and surveillance", hint: "An outbreak, modelled and acted on" },
+  health: { href: "/for-hospitals", label: "Public health", hint: "Bites, follow-up and zoonotic risk" },
+  welfare: { href: "/for-ngos", label: "Animal welfare and ecology", hint: "Populations, programmes and outcomes" },
+  research: { href: "/research", label: "Research and methodology", hint: "How studies are designed and data is governed" },
+  studies: { href: "/research/projects", label: "Studies", hint: "Published, in progress and proposed" },
+  models: { href: "/capabilities/applied-models", label: "Models and evidence", hint: "Each model with its method and evaluation" },
 };
 
 export const MENUS: NavMenu[] = [
   {
-    id: "platforms", label: "Platforms",
+    id: "technology", label: "Technology",
     cols: [
-      { title: "Data and intelligence", links: [
-        { href: "/platforms/sangam", label: "Sangam", hint: "Data infrastructure" },
-        { href: "/platforms/drishti", label: "Drishti", hint: "Spatial and scientific intelligence" },
-      ] },
-      { title: "Operations and AI", links: [
-        { href: "/platforms/chakra", label: "Chakra", hint: "Institutional operations" },
-        { href: "/platforms/kaju", label: "Kaju", hint: "Artificial intelligence" },
-      ] },
+      { title: "The system", lead: true, links: [LINKS.overview, LINKS.architecture] },
+      { title: "Capabilities", links: [LINKS.science, LINKS.operations, LINKS.ai] },
     ],
-    aside: { art: "loom", line: "Four platforms share one data model, identity system and permission model.", href: "/platform", cta: "Platform architecture" },
+    aside: { line: "Open a dataset in your browser, with sample data or your own file.", href: "/studio", cta: "Open the data explorer" },
   },
   {
-    id: "data", label: "Data & Models",
+    id: "applications", label: "Applications",
     cols: [
-      { title: "Explore", lead: true, links: [CAP.explore, CAP.catalogue] },
-      { title: "Science", links: [CAP.models, CAP.methods, CAP.partners] },
+      { title: "In use", lead: true, links: [LINKS.animal] },
+      { title: "Applications", links: [LINKS.livestock, LINKS.surveillance, LINKS.health, LINKS.welfare] },
     ],
-    aside: { art: "bench", line: "Open a dataset in the browser, with sample data or your own file.", href: "/studio", cta: "Open the Data Explorer" },
+    aside: { line: "Canine health is our first application. The same system serves other animals and landscapes.", href: "/our-work", cta: "Our work" },
   },
   {
-    id: "solutions", label: "Solutions",
+    id: "science", label: "Science",
     cols: [
-      { title: "In use", links: [sol("animal", "Animal Welfare", "Programmes run animal by animal, ward by ward"), sol("gov", "Government", "See and verify the programmes a city funds")] },
-      { title: "Health and science", links: [
-        sol("health", "Public Health", "Trace every case to its place and follow-up"),
-        { href: "/applications/life-sciences", label: "Life Sciences", hint: "Real-world evidence for research and vaccines" },
-        { href: "/applications/livestock", label: "Livestock", hint: "Herd health and disease surveillance" },
-      ] },
+      { title: "Science", links: [LINKS.research, LINKS.studies, LINKS.models] },
     ],
-    aside: { art: "centre", line: "Canine health and rabies prevention are where we started.", href: "/our-work", cta: "See our work" },
-  },
-  {
-    id: "work", label: "Our Work",
-    cols: [
-      { title: "In the field", links: [
-        { href: "/our-work", label: "Deployments", hint: "Animal health and rabies prevention in India" },
-        { href: "/customers", label: "Case Studies", hint: "Partner programmes and their recorded figures" },
-        { href: "/our-work#partners", label: "Partners", hint: "The organisations working with us" },
-      ] },
-    ],
-    aside: { art: "plot", line: "Programmes running on Junewell today, and what their records make possible.", href: "/our-work", cta: "Where we are at work" },
+    aside: { line: "Every deployment starts from a question and ends with a measured result.", href: "/research", cta: "How we work" },
   },
   {
     id: "company", label: "Company",
     cols: [
       { title: "Junewell", links: [
-        { href: "/our-story", label: "About Junewell", hint: "The company and its history" },
-        { href: "/vision", label: "Vision", hint: "Where the infrastructure is going" },
-        { href: "/contact", label: "Contact", hint: "Partnerships, pilots and questions" },
+        { href: "/our-story", label: "About", hint: "The company and its history" },
+        { href: "/vision", label: "Mission", hint: "Understanding and protecting animal life and public health" },
+        { href: "/our-work#partners", label: "Partnerships", hint: "The organisations working with us" },
+        { href: "/contact", label: "Contact", hint: "Deployments, research and partnerships" },
       ] },
       { title: "Trust", links: [
         { href: "/data-governance", label: "Data governance", hint: "Ownership, access and audit" },
         { href: "/developers", label: "Developers", hint: "Records, files and governed access" },
       ] },
     ],
-    aside: { art: "lantern", line: "A better understanding of life.", href: "/vision", cta: "Read the vision" },
+    aside: { line: "A better understanding of life.", href: "/vision", cta: "Read the mission" },
   },
 ];
 
-/** The footer: five columns, each one or two titled groups, mirroring the header. */
+/** The footer: five columns, mirroring the header. */
 export type FootGroup = [title: string, links: NavLink[]];
+const L = (x: NavLink): NavLink => ({ href: x.href, label: x.label });
 export const FOOT_COLS: FootGroup[][] = [
-  [["Platforms", [{ href: "/platforms/sangam", label: "Sangam" }, { href: "/platforms/drishti", label: "Drishti" }, { href: "/platforms/chakra", label: "Chakra" }, { href: "/platforms/kaju", label: "Kaju" }, { href: "/platform", label: "Platform architecture" }]]],
-  [["Data & Models", [{ href: "/studio", label: "Open the Data Explorer" }, ...Object.values(CAP).map((c) => ({ href: c.href, label: c.label })), { href: "/capabilities/application-development", label: "Application development" }]]],
-  [["Solutions", [{ href: "/abc-operations", label: "Animal Welfare" }, { href: "/for-governments", label: "Government" }, { href: "/for-hospitals", label: "Public Health" }, { href: "/applications/life-sciences", label: "Life Sciences" }, { href: "/applications/livestock", label: "Livestock" }, { href: "/solutions/procurement", label: "Verification" }, { href: "/for-ngos", label: "Field organisations" }, { href: "/solutions/enterprise", label: "Enterprise" }]]],
+  [["Technology", [L(LINKS.overview), L(LINKS.architecture), L(LINKS.science), L(LINKS.operations), L(LINKS.ai), { href: "/studio", label: "Data explorer" }]]],
+  [["Applications", [L(LINKS.animal), L(LINKS.livestock), L(LINKS.surveillance), L(LINKS.health), L(LINKS.welfare), { href: "/for-governments", label: "Government programmes" }]]],
+  [["Science", [L(LINKS.research), L(LINKS.studies), L(LINKS.models), { href: "/gallery", label: "Data catalogue" }]]],
   [
-    ["Our Work", [{ href: "/our-work", label: "Deployments" }, { href: "/customers", label: "Case Studies" }, { href: "/our-work#partners", label: "Partners" }]],
-    ["Company", [{ href: "/our-story", label: "About Junewell" }, { href: "/vision", label: "Vision" }, { href: "/contact", label: "Contact" }, { href: "/contact", label: "Work with us" }]],
+    ["Company", [{ href: "/our-story", label: "About" }, { href: "/vision", label: "Mission" }, { href: "/our-work#partners", label: "Partnerships" }, { href: "/contact", label: "Contact" }]],
+    ["Trust", [{ href: "/data-governance", label: "Data governance" }, { href: "/developers", label: "Developers" }, { href: "/roadmap", label: "Roadmap" }]],
   ],
   [
-    ["Resources", [{ href: "/developers", label: "Developers" }, { href: "/capabilities/applied-models/contribute", label: "Model contribution" }, { href: "/data-governance", label: "Data governance" }, { href: "/roadmap", label: "Product roadmap" }, { href: "/demo", label: "Request a demo" }]],
     ["Open to everyone", [{ href: "/explore", label: "The public map" }, { href: "/community/report", label: "Report an animal" }, { href: "/status", label: "Status" }, { href: "/docs", label: "Product guide" }, { href: "/licences", label: "Licences" }]],
   ],
 ];

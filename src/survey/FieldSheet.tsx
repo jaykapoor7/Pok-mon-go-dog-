@@ -32,7 +32,7 @@ export function Phones() {
 
 export function FieldSheet() {
   return (
-    <FxSec name="The field" eyebrow="Chakra · In the field" title="From the street to the office."
+    <FxSec name="The field" eyebrow="In the field" title="From the street to the office."
       lede="Recorded once, on a phone. Seen by the office when it syncs."
       more={<Go href="/for-ngos">For field operators</Go>} side={<Phones />} />
   );

@@ -119,7 +119,7 @@ export function PlanView({ o, compact = false }: { o: PlanOut; compact?: boolean
         </ul>
       )}
       <div className="mo-draft">
-        <p className="mo-draft-h"><span className="mo-draft-tag">Draft</span>Draft tasks for Chakra, saved when a reviewer approves them.</p>
+        <p className="mo-draft-h"><span className="mo-draft-tag">Draft</span>Draft tasks, saved when a reviewer approves them.</p>
         <ol>
           {o.tasks.map((t) => compact
             ? <li key={t.area}><span><b>{t.area}</b> {n0(o.rows.find((r) => r.area === t.area)?.dogs ?? 0)} dogs</span><em>{t.teamDays} {t.teamDays === 1 ? "team-day" : "team-days"}</em></li>

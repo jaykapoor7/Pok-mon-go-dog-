@@ -17,7 +17,7 @@ export const STEPS: { id: StepId; label: string }[] = [
   { id: "entities", label: "Entities" },
   { id: "explore", label: "Explore" },
   { id: "models", label: "Models" },
-  { id: "kaju", label: "Ask Kaju" },
+  { id: "kaju", label: "Ask the agent" },
   { id: "dashboard", label: "Dashboard" },
   { id: "share", label: "Share" },
 ];

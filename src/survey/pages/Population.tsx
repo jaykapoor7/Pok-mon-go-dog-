@@ -81,7 +81,7 @@ const STEPS: ApStep[] = [
   },
   {
     pf: "kaju", name: "Ask", cam: [1545, 880, 3.1],
-    line: "A coordinator asks Kaju which claims lack evidence. Kaju names the claim and the animal, and drafts a note for a person to send.",
+    line: "A coordinator asks the agent which claims lack evidence. It names the claim and the animal, and drafts a note for a person to send.",
     layer: <>
       <Ring m={W} at={T("d-vet-1").base} r={5} tone="flame" />
       <Spark at={[T("d-vet-1").at[0] + 14, T("d-vet-1").at[1] - 20]} u={u(3.1)} i={2} />

@@ -48,7 +48,7 @@ export function EnterprisePage() {
         visual={<Orders />} />
 
       <FxSec name="Sources" tone="tint" eyebrow="Sources" title="What can be connected"
-        more={<Go href="/platforms/sangam">Sangam</Go>}>
+        more={<Go href="/technology#architecture">Data architecture</Go>}>
         <Wrap>
           <FxPoints cols={3} items={[
             ["Spreadsheets and registers", "Excel and CSV files such as site lists, asset registers and rate cards pass through a staged import that labels every row with its file and batch."],

@@ -26,7 +26,7 @@ export type ApStep = { pf: PlatformId; name?: string; line: string; cam: Cam; la
 
 const TURN = 7000; // ms each platform stays open while the tabs turn by themselves
 
-export function ApLayers({ eyebrow, title, art, size, steps, ratio = 4 / 3, name = "Four platforms" }: {
+export function ApLayers({ eyebrow, title, art, size, steps, ratio = 4 / 3, name = "How it works" }: {
   eyebrow: string; title: string; art: ArtName; size: Size; steps: ApStep[]; ratio?: number; name?: string;
 }) {
   const uid = useId();
@@ -89,7 +89,7 @@ export function ApLayers({ eyebrow, title, art, size, steps, ratio = 4 / 3, name
               <button key={st.pf} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab" id={`${uid}-t${i}`} aria-controls={`${uid}-p${i}`}
                 aria-selected={i === k} tabIndex={i === k ? 0 : -1} data-pf={st.pf} className="ap-tab"
                 onClick={() => go(i)} onKeyDown={(e) => onKey(e, i)}>
-                <b>{st.name ?? p.name}</b><span>{st.name ? p.name : ""}</span>
+                <b>{st.name ?? p.cap}</b><span>{st.name ? p.cap : ""}</span>
                 <i className="ap-tab-bar" aria-hidden>
                   {i === k && motion ? <i key={k}className="ap-tab-fill" style={{ animationDuration: `${TURN}ms`, animationPlayState: playing ? "running" : "paused" }} onAnimationEnd={() => go(k + 1)} /> : null}
                 </i>
@@ -107,7 +107,7 @@ export function ApLayers({ eyebrow, title, art, size, steps, ratio = 4 / 3, name
           {steps.map((st, i) => { const p = platform(st.pf); return (
             <div key={st.pf} role="tabpanel" id={`${uid}-p${i}`} aria-labelledby={`${uid}-t${i}`} className={`ap-panel${i === k ? " is-on" : ""}`} inert={i !== k} data-pf={st.pf}>
               <p className="fx-p">{st.line}</p>
-              <Link className="sy-link" href={p.href}>{p.name}<ArrowRight size={15} aria-hidden /></Link>
+              <Link className="sy-link" href={p.capHref}>{p.cap}<ArrowRight size={15} aria-hidden /></Link>
             </div>
           ); })}
         </div>

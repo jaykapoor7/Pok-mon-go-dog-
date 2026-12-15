@@ -33,7 +33,7 @@ export function ContributePage() {
         art={<Crop art="lab" focus={[0.5, 0.48]} zoom={1.05} ratio="4 / 3" />} />
 
       <Sec name="Submission folder" id="folder" title="Submission folder"
-        lede="The specification uses the same fields as every model in the library, so the Model Studio page and the Kaju tool definition are generated from it."
+        lede="The specification uses the same fields as every model in the library, so the Model Studio page and the agent's tool definition are generated from it."
         art={(
           <figure className="ctb-file">
             <figcaption className="ctb-file-bar"><b>model.json</b><span>The two-sample abundance model, written as a Python submission</span></figcaption>
@@ -55,7 +55,7 @@ export function ContributePage() {
         <Rows cols={3} items={[
           { name: "The evaluation reproduces", line: "The reviewer runs the evaluation script and obtains the published numbers. Results from simulated data are labelled as simulated." },
           { name: "Assumptions and limits are stated", line: "They are shown on the model's page and returned with every result." },
-          { name: "The model only computes", line: "It returns a result from its inputs and has no access to records. Any change to records goes through Chakra, where a reviewer approves it." },
+          { name: "The model only computes", line: "It returns a result from its inputs and has no access to records. Any change to records goes through an operational workflow, where a reviewer approves it." },
         ]} />
       </Sec>
 

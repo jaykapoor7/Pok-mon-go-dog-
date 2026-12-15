@@ -96,7 +96,7 @@ export function Dot({ at, u, i = 0, tone }: { at: At; u: number; i?: number; ton
 export function Made({ pf, name }: { pf: PlatformId; name: string }) {
   const p = platform(pf), a = p.apps.find((x) => x.name === name);
   if (!a) throw new Error(`${p.name} has no application "${name}"`);
-  return <p className="ap-made"><span>{p.name} · {a.name}</span></p>;
+  return <p className="ap-made"><span>{a.name}</span></p>;
 }
 export function ApCard({ title, tag = "Sample data", stage, children, className = "" }: { title: ReactNode; tag?: string | null; stage?: [Tone, string]; children: ReactNode; className?: string }) {
   return (
@@ -145,7 +145,7 @@ export function Legend({ items }: { items: [string, ReactNode][] }) {
 export function KajuCard({ ask, did, answer, foot = "Waits for a person to confirm" }: { ask: string; did: string[]; answer: ReactNode; foot?: ReactNode }) {
   return (
     <div className="ap-card ap-kaju">
-      <header><b><Sparkle size={13} aria-hidden />Kaju</b><em>Sample data</em></header>
+      <header><b><Sparkle size={13} aria-hidden />Agent</b><em>Sample data</em></header>
       <p className="ap-kaju-ask">{ask}</p>
       <ul className="ap-kaju-did">{did.map((d) => <li key={d}>{d}</li>)}</ul>
       <p className="ap-kaju-ans">{answer}</p>

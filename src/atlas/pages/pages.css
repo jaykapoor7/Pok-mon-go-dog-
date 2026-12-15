@@ -1,0 +1,32 @@
+/* Supporting pages in the atlas language. */
+
+.at-page { background: var(--at-mist); }
+.at-page-head { padding-top: calc(var(--sy-nav-h, 68px) + clamp(48px, 10svh, 120px)); padding-bottom: clamp(36px, 6svh, 64px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 24px 64px; align-items: end; }
+.at-page-head h1 { margin: 0; font-size: clamp(40px, 5.4vw, 84px); line-height: 0.96; font-weight: 500; letter-spacing: -0.045em; color: var(--at-ink); text-wrap: balance; }
+.at-page-head p { margin: 0; font-size: 18px; line-height: 1.5; color: rgba(22, 32, 28, 0.78); max-width: 30em; }
+.at-page-band { margin: 0; }
+.at-page-band img { display: block; width: 100%; height: clamp(320px, 62svh, 720px); object-fit: cover; }
+.at-page-band figcaption { padding-top: 10px; font-size: 12.5px; color: rgba(22, 32, 28, 0.6); }
+.at-page-loop { padding-top: clamp(64px, 10svh, 112px); padding-bottom: clamp(48px, 8svh, 96px); }
+.at-page-loop h2, .at-cap h2, .at-page-note h2 { margin: 0; font-size: clamp(28px, 3vw, 44px); line-height: 1.05; font-weight: 500; letter-spacing: -0.025em; color: var(--at-ink); }
+.at-page-loop .at-method { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.at-cap { border-top: 1px solid rgba(22, 32, 28, 0.14); padding: clamp(56px, 9svh, 104px) 0; scroll-margin-top: var(--sy-nav-h, 68px); }
+.at-cap:nth-of-type(even) { background: #eceee9; }
+.at-cap-in { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 32px clamp(32px, 6vw, 96px); }
+.at-cap-in > div:first-child p { margin: 16px 0 20px; font-size: 17px; line-height: 1.55; color: rgba(22, 32, 28, 0.8); max-width: 30em; }
+.at-cap-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.at-cap-lists h3 { margin: 0 0 10px; font-size: 14px; font-weight: 500; color: #2f6b3a; }
+.at-cap-lists > div + div h3 { color: #8a5a12; }
+.at-cap-lists ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(22, 32, 28, 0.14); }
+.at-cap-lists li { padding: 11px 0; border-bottom: 1px solid rgba(22, 32, 28, 0.14); font-size: 15px; line-height: 1.45; color: var(--at-ink); }
+.at-page .at-link { color: var(--at-ink); }
+.at-page-note { padding-top: clamp(64px, 10svh, 112px); padding-bottom: clamp(72px, 12svh, 128px); border-top: 1px solid rgba(22, 32, 28, 0.14); }
+.at-page-note p { margin: 16px 0 0; max-width: 36em; font-size: 17px; line-height: 1.55; color: rgba(22, 32, 28, 0.8); }
+
+@media (max-width: 1020px) {
+  .at-page-head, .at-cap-in { grid-template-columns: 1fr; }
+  .at-page-loop .at-method { grid-template-columns: 1fr; }
+}
+@media (max-width: 759px) {
+  .at-cap-lists { grid-template-columns: 1fr; gap: 24px; }
+}

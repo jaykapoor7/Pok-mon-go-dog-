@@ -95,6 +95,8 @@ const nextConfig = {
       ...["/why-straypaw", "/the-data", "/gaps", "/needs", "/wards", "/data", "/sources", "/take-action", "/what-would-it-take", "/news"]
         .map((source) => ({ source, destination: "/evidence", permanent: false })),
       ...["/what-we-do"].map((source) => ({ source, destination: "/our-story", permanent: true })),
+      /* The Junewell site retired the four platform pages: one system, one page. */
+      ...(process.env.MARKETING_EXPERIENCE === "survey" ? to([["/platform", "/technology"], ["/platforms/:slug", "/technology"], ["/ai", "/technology"]]) : []),
       { source: "/organisations", destination: "/solutions", permanent: true },
       { source: "/index", destination: "/", permanent: true },
       /* StrayPaw 3.0 consolidations: old URLs land on their new homes. */
