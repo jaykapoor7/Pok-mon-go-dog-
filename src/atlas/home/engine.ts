@@ -75,8 +75,39 @@ export async function startEngine(o: { canvas: HTMLCanvasElement; layer: HTMLDiv
   L.add("sathy", "Sathyamangalam", spec.at(place("Sathyamangalam"), 0.6), "is-park", "center");
   L.add("plateau", "15 °C", spec.at([0.27, 0.42], 0.4), "is-reading", "center");
   L.add("plains", "27 °C", spec.at([0.82, 0.82], 0.4), "is-reading", "center");
-  const slipEls = [...o.layer.querySelectorAll<HTMLElement>(".at-slip")];
-  SLIPS.forEach((s, i) => { const el = slipEls.find((e) => e.dataset.slip === s.id); if (el) L.items.set(`slip-${s.id}`, { el, pos: anchors[i], show: 0, anchor: i % 2 ? "right" : "left" }); });
+  // Records sit in fixed places around the ground, each tied by a leader line to
+  // where it was made. Slots are fractions of the stage, in SLIPS order.
+  const slipEls = SLIPS.map((s) => o.layer.querySelector<HTMLElement>(`.at-slip[data-slip="${s.id}"]`));
+  const SLOT_D: [number, number][] = [[0.36, 0.72], [0.34, 0.13], [0.58, 0.79], [0.6, 0.1], [0.82, 0.7], [0.82, 0.14]];
+  const SLOT_M: [number, number][] = [[0.04, 0.34], [0.04, 0.11], [0.52, 0.34], [0.52, 0.11], [0.52, 0.225], [0.04, 0.225]];
+  const svgNS = "http://www.w3.org/2000/svg";
+  const leaders = document.createElementNS(svgNS, "svg");
+  leaders.setAttribute("class", "at-leaders");
+  const leaderPaths = SLIPS.map(() => { const pth = document.createElementNS(svgNS, "path"); leaders.appendChild(pth); return pth; });
+  const leaderDots = SLIPS.map(() => { const c = document.createElementNS(svgNS, "circle"); c.setAttribute("r", "3"); leaders.appendChild(c); return c; });
+  o.layer.prepend(leaders);
+  const placeSlips = () => {
+    const W = o.layer.clientWidth, H = o.layer.clientHeight, ph = narrow();
+    SLIPS.forEach((s, i) => {
+      const el = slipEls[i];
+      const show = band(u, U.records - 0.4 + i * 0.06, U.records + i * 0.06, U.history - 0.55, U.history - 0.3);
+      if (!el) return;
+      if (show < 0.01) { el.style.opacity = "0"; el.style.visibility = "hidden"; leaderPaths[i].style.opacity = "0"; leaderDots[i].style.opacity = "0"; return; }
+      const [fx, fy] = (ph ? SLOT_M : SLOT_D)[i];
+      const x = fx * W, y = fy * H + (ph ? 0 : 0);
+      el.style.visibility = "visible";
+      el.style.opacity = String(Math.min(1, show));
+      el.style.transform = `translate3d(${x.toFixed(1)}px, ${(y + (1 - show) * 10).toFixed(1)}px, 0)`;
+      const a = stage.project(anchors[i]);
+      const w = el.offsetWidth, h = el.offsetHeight;
+      const sx = a.x < x ? x : a.x > x + w ? x + w : x + w / 2, sy = a.y < y ? y : a.y > y + h ? y + h : y + h / 2;
+      const line = Math.min(show, 1 - ramp(u, U.relate - 0.3, U.relate + 0.1) * 0.7);
+      leaderPaths[i].setAttribute("d", `M${sx.toFixed(1)},${sy.toFixed(1)}L${a.x.toFixed(1)},${a.y.toFixed(1)}`);
+      leaderPaths[i].style.opacity = String(line);
+      leaderDots[i].setAttribute("cx", a.x.toFixed(1)); leaderDots[i].setAttribute("cy", a.y.toFixed(1));
+      leaderDots[i].style.opacity = String(show);
+    });
+  };
 
   // ── Risk surface.
   const riskCanvas = document.createElement("canvas");
@@ -92,6 +123,7 @@ export async function startEngine(o: { canvas: HTMLCanvasElement; layer: HTMLDiv
 
   // ── State.
   let u = 0;
+  let loopFocus: number | null = null;
   let con: ConsoleState = { step: null, day: 0, strat: "none", agent: 0, selected: null, dayLocked: false, stratLocked: false };
   const narrow = () => window.matchMedia("(max-width: 759px), (orientation: portrait) and (max-width: 1099px)").matches;
   const poseAt = (x: number): Pose => {
@@ -118,6 +150,11 @@ export async function startEngine(o: { canvas: HTMLCanvasElement; layer: HTMLDiv
     let pose = poseAt(u);
     if (con.step === "ask") pose = agentPose(pose, con.agent);
     if (!reduce && u < U.specimen) pose = { ...pose, az: pose.az + Math.sin(t * 0.05) * 0.012 };
+    // The opening leaves sky above the ridge for the words; later the ground moves
+    // clear of the words on the left, and back to centre when the console opens.
+    const wide = !narrow();
+    stage.shiftY = (wide ? 0.12 : 0.18) * (1 - ease(ramp(u, 0.05, 0.95)));
+    stage.shiftX = wide ? 0.09 * ramp(u, 0.4, 1) * (1 - ramp(u, U.see - 0.7, U.see - 0.3)) : 0;
     stage.setPose(pose);
 
     // Ground: from photograph to computed reading, and from mist to basalt.
@@ -125,7 +162,7 @@ export async function startEngine(o: { canvas: HTMLCanvasElement; layer: HTMLDiv
     const bg = MIST.clone().lerp(BASALT, dark);
     story.style.setProperty("--at-bg", `#${bg.getHexString()}`);
     story.style.setProperty("--dark", dark.toFixed(3));
-    story.style.setProperty("--hero-in", (1 - ramp(u, 0.3, 0.9)).toFixed(3));
+    story.style.setProperty("--hero-in", (1 - ramp(u, 0.05, 0.55)).toFixed(3));
     (U_.uFogColor.value as THREE.Color).copy(bg);
     (spec.walls.uniforms.uFogColor.value as THREE.Color).copy(bg);
     (spec.walls.uniforms.uWall.value as THREE.Color).set("#6f6b62").lerp(new THREE.Color("#2a302d"), dark);
@@ -140,16 +177,22 @@ export async function startEngine(o: { canvas: HTMLCanvasElement; layer: HTMLDiv
     U_.uTime.value = reduce ? 0 : t;
 
     // Marks.
-    villages.reveal = band(u, U.people - 0.5, U.people - 0.05, U.records - 0.3, U.records + 0.1);
+    const lo = band(u, U.loop - 0.35, U.loop - 0.05, U.see - 0.75, U.see - 0.5);
+    const lf = loopFocus;
+    const vRev = band(u, U.people - 0.5, U.people - 0.05, U.records - 0.3, U.records + 0.1);
     herds.reveal = ramp(u, U.people - 0.3, U.people + 0.25) * (1 - 0.65 * band(u, U.records - 0.3, U.records, U.loop - 0.2, U.loop + 0.2));
     herds.scale = narrow() ? 0.8 : 1;
-    moves.reveal = band(u, U.people - 0.05, U.people + 0.35, U.meet - 0.2, U.meet + 0.15);
+    const mRev = band(u, U.people - 0.05, U.people + 0.35, U.meet - 0.2, U.meet + 0.15);
     if (!reduce) moves.dashOffset = -t * 0.8;
     const showReports = con.step ? 1 : 0;
-    reports.reveal = showReports ? con.day / 99 + 0.001 : band(u, U.loop - 0.2, U.loop + 0.1, U.see - 0.6, U.see - 0.4) * 0.45;
+    reports.reveal = showReports ? con.day / 99 + 0.001 : lo * (lf == null || lf === 0 || lf === 5 ? (lf === 5 ? 0.9 : 0.45) : 0);
     reports.time = t;
-    links.reveal = band(u, U.relate - 0.45, U.relate, U.loop - 0.3, U.loop);
-    herdMark.reveal = band(u, U.relate - 0.4, U.relate, U.loop - 0.3, U.loop);
+    // The system diagram: each step lights the part of the ground it is about.
+    const on = (k: number[]) => (lf != null && k.includes(lf) ? lo : 0);
+    links.reveal = Math.max(band(u, U.relate - 0.45, U.relate, U.loop - 0.3, U.loop), on([1, 2]));
+    herdMark.reveal = Math.max(band(u, U.relate - 0.4, U.relate, U.loop - 0.3, U.loop), on([1, 2]));
+    moves.reveal = Math.max(mRev, on([2]));
+    villages.reveal = Math.max(vRev, on([0]));
 
     // Risk: suitability where the layers meet, the model in the loop, then the console.
     let riskOn = 0;
@@ -157,18 +200,22 @@ export async function startEngine(o: { canvas: HTMLCanvasElement; layer: HTMLDiv
     let plan: Set<number> | undefined;
     if (con.step) { riskOn = 1; if (con.step === "act" && con.strat === "guided") plan = plan24; if (con.step === "ask" && con.agent >= 4) plan = plan30; }
     else if (u < U.records) { mode = "suit"; riskOn = band(u, U.meet - 0.45, U.meet, U.records - 0.45, U.records - 0.1); }
-    else { day = 42; strat = "none"; riskOn = band(u, U.loop - 0.25, U.loop + 0.15, U.see - 0.7, U.see - 0.5); }
+    else {
+      day = lf === 5 ? 99 : lf === 4 ? 30 : 42; strat = lf === 5 ? "guided" : "none";
+      if (lf === 4) plan = plan30;
+      riskOn = lo * (lf == null ? 0.7 : lf >= 3 ? 1 : 0);
+    }
     U_.uRisk.value = riskOn;
     const key = riskOn > 0 ? `${mode}:${day}:${strat}:${plan ? plan.size + (plan === plan24 ? "a" : "b") : 0}:${con.selected}` : riskKey;
     if (key !== riskKey && riskOn > 0) { drawRisk(riskCanvas, sc, { mode, day, strat, plan, selected: con.selected }, aspect); spec.touchRisk(); riskKey = key; }
 
     // Labels.
-    const L1 = band(u, -1, -0.5, U.specimen + 0.3, U.water - 0.2);
+    const L1 = band(u, 0.55, 0.9, U.specimen + 0.3, U.water - 0.2);
     L.set("ooty", Math.max(L1, band(u, U.climate - 0.3, U.climate, U.people - 0.3, U.people)));
     L.set("mett", Math.max(L1, band(u, U.people - 0.3, U.people, U.records - 0.3, U.records)));
     L.set("kara", band(u, U.people - 0.3, U.people, U.history + 0.3, U.loop - 0.2));
     L.set("annur", band(u, U.people - 0.3, U.people, U.records - 0.3, U.records));
-    L.set("dodda", Math.max(L1, band(u, U.climate - 0.3, U.climate, U.people - 0.3, U.people)));
+    L.set("dodda", band(u, U.climate - 0.3, U.climate, U.people - 0.3, U.people));
     L.set("reservoir", Math.max(L1 * 0, band(u, U.water - 0.4, U.water, U.habitat + 0.2, U.climate - 0.2)));
     L.set("moyar", band(u, U.water - 0.4, U.water, U.habitat - 0.2, U.habitat + 0.1));
     L.set("bhavani", band(u, U.water - 0.4, U.water, U.habitat - 0.2, U.habitat + 0.1));
@@ -176,10 +223,10 @@ export async function startEngine(o: { canvas: HTMLCanvasElement; layer: HTMLDiv
     L.set("sathy", band(u, U.habitat - 0.4, U.habitat, U.climate - 0.3, U.climate));
     L.set("plateau", band(u, U.climate - 0.25, U.climate + 0.05, U.people - 0.4, U.people - 0.1));
     L.set("plains", band(u, U.climate - 0.25, U.climate + 0.05, U.people - 0.4, U.people - 0.1));
-    SLIPS.forEach((s, i) => L.set(`slip-${s.id}`, band(u, U.records - 0.35 + i * 0.05, U.records + i * 0.05, U.history - 0.3, U.history)));
     o.layer.style.setProperty("--fix", String(ramp(u, U.integrate - 0.35, U.integrate)));
-    story.style.setProperty("--hist", String(band(u, U.history - 0.35, U.history, U.loop - 0.45, U.loop - 0.2)));
+    story.style.setProperty("--hist", String(band(u, U.history - 0.28, U.history, U.loop - 0.45, U.loop - 0.2)));
     L.update((v) => stage.project(v));
+    placeSlips();
   };
 
   // Picking cells in the console.
@@ -210,6 +257,7 @@ export async function startEngine(o: { canvas: HTMLCanvasElement; layer: HTMLDiv
     scenario: sc, km,
     setU(x: number) { u = x; },
     setConsole(s: ConsoleState) { con = s; },
-    dispose() { io.disconnect(); ro.disconnect(); o.canvas.removeEventListener("pointerup", onClick); L.clear(); stage.dispose(); spec.dispose(); villages.dispose(); herds.dispose(); moves.dispose(); reports.dispose(); links.dispose(); herdMark.dispose(); },
+    setLoop(i: number | null) { loopFocus = i; },
+    dispose() { leaders.remove(); io.disconnect(); ro.disconnect(); o.canvas.removeEventListener("pointerup", onClick); L.clear(); stage.dispose(); spec.dispose(); villages.dispose(); herds.dispose(); moves.dispose(); reports.dispose(); links.dispose(); herdMark.dispose(); },
   };
 }

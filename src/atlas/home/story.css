@@ -19,6 +19,9 @@
   background: var(--at-mist);
 }
 
+/* The landscape starts at the top of the page, under the navigation. */
+.at > main { margin-top: calc(-1 * var(--sy-nav-h, 68px)); }
+
 .at-story {
   --unit: 86svh;
   --dark: 0;
@@ -57,7 +60,6 @@
   inset: 0;
   pointer-events: none;
   background: linear-gradient(90deg, color-mix(in srgb, var(--at-bg, var(--at-mist)) 78%, transparent) 0%, color-mix(in srgb, var(--at-bg, var(--at-mist)) 30%, transparent) 30%, transparent 46%);
-  opacity: calc(1 - var(--hero-out, 0));
 }
 
 /* ── Labels on the ground ──────────────────────────────────────────── */
@@ -96,7 +98,10 @@
 .at-label.is-park { color: color-mix(in srgb, #3e5e38 calc((1 - var(--dark)) * 100%), #b9d3a8); font-size: 16px; }
 .at-label.is-reading { font-family: var(--at-num); font-size: 22px; font-weight: 500; color: var(--at-ivory); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45); }
 
-/* Records as each institution keeps them. */
+/* Records as each institution keeps them, tied to where they were made. */
+.at-leaders { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.at-leaders path { stroke: rgba(143, 214, 223, 0.55); stroke-width: 1; fill: none; }
+.at-leaders circle { fill: var(--at-glacier); }
 .at-slip {
   position: absolute;
   left: 0;
@@ -112,7 +117,6 @@
   opacity: 0;
   visibility: hidden;
   will-change: transform, opacity;
-  margin-left: 14px;
 }
 .at-slip > b { display: block; font-weight: 500; color: var(--at-glacier); margin-bottom: 6px; font-size: 12px; }
 .at-slip dl { margin: 0; display: grid; gap: 3px; }
@@ -171,6 +175,8 @@
   padding: 0 clamp(20px, 4.2vw, 60px);
   pointer-events: none;
   z-index: 4;
+  /* Words are fully read at their beat and fade as they leave it. */
+  opacity: clamp(0, calc(1.7 - max(var(--u, 0) - var(--at), var(--at) - var(--u, 0)) * 2.6), 1);
 }
 .at-step a, .at-step button, .at-step details { pointer-events: auto; }
 .at-card { max-width: 390px; }
@@ -188,20 +194,40 @@
 .at-step small { display: block; margin-top: 12px; font-size: 12.5px; line-height: 1.45; color: var(--fg-2); }
 .at-step.is-layer .at-card { padding-left: 16px; border-left: 1px solid color-mix(in srgb, var(--fg) 30%, transparent); }
 
-/* The opening. */
-.at-hero { align-items: flex-end; padding-bottom: clamp(40px, 9svh, 104px); }
-.at-hero-copy { max-width: 720px; }
-.at-hero h1 {
-  margin: 0;
-  font-size: clamp(46px, 6.6vw, 104px);
-  line-height: 0.95;
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  color: var(--at-ink);
-  text-wrap: balance;
+/* The opening: the words sit in the sky, behind the ridge. */
+.at-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: calc(var(--sy-nav-h, 68px) + clamp(24px, 6svh, 72px)) clamp(20px, 4.2vw, 60px) 0;
+  opacity: clamp(0, calc(1 - var(--u, 0) * 1.9), 1);
+  translate: 0 calc(var(--u, 0) * -14svh);
+  pointer-events: none;
 }
-.at-hero-copy > p { margin: 22px 0 0; max-width: 430px; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.45; color: var(--at-ink); opacity: 0.8; }
-.at-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.at-sky h1 span { display: block; }
+.at-sky h1 {
+  margin: 0;
+  max-width: 11.4em;
+  font-size: clamp(50px, 6.4vw, 104px);
+  line-height: 0.94;
+  font-weight: 500;
+  letter-spacing: -0.052em;
+  color: var(--at-ink);
+}
+.at-sky-side {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--sy-nav-h, 68px) + clamp(24px, 6svh, 72px) + clamp(8px, 1.2vw, 22px));
+  right: clamp(20px, 4.2vw, 60px);
+  width: min(330px, 26vw);
+  opacity: clamp(0, calc(1 - var(--u, 0) * 2.4), 1);
+  translate: 0 calc(var(--u, 0) * -14svh);
+}
+.at-sky-side p { margin: 0; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.45; color: var(--at-ink); }
+.at-story:not(.is-console) .at-canvas { pointer-events: none; }
+.at-poster { z-index: 2; }
+.at-canvas { z-index: 2; }
+.at-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .at-btn {
   display: inline-flex;
   align-items: center;
@@ -221,16 +247,25 @@
 .at-btn:focus-visible, .at-link:focus-visible { outline: 2px solid var(--at-action); outline-offset: 3px; }
 .at-credit {
   position: absolute;
+  z-index: 3;
   right: clamp(20px, 4.2vw, 60px);
-  bottom: 18px;
+  bottom: 16px;
   margin: 0;
   font-size: 11.5px;
-  color: rgba(22, 32, 28, 0.62);
+  color: rgba(243, 239, 228, 0.86);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+  opacity: var(--hero-in, 1);
 }
+.at .at-btn, .at .at-btn:visited { color: var(--at-ivory); }
+.at .at-btn.is-quiet { color: var(--at-ink); }
 
 /* The system, as six steps. */
 .at-loop-steps { margin: 26px 0 22px; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
-.at-loop-steps li { counter-increment: s; padding: 12px 0 13px; border-top: 1px solid color-mix(in srgb, var(--fg) 18%, transparent); font-size: 14px; line-height: 1.4; }
+.at-loop-steps li { counter-increment: s; border-top: 1px solid color-mix(in srgb, var(--fg) 18%, transparent); }
+.at-loop-steps button { display: block; width: 100%; padding: 12px 0 13px; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; line-height: 1.4; text-align: left; cursor: pointer; opacity: 0.72; transition: opacity 160ms ease; }
+.at-loop-steps button:hover, .at-loop-steps button[aria-pressed="true"] { opacity: 1; }
+.at-loop-steps button[aria-pressed="true"] b { color: var(--at-glacier); }
+.at-loop-steps button:focus-visible { outline: 2px solid var(--at-glacier); outline-offset: 2px; }
 .at-loop-steps b { display: block; font-weight: 500; font-size: 15px; margin-bottom: 3px; }
 .at-loop-steps b::before { content: counter(s) " "; font-family: var(--at-num); font-weight: 400; font-size: 11px; color: var(--at-glacier); margin-right: 6px; vertical-align: 1px; }
 .at-loop-steps span { color: var(--fg-2); }
@@ -333,9 +368,11 @@
   .at-loop-steps { grid-template-columns: 1fr; margin: 16px 0 14px; }
   .at-loop-steps li { padding: 8px 0; font-size: 13px; }
   .at-loop-steps span { display: none; }
-  .at-hero { padding-bottom: 40px; }
-  .at-hero h1 { font-size: clamp(44px, 12.4vw, 64px); }
-  .at-credit { left: 20px; right: auto; bottom: 10px; font-size: 10.5px; }
+  .at-sky { padding-top: calc(var(--sy-nav-h, 68px) + 20px); }
+  .at-sky h1 { font-size: clamp(42px, 11.6vw, 70px); max-width: 7em; }
+  .at-sky-side { top: auto; bottom: 0; left: 0; right: 0; width: auto; padding: 56px 20px 30px; background: linear-gradient(0deg, var(--at-mist) 58%, color-mix(in srgb, var(--at-mist) 0%, transparent)); }
+  .at-sky-side p { font-size: 16px; max-width: 30em; }
+  .at-credit { display: none; }
   .at-history { left: 20px; right: 20px; top: calc(var(--sy-nav-h, 68px) + 8px); translate: none; width: auto; }
   .at-history li { padding: 6px 0; font-size: 12.5px; grid-template-columns: 78px 1fr; }
   .at-slip { width: 160px; font-size: 11px; padding: 8px 9px; }

@@ -1,0 +1,34 @@
+{
+ "id": "wildlife",
+ "label": "Kaziranga, Assam",
+ "bbox": [
+  93.2,
+  26.52,
+  93.5,
+  26.75
+ ],
+ "widthKm": 29.85,
+ "depthKm": 25.43,
+ "captured": "2024-12-28",
+ "height": {
+  "w": 384,
+  "h": 329,
+  "min": 26.7,
+  "max": 635.2,
+  "encoding": "R*256+G over 65535, metres = min + v*(max-min)"
+ },
+ "data": {
+  "w": 320,
+  "h": 274,
+  "channels": {
+   "r": "NDVI, (x+0.2)/1.2",
+   "g": "NDWI, (x+0.6)/1.2",
+   "b": "NDBI, (x+0.6)/1.2"
+  }
+ },
+ "sources": [
+  "Contains modified Copernicus Sentinel data 2024, processed by Junewell",
+  "Elevation: AWS Terrain Tiles (SRTM and other public sources)",
+  "Map features: © OpenStreetMap contributors, ODbL, via OpenFreeMap"
+ ]
+}

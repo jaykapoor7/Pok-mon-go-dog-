@@ -17,6 +17,7 @@ import { Console, type ConsoleState } from "./Console";
 type Engine = {
   setU(u: number): void;
   setConsole(s: ConsoleState): void;
+  setLoop(i: number | null): void;
   dispose(): void;
   scenario: Scenario;
   km: [number, number];
@@ -33,6 +34,8 @@ export function Story() {
   const [failed, setFailed] = useState(false);
   const [scenario, setScenario] = useState<Scenario | null>(null);
   const [con, setCon] = useState<ConsoleState>({ step: null, day: 0, strat: "none", agent: 0, selected: null, dayLocked: false, stratLocked: false });
+  const [loopFocus, setLoopFocus] = useState<number | null>(null);
+  useEffect(() => { engine.current?.setLoop(loopFocus); }, [loopFocus]);
   const conRef = useRef(con);
   conRef.current = con;
 
@@ -101,14 +104,26 @@ export function Story() {
   const slips = useMemo(() => SLIPS, []);
 
   return (
-    <section ref={root} className={`at-story${live ? " is-live" : ""}${failed ? " is-static" : ""}`} aria-label="A better understanding of life" style={{ ["--u-end" as string]: U.end }}>
+    <section ref={root} className={`at-story${live ? " is-live" : ""}${failed ? " is-static" : ""}${con.step ? " is-console" : ""}`} aria-label="A better understanding of life" style={{ ["--u-end" as string]: U.end }}>
       <div className="at-stage">
+        {/* The opening words sit in the sky, behind the ridge. */}
+        <div className="at-sky">
+          <h1><span>A better understanding</span> <span>of life.</span></h1>
+        </div>
+        <div className="at-sky-side">
+          <p>Data and intelligence infrastructure for animal health, agriculture and public health.</p>
+          <div className="at-acts">
+            <a className="at-btn" href="#technology">Explore the technology</a>
+            <Link className="at-btn is-quiet" href="/contact">Work with us</Link>
+          </div>
+        </div>
         <picture className="at-poster" aria-hidden="true">
           <source media={STACKED} srcSet="/atlas/hero/poster-phone.avif" type="image/avif" />
           <source srcSet="/atlas/hero/poster-desktop.avif" type="image/avif" />
           <img src="/atlas/hero/poster-desktop.webp" alt="" fetchPriority="high" decoding="async" />
         </picture>
         <canvas ref={canvas} className="at-canvas" aria-hidden="true" />
+        <p className="at-credit">Nilgiris and the Bhavani plains, Tamil Nadu. Sentinel-2 image, 21 February 2025.</p>
         <div ref={layer} className="at-labels" aria-hidden="true">
           {slips.map((s) => (
             <div key={s.id} className="at-slip" data-slip={s.id}>
@@ -137,17 +152,6 @@ export function Story() {
       </div>
 
       {/* The words. Each block is placed at its beat and scrolls over the stage. */}
-      <div className="at-step at-hero" style={{ ["--at" as string]: U.open }}>
-        <div className="at-hero-copy">
-          <h1>A better understanding of life.</h1>
-          <p>Data and intelligence infrastructure for animal health, agriculture and public health.</p>
-          <div className="at-acts">
-            <a className="at-btn" href="#technology">Explore the technology</a>
-            <Link className="at-btn is-quiet" href="/contact">Work with us</Link>
-          </div>
-        </div>
-        <p className="at-credit">Nilgiris and Bhavani plains, Tamil Nadu. Sentinel-2, 21 February 2025.</p>
-      </div>
       {STEPS.map((s) => (
         <div key={s.id} className={`at-step is-${s.kind} at-${s.place ?? "left"}`} style={{ ["--at" as string]: s.u }}>
           <div className="at-card">
@@ -161,8 +165,14 @@ export function Story() {
         <div className="at-card is-wide">
           <h2>{LOOP.title}</h2>
           <p>{LOOP.body}</p>
-          <ol className="at-loop-steps">
-            {LOOP.steps.map(([t, d]) => (<li key={t}><b>{t}</b><span>{d}</span></li>))}
+          <ol className="at-loop-steps" onMouseLeave={() => setLoopFocus(null)}>
+            {LOOP.steps.map(([t, d], i) => (
+              <li key={t}>
+                <button type="button" aria-pressed={loopFocus === i} onMouseEnter={() => setLoopFocus(i)} onFocus={() => setLoopFocus(i)} onClick={() => setLoopFocus(loopFocus === i ? null : i)}>
+                  <b>{t}</b><span>{d}</span>
+                </button>
+              </li>
+            ))}
           </ol>
           <Link className="at-link" href="/technology">How the system is built</Link>
         </div>

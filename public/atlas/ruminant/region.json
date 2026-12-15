@@ -1,0 +1,34 @@
+{
+ "id": "ruminant",
+ "label": "Jaisalmer, Rajasthan",
+ "bbox": [
+  70.8,
+  26.8,
+  71.02,
+  26.99
+ ],
+ "widthKm": 21.84,
+ "depthKm": 21.01,
+ "captured": "2024-11-05",
+ "height": {
+  "w": 384,
+  "h": 372,
+  "min": 162.5,
+  "max": 296.4,
+  "encoding": "R*256+G over 65535, metres = min + v*(max-min)"
+ },
+ "data": {
+  "w": 320,
+  "h": 310,
+  "channels": {
+   "r": "NDVI, (x+0.2)/1.2",
+   "g": "NDWI, (x+0.6)/1.2",
+   "b": "NDBI, (x+0.6)/1.2"
+  }
+ },
+ "sources": [
+  "Contains modified Copernicus Sentinel data 2024, processed by Junewell",
+  "Elevation: AWS Terrain Tiles (SRTM and other public sources)",
+  "Map features: © OpenStreetMap contributors, ODbL, via OpenFreeMap"
+ ]
+}

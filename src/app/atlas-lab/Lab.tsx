@@ -16,7 +16,7 @@ export function Lab() {
       st.scene.add(sp.group);
       const u = sp.surface.uniforms;
       for (const k of ["uPhysical", "uContour", "uNdvi", "uTemp", "uWater", "uRoads", "uParks", "uDim", "uFront"]) if (q.has(k)) u[k].value = +q.get(k)!;
-      st.shiftX = +(q.get("sx") ?? 0);
+      st.shiftX = +(q.get("sx") ?? 0); st.shiftY = +(q.get("sy") ?? 0);
       st.setPose({ target: [+(q.get("tx") ?? 0), +(q.get("ty") ?? 0), +(q.get("tz") ?? 0)], dist: +(q.get("d") ?? 120), az: (+(q.get("az") ?? 20) * Math.PI) / 180, el: (+(q.get("el") ?? 32) * Math.PI) / 180, fov: +(q.get("fov") ?? 30) });
       st.render();
       (window as unknown as { __ready: boolean }).__ready = true;

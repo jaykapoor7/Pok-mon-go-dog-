@@ -3,6 +3,8 @@
    runs in which the cell is infected by a given day, hatched where the runs
    disagree, outlined where a plan sends a team. */
 
+import { roundRing } from "@/lib/spatial/round";
+
 export type Strategy = "none" | "ring" | "guided";
 export type Scenario = {
   label: string; days: number; runs: number; res: number; assumptions: string[];
@@ -14,8 +16,11 @@ export type Scenario = {
 
 export const STRATEGY_NAMES: Record<Strategy, string> = { none: "No intervention", ring: "Ring vaccination, 5 km", guided: "Model-guided vaccination" };
 
+/* Areas are drawn round, as everywhere in Junewell: an analysis cell, not a boundary. */
 export async function loadScenario(): Promise<Scenario> {
-  return fetch("/atlas/hero/scenario.json").then((r) => r.json());
+  const s: Scenario = await fetch("/atlas/hero/scenario.json").then((r) => r.json());
+  for (const c of s.cells) c.ring = roundRing(c.ring, 0.94);
+  return s;
 }
 
 /** Share of runs (0..1) in which cell i is infected by `day`, interpolated between weekly steps. */
