@@ -15,7 +15,7 @@ type App = {
 };
 
 const APPS: App[] = [
-  { id: "canine", name: "Canine health", place: "Coimbatore, Tamil Nadu", region: "canine", ex: 5, az: 0.5, status: "In use",
+  { id: "canine", name: "Canine health", place: "Coimbatore, Tamil Nadu", region: "canine", ex: 3, az: 0.5, status: "In use",
     line: "Vaccination, sterilisation, bites and rescues, recorded animal by animal for animal welfare organisations and city programmes.",
     joins: ["Individual dogs and their histories", "Ward programmes and field teams", "Bite cases and follow-up"], link: { href: "#evidence", label: "Read the case study" } },
   { id: "bovine", name: "Dairy cattle", place: "Anand, Gujarat", region: "bovine", ex: 14, az: 0.7, status: "Potential application",

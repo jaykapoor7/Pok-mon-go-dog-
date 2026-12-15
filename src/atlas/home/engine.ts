@@ -24,6 +24,16 @@ export async function startEngine(o: { canvas: HTMLCanvasElement; layer: HTMLDiv
   stage.scene.add(spec.group);
   const U_ = spec.surface.uniforms;
   const km: [number, number] = [r.widthKm, r.depthKm];
+  // Name each analysis area by the nearest town: "6 km NE of Karamadai".
+  for (const c of sc.cells) {
+    let best = "", bd = Infinity, bx = 0, bz = 0;
+    for (const t of r.vectors.towns) {
+      const dx = (c.c[0] - t.p[0]) * km[0], dz = (c.c[1] - t.p[1]) * km[1], d = Math.hypot(dx, dz);
+      if (d < bd) { bd = d; best = t.name; bx = dx; bz = dz; }
+    }
+    const dir = ["E", "SE", "S", "SW", "W", "NW", "N", "NE"][((Math.round(Math.atan2(bz, bx) / (Math.PI / 4)) % 8) + 8) % 8];
+    c.near = bd < 2.5 ? `${best}` : `${Math.round(bd)} km ${dir} of ${best}`;
+  }
 
   // ── Marks.
   const ivory = new THREE.Color("#f3efe4"), ochre = new THREE.Color("#e2a94b"), cyan = new THREE.Color("#8fd6df"), grey = new THREE.Color("#a9aea6"), signal = new THREE.Color("#ff7a4d");
@@ -258,6 +268,6 @@ export async function startEngine(o: { canvas: HTMLCanvasElement; layer: HTMLDiv
     setU(x: number) { u = x; },
     setConsole(s: ConsoleState) { con = s; },
     setLoop(i: number | null) { loopFocus = i; },
-    dispose() { leaders.remove(); io.disconnect(); ro.disconnect(); o.canvas.removeEventListener("pointerup", onClick); L.clear(); stage.dispose(); spec.dispose(); villages.dispose(); herds.dispose(); moves.dispose(); reports.dispose(); links.dispose(); herdMark.dispose(); },
+    dispose() { leaders.remove(); io.disconnect(); ro.disconnect(); o.canvas.removeEventListener("pointerup", onClick); L.clear(); stage.dispose(); spec.dispose(); (r.imagery as ImageBitmap).close?.(); villages.dispose(); herds.dispose(); moves.dispose(); reports.dispose(); links.dispose(); herdMark.dispose(); },
   };
 }

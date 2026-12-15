@@ -99,7 +99,7 @@ function Inspector({ s, state }: { s: Scenario; state: ConsoleState }) {
   const first = s.strategies.none.reports.find(([k]) => k === state.selected);
   return (
     <dl className="at-con-inspect">
-      <div><dt>Area</dt><dd>H3 cell {c.id.slice(0, 9)}…, 5 km²</dd></div>
+      <div><dt>Area</dt><dd>{c.near ? `${c.near}, ` : ""}5 km² H3 cell</dd></div>
       <div><dt>Cattle</dt><dd>{fmt(c.cattle)}</dd></div>
       <div><dt>Mean temperature</dt><dd>{c.t.toFixed(1)} °C, modelled</dd></div>
       <div><dt>Vector suitability</dt><dd>{Math.round(c.suit * 100)}%</dd></div>
@@ -143,7 +143,7 @@ function Act({ s, state, setState, km }: { s: Scenario; state: ConsoleState; set
         <ol>
           {plan.map((i, n) => (
             <li key={i}>
-              <span>Area {s.cells[i].id.slice(-6, -1)}</span>
+              <span>{s.cells[i].near ?? "Area"}</span>
               <span>{fmt(s.cells[i].cattle)} cattle</span>
               <span className={`at-con-state is-${["done", "done", "doing", "todo", "todo"][n]}`}>{["Verified", "Verified", "In progress", "Assigned", "Assigned"][n]}</span>
             </li>

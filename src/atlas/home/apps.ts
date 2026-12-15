@@ -19,7 +19,19 @@ export async function startApps(o: { canvas: HTMLCanvasElement; layer: HTMLDivEl
   let cur: { spec: Specimen; pts: Points; region: Region; az: number; t0: number } | null = null;
   let token = 0;
   const cache = new Map<string, Promise<Region>>();
-  const get = (id: string) => { if (!cache.has(id)) cache.set(id, loadRegion(id, narrow() ? 1024 : 2048)); return cache.get(id)!; };
+  const get = (id: string) => {
+    const hit = cache.get(id);
+    if (hit) { cache.delete(id); cache.set(id, hit); return hit; } // most recent last
+    const p = loadRegion(id, narrow() ? 1024 : 2048);
+    cache.set(id, p);
+    // Keep three decoded regions; release the oldest one's image.
+    while (cache.size > 3) {
+      const [old, op] = cache.entries().next().value as [string, Promise<Region>];
+      cache.delete(old);
+      void op.then((r) => { if (cur?.region !== r) (r.imagery as ImageBitmap).close?.(); });
+    }
+    return p;
+  };
 
   const show = async (a: AppSpec) => {
     const my = ++token;
@@ -52,7 +64,7 @@ export async function startApps(o: { canvas: HTMLCanvasElement; layer: HTMLDivEl
     const r = cur.region, size = Math.max(r.widthKm, r.depthKm);
     const ph = narrow();
     const az = cur.az + (reduce ? 0 : (t - cur.t0) * 0.035);
-    stage.setPose({ target: [0, 0, size * 0.04], dist: size * (ph ? 2.9 : 2.15), az, el: (ph ? 40 : 34) * (Math.PI / 180), fov: ph ? 34 : 30 });
+    stage.setPose({ target: [0, 0, size * 0.04], dist: size * (ph ? 2.55 : 1.82), az, el: (ph ? 40 : 34) * (Math.PI / 180), fov: ph ? 34 : 30 });
     cur.spec.surface.uniforms.uTime.value = reduce ? 0 : t;
     L.update((v) => stage.project(v));
   };
@@ -65,6 +77,6 @@ export async function startApps(o: { canvas: HTMLCanvasElement; layer: HTMLDivEl
   return {
     show,
     prefetch(id: string) { void get(id); },
-    dispose() { token++; io.disconnect(); ro.disconnect(); L.clear(); if (cur) { cur.spec.dispose(); cur.pts.dispose(); } stage.dispose(); },
+    dispose() { token++; io.disconnect(); ro.disconnect(); L.clear(); if (cur) { cur.spec.dispose(); cur.pts.dispose(); } stage.dispose(); for (const p of cache.values()) void p.then((r) => (r.imagery as ImageBitmap).close?.()); },
   };
 }

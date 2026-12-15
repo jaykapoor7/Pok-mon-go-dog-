@@ -40,6 +40,7 @@
 /* ── Evidence ─────────────────────────────────────────────────────── */
 
 .at-ev { background: var(--at-mist); padding: clamp(80px, 12svh, 140px) 0 clamp(64px, 10svh, 112px); }
+.at-ev h2, .at-who h2, .at-case h3, .at-who-list dt { color: var(--at-ink); }
 .at-ev h2, .at-who h2 { margin: 0; max-width: 16em; font-size: clamp(32px, 3.6vw, 54px); line-height: 1.02; font-weight: 500; letter-spacing: -0.03em; }
 .at-method { margin: 44px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); counter-reset: m; position: relative; }
 .at-method::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: rgba(22, 32, 28, 0.22); }
@@ -58,7 +59,12 @@
 .at-findings .is-preliminary dt { color: #8a5a12; }
 .at-findings .is-open-question dt { color: #3d5f9e; }
 .at-ev .at-link, .at-who .at-link { color: var(--at-ink); }
-.at-case-stage { display: grid; place-items: center; padding: clamp(24px, 4vw, 48px) 0; background: #d9ddd5; border-radius: 4px; }
+.at-case-stage { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: clamp(28px, 4vw, 48px) 12px clamp(18px, 2.4vw, 28px); background: #d9ddd5; border-radius: 4px; overflow: hidden; }
+.at-case-stage .sy-phones { display: flex; justify-content: center; align-items: flex-start; gap: clamp(12px, 2.2vw, 28px); }
+.at-case-stage .sy-phones > :nth-child(2) { margin-top: 44px; }
+.at-case-stage .sy-phones > * { animation: none !important; }
+.at-case-stage .at-tag { position: static; margin: 0; align-self: flex-end; }
+@media (max-width: 560px) { .at-case-stage .sy-phones > :first-child { display: none; } .at-case-stage .sy-phones > :nth-child(2) { margin-top: 0; } }
 .at-partners { margin-top: clamp(56px, 8svh, 96px); }
 .at-partners h3 { margin: 0 0 18px; font-size: 15px; font-weight: 500; color: rgba(22, 32, 28, 0.66); }
 .at-partners ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); border-top: 1px solid rgba(22, 32, 28, 0.14); }

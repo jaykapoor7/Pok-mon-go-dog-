@@ -8,7 +8,7 @@ import { roundRing } from "@/lib/spatial/round";
 export type Strategy = "none" | "ring" | "guided";
 export type Scenario = {
   label: string; days: number; runs: number; res: number; assumptions: string[];
-  cells: { id: string; c: [number, number]; ring: [number, number][]; cattle: number; suit: number; t: number }[];
+  cells: { id: string; c: [number, number]; ring: [number, number][]; cattle: number; suit: number; t: number; near?: string }[];
   herds: { p: [number, number]; head: number }[];
   markets: { name: string; p: [number, number] }[];
   strategies: Record<Strategy, { totals: [number, number, number][]; weeks: number[][]; reports: [number, number][]; vaccinated: number }>;

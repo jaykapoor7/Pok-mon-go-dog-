@@ -298,8 +298,9 @@ export function buildSpecimen(r: Region, opts: { seg: number; overlay: number; e
     },
     touchRisk() { const t = surface.uniforms.uRiskTex.value as THREE.Texture; if (t !== empty) t.needsUpdate = true; },
     dispose() {
+      // The region's bitmaps belong to whoever loaded the region: a cached
+      // region can be built into a specimen again.
       geo.dispose(); wg.dispose(); map.dispose(); data.dispose(); over.dispose(); surface.dispose(); walls.dispose();
-      (r.imagery as ImageBitmap).close?.();
     },
   };
 }
