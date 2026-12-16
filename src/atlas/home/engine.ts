@@ -170,7 +170,7 @@ export async function startEngine(o: { canvas: HTMLCanvasElement; layer: HTMLDiv
     const tight = wide ? clamp((1440 - window.innerWidth) / 416) : 0;
     const side = ramp(u, 0.4, 1) * (1 - ramp(u, U.see - 0.7, U.see - 0.3));
     if (tight > 0) pose = { ...pose, dist: pose.dist * (1 + 0.2 * tight * side) };
-    const lift = wide ? 0 : 0.25 * band(u, U.loop - 0.5, U.loop - 0.15, U.see - 0.7, U.see - 0.35);
+    const lift = wide ? 0 : (window.innerHeight > 1.6 * window.innerWidth ? 0.31 : 0.25) * band(u, U.loop - 0.5, U.loop - 0.15, U.see - 0.7, U.see - 0.35);
     stage.shiftY = (wide ? 0.12 : 0.18) * (1 - ease(ramp(u, 0.05, 0.95))) - lift;
     stage.shiftX = wide ? (0.09 + 0.06 * tight) * side : 0;
     stage.setPose(pose);
