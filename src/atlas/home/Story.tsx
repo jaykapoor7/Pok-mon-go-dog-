@@ -117,7 +117,7 @@ export function Story() {
             <Link className="at-btn is-quiet" href="/contact">Work with us</Link>
           </div>
         </div>
-        <picture className="at-poster" aria-hidden="true">
+        <picture className="at-poster">
           <source media={STACKED} srcSet="/atlas/hero/poster-phone.avif" type="image/avif" />
           <source srcSet="/atlas/hero/poster-desktop.avif" type="image/avif" />
           <img src="/atlas/hero/poster-desktop.webp" alt="" fetchPriority="high" decoding="async" />

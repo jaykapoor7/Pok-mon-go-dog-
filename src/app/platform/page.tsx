@@ -3,15 +3,10 @@ import { ProductPage, Status } from "@/sp4/site/ProductPage";
 import { AskUi, AuditUi, HeroWindow, ListUi, QueueUi, MiniWindow, ReportUi } from "@/sp4/home/ui";
 import { fieldPartnerStrip } from "@/sp3/customers";
 
-export const metadata = process.env.MARKETING_EXPERIENCE === "survey"
-  ? { title: "Platform architecture · Junewell", description: "How Sangam, Drishti, Chakra and Kaju read and write one store of typed, permissioned records, with the object registry and the controls enforced in the database." }
-  : { title: "Platform, Junewell", description: "One operating record for street-animal programmes: operations, Kaju and field intake, on the same data." };
+export const metadata = { title: "Platform, Junewell", description: "One operating record for street-animal programmes: operations, Kaju and field intake, on the same data." };
 
-/* The survey site has its own page here: the four platforms and their shared foundation (bundled only in that build, see next.config.mjs). */
-const Technology: typeof import("@/survey/pages/Technology").TechnologyPage | null = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/survey/pages/Technology").TechnologyPage : null;
-
+/* The Junewell site redirects /platform to /technology (next.config.mjs). */
 export default function PlatformPage() {
-  if (Technology) return <Technology />;
   return <ProductPage s={{
     id: "pf",
     dark: true,

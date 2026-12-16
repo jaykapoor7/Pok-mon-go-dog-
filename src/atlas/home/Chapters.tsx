@@ -109,7 +109,7 @@ export function Institutions() {
 export function Closing() {
   return (
     <section className="at-close" aria-labelledby="at-close-h">
-      <picture className="at-close-img" aria-hidden="true">
+      <picture className="at-close-img">
         <source media="(max-width: 759px)" srcSet="/atlas/hero/close-phone.avif" type="image/avif" />
         <source srcSet="/atlas/hero/close-desktop.avif" type="image/avif" />
         <img src="/atlas/hero/close-desktop.webp" alt="" loading="lazy" decoding="async" />

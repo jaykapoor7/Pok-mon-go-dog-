@@ -83,7 +83,7 @@ export async function startEngine(o: { canvas: HTMLCanvasElement; layer: HTMLDiv
   L.add("bhavani", "Bhavani", spec.at([0.72, 0.58], 0.2), "is-water", "center");
   L.add("mudumalai", "Mudumalai", spec.at(place("Mudumalai"), 0.6), "is-park", "center");
   L.add("sathy", "Sathyamangalam", spec.at(place("Sathyamangalam"), 0.6), "is-park", "center");
-  L.add("plateau", "15 °C", spec.at([0.27, 0.42], 0.4), "is-reading", "center");
+  L.add("plateau", "15 °C", spec.at([0.27, 0.285], 0.4), "is-reading", "center");
   L.add("plains", "27 °C", spec.at([0.82, 0.82], 0.4), "is-reading", "center");
   // Records sit in fixed places around the ground, each tied by a leader line to
   // where it was made. Slots are fractions of the stage, in SLIPS order.
@@ -222,7 +222,7 @@ export async function startEngine(o: { canvas: HTMLCanvasElement; layer: HTMLDiv
 
     // Labels.
     const L1 = band(u, 0.55, 0.9, U.specimen + 0.3, U.water - 0.2);
-    L.set("ooty", Math.max(L1, band(u, U.climate - 0.3, U.climate, U.people - 0.3, U.people)));
+    L.set("ooty", L1);
     L.set("mett", Math.max(L1, band(u, U.people - 0.3, U.people, U.records - 0.3, U.records)));
     L.set("kara", band(u, U.people - 0.3, U.people, U.history + 0.3, U.loop - 0.2));
     L.set("annur", band(u, U.people - 0.3, U.people, U.records - 0.3, U.records));

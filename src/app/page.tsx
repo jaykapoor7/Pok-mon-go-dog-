@@ -4,7 +4,7 @@
 
      legacy     ./_home/legacy.tsx, the homepage as it was, unchanged
      cinematic  src/cine/Home.tsx, "The whole world, connected"
-     survey     src/survey/Home.tsx, "The ground truth for animal and public health"
+     survey     src/atlas/home/Home.tsx, "A better understanding of life"
 
    The condition is a constant in the build, so the homepages not chosen,
    with their scripts and styles, are left out of the bundle altogether.

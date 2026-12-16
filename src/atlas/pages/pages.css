@@ -4,9 +4,9 @@
 .at-page-head { padding-top: calc(var(--sy-nav-h, 68px) + clamp(48px, 10svh, 120px)); padding-bottom: clamp(36px, 6svh, 64px); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 24px 64px; align-items: end; }
 .at-page-head h1 { margin: 0; font-size: clamp(40px, 5.4vw, 84px); line-height: 0.96; font-weight: 500; letter-spacing: -0.045em; color: var(--at-ink); text-wrap: balance; }
 .at-page-head p { margin: 0; font-size: 18px; line-height: 1.5; color: rgba(22, 32, 28, 0.78); max-width: 30em; }
-.at-page-band { margin: 0; }
+.at-page-band { margin: 0; background: var(--at-mist); }
 .at-page-band img { display: block; width: 100%; height: clamp(320px, 62svh, 720px); object-fit: cover; }
-.at-page-band figcaption { padding-top: 10px; font-size: 12.5px; color: rgba(22, 32, 28, 0.6); }
+.at-page-band figcaption { padding-top: 10px; font-size: 12.5px; color: rgba(22, 32, 28, 0.72); }
 .at-page-loop { padding-top: clamp(64px, 10svh, 112px); padding-bottom: clamp(48px, 8svh, 96px); }
 .at-page-loop h2, .at-cap h2, .at-page-note h2 { margin: 0; font-size: clamp(28px, 3vw, 44px); line-height: 1.05; font-weight: 500; letter-spacing: -0.025em; color: var(--at-ink); }
 .at-page-loop .at-method { grid-template-columns: repeat(6, minmax(0, 1fr)); }

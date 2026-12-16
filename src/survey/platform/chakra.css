@@ -1,4 +1,0 @@
-/* /platforms/chakra. Only what this page's pictures need; the rest is pf-shared.css. */
-.ck-checks li { grid-template-columns: auto minmax(0, 1fr) auto; }
-.ck-today { --card-w: 320px; }
-.pf-list .pf-n { min-width: 1.4em; }
