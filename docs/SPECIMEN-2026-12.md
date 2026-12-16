@@ -106,3 +106,41 @@ with meshopt compression and quantisation. 190-360 KB per model.
   No WebGL: the posters stand in.
 - Mobile: its own camera framing and a shorter sequence; chapter copy sits
   below the stage rather than beside it.
+
+## Delivered (16 December 2026)
+
+- Chapters 01 to 03 run on one WebGL stage (`src/specimen/world.ts`,
+  `Collection.tsx`). Chapter 04 is a scroll-driven tour of five real
+  screens from the demonstration site, captured 13 November 2026
+  (`Product.tsx`); every programme and record on them is invented and the
+  caption says so. Chapters 05 and 06 are in `Chapters.tsx`.
+- Site metadata, share image (`public/brand/junewell/og.jpg`), manifest
+  and JSON-LD describe Junewell at company scale when built with
+  `MARKETING_EXPERIENCE=survey`. Other builds keep the earlier copy.
+- Model credits (CC BY 4.0, adapted) are listed on `/licences`.
+- Retired: the previous atlas homepage code (`src/atlas/home` Story,
+  Console, Applications, Chapters, Home, engine, apps; `src/atlas/scenario.ts`).
+  `/technology` still uses `copy.ts`, `beats.ts` and the two stylesheets.
+- The nav link for disease prevention now points to the homepage
+  walkthrough (`/#how`); the old `#outbreak` anchor no longer exists.
+
+## Verification
+
+- TypeScript and ESLint clean. Production build passes.
+- e2e: platforms, keyboard, marketing-experience and accessibility
+  suites, 108 passed, 0 failed, 26 skipped (desktop and mobile).
+- axe colour contrast: clean at eight scroll positions on desktop
+  (1440) and phone (390).
+- Rendered at 1440×900 and 390×844 through the whole scroll; also with
+  WebGL disabled and reduced motion (posters and HTML carry the story,
+  no errors).
+
+## Limitations
+
+- The 3D stage is only measured on a software renderer here; frame rate
+  on real phones has not been profiled.
+- Application stands are procedural; the animals are scanned community
+  models, not commissioned assets.
+- The product tour uses still screenshots, not the live product, because
+  the demonstration site's sign-in depends on the staging database, which
+  was paused when this was built.
