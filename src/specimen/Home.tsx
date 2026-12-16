@@ -8,10 +8,10 @@ import { SV_FONTS } from "@/survey/fonts";
 import { SurveyNav } from "@/survey/SurveyNav";
 import { SurveyFooter } from "@/survey/SurveyFooter";
 import { Collection } from "./Collection";
-import { Closing, Evidence } from "@/atlas/home/Chapters";
+import { Product } from "./Product";
+import { Close, Evidence } from "./Chapters";
 import "@/survey/survey.css";
 import "@/survey/pages/op.css";
-import "@/atlas/home/chapters.css";
 import "./home.css";
 
 export const metadata = {
@@ -26,8 +26,9 @@ export default function SpecimenHome() {
       <SurveyNav night />
       <main id="sy-main">
         <Collection />
+        <Product />
         <Evidence />
-        <Closing />
+        <Close />
       </main>
       <SurveyFooter />
     </div>
