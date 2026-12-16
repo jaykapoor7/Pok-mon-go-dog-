@@ -30,7 +30,8 @@ const CTA = DEMO_SITE ? { href: "/try?go=1", label: "Start the live demo" } : { 
 const ORDER: (NavMenu | { href: string; label: string })[] = MENUS;
 const isMenu = (x: (typeof ORDER)[number]): x is NavMenu => "cols" in x;
 
-export function SurveyNav() {
+/** `night`: the page opens on a dark ground, so the bar starts in the night lockup until a menu opens. */
+export function SurveyNav({ night = false }: { night?: boolean } = {}) {
   const path = usePathname() ?? "/";
   const { user } = useAuth();
   const [menu, setMenu] = useState<NavMenu["id"] | null>(null);
@@ -93,7 +94,7 @@ export function SurveyNav() {
       <a href="#sy-main" className="sy-skip">Skip to the page</a>
       <div className="sy-nav" onPointerLeave={hoverOut} onPointerEnter={(e) => { if (e.pointerType === "mouse") hold(); }}>
         <div className="sy-wrap sy-nav-in">
-          <Link href="/" className="sy-brand" aria-label="Junewell home"><Lockup height={34} /></Link>
+          <Link href="/" className="sy-brand" aria-label="Junewell home">{night ? <><span className="sy-brand-day"><Lockup height={34} /></span><span className="sy-brand-night"><Lockup night height={34} /></span></> : <Lockup height={34} />}</Link>
           <nav className="sy-links" aria-label="Site">
             {ORDER.map((x) => isMenu(x) ? (
               <div key={x.id} className="sy-item">

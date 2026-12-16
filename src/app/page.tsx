@@ -17,7 +17,7 @@ import { DEMO_SITE } from "@/lib/demo-site";
 
 type HomeModule = { metadata: Metadata; default: () => ReactElement };
 
-const home: HomeModule = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/atlas/home/Home") : process.env.MARKETING_EXPERIENCE === "cinematic" ? require("@/cine/Home") : require("./_home/legacy");
+const home: HomeModule = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/specimen/Home") : process.env.MARKETING_EXPERIENCE === "cinematic" ? require("@/cine/Home") : require("./_home/legacy");
 
 export const metadata = home.metadata;
 const Home = home.default;
