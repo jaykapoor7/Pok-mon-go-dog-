@@ -279,6 +279,8 @@
 
 /* ── Console ───────────────────────────────────────────────────────── */
 
+.at-con-dock { position: sticky; top: 0; height: 100svh; margin-top: -100svh; overflow: hidden; pointer-events: none; }
+.at-con-dock .at-console { pointer-events: auto; }
 .at-console {
   position: absolute;
   z-index: 5;

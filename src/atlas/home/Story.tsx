@@ -6,7 +6,7 @@
    to 7 open a console over the same ground: an illustrative outbreak, the
    choice of intervention and an agent working through it. */
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type FocusEvent } from "react";
 import Link from "next/link";
 import { BEATS, U, band, clamp, ease, ramp } from "./beats";
 import { CONSOLE, HISTORY, LOOP, SLIPS, STEPS } from "./copy";
@@ -49,7 +49,8 @@ export function Story() {
     const frame = () => {
       raf = 0;
       measure();
-      if (cur < 0 || reduce.matches) cur = target;
+      // Long jumps (a link or keyboard focus) cut rather than fly through the story.
+      if (cur < 0 || reduce.matches || Math.abs(target - cur) > 3) cur = target;
       else cur += (target - cur) * 0.14;
       el.style.setProperty("--u", cur.toFixed(4));
       engine.current?.setU(cur);
@@ -103,8 +104,23 @@ export function Story() {
 
   const slips = useMemo(() => SLIPS, []);
 
+  // Keyboard focus brings its chapter on screen: the words fade with scroll, so a
+  // control scrolled only just into view would still be invisible.
+  const reveal = (e: FocusEvent) => {
+    const el = root.current, t = e.target as HTMLElement;
+    if (!el) return;
+    const step = t.closest<HTMLElement>(".at-step");
+    const at = t.closest(".at-sky-side") ? 0
+      : step ? parseFloat(step.style.getPropertyValue("--at"))
+      : t.closest(".at-console") && !conRef.current.step ? U.see : null;
+    if (at === null || Number.isNaN(at)) return;
+    const unit = window.innerHeight * (window.matchMedia(STACKED).matches ? 0.82 : 0.86);
+    const y = el.getBoundingClientRect().top + window.scrollY + at * unit;
+    if (Math.abs(window.scrollY - y) > unit * 0.3) window.scrollTo({ top: y, behavior: "instant" });
+  };
+
   return (
-    <section ref={root} className={`at-story${live ? " is-live" : ""}${failed ? " is-static" : ""}${con.step ? " is-console" : ""}`} aria-label="A better understanding of life" style={{ ["--u-end" as string]: U.end }}>
+    <section ref={root} onFocus={reveal} className={`at-story${live ? " is-live" : ""}${failed ? " is-static" : ""}${con.step ? " is-console" : ""}`} aria-label="A better understanding of life" style={{ ["--u-end" as string]: U.end }}>
       <div className="at-stage">
         {/* The opening words sit in the sky, behind the ridge. */}
         <div className="at-sky">
@@ -148,7 +164,6 @@ export function Story() {
           ))}
         </ol>
         <div className="at-scale" aria-hidden="true"><span className="at-scale-bar" /> 10 km <span className="at-scale-sep" /> Height ×2.2</div>
-        {scenario && <Console scenario={scenario} state={con} setState={setCon} km={engine.current?.km ?? [52.38, 47.55]} />}
       </div>
 
       {/* The words. Each block is placed at its beat and scrolls over the stage. */}
@@ -176,6 +191,11 @@ export function Story() {
           </ol>
           <Link className="at-link" href="/technology">How the system is built</Link>
         </div>
+      </div>
+      {/* The console follows the loop in reading order, so the keyboard reaches it
+          after the six steps; it shares the stage's place on screen. */}
+      <div className="at-con-dock">
+        {scenario && <Console scenario={scenario} state={con} setState={setCon} km={engine.current?.km ?? [52.38, 47.55]} />}
       </div>
       {(["see", "act", "ask"] as const).map((k) => (
         <div key={k} id={{ see: "outbreak", act: "action", ask: "agent" }[k]} className="at-step is-chapter at-console-copy" style={{ ["--at" as string]: CONSOLE[k].u }}>

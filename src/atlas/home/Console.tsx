@@ -38,12 +38,14 @@ export function Console({ scenario: s, state, setState, km }: Props) {
   useEffect(() => { if (step !== "see") setPlaying(false); }, [step]);
 
   return (
-    <aside className={`at-console${step ? " is-open" : ""}`} aria-label="Illustrative outbreak scenario" aria-hidden={!step} inert={!step ? true : undefined}>
+    <aside className={`at-console${step ? " is-open" : ""}`} aria-label="Illustrative outbreak scenario">
       <header className="at-con-head">
         <span className="at-con-title">Lumpy skin disease, Nilgiris and plains</span>
         <span className="at-con-tag">Illustrative scenario. Simulated data.</span>
       </header>
-      {step === "see" && <See s={s} state={state} setState={setState} playing={playing} setPlaying={setPlaying} />}
+      {/* Closed, it still holds the time control, so the keyboard can reach it
+          from the loop above; focusing it scrolls the story here. */}
+      {(step === "see" || !step) && <See s={s} state={state} setState={setState} playing={playing} setPlaying={setPlaying} />}
       {step === "act" && <Act s={s} state={state} setState={setState} km={km} />}
       {step === "ask" && <Ask s={s} state={state} km={km} />}
     </aside>
