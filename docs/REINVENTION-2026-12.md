@@ -138,6 +138,19 @@ Nothing in it is observed data, and the screen says so.
 - Removed 46 unreachable files (about 334 kB of source) from the old
   homepage, platform pages and an unused workspace prototype.
 
+## Verification (16 December 2026, local production build)
+
+- TypeScript and ESLint clean; `next build` passes.
+- End-to-end: 108 passed, 26 skipped (platforms, keyboard, marketing, accessibility).
+- axe on 47 routes at desktop and phone width: no serious or critical issues.
+- No horizontal overflow on 47 routes at 320, 390, 768 and 1280 px.
+- Story reviewed by screenshot at 1440x900, 1280x720, 1024x768, 768x1024
+  and 390x844.
+- Reduced motion: every beat is reached in one step, no camera travel.
+- Keyboard: every stop is on screen and fully visible; focus brings its
+  chapter into view, and the outbreak time control follows the loop in tab
+  order.
+
 ## Limitations
 
 - Disease, herds, reports and interventions are simulated. No WOAH or FAO
