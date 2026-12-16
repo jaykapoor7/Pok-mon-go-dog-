@@ -86,9 +86,10 @@ built for consequential decisions; closing line and three pathways.
 
 ## Visual system
 
-- Ground: the real landscape is the only illustration. Mist (#e9ece6) behind
+- Ground: the real landscape is the only illustration. Mist (#e4e6e1) behind
   specimens, basalt (#121a18) when the story turns analytical.
-- Type: Geist for text and headings, Geist Mono for measured values only.
+- Type: Geist for text and headings, Geist Mono for measured values, and
+  Newsreader italic only for water and protected-area names, as on a map.
 - Marks: points for records, arcs for relationships, DOM labels for names,
   hatching for uncertainty. No icons, no cards in the story.
 - Motion: camera travel and surface changes only, eased toward the scroll
