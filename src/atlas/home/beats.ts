@@ -33,8 +33,8 @@ export const U = {
 export const BEATS: Beat[] = [
   { u: U.open, pose: P(-2, 0, -2, 46, 58, 15, 28), phone: P(-1, 0, -1, 48, 58, 15, 52) },
   { u: U.specimen, pose: P(2, -0.6, 0, 140, 38, 31), phone: P(0, -0.6, 0, 210, 30, 36, 36) },
-  { u: U.water, pose: P(9, 0, -3, 96, 18, 40), phone: P(8, 0, -3, 150, 18, 44, 36) },
-  { u: U.habitat, pose: P(0, 0, -6, 104, -8, 46), phone: P(0, 0, -6, 170, -8, 50, 36) },
+  { u: U.water, pose: P(9, 0, -3, 112, 18, 40), phone: P(8, 0, -3, 150, 18, 44, 36) },
+  { u: U.habitat, pose: P(0, 0, -6, 120, -8, 46), phone: P(0, 0, -6, 170, -8, 50, 36) },
   { u: U.climate, pose: P(-4, 0, -1, 112, -28, 40), phone: P(-4, 0, -1, 180, -28, 46, 36) },
   { u: U.people, pose: P(6, 0, 8, 74, 24, 47), phone: P(6, 0, 8, 120, 24, 52, 36) },
   { u: U.meet, pose: P(4, 0, 6, 92, 8, 58), phone: P(4, 0, 6, 150, 8, 62, 36) },

@@ -163,9 +163,16 @@ export async function startEngine(o: { canvas: HTMLCanvasElement; layer: HTMLDiv
     if (!reduce && u < U.specimen) pose = { ...pose, az: pose.az + Math.sin(t * 0.05) * 0.012 };
     // The opening leaves sky above the ridge for the words; later the ground moves
     // clear of the words on the left, and back to centre when the console opens.
+    // On narrower landscape screens the copy column takes more of the width, so the
+    // ground moves further right and sits a little further back; on portrait screens
+    // it rises above the loop list, which is too long to sit beside it.
     const wide = !narrow();
-    stage.shiftY = (wide ? 0.12 : 0.18) * (1 - ease(ramp(u, 0.05, 0.95)));
-    stage.shiftX = wide ? 0.09 * ramp(u, 0.4, 1) * (1 - ramp(u, U.see - 0.7, U.see - 0.3)) : 0;
+    const tight = wide ? clamp((1440 - window.innerWidth) / 416) : 0;
+    const side = ramp(u, 0.4, 1) * (1 - ramp(u, U.see - 0.7, U.see - 0.3));
+    if (tight > 0) pose = { ...pose, dist: pose.dist * (1 + 0.2 * tight * side) };
+    const lift = wide ? 0 : 0.25 * band(u, U.loop - 0.5, U.loop - 0.15, U.see - 0.7, U.see - 0.35);
+    stage.shiftY = (wide ? 0.12 : 0.18) * (1 - ease(ramp(u, 0.05, 0.95))) - lift;
+    stage.shiftX = wide ? (0.09 + 0.06 * tight) * side : 0;
     stage.setPose(pose);
 
     // Ground: from photograph to computed reading, and from mist to basalt.
