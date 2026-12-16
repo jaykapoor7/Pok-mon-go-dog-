@@ -97,7 +97,7 @@ export function Product() {
           <div className="ex-pd-win">
             {SHOTS.map((s, k) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={s.key} className={k === i ? "is-on" : undefined} src={`/specimen/product/${s.key}-1440.webp`} srcSet={`/specimen/product/${s.key}-1440.webp 1440w, /specimen/product/${s.key}.webp 2880w`} sizes="(max-width: 759px) 290vw, 70vw" alt={s.alt} aria-hidden={k !== i} loading="lazy" decoding="async" width={1440} height={900} />
+              <img key={s.key} className={k === i ? "is-on" : undefined} src={`/exhibit/product/${s.key}-1440.webp`} srcSet={`/exhibit/product/${s.key}-1440.webp 1440w, /exhibit/product/${s.key}.webp 2880w`} sizes="(max-width: 759px) 290vw, 70vw" alt={s.alt} aria-hidden={k !== i} loading="lazy" decoding="async" width={1440} height={900} />
             ))}
           </div>
         </figure>

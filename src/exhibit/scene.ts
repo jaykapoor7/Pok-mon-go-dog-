@@ -587,13 +587,20 @@ export async function startScene(o: { canvas: HTMLCanvasElement; layer: HTMLDivE
   };
 
   // ── State.
-  const B = beats(o.narrow);
-  {
-    // The plan is read up close: centre it on the priority areas and their routes.
-    const m = at(mid, 0);
-    for (const k of ["plan", "end"] as const) B[k] = { ...B[k], pose: { ...B[k].pose, target: [m.x, 0, m.z], dist: o.narrow ? 25 : 18 } };
-  }
   const keys = Object.keys(T) as (keyof typeof T)[];
+  const focusMid = at(mid, 0);
+  const build = () => {
+    const b = beats(o.narrow);
+    // The plan is read up close: centre it on the priority areas and their routes.
+    for (const k of ["plan", "end"] as const) b[k] = { ...b[k], pose: { ...b[k].pose, target: [focusMid.x, 0, focusMid.z], dist: o.narrow ? 25 : 18 } };
+    if (!o.narrow) {
+      // A narrower landscape window: stand back and move right, so the subject keeps clear of the words.
+      const f = clamp(1.6 / (o.canvas.clientWidth / Math.max(1, o.canvas.clientHeight)), 1, 1.4);
+      for (const k of keys) b[k] = { ...b[k], pose: { ...b[k].pose, dist: b[k].pose.dist * f }, shiftX: b[k].shiftX + (f - 1) * 0.3 };
+    }
+    return b;
+  };
+  let B = build();
   let u = 0, time = 0, px = 0, py = 0, tx = 0, ty = 0, first = true;
   const pose = (v: number) => {
     let k = 0;
@@ -715,7 +722,7 @@ export async function startScene(o: { canvas: HTMLCanvasElement; layer: HTMLDivE
     if (axisEl) {
       tmp.set(W / 2 + 0.35, STACK_TOP + HIST * grow * (1 - settle), -D / 2);
       const p = stage.project(tmp);
-      set(axisEl, p.x, p.y, grow * (1 - settle) * ramp(u, T.register + 0.8, T.history - 0.2));
+      set(axisEl, Math.min(p.x, o.layer.clientWidth - (o.narrow ? 130 : 150)), p.y, grow * (1 - settle) * ramp(u, T.register + 0.8, T.history - 0.2));
     }
 
     if (first) { first = false; requestAnimationFrame(() => o.onFirstFrame()); }
@@ -723,6 +730,7 @@ export async function startScene(o: { canvas: HTMLCanvasElement; layer: HTMLDivE
 
   const resize = () => {
     stage.resize();
+    B = build();
     const w = o.canvas.clientWidth, h = o.canvas.clientHeight;
     for (const m of [ringMat, routeMat, focusLine.material as LineMaterial]) m.resolution.set(w, h);
   };

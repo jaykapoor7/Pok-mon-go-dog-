@@ -112,6 +112,13 @@ export function Story() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/exhibit/hero-desktop.webp" alt="" fetchPriority="high" decoding="async" />
         </picture>
+        {failed && STEPS.slice(1).map((st) => (
+          <picture key={st} className="ex-still" data-for={st}>
+            <source media={NARROW} srcSet={`/exhibit/still-${st}-phone.webp`} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/exhibit/still-${st}-desktop.webp`} alt="" loading="lazy" decoding="async" />
+          </picture>
+        ))}
         <canvas ref={canvas} aria-hidden="true" />
         <div className="ex-layer" ref={layer} aria-hidden="true">
           <svg className="ex-lines" data-tag-lines="" />
@@ -139,7 +146,7 @@ export function Story() {
           <span className="ex-route"><i />{LEGEND.routes}</span>
         </div>
         <p className="ex-place">{PLACE.name}. {PLACE.size}.</p>
-        <p className="ex-note">Real geography. Herds and records are illustrative.</p>
+        <p className="ex-note">Real geography<span className="ex-note-src">: Copernicus Sentinel-2, OpenStreetMap</span>. Herds and records are illustrative.</p>
       </div>
 
       <header className="ex-hero" data-at="0" style={at(0)}>

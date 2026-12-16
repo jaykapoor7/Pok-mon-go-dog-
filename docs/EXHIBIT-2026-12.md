@@ -48,11 +48,11 @@ One sticky WebGL stage carries chapters 1 to 5. The words scroll over it and sta
 |---|---|---|---|
 | 1 | A better understanding of life. | Data and intelligence infrastructure for animal health, livestock and agriculture, animal welfare and public health. | The stack in three-quarter view, slow drift; pointer tilts it a few degrees. Caption: the place and the sources. |
 | 2 | Every institution holds part of the picture. | Clinics, field teams, laboratories, registers and satellites record the same place in their own formats, scales and calendars. Nothing lines up. | Plates separate, slip out of register (offset, turned, rescaled), some with gaps. Each is tagged with who keeps it and how. One herd appears on three plates in three places. |
-| 3 | We bring it into one frame. | Every record is aligned to a place, a time and an identity, and keeps its source. | Plates slide into register and close up. The herd's three marks meet as one. |
+| 3 | Junewell brings it into one frame. | Every record is aligned to a place, a time and an identity, and keeps its source. | Plates slide into register and close up. The herd's three marks meet as one. |
 | 4 | Each observation joins a history. | Records accumulate into the histories of animals, herds and places: the long-run data science needs. | Threads rise from every herd, one per herd, time going up, beads for visits, tests and reports. A space-time cube. |
 | 5 | Patterns become measurable. | Models estimate what cannot be counted directly, with the method and the uncertainty shown. | Threads settle into a surface with contour lines; hatching where data is thin. |
-| 6 | Understanding becomes a plan. | Teams are assigned, visits are verified, and every visit is a new observation. | Camera goes overhead; priority areas outlined; routes drawn. Match cut, frame for frame, into the real product. |
-| 7 | (product) | Real screens from the demonstration site. | The existing product tour, restyled light, four screens. |
+| 6 | Understanding becomes a plan. | Teams are assigned, visits are verified, and every visit is a new observation. | Camera goes overhead over the same village cluster; priority areas outlined; routes drawn. The product chapter follows directly beneath. |
+| 7 | The same work, in the product. | Junewell as it runs today for canine health and rabies prevention. | Four real screens from the demonstration site, pinned; scrolling moves the camera across each screen to the part that matters. On phones the screen is shown at 2.9 times width and panned, so text stays legible. |
 | 8 | The same system, wherever animals and people meet. | Six landscapes, six units of life. | A round lens of real Sentinel-2 imagery with OpenStreetMap features for each application, chosen from a list. Status shown: in use or prospective. |
 | 9 | Canine health and rabies prevention in India | The first application, with the agreed figures, the field app and partners; research archive and studies with honest status. | Editorial. |
 | 10 | Work with Junewell | Three paths. | Quiet close. |
@@ -79,10 +79,40 @@ One sticky WebGL stage carries chapters 1 to 5. The words scroll over it and sta
 
 ## 6. Technical plan
 
-- `src/exhibit/`: `Home.tsx` (server, all words), `Stage.tsx` (client, sticky canvas, scroll to `u`), `scene.ts` (plates, shadows, threads, surface, plan), `timeline.ts`, `copy.ts`, `Lens.tsx` (applications), `home.css`.
+- `src/exhibit/`: `Home.tsx` (server), `Story.tsx` (client, sticky canvas, scroll to `u`, chapters 1 to 6), `scene.ts` (plates, shadows, threads, surface, plan, camera poses per screen shape), `timeline.ts`, `copy.ts` (all story words), `Product.tsx` (product tour), `Places.tsx` (applications), `Chapters.tsx` (first deployment and closing), `home.css`.
+- The previous animal-model homepage (`src/specimen`, `public/specimen`) was removed with this change; it is in git history.
 - Reuses `@/atlas/engine/stage` (Stage, poses, adaptive pixel ratio, render only on screen) and `@/atlas/engine/region` (real data loader). Three.js is already a dependency; nothing new is installed.
 - Plates: plane meshes with one shader each (imagery, contours from the height texture, NDVI ramp, vectors drawn to canvas, point marks). The ground shader computes soft shadows of every plate from uniforms, so plates can move freely.
 - Threads: one LineSegments and one Points object for all herds, grown by a uniform.
 - Surface: a displaced plane whose height is the illustrative estimate, with contour and hatch in the shader.
 - Phones get their own poses and a smaller stack; without WebGL or with reduced motion, rendered stills stand in for the stage.
 - No production data is read by the homepage.
+
+## 7. Assets and sources
+
+| Asset | Source |
+|---|---|
+| Imagery on the plates and lenses | Copernicus Sentinel-2, captured between November 2024 and February 2025 per place (`public/atlas/<id>/region.json` lists each date). |
+| Elevation | AWS Terrain Tiles, from SRTM and other public sources. |
+| Roads, water, settlements | OpenStreetMap contributors, ODbL, via OpenFreeMap. |
+| Herds, clinic visits, laboratory results, routes | Illustrative, generated for this page (`scenario.json`), labelled on the stage. |
+| Product screens | Captured from the demonstration site; the programme and its records are invented and the caption says so. |
+| Stills (`public/exhibit/still-*`, `hero-*`) | Rendered from the page itself for no-WebGL, reduced motion and first paint. |
+| Partner logos | Approved files already in the repository, unedited. |
+
+Credits are on /licences and in the stage caption.
+
+## 8. Verification
+
+- Rendered and inspected at 1440x900, 1280x800, 1024x768, 768x1024, 390x844 and 360x780, at every chapter of the story and through the rest of the page.
+- End-to-end suite for marketing, keyboard, platforms and accessibility: run against a production build.
+- Contrast scanned with axe at sixteen scroll positions on desktop and phone.
+- No WebGL and reduced motion: the canvas is replaced by a still for each chapter; all words remain.
+- No horizontal overflow at any size tested.
+
+## 9. Limitations
+
+- Frame rate was measured only with a software renderer in the test container, not on real phones or GPUs.
+- On phones a chapter heading is briefly low contrast while it fades between chapters; at rest every heading passes AA.
+- The demonstration site uses the staging database, which is paused; the product chapter therefore uses screenshots, not a live embed.
+- Six applications are shown; only canine health is in use. The other five are labelled prospective and claim no deployment.

@@ -54,7 +54,7 @@ export function Places() {
       <div className="ex-pl-detail" aria-live="polite">
         <div>
           <h3>{p.name}</h3>
-          <p className="ex-pl-where">{p.place}. Sentinel-2 imagery; {p.features.toLowerCase()} from OpenStreetMap.</p>
+          <p className="ex-pl-where">{p.place}. Copernicus Sentinel-2 imagery; {p.features.toLowerCase()} © OpenStreetMap contributors.</p>
           <p className="ex-pl-unit">Unit of record: {p.unit.toLowerCase()}</p>
         </div>
         <div>

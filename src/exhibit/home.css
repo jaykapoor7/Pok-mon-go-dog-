@@ -14,6 +14,10 @@
   --ex-blue: #3c6e86;
   --ex-sans: var(--sy-font-sans), "Helvetica Neue", Arial, system-ui, sans-serif;
   --ex-gut: clamp(20px, 4.4vw, 64px);
+  --sy-ink: var(--ex-ink);
+  --sy-ink-2: var(--ex-ink-2);
+  --sy-ink-3: var(--ex-ink-3);
+  color-scheme: light;
   background: var(--ex-bg);
   color: var(--ex-ink);
   font-family: var(--ex-sans);
@@ -143,7 +147,7 @@
   transition: opacity 0.4s;
 }
 .ex-place { right: var(--ex-gut); }
-.ex-note { right: var(--ex-gut); opacity: 0; }
+.ex-note { left: var(--ex-gut); opacity: 0; }
 .ex-story:not([data-step="hero"]) .ex-place { opacity: 0; }
 .ex-story:not([data-step="hero"]) .ex-note { opacity: 1; }
 
@@ -213,8 +217,16 @@
 }
 .ex-step p { margin: 18px 0 0; font-size: 17.5px; line-height: 1.5; color: var(--ex-ink-2); max-width: 26em; }
 
-/* Without WebGL the poster stands, and the words keep their order. */
-.ex-story.is-static .ex-stage canvas, .ex-story.is-static .ex-layer, .ex-story.is-static .ex-legend { display: none; }
+/* Without WebGL, rendered stills of each chapter stand in, and the words keep their order. */
+.ex-story.is-static .ex-stage canvas, .ex-story.is-static .ex-layer { display: none; }
+.ex-still { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease; }
+.ex-still img { width: 100%; height: 100%; object-fit: cover; }
+.ex-story.is-static:not([data-step="hero"]) .ex-poster { opacity: 0; }
+.ex-story[data-step="apart"] .ex-still[data-for="apart"],
+.ex-story[data-step="register"] .ex-still[data-for="register"],
+.ex-story[data-step="history"] .ex-still[data-for="history"],
+.ex-story[data-step="pattern"] .ex-still[data-for="pattern"],
+.ex-story[data-step="plan"] .ex-still[data-for="plan"] { opacity: 1; }
 
 /* ── Phones and portrait tablets: words above, stage below ─────────── */
 
@@ -229,6 +241,7 @@
   .ex-step p { font-size: 16px; margin-top: 12px; }
   .ex-legend { left: var(--ex-gut); right: var(--ex-gut); bottom: 44px; justify-content: flex-start; font-size: 12.5px; }
   .ex-place, .ex-note { left: var(--ex-gut); right: auto; bottom: 16px; font-size: 12px; }
+  .ex-note-src { display: none; }
   .ex-tag small { display: none; }
   .ex-tag b { font-size: 12.5px; }
   .ex-tag.is-ill b::after { content: ""; }
@@ -239,7 +252,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ex-stage canvas, .ex-poster, .ex-legend { transition: none; }
+  .ex-stage canvas, .ex-poster, .ex-legend, .ex-still { transition: none; }
 }
 
 /* ── Shared ────────────────────────────────────────────────────────── */
@@ -327,8 +340,8 @@
   transition: color 0.3s;
 }
 .ex-pd-steps li.is-on button, .ex-pd-steps button:hover { color: var(--ex-ink); }
-.ex-pd-steps p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ex-ink-3); opacity: 0.55; transition: opacity 0.3s; }
-.ex-pd-steps li.is-on p { opacity: 1; color: var(--ex-ink-2); }
+.ex-pd-steps p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ex-ink-3); transition: color 0.3s; }
+.ex-pd-steps li.is-on p { color: var(--ex-ink); }
 .ex-pd-now { display: none; }
 .ex-pd-cap { margin: 0; width: min(100%, 1240px); font-size: 12.5px; color: var(--ex-ink-3); }
 
@@ -443,7 +456,7 @@
 .ex-ev-q h3, .ex-ev-research h3, .ex-ev-partners h3 { margin: 0; font: 500 22px/1.2 var(--ex-sans); letter-spacing: -0.015em; }
 .ex-ev-q dl { margin: 18px 0 14px; }
 .ex-ev-q dl > div { padding: 16px 0; border-top: 1px solid var(--ex-line); }
-.ex-ev-q dt { font: 500 13px/1.3 var(--ex-sans); color: var(--ex-ochre); }
+.ex-ev-q dt { font: 500 13px/1.3 var(--ex-sans); color: #7a4f0d; }
 .ex-ev-q dt:first-child:not(:only-child) { margin-bottom: 4px; }
 .ex-ev-q dd { margin: 4px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--ex-ink-2); }
 .ex-ev-research {
