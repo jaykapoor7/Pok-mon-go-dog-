@@ -24,6 +24,9 @@ import { Suspense } from "react";
 // domain (NOT the per-deployment Vercel URL, which is auth-walled and makes
 // crawlers like Twitterbot fail → gray preview).
 const siteUrl = SITE_URL;
+/* The Junewell public site runs on MARKETING_EXPERIENCE=survey. Other builds keep the earlier StrayPaw copy. */
+const JUNEWELL = process.env.MARKETING_EXPERIENCE === "survey";
+const OG = JUNEWELL ? "/brand/junewell/og.jpg" : "/og.png";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -31,21 +34,13 @@ export const metadata: Metadata = {
      this, the same page reachable on a preview domain and on straypaw.org
      competes with itself in the index. */
   alternates: { canonical: "./" },
-  title: "Junewell, every street animal on the record",
-  description:
-    "One shared record connecting sightings, field work and outcomes for India's street animals, for residents, NGOs and municipalities.",
-  keywords: [
-    "street animals",
-    "India",
-    "animal birth control",
-    "ABC programme",
-    "street dog census",
-    "impact measurement",
-    "animal welfare data",
-    "NGO infrastructure",
-    "rabies control",
-    "CSR",
-  ],
+  title: JUNEWELL ? "Junewell, a better understanding of life" : "Junewell, every street animal on the record",
+  description: JUNEWELL
+    ? "Data and intelligence infrastructure for animal health, livestock and agriculture, animal welfare and public health."
+    : "One shared record connecting sightings, field work and outcomes for India's street animals, for residents, NGOs and municipalities.",
+  keywords: JUNEWELL
+    ? ["animal health", "livestock health", "One Health", "disease surveillance", "epidemiology", "veterinary data", "public health", "rabies prevention", "India"]
+    : ["street animals", "India", "animal birth control", "ABC programme", "street dog census", "impact measurement", "animal welfare data", "NGO infrastructure", "rabies control", "CSR"],
   openGraph: {
     /* No title, description or url here: a page that sets none falls back to its
        own <title>, description and canonical, so a shared /map link says "Map". */
@@ -54,10 +49,10 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: `${siteUrl}/og.png`,
+        url: `${siteUrl}${OG}`,
         width: 1200,
         height: 630,
-        alt: "Junewell",
+        alt: JUNEWELL ? "Junewell. A better understanding of life." : "Junewell",
       },
     ],
   },
@@ -67,7 +62,7 @@ export const metadata: Metadata = {
        hand-built heart-and-dog shape that was never the logo, and Next
        emitted twitter:image:alt and :type from it without twitter:image
        itself, which left X with a malformed card and no preview. */
-    images: [`${siteUrl}/og.png`],
+    images: [`${siteUrl}${OG}`],
   },
   manifest: "/manifest.webmanifest",
   appleWebApp: {
@@ -75,7 +70,7 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
     title: "Junewell",
   },
-  icons: process.env.MARKETING_EXPERIENCE === "survey"
+  icons: JUNEWELL
     ? { icon: [{ url: "/brand/junewell/favicon.ico", sizes: "any" }, { url: "/brand/junewell/icon-32.png", sizes: "32x32", type: "image/png" }], apple: "/brand/junewell/apple-touch-icon.png" }
     : {
     icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/straypaw-symbol.svg", type: "image/svg+xml" }],
@@ -123,7 +118,7 @@ export default function RootLayout({
       <head />
       <body className={`min-h-dvh font-sans ${sxSans.variable} ${inter.variable}`}>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
-        <StructuredData siteUrl={siteUrl} />
+        <StructuredData siteUrl={siteUrl} junewell={JUNEWELL} />
         {/* A line across the top while the next page is on its way. */}
         <Suspense fallback={null}><RouteProgress /></Suspense>
         <RouteEnvironment>{children}</RouteEnvironment>

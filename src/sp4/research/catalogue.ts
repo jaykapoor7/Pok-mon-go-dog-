@@ -104,11 +104,11 @@ export type Project = { title: string; status: Status; summary: string; evidence
 
 export const PROJECTS: Project[] = [
   {
-    title: "Kaju reliability: record tools that never invent a figure",
+    title: "Assistant reliability: record tools that never invent a figure",
     status: "in_progress",
-    summary: "An engineering evaluation of Kaju's model-free tools: that unreadable records are reported as unknown rather than zero, that every change is confirmed and audited, and that no request reaches a paid model unless explicitly authorised.",
+    summary: "An engineering evaluation of the assistant's model-free tools: that unreadable records are reported as unknown rather than zero, that every change is confirmed and audited, and that no request reaches a paid model unless explicitly authorised.",
     evidence: "Automated checks run with every change to the code. This is software testing, not a peer-reviewed study.",
-    href: { label: "How Kaju works", href: "/ai" },
+    href: { label: "How the assistant works", href: "/technology#ai" },
   },
   {
     title: "Recorded counts versus population: reporting rules for ABC programmes",

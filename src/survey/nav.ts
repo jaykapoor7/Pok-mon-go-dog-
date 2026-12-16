@@ -17,7 +17,7 @@ export const LINKS = {
   ai: { href: "/technology#ai", label: "Integrated AI", hint: "An agent that works through the same data and permissions" },
   animal: { href: "/our-work", label: "Animal health", hint: "Canine health and rabies prevention, in use" },
   livestock: { href: "/applications/livestock", label: "Livestock and animal agriculture", hint: "Herd and flock health" },
-  surveillance: { href: "/#outbreak", label: "Disease prevention and surveillance", hint: "An outbreak, modelled and acted on" },
+  surveillance: { href: "/#how", label: "Disease prevention and surveillance", hint: "From one observation to a coordinated response" },
   health: { href: "/for-hospitals", label: "Public health", hint: "Bites, follow-up and zoonotic risk" },
   welfare: { href: "/for-ngos", label: "Animal welfare and ecology", hint: "Populations, programmes and outcomes" },
   research: { href: "/research", label: "Research and methodology", hint: "How studies are designed and data is governed" },

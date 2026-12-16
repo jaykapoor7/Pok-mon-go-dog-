@@ -4,10 +4,11 @@ import type { MetadataRoute } from "next";
 // serves this at /manifest.webmanifest and links it automatically.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Junewell, Open-sourcing stray-animal care",
+    name: process.env.MARKETING_EXPERIENCE === "survey" ? "Junewell" : "Junewell, Open-sourcing stray-animal care",
     short_name: "Junewell",
-    description:
-      "An open, community-run map for India's street animals, spot, report and care.",
+    description: process.env.MARKETING_EXPERIENCE === "survey"
+      ? "Data and intelligence infrastructure for animal health, agriculture and public health."
+      : "An open, community-run map for India's street animals, spot, report and care.",
     /* Opens the workspace for someone signed in, and the way in for everyone else. */
     start_url: "/app",
     display: "standalone",

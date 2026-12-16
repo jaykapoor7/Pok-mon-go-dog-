@@ -13,7 +13,7 @@
 
 const ORG_ID = "#organisation";
 
-export function StructuredData({ siteUrl }: { siteUrl: string }) {
+export function StructuredData({ siteUrl, junewell = false }: { siteUrl: string; junewell?: boolean }) {
   const base = siteUrl.replace(/\/$/, "");
 
   const graph = [
@@ -24,23 +24,23 @@ export function StructuredData({ siteUrl }: { siteUrl: string }) {
       url: base,
       logo: `${base}/icon.png`,
       contactPoint: { "@type": "ContactPoint", contactType: "partnerships", url: `${base}/contact` },
-      description:
-        "Junewell is one shared record connecting sightings, field work and outcomes for India's street animals. Residents, field teams and municipalities write to the same record, so recorded care can be traced and gaps in information remain visible.",
+      description: junewell
+        ? "Junewell builds data and intelligence infrastructure for animal health, livestock and agriculture, animal welfare and public health. Its first application, in India, is canine health and rabies prevention."
+        : "Junewell is one shared record connecting sightings, field work and outcomes for India's street animals. Residents, field teams and municipalities write to the same record, so recorded care can be traced and gaps in information remain visible.",
       areaServed: { "@type": "Country", name: "India" },
       sameAs: ["https://x.com/jaybuildsvx"],
-      knowsAbout: [
-        "Free-roaming dog population management",
-        "Animal Birth Control programmes",
-        "Rabies prevention",
-      ],
+      knowsAbout: junewell
+        ? ["Animal health data", "Livestock disease surveillance", "Epidemiology", "One Health", "Rabies prevention", "Free-roaming dog population management"]
+        : ["Free-roaming dog population management", "Animal Birth Control programmes", "Rabies prevention"],
     },
     {
       "@type": "WebSite",
       "@id": `${base}/#website`,
       url: base,
       name: "Junewell",
-      description:
-        "One shared record connecting sightings, field work and outcomes for India's street animals.",
+      description: junewell
+        ? "Data and intelligence infrastructure for animal health, agriculture and public health."
+        : "One shared record connecting sightings, field work and outcomes for India's street animals.",
       inLanguage: "en-IN",
       publisher: { "@id": `${base}/${ORG_ID}` },
       /* The organisation directory is a real search endpoint that accepts a

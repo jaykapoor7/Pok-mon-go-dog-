@@ -116,7 +116,7 @@ export function Faq({ items, title = "Frequently asked questions", aside }: { it
   );
 }
 
-export function Close({ a = "Put Kaju to work", b = "on your programme.", sub = "Bring last month's register. We'll show you what Kaju does with it.", primary = { href: "/demo", label: "Book a demo" }, secondary = { href: "/platform", label: "Explore the platform" } }: { a?: ReactNode; b?: ReactNode; sub?: ReactNode; primary?: { href: string; label: string }; secondary?: { href: string; label: string } | null }) {
+export function Close({ a = "Bring a question", b = "and the records behind it.", sub = "We will show you what Junewell does with last month's register.", primary = { href: "/contact", label: "Work with us" }, secondary = { href: "/technology", label: "How it works" } }: { a?: ReactNode; b?: ReactNode; sub?: ReactNode; primary?: { href: string; label: string }; secondary?: { href: string; label: string } | null }) {
   if (SurveyKit) return <SurveyKit.KitClose a={a} b={b} sub={sub} primary={primary} secondary={secondary} />;
   return (
     <section className="s4-wrap s4-close" aria-labelledby="close-title">
