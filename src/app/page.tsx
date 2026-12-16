@@ -4,7 +4,7 @@
 
      legacy     ./_home/legacy.tsx, the homepage as it was, unchanged
      cinematic  src/cine/Home.tsx, "The whole world, connected"
-     survey     src/specimen/Home.tsx, "A better understanding of life"
+     survey     src/exhibit/Home.tsx, "A better understanding of life"
 
    The condition is a constant in the build, so the homepages not chosen,
    with their scripts and styles, are left out of the bundle altogether.
@@ -17,7 +17,7 @@ import { DEMO_SITE } from "@/lib/demo-site";
 
 type HomeModule = { metadata: Metadata; default: () => ReactElement };
 
-const home: HomeModule = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/specimen/Home") : process.env.MARKETING_EXPERIENCE === "cinematic" ? require("@/cine/Home") : require("./_home/legacy");
+const home: HomeModule = process.env.MARKETING_EXPERIENCE === "survey" ? require("@/exhibit/Home") : process.env.MARKETING_EXPERIENCE === "cinematic" ? require("@/cine/Home") : require("./_home/legacy");
 
 export const metadata = home.metadata;
 const Home = home.default;
