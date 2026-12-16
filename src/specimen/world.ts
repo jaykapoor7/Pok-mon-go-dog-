@@ -384,7 +384,7 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
   S.add(apps);
   const plinthMat = bone();
   // A low turned base, a rod for the fish, and a measured ring on the ground.
-  const plinth = new THREE.Mesh(withColor(new THREE.CylinderGeometry(1, 1.03, 1, 96), 0.5), plinthMat);
+  const plinth = new THREE.Mesh(withColor(new THREE.CylinderGeometry(1, 1.03, 1, 96), 0.22), plinthMat);
   plinth.castShadow = plinth.receiveShadow = true;
   const rod = new THREE.Mesh(withColor(new THREE.CylinderGeometry(0.008, 0.008, 1, 8)), plinthMat);
   rod.castShadow = true;
@@ -428,7 +428,7 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
   const POSES: [number, Pose, Pose][] = [
     [T.hero, P(0.1, 0.62, -0.35, 9.4, 16, 6.5), P(0.2, 0.75, -0.3, 13.5, 14, 8, 32)],
     [T.observe, P(COW.x + 0.1, 0.78, COW.z, 4.9, 34, 9), P(COW.x, 0.72, COW.z, 6.6, 30, 9, 32)],
-    [T.structure, P(COW.x - 0.2, 0.74, COW.z, 5.6, 58, 7), P(COW.x, 0.8, COW.z, 10.5, 50, 12, 32)],
+    [T.structure, P(COW.x - 0.2, 0.74, COW.z, 5.6, 58, 7), P(COW.x, 0.8, COW.z, 13, 50, 12, 32)],
     [T.connect, P(0.0, 0.0, -1.2 * K, 21 * K, 22, 27), P(0.0, 0.0, -1.4 * K, 30 * K, 18, 34, 32)],
     [T.analyse, P(0.2 * K, 0.0, -1.4 * K, 23 * K, 6, 56), P(0.2 * K, 0.0, -1.6 * K, 32 * K, 4, 60, 32)],
     [T.act, P(0.4 * K, 0.0, -0.4 * K, 22 * K, -8, 50), P(0.4 * K, 0.0, -0.6 * K, 31 * K, -8, 56, 32)],
@@ -580,7 +580,7 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
     const fog = S.fog as THREE.Fog;
     fog.near = pose.dist * 0.95; fog.far = pose.dist * 3.4;
     // Phones keep the subject in the upper half, above the words.
-    stage.shiftY = narrow ? 0.04 - 0.26 * ramp(u, 0.3, 0.9) - 0.08 * band(u, T.observe + 0.3, T.structure - 0.2, T.structure + 0.3, T.connect - 0.3) + 0.06 * inApp : -0.1 * (1 - ramp(u, 0.2, 0.8));
+    stage.shiftY = narrow ? 0.04 - 0.26 * ramp(u, 0.3, 0.9) - 0.17 * band(u, T.observe + 0.3, T.structure - 0.2, T.structure + 0.3, T.connect - 0.3) + 0.06 * inApp : -0.1 * (1 - ramp(u, 0.2, 0.8));
     stage.setPose(pose);
 
     // DOM anchors.

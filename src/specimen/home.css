@@ -7,7 +7,7 @@
   --sx-bg-2: #141c19;
   --sx-bone: #ebe5da;
   --sx-bone-2: rgba(235, 229, 218, 0.68);
-  --sx-bone-3: rgba(235, 229, 218, 0.46);
+  --sx-bone-3: rgba(235, 229, 218, 0.56);
   --sx-line: rgba(235, 229, 218, 0.14);
   --sx-ink: #8ccfe0;
   --sx-amber: #e0a05a;
@@ -26,7 +26,7 @@
 .sx .sy-head:not(.is-open):not(.has-menu) .sy-nav .sy-links > a:hover,
 .sx .sy-head:not(.is-open):not(.has-menu) .sy-nav .sy-links > .sy-item > button:hover,
 .sx .sy-head:not(.is-open):not(.has-menu) .sy-nav .sy-signin:hover { background: rgba(235, 229, 218, 0.08); }
-.sx .sy-head.is-bar:not(.is-open):not(.has-menu) .sy-nav { background: rgba(13, 19, 17, 0.86); border-bottom-color: var(--sx-line); backdrop-filter: blur(12px); }
+.sx .sy-head.is-bar:not(.is-open):not(.has-menu) .sy-nav, .sx .sy-head.is-away:not(.is-open):not(.has-menu) .sy-nav { background: rgba(13, 19, 17, 0.86); border-bottom-color: var(--sx-line); backdrop-filter: blur(12px); }
 .sx .sy-head:not(.is-open):not(.has-menu) .sy-nav .sy-btn.is-ink { background: var(--sx-bone); color: var(--sx-bg); border-color: var(--sx-bone); }
 .sx .sy-head:not(.is-open):not(.has-menu) .sy-burger { border-color: var(--sx-line) !important; color: var(--sx-bone); }
 
@@ -254,8 +254,9 @@
   column-gap: 12px;
   padding: 7px 0;
   border-top: 1px solid var(--sx-line);
-  opacity: calc(0.25 + 0.75 * var(--k));
 }
+/* The ruled card waits empty; each value arrives with its observation. */
+.sx-rec dl > div > * { opacity: var(--k); }
 .sx-rec dt { font-size: 13px; color: var(--sx-bone-2); }
 .sx-rec dd { margin: 0; font-size: 13.5px; color: var(--sx-bone); font-variant-numeric: tabular-nums; }
 .sx-rec dd.src { grid-column: 2; font-size: 11.5px; color: var(--sx-ink); }

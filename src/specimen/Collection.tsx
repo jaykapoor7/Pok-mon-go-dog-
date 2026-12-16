@@ -144,7 +144,7 @@ export function Collection() {
   return (
     <section ref={root} onFocus={reveal} className={`sx-world${live ? " is-live" : ""}${failed ? " is-static" : ""}`} data-step="hero" style={{ ["--end" as string]: T.end }} aria-label="Junewell">
       <div className="sx-stage">
-        <picture className="sx-poster" aria-hidden="true">
+        <picture className="sx-poster">
           <source media="(max-width: 759px), (orientation: portrait) and (max-width: 1099px)" srcSet="/specimen/poster-phone.webp" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/specimen/poster-desktop.webp" alt="" fetchPriority="high" decoding="async" />
