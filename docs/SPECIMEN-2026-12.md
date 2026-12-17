@@ -18,15 +18,19 @@ acting on them.
 
 ## Visual language
 
-- Colour pass (17 December 2026), after the owner found the white casts on
-  a near-black ground bland. Every animal keeps one shared material, now
-  tinted with a natural, muted coat as most often seen in India (Gir red
-  cattle, tawny pariah dog, chital, desi hen, bronze carp); herds and
-  crowds mix several coats per instance. `TINT` and `COATS` in `world.ts`.
-  Ambient occlusion is still baked into each model.
-- The 3D chapters stand in a landscape, not a void: a sky gradient, its
-  horizon and a matte ground (Lambert, so it never reads pale at grazing
-  angles). A green field at dusk for the opening, a teal map for connect,
+- Skins (17 December 2026), after the owner asked for real eyes and
+  features. Every animal now wears its own scanned or painted texture
+  (eyes, markings, comb, scales), one WebP per species beside its model.
+  One shared material still carries the sweep, section cut and baked
+  ambient occlusion. Herds and crowds shade each instance's skin a little
+  differently so they read as many animals (`COATS` in `world.ts`).
+- The 3D chapters stand in a landscape, not a void: a sky with a low sun
+  behind the animals and thin evening cloud, three ranges of hills (the
+  middle one wooded) fading into mist, a matte ground (Lambert, so it never
+  reads pale at grazing angles) with grass in patches and drier ground, and
+  about 50,000 fine blades of grass around the collection that move in the
+  air. Hills and grass sink away for the map chapters; nothing moves under
+  reduced motion. A green field at dusk for the opening, a teal map for connect,
   analyse and act, and one landscape per application: pasture, straw, pond,
   terracotta street, dry hills, forest. The world sets `--env` and
   `--env-h` on the section so the reading shade behind the words follows.
@@ -74,20 +78,24 @@ Every model is CC BY 4.0 and credited on /art-credits.
 | Species | Model | Author | Licence |
 |---|---|---|---|
 | Cattle | "Cow frame test" | Nyilonelycompany | CC BY 4.0 |
-| Poultry | "Chicken" | Funderbird | CC BY 4.0 |
+| Poultry | "Chicken" | Nicole Harris (16nharris) | CC BY 4.0 |
 | Aquaculture | "Flat Crucian Carp, Carassius cuvieri" | ffish.asia / floraZia.com | CC BY 4.0 |
 | Canine | "Dog rigged" | Nyilonelycompany | CC BY 4.0 |
 | Small ruminants | "goat animation" | dinomaster | CC BY 4.0 |
-| Wildlife | "Deer" | Elroy (DayWith) | CC BY 4.0 |
-| Swine | "Pig" | icenvain | CC BY 4.0 |
+| Wildlife | "Deer" | aeonfitzgerald | CC BY 4.0 |
+| Swine | "Pig" | Bojan Babic (bokadigimon) | CC BY 4.0 |
 | Wildlife | "Bat" | Dzimge | CC BY 4.0 |
 
 Pipeline (scripts kept outside the repo; steps recorded here): pose baked
-from the bind pose or first animation frame, vertices welded, oriented head
-to +X and scaled to real body length, simplified with meshoptimizer to
-30-40k triangles (3k for herd instances), normals recomputed, ambient
-occlusion baked per vertex with 48 rays (three-mesh-bvh), written as glTF
-with meshopt compression and quantisation. 190-360 KB per model.
+from the bind pose or first animation frame in a browser, with texture
+coordinates and the base colour texture kept; a scan with two texture pages
+(the carp) packed side by side. Vertices welded by position and texture
+coordinate, oriented head to +X and scaled to real body length, simplified
+with meshoptimizer's attribute-aware simplifier to 11-34k triangles (3k for
+herd instances) so seams stay intact, normals smoothed across seams,
+ambient occlusion baked per vertex with 48 rays (three-mesh-bvh), written as
+glTF with meshopt compression. 140-380 KB per model, plus a 1024 px WebP
+skin of 50-190 KB.
 
 ## Honesty rules
 

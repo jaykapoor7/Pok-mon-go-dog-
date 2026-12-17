@@ -1,6 +1,7 @@
 /* The living collection: one WebGL world behind the first three chapters of
-   the homepage. Every animal is a cast in its natural coat, with ambient occlusion
-   baked into its vertices; one shader adds the measuring sweep (contour
+   the homepage. Every animal wears its own scanned or painted skin, eyes
+   included, with ambient occlusion baked into its vertices; one shader adds
+   the measuring sweep (contour
    lines left where it passes), the section cut used to change specimens,
    hatched section faces and a cool rim. The floor can draw farm plots and a
    density surface. Everything is driven by u, the scroll position in
@@ -18,45 +19,43 @@ import { T, band, clamp, ease, ramp } from "./timeline";
 const BG = new THREE.Color("#0f201b");
 const BONE = new THREE.Color("#e2dbcf");
 
-/* Each species in a natural, muted coat: as it is most often seen in India. */
-export const TINT: Record<Species, string> = {
-  cow: "#5e2f1a", // Gir and Sahiwal red
-  hen: "#5a2312", // desi hen
-  carp: "#5e4a20", // bronze
-  dog: "#74481f", // Indian pariah dog
-  goat: "#3e2a1c",
-  deer: "#6a3518", // chital
-  pig: "#7a4a3e",
-};
-/** Coats for a herd, so a crowd reads as real animals rather than copies. */
+/** Herds and flocks: each animal's skin is shaded a little differently, so
+    a crowd reads as many animals rather than copies of one. */
 const COATS: Partial<Record<Species, string[]>> = {
-  cow: ["#5e2f1a", "#8a8478", "#6e4a2c", "#2e221b", "#4e2c1a", "#948c80", "#5e2f1a"],
-  hen: ["#5a2312", "#948a7a", "#3a1d10", "#6e3a18"],
-  carp: ["#5e4a20", "#4a4024", "#6a5628"],
-  dog: ["#74481f", "#8a7d68", "#2a201a", "#5e3e1e"],
-  goat: ["#3e2a1c", "#1c1612", "#8f877a", "#5a412a"],
+  cow: ["#ffffff", "#f2e8dc", "#d9a77c", "#ffffff", "#c98a5e", "#e6d8c6", "#ffffff"],
+  hen: ["#ffffff", "#e8d2bc", "#b98a66", "#fff2e2"],
+  carp: ["#ffffff", "#dcd4c2", "#c4bca4"],
+  dog: ["#ffffff", "#e6c9a4", "#b8946c", "#f4e8d8"],
+  goat: ["#ffffff", "#d2ae86", "#8e6c50", "#f0e6d8", "#5e4a3a"],
 };
 
 /* Where the animals stand: a sky, its horizon and the ground, in display
    colours. The story begins in a field at dusk, moves onto the map, and each
    application has its own landscape. */
-type Env = { sky: string; hor: string; floor: string };
-const FIELD: Env = { sky: "#0e2622", hor: "#34442f", floor: "#2a3a26" };
-const MAP: Env = { sky: "#0c2124", hor: "#173431", floor: "#1d3a35" };
+type Env = { sky: string; hor: string; floor: string; glow: string };
+const FIELD: Env = { sky: "#0c2229", hor: "#4e5a3c", floor: "#33462a", glow: "#d08a48" };
+const MAP: Env = { sky: "#0c2124", hor: "#173431", floor: "#1d3a35", glow: "#000000" };
 const APP_ENV: Record<Species, Env> = {
-  cow: { sky: "#0f2a1b", hor: "#3e5230", floor: "#2f4526" }, // pasture
-  hen: { sky: "#261d10", hor: "#6a5230", floor: "#4e3f24" }, // straw
-  carp: { sky: "#082230", hor: "#1f4a5e", floor: "#163a49" }, // pond
-  dog: { sky: "#24140f", hor: "#6a3a28", floor: "#4a2c20" }, // street at dusk
-  goat: { sky: "#1f200f", hor: "#5c5630", floor: "#444025" }, // dry hills
-  deer: { sky: "#0b2216", hor: "#284a2f", floor: "#1e3a25" }, // forest
-  pig: { sky: "#24181a", hor: "#6a463c", floor: "#4a332c" },
+  cow: { sky: "#0f2a1b", hor: "#4a5a34", floor: "#344a28", glow: "#b88848" }, // pasture
+  hen: { sky: "#261d10", hor: "#6a5230", floor: "#4e3f24", glow: "#d0904a" }, // straw
+  carp: { sky: "#082230", hor: "#1f4a5e", floor: "#163a49", glow: "#5a8a96" }, // pond
+  dog: { sky: "#24140f", hor: "#6a3a28", floor: "#4a2c20", glow: "#d07446" }, // street at dusk
+  goat: { sky: "#1f200f", hor: "#5c5630", floor: "#444025", glow: "#c89a50" }, // dry hills
+  deer: { sky: "#0b2216", hor: "#284a2f", floor: "#1e3a25", glow: "#7a9a5a" }, // forest
+  pig: { sky: "#24181a", hor: "#6a463c", floor: "#4a332c", glow: "#c07a58" },
 };
 
 const INK = new THREE.Color("#8ccfe0");
 const AMBER = new THREE.Color("#e0a05a");
 const deg = (d: number) => (d * Math.PI) / 180;
 const P = (x: number, y: number, z: number, dist: number, az: number, el: number, fov = 26): Pose => ({ target: [x, y, z], dist, az: deg(az), el: deg(el), fov });
+
+/** Value noise and fractal noise, shared by the sky, the ground and the hills. */
+const NOISE = `
+  float jwHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float jwNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(jwHash(i), jwHash(i + vec2(1.0, 0.0)), f.x), mix(jwHash(i + vec2(0.0, 1.0)), jwHash(i + vec2(1.0, 1.0)), f.x), f.y); }
+  float jwFbm(vec2 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { v += a * jwNoise(p); p = p * 2.03 + 17.0; a *= 0.5; } return v; }`;
 
 /* ---------- shared shader state ---------- */
 
@@ -74,8 +73,8 @@ const shared = {
 
 type Own = { uDim: { value: number }; uCut: { value: number }; uCutOn: { value: number } };
 
-export function bone(instanced = false, tint: string | THREE.Color = BONE): THREE.MeshStandardMaterial & { own: Own } {
-  const m = new THREE.MeshStandardMaterial({ color: instanced ? 0xffffff : tint, roughness: 0.7, metalness: 0, vertexColors: true, envMapIntensity: 0.35, side: THREE.DoubleSide }) as THREE.MeshStandardMaterial & { own: Own };
+export function bone(instanced = false, tint: string | THREE.Color = BONE, map: THREE.Texture | null = null): THREE.MeshStandardMaterial & { own: Own } {
+  const m = new THREE.MeshStandardMaterial({ color: instanced || map ? 0xffffff : tint, map, roughness: map ? 0.82 : 0.7, metalness: 0, vertexColors: true, envMapIntensity: 0.35, side: THREE.DoubleSide }) as THREE.MeshStandardMaterial & { own: Own };
   m.own = { uDim: { value: 0 }, uCut: { value: 99 }, uCutOn: { value: 0 } };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, shared, m.own);
@@ -101,7 +100,7 @@ export function bone(instanced = false, tint: string | THREE.Color = BONE): THRE
         float behind = uSweep - along;
         float trail = behind > 0.0 ? exp(-behind / uTrail) : 0.0;
         float front = exp(-abs(behind) * 26.0);
-        // Contours left by the measuring sweep are drawn into the surface, like ink on plaster.
+        // Contours left by the measuring sweep are drawn into the surface, like ink on a specimen.
         float contour = uLines * isoLine(vW.y * 24.0) * trail;
         diffuseColor.rgb *= 1.0 - contour * 0.4;`)
       .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
@@ -138,6 +137,7 @@ function floorMaterial() {
     uRings: { value: [0, 1].map(() => new THREE.Vector3(0, 0, 0)) },
     uRingAmt: { value: 0 },
     uTime: { value: 0 },
+    uField: { value: 1 },
   };
   // Matte: a ground that reflected the sky would read pale at grazing angles.
   const m = new THREE.MeshLambertMaterial({ color: new THREE.Color("#1a2320") });
@@ -150,7 +150,8 @@ function floorMaterial() {
       .replace("#include <common>", `#include <common>
         varying vec3 vW;
         uniform vec2 uCenter, uFade;
-        uniform float uGrid, uPlotAmt, uDensAmt, uRingAmt, uSweep, uLines, uTime;
+        uniform float uGrid, uPlotAmt, uDensAmt, uRingAmt, uSweep, uLines, uTime, uField;
+        ${NOISE}
         uniform vec4 uPlots[3];
         uniform vec4 uDensBox;
         uniform sampler2D uDens;
@@ -158,6 +159,12 @@ function floorMaterial() {
         uniform vec3 uSweepDir, uInk, uBg, uAmber, uBgS;
         float aa(float d, float w) { return 1.0 - smoothstep(0.0, w, d); }
         float isoLine(float v) { float w = fwidth(v); return 1.0 - smoothstep(0.0, w * 1.3, abs(fract(v - 0.5) - 0.5)); }`)
+      .replace("#include <color_fragment>", `#include <color_fragment>
+        // A field, not a floor: grass in patches, drier ground in places.
+        float gPatch = jwFbm(vW.xz * 0.32), gFine = jwNoise(vW.xz * 9.0), gDry = jwFbm(vW.xz * 0.09 + 7.3);
+        vec3 grass = diffuseColor.rgb * mix(0.62, 1.3, gPatch) * mix(0.9, 1.08, gFine);
+        grass = mix(grass, grass * vec3(1.45, 1.22, 0.72), smoothstep(0.5, 0.78, gDry) * 0.75);
+        diffuseColor.rgb = mix(diffuseColor.rgb, grass, uField);`)
       .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
         vec3 add = vec3(0.0);
         vec2 p = vW.xz;
@@ -217,12 +224,29 @@ export function geometry(url: string) {
       out.setAttribute("position", new THREE.BufferAttribute(arr, 3));
       if (src.attributes.normal) out.setAttribute("normal", src.attributes.normal);
       if (src.attributes.color) out.setAttribute("color", src.attributes.color);
+      if (src.attributes.uv) out.setAttribute("uv", src.attributes.uv);
       if (src.index) out.setIndex(src.index);
       out.computeBoundingSphere();
       out.computeBoundingBox();
       return out;
     });
     geoCache.set(url, p);
+  }
+  return p;
+}
+
+const texCache = new Map<string, Promise<THREE.Texture>>();
+/** An animal's skin. glTF texture coordinates run top-down, so no flip. */
+export function skin(url: string) {
+  let p = texCache.get(url);
+  if (!p) {
+    p = new THREE.TextureLoader().loadAsync(url).then((t) => {
+      t.flipY = false;
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 4;
+      return t;
+    });
+    texCache.set(url, p);
   }
   return p;
 }
@@ -304,10 +328,13 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
   const hemi = new THREE.HemisphereLight(0xc4dce2, 0x3a3222, 0.38);
   S.add(hemi);
 
-  // The sky: a gradient from its colour overhead to the horizon, always around the camera.
-  const skyU = { uTop: { value: new THREE.Vector3() }, uHor: { value: new THREE.Vector3() } };
+  /* The sky, always around the camera: a gradient from overhead to the
+     horizon, a low sun behind the animals (where the rim light comes from)
+     and thin evening cloud lit from below. All values are display colours. */
+  const SUN = new THREE.Vector3(0.62, 0.07, -0.78).normalize();
+  const skyU = { uTop: { value: new THREE.Vector3() }, uHor: { value: new THREE.Vector3() }, uGlow: { value: new THREE.Vector3() }, uSun: { value: SUN }, uCloud: { value: 1 }, uTime: { value: 0 } };
   const sky = new THREE.Mesh(
-    new THREE.SphereGeometry(150, 32, 16),
+    new THREE.SphereGeometry(150, 48, 24),
     new THREE.ShaderMaterial({
       uniforms: skyU,
       side: THREE.BackSide,
@@ -315,15 +342,142 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
       depthTest: false,
       fog: false,
       vertexShader: "varying vec3 vD; void main() { vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-      fragmentShader: "uniform vec3 uTop, uHor; varying vec3 vD; void main() { float t = smoothstep(-0.02, 0.5, vD.y); gl_FragColor = vec4(mix(uHor, uTop, pow(t, 0.6)), 1.0); }",
+      fragmentShader: `uniform vec3 uTop, uHor, uGlow, uSun; uniform float uCloud, uTime; varying vec3 vD;
+        ${NOISE}
+        void main() {
+          vec3 d = normalize(vD);
+          float t = smoothstep(-0.02, 0.5, d.y);
+          vec3 c = mix(uHor, uTop, pow(t, 0.6));
+          float s = max(dot(d, uSun), 0.0);
+          float low = 1.0 - smoothstep(-0.05, 0.4, d.y);
+          c += uGlow * (pow(s, 5.0) * 0.5 + pow(s, 40.0) * 0.55 + pow(s, 900.0) * 0.8) * low;
+          if (d.y > 0.0) {
+            vec2 q = d.xz / (d.y + 0.06);
+            q = q * vec2(0.22, 0.9) + vec2(uTime * 0.006, 0.0);
+            float n = jwFbm(q);
+            float band = smoothstep(0.0, 0.05, d.y) * (1.0 - smoothstep(0.22, 0.55, d.y));
+            float cl = smoothstep(0.5, 0.78, n) * band;
+            vec3 lit = mix(uHor * 1.35 + 0.02, uGlow * 1.1, pow(s, 2.0) * 0.85);
+            c = mix(c, lit, cl * uCloud * 0.6);
+          }
+          gl_FragColor = vec4(c, 1.0);
+        }`,
     }),
   );
   sky.renderOrder = -1;
   sky.frustumCulled = false;
   S.add(sky);
+
+  /* Hills on the horizon, in three ranges that fade into the haze with
+     distance; the middle one carries a line of trees. They stand around
+     whatever the camera looks at, and sink away while the story is on the map. */
+  const hills = new THREE.Group();
+  S.add(hills);
+  const hillMats: THREE.ShaderMaterial[] = [];
+  const RANGES: { r: number; base: number; amp: number; trees: number; seed: number; haze: number }[] = [
+    { r: 120, base: 5, amp: 9, trees: 0, seed: 3, haze: 0.86 },
+    { r: 74, base: 2.2, amp: 5, trees: 1.1, seed: 11, haze: 0.7 },
+    { r: 44, base: 0.6, amp: 2.4, trees: 0.7, seed: 29, haze: 0.52 },
+  ];
+  for (const g of RANGES) {
+    const rr = rng(g.seed), ph = Array.from({ length: 8 }, () => rr() * 6.283);
+    const N = g.trees ? 4096 : 1024;
+    const pos = new Float32Array((N + 1) * 6), top = new Float32Array((N + 1) * 2);
+    for (let i = 0; i <= N; i++) {
+      const a = (i / N) * Math.PI * 2;
+      let h = g.base + g.amp * (0.5 + 0.28 * Math.sin(a * 2 + ph[0]) + 0.16 * Math.sin(a * 5 + ph[1]) + 0.1 * Math.sin(a * 11 + ph[2]) + 0.05 * Math.sin(a * 23 + ph[3]));
+      // A canopy edge: crowns of different sizes, with gaps between groves.
+      if (g.trees) {
+        const grove = Math.max(0, Math.sin(a * 9 + ph[4]) * 0.6 + Math.sin(a * 21 + ph[5]) * 0.5 + 0.35);
+        const crowns = Math.pow(Math.abs(Math.sin(a * 260 + ph[6])), 0.45) * 0.6 + Math.pow(Math.abs(Math.sin(a * 113 + ph[7])), 0.6) * 0.5;
+        h += g.trees * Math.min(1, grove * 1.6) * crowns;
+      }
+      const x = Math.cos(a) * g.r, z = Math.sin(a) * g.r;
+      pos.set([x, -3, z, x, h, z], i * 6);
+      top.set([0, 1], i * 2);
+    }
+    const idx: number[] = [];
+    for (let i = 0; i < N; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("aTop", new THREE.BufferAttribute(top, 1));
+    geo.setIndex(idx);
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uCol: { value: new THREE.Vector3() }, uHaze: { value: new THREE.Vector3() }, uGlow: skyU.uGlow, uSun: skyU.uSun },
+      side: THREE.DoubleSide,
+      fog: false,
+      vertexShader: "attribute float aTop; varying float vT; varying vec3 vP; void main() { vT = aTop; vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+      fragmentShader: `uniform vec3 uCol, uHaze, uGlow, uSun; varying float vT; varying vec3 vP;
+        void main() {
+          // Mist gathers at the foot of each range; the side towards the sun is lit at its edge.
+          vec3 c = mix(uHaze, uCol, smoothstep(0.0, 2.8, vP.y) * smoothstep(-1.0, 0.75, vT));
+          float s = max(dot(normalize(vec3(vP.x, 0.0, vP.z)), normalize(vec3(uSun.x, 0.0, uSun.z))), 0.0);
+          c += uGlow * pow(s, 8.0) * 0.12 * vT;
+          gl_FragColor = vec4(c, 1.0);
+        }`,
+    });
+    hillMats.push(mat);
+    const m = new THREE.Mesh(geo, mat);
+    m.frustumCulled = false;
+    m.renderOrder = -1;
+    m.userData.haze = g.haze;
+    hills.add(m);
+  }
+
+  /* Grass around the collection: thin blades in clumps, moving in the evening air. */
+  const grassU = { uTime: { value: 0 }, uGround: { value: new THREE.Color() }, uGrow: { value: 1 } };
+  const grass = (() => {
+    const rr = rng(41), CL = 9000, PER = 6;
+    const pos = new Float32Array(CL * PER * 9), tip = new Float32Array(CL * PER * 3), tone = new Float32Array(CL * PER * 3);
+    let k = 0;
+    for (let c = 0; c < CL; c++) {
+      // Denser around the animals, thinning towards the edge of the light.
+      const ang = rr() * Math.PI * 2, rad = Math.pow(rr(), 0.6) * 11;
+      const cx = 0.2 + Math.cos(ang) * rad * 1.2, cz = -1.4 + Math.sin(ang) * rad;
+      // Thinner towards the edge of the light and towards the camera, never in a line.
+      const tn = rr(), edge = (1 - Math.pow(rad / 11, 3)) * Math.min(1, Math.max(0, (3.8 - cz) / 3));
+      if (edge <= 0.02) { for (let b = 0; b < PER; b++) rr(); continue; }
+      for (let b = 0; b < PER; b++) {
+        const bx = cx + (rr() - 0.5) * 0.1, bz = cz + (rr() - 0.5) * 0.1;
+        const h = (0.03 + rr() * rr() * 0.1) * edge, w = 0.0025 + rr() * 0.0035, yaw = rr() * Math.PI, lean = (rr() - 0.5) * 0.05;
+        const dx = Math.cos(yaw) * w, dz = Math.sin(yaw) * w;
+        pos.set([bx - dx, 0, bz - dz, bx + dx, 0, bz + dz, bx + lean * Math.sin(yaw + 1.6), h, bz + lean * Math.cos(yaw + 1.6)], k * 9);
+        tip.set([0, 0, 1], k * 3);
+        tone.set([tn, tn, tn], k * 3);
+        k++;
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("aTip", new THREE.BufferAttribute(tip, 1));
+    geo.setAttribute("aTone", new THREE.BufferAttribute(tone, 1));
+    geo.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(pos.length).map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
+    const mat = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
+    mat.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, grassU);
+      sh.vertexShader = sh.vertexShader
+        .replace("#include <common>", "#include <common>\nattribute float aTip, aTone; uniform float uTime, uGrow; varying float vTip, vTone;")
+        .replace("#include <begin_vertex>", `#include <begin_vertex>
+          vTip = aTip; vTone = aTone;
+          transformed.y *= uGrow;
+          float sway = sin(uTime * 1.1 + position.x * 0.9 + position.z * 0.6) + 0.5 * sin(uTime * 2.3 + position.x * 2.1);
+          transformed.xz += aTip * vec2(sway * 0.018, sway * 0.008) * uGrow;`);
+      sh.fragmentShader = sh.fragmentShader
+        .replace("#include <common>", "#include <common>\nuniform vec3 uGround; varying float vTip, vTone;")
+        .replace("#include <color_fragment>", `#include <color_fragment>
+          vec3 base = uGround * mix(0.8, 0.95, vTone);
+          vec3 top = uGround * mix(1.25, 1.6, vTone) * vec3(1.05, 1.04, 0.84);
+          diffuseColor.rgb = mix(base, top, vTip);`);
+    };
+    const m = new THREE.Mesh(geo, mat);
+    m.receiveShadow = true;
+    m.frustumCulled = false;
+    return m;
+  })();
+  S.add(grass);
   const host = canvas.closest<HTMLElement>(".sx-world");
   const cA = new THREE.Color(), cB = new THREE.Color();
-  const env = { sky: new THREE.Color(), hor: new THREE.Color(), floor: new THREE.Color() };
+  const env = { sky: new THREE.Color(), hor: new THREE.Color(), floor: new THREE.Color(), glow: new THREE.Color() };
   let envKey = "";
   /** Blends two landscapes; colours stay in display values. */
   const raw = (h: string, c: THREE.Color) => c.setRGB(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255, THREE.LinearSRGBColorSpace);
@@ -331,6 +485,7 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
     env.sky.copy(raw(a.sky, cA)).lerp(raw(b.sky, cB), t);
     env.hor.copy(raw(a.hor, cA)).lerp(raw(b.hor, cB), t);
     env.floor.copy(raw(a.floor, cA)).lerp(raw(b.floor, cB), t);
+    env.glow.copy(raw(a.glow, cA)).lerp(raw(b.glow, cB), t);
   };
   const css = (c: THREE.Color) => `${Math.round(c.r * 255)} ${Math.round(c.g * 255)} ${Math.round(c.b * 255)}`;
 
@@ -346,8 +501,8 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
   const heroMeshes = new Map<Species, THREE.Mesh & { material: ReturnType<typeof bone> }>();
   const mount = new THREE.Group();
   const load = HERO.map(async ([sp, x, z, yaw, lift]) => {
-    const g = await geometry(MODELS[sp].url);
-    const mesh = new THREE.Mesh(g, bone(false, TINT[sp])) as THREE.Mesh & { material: ReturnType<typeof bone> };
+    const [g, t] = await Promise.all([geometry(MODELS[sp].url), skin(MODELS[sp].tex)]);
+    const mesh = new THREE.Mesh(g, bone(false, BONE, t)) as THREE.Mesh & { material: ReturnType<typeof bone> };
     mesh.position.set(x, lift, z);
     mesh.rotation.y = deg(yaw);
     mesh.castShadow = true;
@@ -371,6 +526,7 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
   const herdGroup = new THREE.Group();
   S.add(herdGroup);
   const herdMat = bone(true);
+  void skin(MODELS.cow.tex).then((t) => { herdMat.map = t; herdMat.roughness = 0.82; herdMat.needsUpdate = true; });
   const rand = rng(7);
   const herdPos: { x: number; z: number; yaw: number; farm: number; delay: number }[] = [];
   FARMS.forEach((f, fi) => {
@@ -463,10 +619,10 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
   apps.add(plinth, rod, ring);
   const appMeshes: (THREE.Mesh & { material: ReturnType<typeof bone> })[] = [];
   const crowds: THREE.InstancedMesh[] = [];
-  const crowdMat = bone(true);
+  const crowdMats: ReturnType<typeof bone>[] = [];
   const appLoad = APPS.map(async (a, i) => {
-    const g = await geometry(MODELS[a.species].url);
-    const mesh = new THREE.Mesh(g, bone(false, TINT[a.species])) as THREE.Mesh & { material: ReturnType<typeof bone> };
+    const [g, t] = await Promise.all([geometry(MODELS[a.species].url), skin(MODELS[a.species].tex)]);
+    const mesh = new THREE.Mesh(g, bone(false, BONE, t)) as THREE.Mesh & { material: ReturnType<typeof bone> };
     mesh.castShadow = true;
     mesh.visible = false;
     apps.add(mesh);
@@ -475,6 +631,8 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
     if (lo) {
       const lg = await geometry(lo);
       const n = a.species === "hen" ? 60 : a.species === "carp" ? 40 : 24;
+      const crowdMat = bone(true, BONE, t);
+      crowdMats[i] = crowdMat;
       const im = new THREE.InstancedMesh(lg, crowdMat, n);
       const r2 = rng(11 + i), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(1, 1, 1);
       const len = a.species === "hen" ? 0.45 : a.species === "carp" ? 0.35 : a.species === "cow" ? 2.4 : 1.1;
@@ -484,7 +642,7 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
         q.setFromEuler(new THREE.Euler(0, a.species === "carp" ? ang + Math.PI / 2 : r2() * 6.3, 0));
         m4.compose(new THREE.Vector3(Math.cos(ang) * rad, y, -Math.abs(Math.sin(ang) * rad) - 2), q, sc);
         im.setMatrixAt(k, m4);
-        const coats = COATS[a.species] ?? [TINT[a.species]];
+        const coats = COATS[a.species] ?? ["#ffffff"];
         im.setColorAt(k, new THREE.Color(coats[Math.floor(r2() * coats.length)]));
       }
       im.castShadow = true;
@@ -631,7 +789,7 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
         m.material.own.uDim.value = 1 - ramp(u, T.apps - 0.5, T.apps - 0.1);
       });
       crowds.forEach((c, i) => { if (c) c.visible = i === show; });
-      crowdMat.own.uDim.value = 0.55 + 0.45 * (1 - swap);
+      crowdMats.forEach((c) => { if (c) c.own.uDim.value = 0.55 + 0.45 * (1 - swap); });
       plinthMat.own.uDim.value = 1 - 0.7 * ramp(u, T.apps - 0.5, T.apps - 0.1);
     }
 
@@ -639,7 +797,7 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
     const pose = poseAt(u);
     floor.u.uCenter.value.set(pose.target[0], pose.target[2]);
     const wide = u > T.connect - 0.8 && u < T.apps - 0.5;
-    floor.u.uFade.value.set(wide ? 13 * K : 6.5, wide ? 30 * K : 17);
+    floor.u.uFade.value.set(wide ? 13 * K : 9, wide ? 30 * K : 34);
     key.target.position.set(pose.target[0], 0, pose.target[2]);
     rim.position.set(pose.target[0] + 5, 3.5, pose.target[2] - 7);
     const sh = key.shadow.camera, ext = Math.max(8, pose.dist * 0.75);
@@ -661,6 +819,23 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
     floor.m.color.setRGB(env.floor.r, env.floor.g, env.floor.b, THREE.SRGBColorSpace);
     const ek = css(env.sky) + "|" + css(env.hor);
     if (host && ek !== envKey) { envKey = ek; host.style.setProperty("--env", css(env.sky)); host.style.setProperty("--env-h", css(env.hor)); }
+    skyU.uGlow.value.set(env.glow.r, env.glow.g, env.glow.b);
+    skyU.uTime.value = clock;
+    // The field (patchy grass, hills, a low sun) gives way to the map and comes back for the applications.
+    const field = 1 - band(u, T.connect - 0.9, T.connect - 0.3, T.apps - 0.6, T.apps - 0.1);
+    floor.u.uField.value = field;
+    hills.visible = field > 0.01;
+    hills.position.set(pose.target[0], -(1 - field) * 20, pose.target[2]);
+    hillMats.forEach((m, i) => {
+      const hz = RANGES[i].haze;
+      m.uniforms.uCol.value.set(env.floor.r * 0.72 + (env.hor.r - env.floor.r * 0.72) * hz, env.floor.g * 0.72 + (env.hor.g - env.floor.g * 0.72) * hz, env.floor.b * 0.78 + (env.hor.b - env.floor.b * 0.78) * hz);
+      m.uniforms.uHaze.value.set(env.hor.r, env.hor.g, env.hor.b);
+    });
+    const growG = 1 - ramp(u, T.connect - 0.9, T.connect - 0.35);
+    grassU.uGrow.value = growG;
+    grassU.uTime.value = clock;
+    grassU.uGround.value.setRGB(env.floor.r, env.floor.g, env.floor.b, THREE.SRGBColorSpace);
+    grass.visible = growG > 0.002;
     const fog = S.fog as THREE.Fog;
     fog.color.setRGB(env.hor.r, env.hor.g, env.hor.b, THREE.LinearSRGBColorSpace);
     fog.near = pose.dist * 0.95; fog.far = pose.dist * 3.4;
