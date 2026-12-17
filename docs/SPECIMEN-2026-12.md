@@ -18,14 +18,22 @@ acting on them.
 
 ## Visual language
 
-- One material for every animal: a bone-white cast, lit like a museum
-  object. The species differ, the treatment does not, so the collection
-  reads as one body of work rather than an asset pack. Ambient occlusion is
-  baked into each model at build time, so the shading costs nothing at run
-  time.
-- Deep mineral ground (basalt green-black) for the 3D chapters; mist for the
-  editorial chapters. The page "lights up" when it moves from the
-  collection to the product.
+- Colour pass (17 December 2026), after the owner found the white casts on
+  a near-black ground bland. Every animal keeps one shared material, now
+  tinted with a natural, muted coat as most often seen in India (Gir red
+  cattle, tawny pariah dog, chital, desi hen, bronze carp); herds and
+  crowds mix several coats per instance. `TINT` and `COATS` in `world.ts`.
+  Ambient occlusion is still baked into each model.
+- The 3D chapters stand in a landscape, not a void: a sky gradient, its
+  horizon and a matte ground (Lambert, so it never reads pale at grazing
+  angles). A green field at dusk for the opening, a teal map for connect,
+  analyse and act, and one landscape per application: pasture, straw, pond,
+  terracotta street, dry hills, forest. The world sets `--env` and
+  `--env-h` on the section so the reading shade behind the words follows.
+- Below the 3D chapters: petrol blue for the product, sandstone for the
+  first application, and the closing lineup on a field at dusk
+  (`public/specimen/drawer*.webp`, rendered from the same models and
+  lights), fading into the deep green footer.
 - Data is drawn as instrument marks: hairline contours, section lines,
   callouts and ticks in glacier blue; amber only for a finding that needs
   attention. No glows, no particles.
