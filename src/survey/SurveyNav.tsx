@@ -125,6 +125,7 @@ export function SurveyNav({ night = false }: { night?: boolean } = {}) {
           </div>
         </div>
       </div>
+      <div className="sy-scrim" aria-hidden="true" />
       <div id="sy-sheet" className="sy-sheet" aria-hidden={!sheet} inert={sheet ? undefined : true}>
         <nav aria-label="Site, on a phone">
           {ORDER.map((x) => isMenu(x) ? (

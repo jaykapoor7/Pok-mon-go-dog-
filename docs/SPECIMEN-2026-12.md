@@ -140,6 +140,27 @@ skin of 50-190 KB.
 - The nav link for disease prevention now points to the homepage
   walkthrough (`/#how`); the old `#outbreak` anchor no longer exists.
 
+## Small movements (17 December 2026)
+
+Studied from vasudevawater.com (recorded frame by frame; patterns only,
+no code or assets copied) and applied where they explain something:
+
+- Loading: a hairline progress bar and percent, counting real model and
+  texture loads, until the stage is live.
+- Hero: the grass parts and brightens under the pointer (mouse only; off
+  with reduced motion and once the story leaves the field).
+- Next scene: a circle at the stage edge whose ring shows progress
+  through the story; hover names the next stop; click scrolls to it.
+- Captions: each scene says what is shown and that it is an example or
+  illustrative.
+- Headings rise word by word as they enter, with a quieter second
+  sentence; static under reduced motion or when already on screen.
+- Product tour: a magnifier lens over the screenshot (mouse only).
+- Buttons: one slow light sweep on hover.
+- Navigation: menus open with a wipe and dim the page behind.
+- Field partners: a slow left-to-right strip that pauses on hover or
+  focus; a static list under reduced motion.
+
 ## Verification
 
 - TypeScript and ESLint clean. Production build passes.

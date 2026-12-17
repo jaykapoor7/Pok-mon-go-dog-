@@ -9,6 +9,7 @@
 import Link from "next/link";
 import { STORIES, fieldPartnerStrip } from "@/sp3/customers";
 import { Phones } from "@/survey/FieldSheet";
+import { Rise } from "./Rise";
 
 const n = (v: number) => v.toLocaleString("en-IN");
 
@@ -25,8 +26,7 @@ export function Evidence() {
     <section className="sx-ev" id="evidence" aria-labelledby="sx-ev-h">
       <div className="sx-ev-in">
         <div className="sx-ev-head">
-          <p className="sx-ev-first">First application</p>
-          <h2 id="sx-ev-h">Canine health and rabies prevention in India.</h2>
+          <Rise id="sx-ev-h" text="Canine health and rabies prevention in India." after="Our first application." />
           <p className="sx-ev-lede">Animal welfare organisations run vaccination, sterilisation and rescue on Junewell. Every programme adds connected records of individual animals, their care and their places: the baseline for measuring coverage and outcomes over time.</p>
         </div>
         <dl className="sx-ev-figs">
@@ -49,15 +49,19 @@ export function Evidence() {
         </div>
         <div className="sx-ev-partners" aria-labelledby="sx-ev-p">
           <h3 id="sx-ev-p">Field partners</h3>
-          <ul>
-            {partners.map((p) => (
-              <li key={p.name}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {p.logo ? <img src={p.logo} alt="" loading="lazy" decoding="async" /> : <i aria-hidden="true">{p.name.split(" ").filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join("")}</i>}
-                <span><b>{p.name}</b><small>{p.city}</small></span>
-              </li>
+          <div className="sx-mq">
+            {[0, 1].map((copy) => (
+              <ul key={copy} aria-hidden={copy === 1 ? true : undefined}>
+                {partners.map((p) => (
+                  <li key={p.name}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {p.logo ? <img src={p.logo} alt="" loading="lazy" decoding="async" /> : <i aria-hidden="true">{p.name.split(" ").filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join("")}</i>}
+                    <span><b>{p.name}</b><small>{p.city}</small></span>
+                  </li>
+                ))}
+              </ul>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -83,7 +87,7 @@ export function Close() {
         <figcaption>At true relative scale.</figcaption>
       </figure>
       <div className="sx-close-in">
-        <h2 id="sx-close-h">A better understanding of life starts with the records that describe it.</h2>
+        <Rise id="sx-close-h" text="A better understanding of life starts with the records that describe it." />
         <p className="sx-close-lede">Junewell connects an institution&apos;s records, applies models chosen for its question, and runs the programme that follows, with every source and decision kept.</p>
         <dl className="sx-who">
           {WHO.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{v}</dd></div>))}

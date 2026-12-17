@@ -69,6 +69,8 @@ const shared = {
   /* Colours mixed after tone mapping are in display space. */
   uBgS: { value: new THREE.Vector3(0x0d / 255, 0x13 / 255, 0x11 / 255) },
   uInkS: { value: new THREE.Vector3(0x8c / 255, 0xcf / 255, 0xe0 / 255) },
+  /** The pointer on the ground: x, z and how strongly it parts the grass. */
+  uPtr: { value: new THREE.Vector3(0, 0, 0) },
 };
 
 type Own = { uDim: { value: number }; uCut: { value: number }; uCutOn: { value: number } };
@@ -151,6 +153,7 @@ function floorMaterial() {
         varying vec3 vW;
         uniform vec2 uCenter, uFade;
         uniform float uGrid, uPlotAmt, uDensAmt, uRingAmt, uSweep, uLines, uTime, uField;
+        uniform vec3 uPtr;
         ${NOISE}
         uniform vec4 uPlots[3];
         uniform vec4 uDensBox;
@@ -164,7 +167,9 @@ function floorMaterial() {
         float gPatch = jwFbm(vW.xz * 0.32), gFine = jwNoise(vW.xz * 9.0), gDry = jwFbm(vW.xz * 0.09 + 7.3);
         vec3 grass = diffuseColor.rgb * mix(0.62, 1.3, gPatch) * mix(0.9, 1.08, gFine);
         grass = mix(grass, grass * vec3(1.45, 1.22, 0.72), smoothstep(0.5, 0.78, gDry) * 0.75);
-        diffuseColor.rgb = mix(diffuseColor.rgb, grass, uField);`)
+        diffuseColor.rgb = mix(diffuseColor.rgb, grass, uField);
+        // Where the pointer rests, the field catches a little more of the low sun.
+        diffuseColor.rgb *= 1.0 + uPtr.z * uField * 0.3 * smoothstep(1.2, 0.0, length(vW.xz - uPtr.xy));`)
       .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
         vec3 add = vec3(0.0);
         vec2 p = vW.xz;
@@ -289,13 +294,15 @@ export type Anchors = Record<string, THREE.Vector3>;
 
 export type World = {
   setU: (u: number) => void;
+  /** Pointer in normalised device coordinates over the canvas, or null when it leaves. */
+  setPointer: (x: number | null, y?: number) => void;
   setApp: (i: number) => void;
   resize: () => void;
   dispose: () => void;
   ready: Promise<void>;
 };
 
-export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLElement; narrow: boolean; reduce: boolean; onFirstFrame: () => void }): Promise<World> {
+export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLElement; narrow: boolean; reduce: boolean; onFirstFrame: () => void; onProgress?: (p: number) => void }): Promise<World> {
   const { canvas, layer } = opts;
   let narrow = opts.narrow;
   const stage = new Stage(canvas, { maxDpr: narrow ? 2 : 1.75 });
@@ -454,14 +461,19 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
     geo.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(pos.length).map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
     const mat = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
     mat.onBeforeCompile = (sh) => {
-      Object.assign(sh.uniforms, grassU);
+      Object.assign(sh.uniforms, grassU, { uPtr: shared.uPtr });
       sh.vertexShader = sh.vertexShader
-        .replace("#include <common>", "#include <common>\nattribute float aTip, aTone; uniform float uTime, uGrow; varying float vTip, vTone;")
+        .replace("#include <common>", "#include <common>\nattribute float aTip, aTone; uniform float uTime, uGrow; uniform vec3 uPtr; varying float vTip, vTone;")
         .replace("#include <begin_vertex>", `#include <begin_vertex>
           vTip = aTip; vTone = aTone;
           transformed.y *= uGrow;
           float sway = sin(uTime * 1.1 + position.x * 0.9 + position.z * 0.6) + 0.5 * sin(uTime * 2.3 + position.x * 2.1);
-          transformed.xz += aTip * vec2(sway * 0.018, sway * 0.008) * uGrow;`);
+          transformed.xz += aTip * vec2(sway * 0.018, sway * 0.008) * uGrow;
+          // The pointer parts the grass: blades near it lean away and bow.
+          vec2 away = position.xz - uPtr.xy;
+          float near = uPtr.z * aTip * smoothstep(0.95, 0.0, length(away));
+          transformed.xz += normalize(away + vec2(1e-4)) * near * 0.11;
+          transformed.y -= near * 0.05;`);
       sh.fragmentShader = sh.fragmentShader
         .replace("#include <common>", "#include <common>\nuniform vec3 uGround; varying float vTip, vTone;")
         .replace("#include <color_fragment>", `#include <color_fragment>
@@ -500,8 +512,10 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
   S.add(hero);
   const heroMeshes = new Map<Species, THREE.Mesh & { material: ReturnType<typeof bone> }>();
   const mount = new THREE.Group();
+  let loaded = 0;
+  const tick = () => { loaded++; opts.onProgress?.(loaded / (HERO.length * 2)); };
   const load = HERO.map(async ([sp, x, z, yaw, lift]) => {
-    const [g, t] = await Promise.all([geometry(MODELS[sp].url), skin(MODELS[sp].tex)]);
+    const [g, t] = await Promise.all([geometry(MODELS[sp].url).then((v) => { tick(); return v; }), skin(MODELS[sp].tex).then((v) => { tick(); return v; })]);
     const mesh = new THREE.Mesh(g, bone(false, BONE, t)) as THREE.Mesh & { material: ReturnType<typeof bone> };
     mesh.position.set(x, lift, z);
     mesh.rotation.y = deg(yaw);
@@ -706,11 +720,31 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
 
   /* ----- state ----- */
   let u = 0, app = -1, clock = 0, first = true;
+
+  /* The pointer, found on the field. It follows the cursor a little behind,
+     parts the grass while it moves and lets it spring back when it rests. */
+  const ray = new THREE.Raycaster(), fieldPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), ndc = new THREE.Vector2(), hit = new THREE.Vector3();
+  const ptr = { on: false, x: 0, z: 0, tx: 0, tz: 0, s: 0, push: 0 };
+  const setPointer = (x: number | null, y = 0) => {
+    if (x === null || opts.reduce) { ptr.on = false; return; }
+    ndc.set(x, y);
+    ray.setFromCamera(ndc, stage.camera);
+    if (!ray.ray.intersectPlane(fieldPlane, hit) || hit.distanceTo(stage.camera.position) > 30) { ptr.on = false; return; }
+    if (!ptr.on) { ptr.x = hit.x; ptr.z = hit.z; }
+    ptr.push = Math.min(1, ptr.push + Math.hypot(hit.x - ptr.tx, hit.z - ptr.tz) * 2.5);
+    ptr.tx = hit.x; ptr.tz = hit.z; ptr.on = true;
+  };
   const v3 = new THREE.Vector3();
   const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), s3 = new THREE.Vector3();
 
   const apply = (dt: number) => {
     clock += dt;
+    const fol = 1 - Math.exp(-dt * 8);
+    ptr.x += (ptr.tx - ptr.x) * fol; ptr.z += (ptr.tz - ptr.z) * fol;
+    ptr.push *= Math.exp(-dt * 1.1);
+    const wantS = (ptr.on ? 0.3 + 0.7 * ptr.push : 0) * (1 - ramp(u, 0.1, 0.55));
+    ptr.s += (wantS - ptr.s) * (1 - Math.exp(-dt * 5));
+    shared.uPtr.value.set(ptr.x, ptr.z, ptr.s);
     // Opening sweep runs on a clock; from the observe step it follows the scroll.
     const heroSweep = opts.reduce ? -99 : -6 + ((clock * 1.25) % 15);
     const obsSweep = -3.2 + 6.4 * ramp(u, T.observe - 0.55, T.observe + 0.1);
@@ -885,6 +919,7 @@ export async function startWorld(opts: { canvas: HTMLCanvasElement; layer: HTMLE
   return {
     ready,
     setU: (x) => { u = x; },
+    setPointer,
     setApp: (i) => { app = i; },
     resize: () => { narrow = window.matchMedia("(max-width: 759px), (orientation: portrait) and (max-width: 1099px)").matches; stage.resize(); },
     dispose: () => { io.disconnect(); stage.dispose(); },

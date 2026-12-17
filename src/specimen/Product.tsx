@@ -6,8 +6,9 @@
    view closes in on the part of the screen that does the work. Choosing a
    step scrolls to it. */
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { clamp, ease, ramp } from "./timeline";
+import { Rise } from "./Rise";
 
 type Rect = [number, number, number, number];
 type Shot = { key: string; title: string; text: string; focus: Rect[]; alt: string };
@@ -34,6 +35,25 @@ function frameOn(r: Rect, max: number) {
 export function Product() {
   const root = useRef<HTMLElement>(null);
   const [i, setI] = useState(0);
+  const lens = useRef<HTMLDivElement>(null);
+
+  /* A lens follows the pointer over the screen and shows it closer, so the
+     small print of the product can be read. Mouse only. */
+  const look = (e: PointerEvent<HTMLDivElement>) => {
+    const L = lens.current;
+    if (!L || e.pointerType !== "mouse") return;
+    const img = e.currentTarget.querySelector<HTMLImageElement>("img.is-on");
+    if (!img) return;
+    const win = e.currentTarget.getBoundingClientRect(), r = img.getBoundingClientRect();
+    const Z = 2.2, size = L.offsetWidth;
+    const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    L.style.setProperty("--lx", `${e.clientX - win.left}px`);
+    L.style.setProperty("--ly", `${e.clientY - win.top}px`);
+    L.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+    L.style.backgroundSize = `${r.width * Z}px ${r.height * Z}px`;
+    L.style.backgroundPosition = `${size / 2 - fx * r.width * Z}px ${size / 2 - fy * r.height * Z}px`;
+    L.classList.add("is-on");
+  };
 
   useEffect(() => {
     const el = root.current!;
@@ -76,11 +96,11 @@ export function Product() {
   };
 
   return (
-    <section ref={root} className="sx-pd" style={{ ["--n" as string]: SHOTS.length, ["--step" as string]: STEP } as CSSProperties} aria-labelledby="sx-pd-h">
+    <section ref={root} id="product" className="sx-pd" style={{ ["--n" as string]: SHOTS.length, ["--step" as string]: STEP } as CSSProperties} aria-labelledby="sx-pd-h">
       <div className="sx-pd-pin">
         <div className="sx-pd-l">
-          <h2 id="sx-pd-h">The product at work.</h2>
-          <p className="sx-pd-lede">Junewell as it runs today for canine health and rabies prevention: one city programme, from the clinic to the laboratory to the street.</p>
+          <Rise id="sx-pd-h" text="The product at work." after="One city programme, end to end." />
+          <p className="sx-pd-lede">Junewell as it runs today for canine health and rabies prevention, from the clinic to the laboratory to the street.</p>
           <ul className="sx-pd-steps">
             {SHOTS.map((s, k) => (
               <li key={s.key} className={k === i ? "is-on" : undefined}>
@@ -93,11 +113,12 @@ export function Product() {
           </ul>
         </div>
         <figure className="sx-pd-frame">
-          <div className="sx-pd-win">
+          <div className="sx-pd-win" onPointerMove={look} onPointerLeave={() => lens.current?.classList.remove("is-on")}>
             {SHOTS.map((s, k) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img key={s.key} className={k === i ? "is-on" : undefined} src={`/specimen/product/${s.key}-1440.webp`} srcSet={`/specimen/product/${s.key}-1440.webp 1440w, /specimen/product/${s.key}.webp 2880w`} sizes="(max-width: 759px) 200vw, 66vw" alt={s.alt} aria-hidden={k !== i} loading="lazy" decoding="async" width={1440} height={900} />
             ))}
+            <div className="sx-lens" ref={lens} aria-hidden="true" />
           </div>
           <figcaption>Screens from the demonstration site. The programme and every record shown are invented.</figcaption>
         </figure>

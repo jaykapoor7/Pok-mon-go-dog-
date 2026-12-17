@@ -17,10 +17,13 @@
   --sx-sans: var(--sy-font-sans), "Helvetica Neue", Arial, system-ui, sans-serif;
   --sx-num: var(--sy-font-mono), ui-monospace, Menlo, monospace;
   --sx-gut: clamp(20px, 4.4vw, 64px);
+  --sx-ease: cubic-bezier(0.2, 0.7, 0.1, 1);
   background: var(--sx-bg);
   color: var(--sx-bone);
   font-family: var(--sx-sans);
 }
+/* Holds whichever order the stylesheets arrive in. */
+.sy.sx { color: var(--sx-bone); background: var(--sx-bg); }
 .sx > main { margin-top: calc(-1 * var(--sy-nav-h, 68px)); }
 .sx ::selection { background: rgba(140, 207, 224, 0.3); }
 
@@ -84,9 +87,10 @@
 }
 .sx-note {
   position: absolute;
-  right: var(--sx-gut);
-  bottom: 22px;
+  left: var(--sx-gut);
+  bottom: 30px;
   z-index: 2;
+  max-width: calc(100% - 2 * var(--sx-gut) - 220px);
   margin: 0;
   font-size: 12.5px;
   color: var(--sx-bone-3);
@@ -376,7 +380,7 @@
   .sx-call span { padding: 5px 8px 6px; }
   .sx-call b { font-size: 12px; }
   .sx-call small { display: none; }
-  .sx-note { bottom: auto; top: calc(var(--sy-nav-h, 68px) + 10px); }
+  .sx-note { bottom: auto; top: calc(var(--sy-nav-h, 68px) + 14px); max-width: calc(100% - 2 * var(--sx-gut) - 60px); text-shadow: 0 1px 10px rgb(var(--env) / 0.95), 0 0 3px rgb(var(--env) / 0.8); }
 
   .sx-apps {
     grid-template-columns: minmax(0, 1fr);
@@ -527,7 +531,6 @@
 }
 .sx-ev-in { max-width: 1240px; margin: 0 auto; }
 .sx-ev-head { max-width: 760px; }
-.sx-ev-first { margin: 0 0 14px; font-size: 15px; font-weight: 500; color: var(--ev-acc); }
 .sx-ev h2 { margin: 0; font: 500 clamp(34px, 4.2vw, 60px)/1.02 var(--sx-sans); letter-spacing: -0.04em; text-wrap: balance; }
 .sx-ev-lede { margin: 22px 0 0; max-width: 36em; font-size: 18px; line-height: 1.5; color: var(--ev-ink-2); }
 .sx-ev-figs {
@@ -647,3 +650,107 @@
 /* footer on the mineral ground */
 .sx .sy-foot { background: var(--sx-bg-2); }
 .sx .sy-foot-art::after { background: linear-gradient(180deg, var(--sx-bg-2) 0%, transparent 34%, transparent 70%, var(--sx-bg-2) 100%); }
+
+/* ── Small movements ────────────────────────────────────────────────
+   Studied from vasudevawater.com and made our own: a hairline that loads the
+   field, a ring that shows how far through the story you are and takes you
+   to the next scene, headings that rise word by word, a lens over the
+   product, light passing across a button, partners that keep moving. None
+   of it runs under reduced motion. */
+
+/* Loading: a hairline across the foot of the opening, filled as the animals arrive. */
+.sx-load { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 26px; pointer-events: none; }
+.sx-load i { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--sx-bone); opacity: 0.6; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform 0.35s linear; }
+.sx-load span { position: absolute; right: var(--sx-gut); bottom: 9px; font: 400 11.5px/1 var(--sx-num); color: var(--sx-bone-3); font-variant-numeric: tabular-nums; }
+
+/* Next scene: progress as a ring, the next stop on hover. */
+.sx-next {
+  position: absolute;
+  right: var(--sx-gut);
+  bottom: 22px;
+  z-index: 3;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sx-bone);
+  cursor: pointer;
+  transition: opacity 0.5s var(--sx-ease), transform 0.7s var(--sx-ease);
+}
+.sx-next.is-off { opacity: 0; transform: translateY(14px); pointer-events: none; }
+.sx-next svg { width: 56px; height: 56px; flex: none; border-radius: 50%; background: rgb(var(--env) / 0.42); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); overflow: visible; transition: background-color 0.3s; }
+.sx-next:hover svg { background: rgb(var(--env) / 0.7); }
+.sx-next circle { fill: none; stroke-width: 1; }
+.sx-next .tr { stroke: rgba(235, 229, 218, 0.24); }
+.sx-next .pr { stroke: var(--sx-bone); stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--prog, 0)); transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 0.2s linear; }
+.sx-next path { fill: none; stroke: var(--sx-bone); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.5s var(--sx-ease); }
+.sx-next:hover path, .sx-next:focus-visible path { transform: translateY(3px); }
+.sx-next .lb { padding: 8px 12px; border-radius: 3px; background: rgb(var(--env) / 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font: 500 13px/1 var(--sx-sans); white-space: nowrap; opacity: 0; transform: translateX(8px); transition: opacity 0.3s, transform 0.5s var(--sx-ease); }
+.sx-next:hover .lb, .sx-next:focus-visible .lb { opacity: 1; transform: none; }
+.sx .sx-next:focus-visible { outline: none; }
+.sx-next:focus-visible svg { outline: 2px solid var(--sx-ink); outline-offset: 3px; }
+
+/* Headings rise word by word from behind their line; a second sentence stays quieter. */
+.sx-w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.04em 0.1em 0; margin: 0 -0.04em -0.1em 0; }
+.sx-w > span { display: inline-block; }
+.sx-w.is-quiet { color: var(--quiet, var(--sx-bone-3)); }
+.sx-ev { --quiet: var(--ev-ink-2); }
+.sx-rise.is-armed .sx-w > span { transform: translateY(110%); transition: transform 1.1s var(--sx-ease) calc(var(--i) * 42ms); }
+.sx-rise.is-armed.is-in .sx-w > span { transform: none; }
+.sx-rise.is-armed + .sx-fade { opacity: 0; transform: translateY(14px); transition: opacity 0.9s var(--sx-ease) 0.28s, transform 1s var(--sx-ease) 0.28s; }
+.sx-rise.is-armed.is-in + .sx-fade { opacity: 1; transform: none; }
+
+/* A lens over the product screen, to read its small print. */
+.sx-lens {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: 172px;
+  height: 172px;
+  margin: -86px 0 0 -86px;
+  border-radius: 50%;
+  pointer-events: none;
+  background-color: #fff;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.75), 0 22px 44px -14px rgba(0, 0, 0, 0.6);
+  translate: var(--lx, 0) var(--ly, 0);
+  scale: 0.55;
+  opacity: 0;
+  transition: opacity 0.25s, scale 0.35s var(--sx-ease);
+}
+.sx-lens.is-on { opacity: 1; scale: 1; }
+.sx-pd-win:has(.sx-lens.is-on) { cursor: none; }
+@media (hover: none) { .sx-lens { display: none; } }
+@media (max-width: 759px), (orientation: portrait) and (max-width: 1099px) {
+  .sx-next { bottom: auto; top: calc(var(--sy-nav-h, 68px) + 2px); }
+  .sx-next svg { width: 44px; height: 44px; }
+  .sx-next .lb { display: none; }
+}
+
+/* Light passes across a button when it is pointed at, and once across the first one. */
+.sx-btn { position: relative; overflow: hidden; isolation: isolate; }
+.sx-btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 44%; background: linear-gradient(100deg, transparent, rgba(140, 207, 224, 0.55), transparent); transform: skewX(-18deg); opacity: 0; pointer-events: none; }
+.sx-btn.is-quiet::after { background: linear-gradient(100deg, transparent, rgba(235, 229, 218, 0.2), transparent); }
+.sx-btn:hover::after { animation: sxShine 1.1s var(--sx-ease) both; }
+.sx-hero .sx-btn:first-child::after { animation: sxShine 1.5s var(--sx-ease) 2.4s both; }
+.sx-hero .sx-btn:first-child:hover::after { animation: sxShine 1.1s var(--sx-ease) both; }
+@keyframes sxShine { 0% { left: -60%; opacity: 0; } 20% { opacity: 1; } 100% { left: 125%; opacity: 0; } }
+
+/* Partners keep moving, left to right, and stop when pointed at. */
+.sx-ev-partners .sx-mq { display: flex; overflow: hidden; border-block: 1px solid var(--ev-line); -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.sx-ev-partners .sx-mq ul { display: flex; flex: none; border: 0; animation: sxMq 52s linear infinite; }
+.sx-ev-partners .sx-mq:hover ul, .sx-ev-partners .sx-mq:focus-within ul { animation-play-state: paused; }
+.sx-ev-partners .sx-mq li { flex: none; border: 0; padding: 20px 44px 20px 0; }
+@keyframes sxMq { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-next, .sx-next path, .sx-next .lb, .sx-next .pr, .sx-load i, .sx-lens { transition: none; }
+  .sx-btn::after { animation: none !important; }
+  .sx-ev-partners .sx-mq { flex-wrap: wrap; -webkit-mask-image: none; mask-image: none; }
+  .sx-ev-partners .sx-mq ul { animation: none; flex-wrap: wrap; }
+  .sx-ev-partners .sx-mq ul[aria-hidden] { display: none; }
+}

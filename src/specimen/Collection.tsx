@@ -6,13 +6,29 @@
    scroll over the stage; the stage reads the scroll position and never
    takes over the scroll. */
 
-import { useEffect, useRef, useState, type CSSProperties, type FocusEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type PointerEvent } from "react";
 import Link from "next/link";
 import { APPS, RECORD, STEPS } from "./copy";
 import { T, band, clamp, ease, ramp } from "./timeline";
+import { Rise } from "./Rise";
 import type { World } from "./world";
 
 const NARROW = "(max-width: 759px), (orientation: portrait) and (max-width: 1099px)";
+
+/* Where "Next scene" goes, and what the caption under the stage says there. */
+const STOPS: [number, string][] = [
+  [T.observe, "Observe"], [T.structure, "Structure"], [T.connect, "Connect"], [T.analyse, "Analyse"], [T.act, "Act"],
+  ...APPS.map((a, i) => [T.apps + i, a.name] as [number, string]),
+];
+const CAPTION: Record<string, string> = {
+  hero: "",
+  observe: "Example animal: a cow, 4 years, Farm C",
+  structure: "Example record, six sources",
+  connect: "Example network: three farms, a clinic, a laboratory and a collection centre",
+  analyse: "Illustrative data and forecast",
+  act: "Illustrative plan",
+  apps: "Illustrative scene",
+};
 const at = (v: number) => ({ ["--at" as string]: v }) as CSSProperties;
 
 /* Illustrative weekly cases at Farm C with an 80% interval, for the analyse step. */
@@ -46,6 +62,9 @@ export function Collection() {
   const [live, setLive] = useState(false);
   const [failed, setFailed] = useState(false);
   const [app, setApp] = useState(0);
+  const [step, setStep] = useState("hero");
+  const [next, setNext] = useState(0);
+  const [prog, setProg] = useState(0);
 
   // Scroll position to u, eased; long jumps cut.
   useEffect(() => {
@@ -62,6 +81,9 @@ export function Collection() {
       if (cur < 0 || reduce.matches || Math.abs(target - cur) > 3) cur = target;
       else cur += (target - cur) * 0.14;
       el.style.setProperty("--u", cur.toFixed(4));
+      el.style.setProperty("--prog", clamp(cur / (T.apps + APPS.length - 1)).toFixed(4));
+      const nx = STOPS.findIndex(([at]) => at > Math.max(cur, target) + 0.12);
+      setNext((p) => (p === nx ? p : nx));
       world.current?.setU(cur);
       // Observations leave the animal for the record card.
       const k = narrow ? 1 : ease(ramp(cur, T.structure - 0.5, T.structure - 0.08));
@@ -79,7 +101,7 @@ export function Collection() {
         }
       }
       const step = cur < T.observe - 0.5 ? "hero" : cur < T.structure - 0.45 ? "observe" : cur < T.connect - 0.5 ? "structure" : cur < T.analyse - 0.5 ? "connect" : cur < T.act - 0.5 ? "analyse" : cur < T.apps - 0.6 ? "act" : "apps";
-      if (el.dataset.step !== step) el.dataset.step = step;
+      if (el.dataset.step !== step) { el.dataset.step = step; setStep(step); }
       const i = clamp(Math.round(cur - T.apps), 0, APPS.length - 1);
       setApp((p) => (p === i ? p : i));
       if (Math.abs(target - cur) > 0.0005) raf = requestAnimationFrame(frame);
@@ -104,6 +126,7 @@ export function Collection() {
           narrow: window.matchMedia(NARROW).matches,
           reduce: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
           onFirstFrame: () => setLive(true),
+          onProgress: (p) => setProg(p),
         });
         if (dead) { w.dispose(); return; }
         world.current = w;
@@ -129,6 +152,19 @@ export function Collection() {
     window.scrollTo({ top: y, behavior: smooth ? "smooth" : "instant" });
   };
 
+  // Next scene: the following stop, or on to the product after the last one.
+  const goNext = () => {
+    if (next >= 0) { goTo(STOPS[next][0]); return; }
+    document.getElementById("product")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  };
+
+  // The pointer parts the grass in the opening (fine pointers only).
+  const onPointer = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse" || !world.current) return;
+    const r = canvas.current!.getBoundingClientRect();
+    world.current.setPointer(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  };
+
   // Keyboard focus brings its words on screen.
   const reveal = (e: FocusEvent) => {
     const t = e.target as HTMLElement, el = root.current!;
@@ -142,7 +178,7 @@ export function Collection() {
   const cur = APPS[app];
 
   return (
-    <section ref={root} onFocus={reveal} className={`sx-world${live ? " is-live" : ""}${failed ? " is-static" : ""}`} data-step="hero" style={{ ["--end" as string]: T.end }} aria-label="Junewell">
+    <section ref={root} onFocus={reveal} onPointerMove={onPointer} onPointerLeave={() => world.current?.setPointer(null)} className={`sx-world${live ? " is-live" : ""}${failed ? " is-static" : ""}`} data-step="hero" style={{ ["--end" as string]: T.end }} aria-label="Junewell">
       <div className="sx-stage">
         <picture className="sx-poster">
           <source media="(max-width: 759px), (orientation: portrait) and (max-width: 1099px)" srcSet="/specimen/poster-phone.webp" />
@@ -165,7 +201,21 @@ export function Collection() {
           <div className="sx-node is-farm" data-a="n-farmC"><b>Farm C</b><small>17 cattle</small></div>
           <div className="sx-node is-risk" data-a="n-risk"><b>Rising risk</b><small>Farm C, spreading toward B</small></div>
         </div>
-        <p className="sx-note">Illustrative example</p>
+        <p className="sx-note" aria-hidden="true">{CAPTION[step]}</p>
+        {!live && !failed && (
+          <div className="sx-load" role="progressbar" aria-label="Loading the 3D field" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(prog * 100)}>
+            <i style={{ ["--p" as string]: prog } as CSSProperties} />
+            <span>{Math.round(prog * 100)}%</span>
+          </div>
+        )}
+        <button type="button" className={`sx-next${step === "hero" ? " is-off" : ""}`} onClick={goNext} aria-label={next >= 0 ? `Next scene: ${STOPS[next][1]}` : "Next: the product"} tabIndex={step === "hero" ? -1 : 0}>
+          <svg viewBox="0 0 56 56" aria-hidden="true">
+            <circle className="tr" cx="28" cy="28" r="26.5" pathLength={1} />
+            <circle className="pr" cx="28" cy="28" r="26.5" pathLength={1} />
+            <path d="M28 20v15M22 29l6 6 6-6" />
+          </svg>
+          <span className="lb" aria-hidden="true">{next >= 0 ? STOPS[next][1] : "The product"}</span>
+        </button>
       </div>
 
       {/* 01 Company */}
@@ -186,8 +236,8 @@ export function Collection() {
           <article key={s.key} className={`sx-step is-${s.key}`} data-at={u} style={at(u)} aria-labelledby={`sx-${s.key}`}>
             <div className="sx-copy">
               {i === 0 && <h2 className="sx-ch">How it works</h2>}
-              <h3 id={`sx-${s.key}`}><span className="sx-n">{i + 1}</span>{s.title}</h3>
-              <p>{s.text}</p>
+              <Rise as="h3" id={`sx-${s.key}`} lead={<span className="sx-n">{i + 1}</span>} text={s.title} />
+              <p className="sx-fade">{s.text}</p>
             </div>
             {s.key === "structure" && (
               <div className="sx-card sx-rec">
@@ -227,7 +277,7 @@ export function Collection() {
       <div className="sx-apps-run" style={at(T.apps - 0.25)}>
         <div className="sx-apps" data-at={T.apps}>
           <div className="sx-apps-l">
-            <h2 id="sx-apps-h">One infrastructure. Many applications.</h2>
+            <Rise as="h2" id="sx-apps-h" text="One infrastructure." after="Many applications." />
             <ul className="sx-tabs" aria-labelledby="sx-apps-h">
               {APPS.map((a, i) => (
                 <li key={a.name}>
