@@ -137,7 +137,7 @@
       "image-size": "2.0.4"
     },
     "@mapbox/node-pre-gyp": {
-      "tar": "7.5.22"
+      "tar": "8.1.12"
     },
     "zod": "4.6.7",
     "speaker": "file:../../vendor/empty-optional",
