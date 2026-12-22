@@ -123,7 +123,7 @@
 
 /* Figures */
 .lb-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(208px, 1fr)); gap: 24px 32px; margin-top: 24px !important; }
-.lb-how { display: block; height: 16px; border-radius: 4px; } .lb-how:hover .lb-tag { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.lb-how { display: inline-flex; border-radius: 4px; } .lb-how:hover .lb-tag { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .lb-figs dt { display: grid; justify-items: start; gap: 4px; color: var(--ink-2); font-weight: 500; }
 .lb-figs dd { display: grid; gap: 4px; margin-top: 4px; }
 .lb-figs dd > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; } .lb-figs b { font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -.02em; }
@@ -203,7 +203,7 @@
 .lb-dot.is-quiet { fill: var(--ink-3); opacity: .5; }
 .is-weak .lb-iv { stroke: var(--ink-3); } .is-weak .lb-dot { fill: var(--ink-3); }
 .lb-truth { fill: none; stroke: var(--ink); stroke-width: 2; }
-.lb .lb-row { position: absolute; left: 0; right: 0; font-weight: 500; border-radius: 4px; }
+.lb .lb-row { min-height: 0; position: absolute; left: 0; right: 0; font-weight: 500; border-radius: 4px; }
 .lb .lb-row:hover, .lb .lb-row.is-on { background: var(--lb-band); }
 .lb-line { fill: none; stroke: var(--lb-data); stroke-width: 2; stroke-linejoin: round; } .lb-line.is-dash { stroke-dasharray: 5 4; }
 .lb-band { fill: var(--lb-band); }

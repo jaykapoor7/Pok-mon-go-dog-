@@ -104,6 +104,7 @@ test("no control is dead: each one changes the page, moves, or downloads", async
       if (!got && !(await page.evaluate(() => (window as unknown as { __n: number }).__n))) { await page.waitForTimeout(400); if (!got) dead.push(name); }
       page.off("download", dl);
       const close = page.getByRole("button", { name: "Close Kaju" }); if (await close.isVisible()) { await close.click(); await close.waitFor({ state: "hidden" }); }
+      await page.keyboard.press("Escape"); // the labels, if they were opened, lie over what is below them
       const clear = page.getByRole("button", { name: "Clear filters" }); if (await clear.isVisible()) await clear.click();
     }
     expect(dead, view).toEqual([]); });
@@ -169,7 +170,7 @@ test("Kaju answers every suggested question from the data, and says no language 
 test("every number is labelled, and every section says what it shows, how sure it is and what to do", async ({ page }) => {
   for (const [p, first] of [["", "D20 is where the evidence points the same way."], ["population", "The register does not show where the dogs are."], ["vaccination", "No area is shown to have reached 70%."], ["surveillance", "Between 22 and 68 of 87 suspect animals were rabid."], ["scenarios", "Team-days limit this plan"]] as const) {
     await open(page, p); const box = page.getByRole("region", { name: "What this shows" }).first(); await expect(box).toContainText(first);
-    const cards = box.locator("ol > li"), k = await cards.count(); expect(k).toBeGreaterThanOrEqual(2); await expect(box.getByText("How sure")).toHaveCount(k); await expect(box.getByText("What to do")).toHaveCount(k);
+    const cards = box.locator("ol > li"), k = await cards.count(); expect(k).toBeGreaterThanOrEqual(2); await expect(box.getByText("How sure", { exact: true })).toHaveCount(k); await expect(box.getByText("What to do", { exact: true })).toHaveCount(k);
     expect(await page.locator(".lb-figs > div").count()).toBe(await page.locator(".lb-figs > div .lb-tag").count());
     /* Every block or fold holding a chart, a table or a map says what kind of number it holds. */
     await eachView(page, p, async (at) => { expect(await page.locator("#nx-main :is(.lb-block, .lb-view > .lb-details)").evaluateAll((bs) => bs.filter((b) => b.querySelector("table, .lb-fig, .lb-meters") && !b.querySelector(".lb-tag")).map((b) => b.querySelector("h2, summary")?.textContent)), at).toEqual([]); });
