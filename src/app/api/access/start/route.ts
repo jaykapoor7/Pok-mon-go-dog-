@@ -40,14 +40,15 @@ export async function POST(req: Request) {
 
   const [staff, personal] = await Promise.all([
     admin.from("org_email_invites").select("email,code,person_name,ngo_id,expires_at,revoked_at").ilike("email", likeExact(email)).is("revoked_at", null).not("code", "is", null).order("created_at", { ascending: false }).limit(5),
-    admin.from("personal_access_codes").select("code,name,active").eq("email", email).maybeSingle(),
+    admin.from("personal_access_codes").select("code,name,active,managed").eq("email", email).maybeSingle(),
   ]);
   if (staff.error && personal.error) return NextResponse.json({ error: "Could not reach the account service just now. Try again shortly." }, { status: 500 });
 
   const now = Date.now();
   /* The stored address must BE the typed address: a code only ever goes to the inbox it was issued to. */
   const invite = (staff.data ?? []).find((i) => String(i.email ?? "").trim().toLowerCase() === email && i.code && (!i.expires_at || Date.parse(i.expires_at) >= now));
-  const own = personal.data && personal.data.active ? personal.data : null;
+  /* A managed code is handed over in person, never emailed from this form. */
+  const own = personal.data && personal.data.active && !personal.data.managed ? personal.data : null;
   if (!invite && !own) return NextResponse.json({ ok: true });
 
   /* Re-sending is bounded per address: the code has not changed, so the last email still works. */

@@ -64,7 +64,7 @@ export async function POST(req: Request) {
      same email keeps the same code, and the email simply sends it again. */
   const { data: existing, error: existingError } = await admin
     .from("personal_access_codes")
-    .select("id,code")
+    .select("id,code,managed")
     .eq("email", email)
     .maybeSingle();
   if (existingError) {
@@ -84,6 +84,9 @@ export async function POST(req: Request) {
       { status: missingTable ? 503 : 500 }
     );
   }
+
+  /* A managed code is issued and withdrawn by Junewell. Asking here must not rename it, email it or switch it back on. */
+  if (existing?.managed) return NextResponse.json({ ok: true, emailed: false });
 
   let accessCode = existing?.code ?? "";
   if (existing) {

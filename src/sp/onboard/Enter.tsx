@@ -47,6 +47,8 @@ export function Enter() {
   const reduce = !!useReducedMotion();
   const next = safeNext(q?.get("next") ?? null);
   const as = q?.get("as");
+  /* `code=1`: the person was handed a code, so an address goes straight to the code and nothing is emailed. */
+  const handed = q?.get("code") === "1";
   const [step, setStep] = useState<Step>("email");
   const [trail, setTrail] = useState<Step[]>([]);
   const [email, setEmail] = useState(q?.get("email") ?? "");
@@ -80,6 +82,7 @@ export function Enter() {
     if (busy) return;
     const e = email.trim().toLowerCase();
     if (!EMAIL.test(e)) { setError("Enter your email address."); setShake((n) => n + 1); return; }
+    if (handed) { setNote("have"); go("code"); return; }
     setError(null); setBusy("Looking you up");
     try {
       const r = await post<{ ok?: boolean }>("/api/access/start", { email: e });
@@ -125,8 +128,8 @@ export function Enter() {
     const r = await signInWithCode(email, entered, (s) => setBusy(s));
     if (!r.ok) { signing.current = false; setBusy(null); setError(r.error); setShake((n) => n + 1); return; }
     setBusy("Opening Junewell");
-    router.replace(next);
-  }, [code, email, next, router]);
+    router.replace(!q?.get("next") && r.landing ? r.landing : next);
+  }, [code, email, next, q, router]);
 
   const resend = async () => {
     if (busy) return;
@@ -144,8 +147,8 @@ export function Enter() {
     : note === "maybe" ? "If you have an account, your code is in your inbox now."
     : note === "sent" ? "I've emailed your code. It's the same one every time."
     : note === "new" ? `Done${name ? `, ${firstName(name)}` : ""}! Your code is in your inbox.`
-    : note === "have" ? "Enter the code from your Junewell email."
-    : "Enter the code from your Junewell email.";
+    : note === "have" && !handed ? "Enter the code from your Junewell email."
+    : handed ? "Enter the code you were given." : "Enter the code from your Junewell email.";
 
   const cta: { label: string; onClick: () => void; disabled?: boolean } =
     step === "email" ? { label: busy ?? "Continue", onClick: () => void start(), disabled: !!busy || !EMAIL.test(email.trim()) }
@@ -176,13 +179,13 @@ export function Enter() {
               <Frame key={step} step={step} reduce={reduce}>
                 {step === "email" && (
                   <form onSubmit={(e) => { e.preventDefault(); void start(); }} noValidate>
-                    {H("Sign in or get started", "One email address. We send a six-character code. No password.")}
+                    {H(handed ? "Sign in" : "Sign in or get started", handed ? "Enter your email address, then the six-character code you were given." : "One email address. We send a six-character code. No password.")}
                     <label className="sr-only" htmlFor="en-email">Email</label>
                     <motion.input key={`e${shake}`} animate={shake && error ? { x: [0, -6, 6, -3, 0] } : undefined} transition={{ duration: 0.28 }}
                       id="en-email" data-en-focus="email" className="ob-input" type="email" inputMode="email" autoComplete="email" autoFocus placeholder="you@example.org"
                       value={email} onChange={(e) => setEmail(e.target.value)} />
                     <Err />
-                    <p className="ob-note">Already have your code? <button type="button" className="ob-link" onClick={() => { if (!EMAIL.test(email.trim())) { setError("Enter your email address first."); return; } setNote("have"); go("code"); }}>Enter it now</button></p>
+                    {handed ? null : <p className="ob-note">Already have your code? <button type="button" className="ob-link" onClick={() => { if (!EMAIL.test(email.trim())) { setError("Enter your email address first."); return; } setNote("have"); go("code"); }}>Enter it now</button></p>}
                     <button type="submit" hidden />
                   </form>
                 )}
@@ -225,11 +228,11 @@ export function Enter() {
                 )}
                 {step === "code" && (
                   <form onSubmit={(e) => { e.preventDefault(); void signIn(); }} noValidate>
-                    {H("Enter your code", <>{note === "unsent" || note === "have" || note === "maybe" ? "Six characters, from your Junewell email for" : "Six characters, sent to"} <b>{maskEmail(email)}</b>.</>)}
+                    {H("Enter your code", <>{handed ? "The six characters you were given, for" : note === "unsent" || note === "have" || note === "maybe" ? "Six characters, from your Junewell email for" : "Six characters, sent to"} <b>{maskEmail(email)}</b>.</>)}
                     <CodeBoxes value={code} onChange={(v) => { setCode(v); if (cleanCode(v).length === 6) void signIn(v); }} shake={shake} invalid={!!error} disabled={!!busy} />
                     <Err />
                     {note === "unsent" && !error && <p className="ob-note is-box">The email did not go just now. If you have an earlier Junewell email, that code still works.</p>}
-                    <p className="ob-note">Nothing yet? Check spam, or <button type="button" className="ob-link" onClick={() => void resend()} disabled={!!busy}>send it again</button>.</p>
+                    {handed ? <p className="ob-note">Code not working? Ask the person who gave it to you.</p> : <p className="ob-note">Nothing yet? Check spam, or <button type="button" className="ob-link" onClick={() => void resend()} disabled={!!busy}>send it again</button>.</p>}
                     {note === "maybe" && <p className="ob-note is-box">New to Junewell? <button type="button" className="ob-link" data-en-new onClick={() => go("who")}>Create your account</button>. It is free and takes a minute.</p>}
                     <button type="submit" hidden />
                   </form>

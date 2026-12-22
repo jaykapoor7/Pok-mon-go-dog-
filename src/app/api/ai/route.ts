@@ -8,6 +8,7 @@ import { readAiScope } from "@/sp3/ai/scope";
 import type { AiReply, AiRequest } from "@/sp3/ai/types";
 import { logTurn, SURFACES, type Surface } from "@/sp3/ai/telemetry";
 import { getSupabaseAdmin } from "@/lib/supabase";
+import { researchReply } from "@/research/server";
 import { caller as connCaller, capabilitiesFor } from "@/lib/connections/server";
 
 export const runtime = "nodejs";
@@ -71,6 +72,12 @@ export async function POST(req: Request) {
 
   }
 
+  /* A research workspace answers from its own dataset by written rules. The dataset is read with the person's own session,
+     so row-level security decides whether there is one; no tool, connection or model is reachable from these pages. */
+  if (token && /^\/research\/workspace(?:\/|$)/.test(body.context?.path ?? "")) {
+    const reply = await researchReply(db, body.messages[body.messages.length - 1]?.text ?? "");
+    return reply ? NextResponse.json({ ...reply, scope }, { headers: { "Cache-Control": "no-store" } }) : NextResponse.json({ error: "Your access to this workspace has ended, or it could not be read. Nothing was changed." }, { status: 403 });
+  }
   if(body.context?.scope && body.context.scope!==scope)return NextResponse.json({error:"Your workspace access changed. Reopen Kaju to continue."},{status:409});
   /* Capability discovery: Kaju is offered only the connections this person has. */
   let conn = null;

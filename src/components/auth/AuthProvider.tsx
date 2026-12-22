@@ -192,7 +192,7 @@ export const cleanCode = (v: string) => v.toUpperCase().replace(/[^A-Z0-9]/g, ""
  * the sign-in sheet and the /sign-in page alike, so there is no second login
  * system. Nothing is checked in the browser.
  */
-export async function signInWithCode(emailIn: string, codeIn: string, onStep?: (s: string) => void): Promise<{ ok: true } | { ok: false; error: string }> {
+export async function signInWithCode(emailIn: string, codeIn: string, onStep?: (s: string) => void): Promise<{ ok: true; landing?: string } | { ok: false; error: string }> {
   const supa = getSupabase();
   const email = emailIn.trim().toLowerCase();
   const entered = cleanCode(codeIn);
@@ -202,7 +202,7 @@ export async function signInWithCode(emailIn: string, codeIn: string, onStep?: (
   onStep?.("Checking your code");
   try {
     const res = await fetch("/api/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: entered, email }) });
-    const data = (await res.json()) as { kind?: "staff" | "volunteer" | "personal"; tokenHash?: string; role?: string; error?: string };
+    const data = (await res.json()) as { kind?: "staff" | "volunteer" | "personal"; tokenHash?: string; role?: string; landing?: string | null; error?: string };
     if (!res.ok) return { ok: false, error: data.error ?? "That email and code did not match." };
     /* A volunteer code grants reporting for a named team and deliberately
        mints no account; /join stores the team and opens reporting. */
@@ -211,10 +211,12 @@ export async function signInWithCode(emailIn: string, codeIn: string, onStep?: (
     const exchange = await exchangeToken(supa, data.tokenHash);
     if (exchange.error || !exchange.session) return { ok: false, error: `Your code is right, but the sign-in did not complete: ${exchange.error}` };
     /* Record the use against a verified session, and join the organisation the code carried. */
-    await fetch("/api/join", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${exchange.session.access_token}` }, body: JSON.stringify({ code: entered, action: "claim" }) }).catch(() => { /* a failed claim is not a failed sign-in */ });
+    const claimed = await fetch("/api/join", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${exchange.session.access_token}` }, body: JSON.stringify({ code: entered, action: "claim" }) }).catch(() => null /* a failed claim is not a failed sign-in */);
+    /* Unless the code is what opens the workspace: then the person is told, rather than sent to an empty one. */
+    if (data.role === "researcher" && !claimed?.ok) return { ok: false, error: "Your code is right, but your workspace could not be opened just now. Try again." };
     if (data.kind === "personal" && (data.role === "feeder" || data.role === "individual")) storeRole(data.role as Role);
     track("login");
-    return { ok: true };
+    return { ok: true, ...(data.landing && /^\/[a-z]/.test(data.landing) ? { landing: data.landing } : {}) };
   } catch {
     return { ok: false, error: "Could not reach Junewell. Check your connection and try again." };
   }

@@ -44,7 +44,7 @@ type VolunteerResolved = {
   org_name?: string;
   volunteer_name?: string;
 };
-type PersonalResolved = { id: string; email: string; name: string; role: "individual" | "feeder" };
+type PersonalResolved = { id: string; email: string; name: string; role: "individual" | "feeder" | "researcher"; managed?: boolean; expires_at?: string | null; landing?: string | null };
 
 const NO_MATCH = "That email and code do not match. Check both and try again.";
 const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -189,7 +189,7 @@ export async function POST(req: Request) {
      normalised. Codes are unique, so this is one row either way. */
   const { data: personalRows, error: personalErr } = await supa
     .from("personal_access_codes")
-    .select("id,email,name,role,code,active")
+    .select("id,email,name,role,code,active,managed,expires_at,landing")
     .ilike("code", code);
   if (personalErr) broke.push(`personal_access_codes: ${personalErr.message}`);
   const personal =
@@ -199,13 +199,17 @@ export async function POST(req: Request) {
         normaliseCode(String(row.code ?? "")) === code &&
         normaliseEmail(String(row.email ?? "")) === email
     ) as PersonalResolved | null ?? null;
+  /* A code issued for a limited time says so once it has ended, to the person holding both halves of it. */
+  if (personal?.expires_at && Date.parse(personal.expires_at) <= Date.now()) {
+    return NextResponse.json({ error: "That code has expired. Ask the person who gave it to you for a new one." }, { status: 403 });
+  }
   if (personal) {
     const created = await supa.auth.admin.createUser({ email: personal.email, email_confirm: true, user_metadata: { display_name: personal.name } });
     if (created.error && !/already|registered|exists/i.test(created.error.message ?? "")) return NextResponse.json({ error: "Could not open your account. Try again shortly." }, { status: 500 });
     const link = await supa.auth.admin.generateLink({ type: "magiclink", email: personal.email });
     const tokenHash = link.data?.properties?.hashed_token;
     if (link.error || !tokenHash) return NextResponse.json({ error: "Could not sign you in just now. Try again shortly." }, { status: 500 });
-    return NextResponse.json({ kind: "personal", tokenHash, email: personal.email, name: personal.name, role: personal.role });
+    return NextResponse.json({ kind: "personal", tokenHash, email: personal.email, name: personal.name, role: personal.role, landing: personal.landing ?? null });
   }
 
   /* Nothing matched — but if every place we looked was broken, "your code
@@ -251,7 +255,7 @@ async function claim(req: Request, code: string) {
   const signedInEmail = normaliseEmail(who.user.email ?? "");
   const { data: claimRows } = await supa
     .from("personal_access_codes")
-    .select("id,email,uses,code,active")
+    .select("id,email,uses,code,active,managed")
     .ilike("code", code);
   const personal =
     (claimRows ?? []).find(
@@ -259,6 +263,12 @@ async function claim(req: Request, code: string) {
         row.active !== false && normaliseCode(String(row.code ?? "")) === code
     ) ?? null;
   if (personal && normaliseEmail(personal.email) === signedInEmail) {
+    /* A managed code also carries a membership. The database checks the code, its expiry and its owner again. */
+    if (personal.managed) {
+      const { data: joined, error: joinErr } = await supa.rpc("research_access_claim", { p_code: code, p_user: who.user.id });
+      if (joinErr || joined !== true) return NextResponse.json({ error: "Your workspace could not be opened just now. Try signing in again." }, { status: 503 });
+      return NextResponse.json({ ok: true });
+    }
     /* Increment. Assigning 1 meant the column read "used once" no matter how
        many times somebody signed in, so the one number that would show a
        shared or leaked code never moved off 1. */
