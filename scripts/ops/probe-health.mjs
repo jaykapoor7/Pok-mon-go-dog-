@@ -27,7 +27,9 @@ try {
   process.exit(2);
 }
 
-let lastFailure = "";
+/* Cloudflare can answer in the site's place, with a page meant for a browser. That is not the site being down, and it is
+   not the site being up either: nothing was learned, so it fails with its own message and its own exit code. */
+let lastFailure = "", blocked = false;
 for (let i = 1; i <= attempts; i++) {
   const started = Date.now();
   try {
@@ -37,6 +39,14 @@ for (let i = 1; i <= attempts; i++) {
       cache: "no-store",
       redirect: "error",
     });
+    const type = response.headers.get("content-type") ?? "none";
+    if (!type.includes("json")) {
+      const by = response.headers.get("cf-mitigated"), ray = response.headers.get("cf-ray");
+      const title = (await response.text()).match(/<title>([^<]{0,80})/i)?.[1] ?? "no title";
+      blocked = !!by || (response.status === 403 && response.headers.get("server") === "cloudflare" && !response.headers.get("x-vercel-id"));
+      throw new Error(`HTTP ${response.status}, ${type}, page "${title}"${by ? `, cf-mitigated=${by}` : ""}${ray ? `, cf-ray=${ray}` : ""}`);
+    }
+    blocked = false;
     const body = await response.json();
     if (response.status === 200 && body?.status === "ok" && body?.database === "ok") {
       console.log(`Healthy on attempt ${i}: status=ok, database=ok, duration=${Date.now() - started}ms, sha=${String(body.sha ?? "unknown").slice(0,12)}`);
@@ -49,5 +59,10 @@ for (let i = 1; i <= attempts; i++) {
   console.error(`Health probe ${i}/${attempts} failed: ${lastFailure}`);
   if (i < attempts) await new Promise((resolve) => setTimeout(resolve, retryAfterMs));
 }
-console.error("StrayPaw deep health probe failed twice. Check Vercel logs and Supabase status.");
-process.exitCode = 1;
+if (blocked) {
+  console.error("Cloudflare stopped this probe before it reached the site, so the site's health is unknown. Let /api/health past the bot check in Cloudflare (docs/HEALTH-PROBE.md).");
+  process.exitCode = 3;
+} else {
+  console.error("StrayPaw deep health probe failed twice. Check Vercel logs and Supabase status.");
+  process.exitCode = 1;
+}
