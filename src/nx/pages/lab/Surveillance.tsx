@@ -2,9 +2,10 @@
 
 import { useMemo } from "react";
 import { applied, biteForecast, biteHotspots, monthly, pct, spearman, totals } from "@/research/analysis";
+import { findings } from "@/research/findings";
 import { areaAt } from "@/research/ingest";
 import { Columns, Forecast, GridPlan, Key, Matrix, Scatter } from "./charts";
-import { Block, DataTable, Figures, Page } from "./ui";
+import { Block, DataTable, Figures, Findings, Page } from "./ui";
 import { monthName, num, useLab } from "./data";
 
 export function Surveillance() {
@@ -15,39 +16,42 @@ export function Surveillance() {
   const tested = t.confirmed + t.negative, suspects = tested + t.suspected, b = fc.result?.backtest, worse = b && b.naiveMae !== null && b.mae >= b.naiveMae;
   const next = useMemo(() => { const last = fc.months.at(-1); return (fc.result?.forecast ?? []).map((p, i) => { const d = new Date(`${last}-01T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() + i + 1); return { label: monthName(d.toISOString().slice(0, 7)), mean: p.mean, lower: p.lower, upper: p.upper }; }); }, [fc]);
   const spots = hot.cells.filter((c) => c.band === "hot");
+  const found = useMemo(() => findings("surveillance", { d: l.d, rows: l.all, filter: { areas: null, from: l.from, to: l.to } }), [l.d, l.all, l.from, l.to]);
   return (
-    <Page title="Surveillance" lead="What was reported, what was tested, and where silence may be hiding something. Only a positive laboratory result counts as confirmed.">
+    <Page kinds filters title="Surveillance" lead="What was reported, what was tested, and where silence may be hiding something. Only a positive laboratory result counts as confirmed.">
       <Figures items={[
-        { label: "Bites recorded", value: num(t.bites), sub: "A minimum wherever returns are missing." },
-        { label: "Monthly returns received", value: t.returnsDue ? pct(t.returnsIn / t.returnsDue) : "None due", sub: `${t.returnsIn} of ${t.returnsDue}.` },
-        { label: "Suspect animals tested", value: suspects ? pct(tested / suspects) : "None reported", sub: `${tested} of ${suspects}. ${t.suspected} can never be confirmed or ruled out.` },
-        { label: "Confirmed", value: num(t.confirmed), sub: tested ? `Of ${tested} tested. Not a rate for all suspects: who gets tested is not random.` : "None tested." },
+        { label: "Bites recorded", kind: "record", value: num(t.bites), sub: "A minimum wherever returns are missing." },
+        { label: "Monthly returns received", kind: "record", value: t.returnsDue ? pct(t.returnsIn / t.returnsDue) : "None due", sub: `${t.returnsIn} of ${t.returnsDue}.` },
+        { label: "Suspect animals tested", kind: "record", value: suspects ? pct(tested / suspects) : "None reported", sub: `${tested} of ${suspects}. ${t.suspected} can never be confirmed or ruled out.` },
+        { label: "Confirmed", kind: "record", value: num(t.confirmed), sub: tested ? `Of ${tested} tested. Not a rate for all suspects: who gets tested is not random.` : "None tested." },
       ]} />
 
-      <Block title="Bites by month">
+      <Findings items={found} note={l.area ? "Findings compare areas, so they always read all of them." : undefined} />
+
+      <Block title="Bites by month" kind="record">
         <Columns label="Bites recorded by month" classes={["c-main"]} legend={<><Key className="c-main">All returns in</Key><Key className="c-main is-partial">Some returns missing, so a minimum</Key></>}
           bars={months.map((m) => ({ label: monthName(m.month), parts: [m.bites], partial: m.received < m.due, read: `${monthName(m.month)}: ${m.bites} bites${m.received < m.due ? `, ${m.due - m.received} of ${m.due} returns missing` : ", all returns in"}` }))}
           table={{ head: ["Month", "Bites", "Returns in", "Returns due"], rows: months.map((m) => [monthName(m.month), m.bites, m.received, m.due]) }} />
       </Block>
 
-      <Block title="Suspect animals by month" note="Suspected, confirmed and tested negative are different findings and are not added together.">
+      <Block title="Suspect animals by month" kind="record" note="Suspected, confirmed and tested negative are different findings and are not added together.">
         <Columns label="Suspect animals by month" classes={["c-confirmed", "c-suspected", "c-negative"]} height={160} legend={<><Key className="c-confirmed">Laboratory confirmed</Key><Key className="c-suspected">Suspected, not tested</Key><Key className="c-negative">Tested negative</Key></>}
           bars={months.map((m) => ({ label: monthName(m.month), parts: [m.confirmed, m.suspected, m.negative], read: `${monthName(m.month)}: ${m.confirmed} confirmed, ${m.suspected} suspected and not tested, ${m.negative} negative` }))}
           table={{ head: ["Month", "Confirmed", "Suspected, not tested", "Negative"], rows: months.map((m) => [monthName(m.month), m.confirmed, m.suspected, m.negative]) }} />
       </Block>
 
-      <Block title="Where bites concentrate" method="hotspot-getis-ord" note={`${spots.length} of ${hot.cells.length} squares hold more recorded bites than chance would give (Gi*, 95%, corrected for testing every square). These are counts, not rates, and a square where returns are missing can look quiet when it is not. All areas are always compared.`}>
+      <Block title="Where bites concentrate" kind={["record", "estimate"]} method="hotspot-getis-ord" note={`${spots.length} of ${hot.cells.length} squares hold more recorded bites than chance would give (Gi*, 95%, corrected for testing every square). These are counts, not rates, and a square where returns are missing can look quiet when it is not. All areas are always compared.`}>
         <GridPlan label="Bites recorded in each 1 km square" cols={hot.cols} rows={hot.rows} legend={<><Key className="is-hot">More than chance</Key><Key className="is-cell">Within chance</Key></>}
           cells={hot.cells.map((c) => ({ col: c.col, row: c.row, text: String(c.value), className: c.band === "hot" ? "is-hot" : c.band === "cold" ? "is-cold" : "", title: `${areaAt(l.d, (c.col + .5) * 1000, (c.row + .5) * 1000)}: ${c.value} bites, z ${c.z.toFixed(1)}. ${c.band === "hot" ? "More than chance would give." : c.band === "cold" ? "Fewer than chance would give." : "Within what chance would give."}` }))}
           table={{ head: ["Square, in area", "Bites", "z"], rows: (spots.length ? spots : hot.cells.slice(0, 6)).map((c) => [`${c.col + 1} east, ${c.row + 1} north, ${areaAt(l.d, (c.col + .5) * 1000, (c.row + .5) * 1000)}`, c.value, c.z.toFixed(1)]) }} />
       </Block>
 
-      <Block title="Which returns arrived" method="completeness" methodLabel="Rules" note="A hatched month is unknown. It is not a month without bites.">
+      <Block title="Which returns arrived" kind="record" method="completeness" methodLabel="Rules" note="A hatched month is unknown. It is not a month without bites.">
         <div className="lb-legend"><Key className="is-in">Received</Key><Key className="is-hatch">Missing</Key></div>
         <Matrix label="Monthly bite returns by area" months={months.map((m) => ({ id: m.month, label: monthName(m.month) }))} rows={matrix} />
       </Block>
 
-      <Block title="Testing gaps" note="Areas with the most suspect animals and no laboratory result.">
+      <Block title="Testing gaps" kind="record" note="Areas with the most suspect animals and no laboratory result.">
         <DataTable caption="Suspect animals by area" rows={l.rows.filter((r) => r.suspected + r.confirmed + r.negative)} id={(r) => r.code} start={{ key: "s", down: true }} columns={[
           { key: "a", label: "Area", cell: (r) => r.code, sort: (r) => r.code }, { key: "s", label: "Not tested", num: true, cell: (r) => r.suspected, sort: (r) => r.suspected },
           { key: "c", label: "Confirmed", num: true, cell: (r) => r.confirmed, sort: (r) => r.confirmed }, { key: "n", label: "Negative", num: true, cell: (r) => r.negative, sort: (r) => r.negative },
@@ -55,12 +59,12 @@ export function Surveillance() {
         ]} />
       </Block>
 
-      <Block title="Coverage beside bite rate" note={`No causal claim. Across ${both.length} areas with a usable survey the rank correlation is ${rho.toFixed(2)}. No effect of vaccination on bites was built into this data, so any pattern here is chance.`}>
+      <Block title="Coverage beside bite rate" kind="estimate" note={`No causal claim. Across ${both.length} areas with a usable survey the rank correlation is ${rho.toFixed(2)}. No effect of vaccination on bites was built into this data, so any pattern here is chance.`}>
         <Scatter label="Coverage beside bite rate, by area" xLabel="Coverage after Round 2" yLabel="Bites a year per 1,000 estimated dogs" points={both.map((r) => ({ id: r.code, x: r.coverage!.share, y: r.biteRate! }))}
           table={{ head: ["Area", "Coverage", "Bites a year per 1,000 dogs"], rows: both.map((r) => [r.code, pct(r.coverage!.share), r.biteRate!]) }} />
       </Block>
 
-      <Block id="forecast" title="Bite forecast" method="holt-winters" note={b ? `${worse ? "Do not plan on this." : "Use with care."} Tested on ${b.origins} earlier points, its average error was ${b.mae.toFixed(1)} bites a month, against ${b.naiveMae?.toFixed(1)} from simply repeating the last month${worse ? ". It does no better than that." : "."}` : undefined}>
+      <Block id="forecast" title="Bite forecast" kind={["record", "estimate"]} method="holt-winters" note={b ? `${worse ? "Do not plan on this." : "Use with care."} Tested on ${b.origins} earlier points, its average error was ${b.mae.toFixed(1)} bites a month, against ${b.naiveMae?.toFixed(1)} from simply repeating the last month${worse ? ". It does no better than that." : "."}` : undefined}>
         {fc.result && next.length ? <Forecast label="Bites a month, recorded and forecast" past={fc.months.map((m, i) => ({ label: monthName(m), value: fc.series[i] }))} next={next}
           table={{ head: ["Month", "Expected", "Low", "High"], rows: next.map((p) => [p.label, p.mean.toFixed(0), Math.max(0, p.lower).toFixed(0), p.upper.toFixed(0)]) }} /> : <p className="lb-note">Too few months in this selection to forecast. {fc.reason}</p>}
       </Block>

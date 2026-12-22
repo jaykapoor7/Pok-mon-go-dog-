@@ -33,7 +33,7 @@ for (const theme of ["light", "dark"] as const) test(`every section is accessibl
 });
 
 test("filters narrow every figure, carry across sections and clear", async ({ page, isMobile }) => {
-  const est = page.locator(".lb-figs dd b").first(); await expect(est).toHaveText("3,048");
+  const est = page.locator(".lb-figs dd b").first(); await expect(est).toHaveText("2,563");
   await areaOf(page).selectOption("D04"); await expect(est).toHaveText("422");
   await areaOf(page).selectOption("D05"); await expect(est).toHaveText("Not known");
   await expect(page.getByText("No valid denominator without a survey.")).toBeVisible();
@@ -58,6 +58,18 @@ test("the map draws, shades by each measure, shows each record type and picks an
   }
   const box = (await map.boundingBox())!; await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await expect(areaOf(page)).not.toHaveValue(""); await expect(page.getByRole("button", { name: "Clear filters" })).toBeVisible();
+});
+
+test("opening a finding takes the map to its evidence, and an area picked on top of it stays picked", async ({ page }) => {
+  const map = page.locator(".lb-map"); await expect(map).toHaveAttribute("data-state", "ready", { timeout: 30_000 }); await page.waitForTimeout(1500);
+  const box = page.getByRole("region", { name: "What this shows" }), kind = (k: string) => page.getByRole("group", { name: "Records on the map" }).getByRole("button", { name: k }), shade = (k: string) => page.getByRole("group", { name: "Shade areas by" }).getByRole("button", { name: k });
+  const snap = async () => (await map.screenshot()).toString("base64"), before = await snap();
+  await expect(box.locator(".lb-proof:visible")).toHaveCount(1); await expect(box.locator(".lb-proof:visible")).toContainText("D20 47%");
+  await box.getByRole("button", { name: /D13 looks quiet/ }).click(); await page.waitForTimeout(1200);
+  await expect(box.locator('h3 button[aria-expanded="true"]')).toHaveCount(1); await expect(shade("Bites")).toHaveAttribute("aria-pressed", "true"); await expect(kind("Bites")).toHaveAttribute("aria-pressed", "true"); await expect(kind("Suspect animals")).toHaveAttribute("aria-pressed", "false"); expect(await snap()).not.toBe(before);
+  await shade("Register").click(); await areaOf(page).selectOption("D04"); await expect(shade("Register")).toHaveAttribute("aria-pressed", "true"); // choosing an area does not undo the shading
+  await box.getByRole("button", { name: /Round 2 missed/ }).click(); await expect(areaOf(page)).toHaveValue(""); await expect(shade("Coverage")).toHaveAttribute("aria-pressed", "true");
+  await box.getByRole("button", { name: /Round 2 missed/ }).click(); await expect(box.locator(".lb-proof:visible")).toHaveCount(0);
 });
 
 test("no control is dead: each one changes the page, moves, or downloads", async ({ page }) => {
@@ -135,4 +147,17 @@ test("Kaju answers every suggested question from the data, and says no language 
     const answer = dock.getByRole("listitem").last(); await expect(answer.getByText("no language model was used"), q).toBeVisible({ timeout: 20_000 }); await expect(dock.getByRole("alert"), q).toHaveCount(0);
   }
   await expect(dock.getByRole("listitem").last()).toContainText(/No transmission model exists/i);
+});
+
+test("every number is labelled, and every section says what it shows, how sure it is and what to do", async ({ page }) => {
+  for (const [p, first] of [["", "D20 is where the evidence points the same way."], ["population", "The register does not show where the dogs are."], ["vaccination", "No area is shown to have reached 70%."], ["surveillance", "Between 22 and 68 of 87 suspect animals were rabid."], ["scenarios", "Team-days limit this plan"]] as const) {
+    await open(page, p); const box = page.getByRole("region", { name: "What this shows" }).first(); await expect(box).toContainText(first);
+    const cards = box.locator("ol > li"), k = await cards.count(); expect(k).toBeGreaterThanOrEqual(2); await expect(box.getByText("How sure")).toHaveCount(k); await expect(box.getByText("What to do")).toHaveCount(k);
+    expect(await page.locator(".lb-figs > div").count()).toBe(await page.locator(".lb-figs > div .lb-tag").count());
+    /* Every block holding a chart, a table or a map says what kind of number it holds. */
+    expect(await page.locator("#nx-main .lb-block").evaluateAll((bs) => bs.filter((b) => b.querySelector("table, .lb-fig, .lb-meters") && !b.querySelector(".lb-tag")).map((b) => b.querySelector("h2")?.textContent)), p).toEqual([]);
+  }
+  await open(page, "population"); await expect(page.locator("#published .lb-block-h")).toContainText("Real, published");
+  await open(page, "methods"); const t = page.getByRole("region", { name: "Validation status of each method" }); await expect(t.getByRole("row")).toHaveCount(12); await expect(t.getByRole("row", { name: /Holt|forecast/i })).toContainText("Do not rely on it"); await expect(page.getByText("No method here has been validated in the field.").first()).toBeVisible();
+  const cell = await t.getByRole("row").nth(1).getByRole("cell").last().boundingBox(); expect(cell!.x + cell!.width).toBeLessThanOrEqual(page.viewportSize()!.width); // the advice is on screen on a phone too
 });

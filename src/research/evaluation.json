@@ -1,0 +1,53 @@
+{
+  "runs": 300,
+  "none": {
+    "areaPopulationHeld": 95.1,
+    "areaCoverageHeld": 98.1,
+    "verdictsWrong": 0.1,
+    "verdictsOpen": 42.1,
+    "populationError": 0.1,
+    "populationHeld": 94.7,
+    "coverageError": -0.5,
+    "coverageTypical": 1.7,
+    "coverageHeld": 95,
+    "pooledTypical": 2.2,
+    "planKept": 85.6,
+    "planSpareKept": 95
+  },
+  "usual": {
+    "areaPopulationHeld": 93.5,
+    "areaCoverageHeld": 97.7,
+    "verdictsWrong": 0.3,
+    "verdictsOpen": 44.9,
+    "populationError": -2.9,
+    "populationHeld": 86.7,
+    "coverageError": 1.5,
+    "coverageTypical": 2.2,
+    "coverageHeld": 86,
+    "pooledTypical": 2.8,
+    "planKept": 78.8,
+    "planSpareKept": 91.8
+  },
+  "double": {
+    "areaPopulationHeld": 72.7,
+    "areaCoverageHeld": 84.1,
+    "verdictsWrong": 2.9,
+    "verdictsOpen": 52.8,
+    "populationError": -9.5,
+    "populationHeld": 5.3,
+    "coverageError": 6.1,
+    "coverageTypical": 6.2,
+    "coverageHeld": 3.3,
+    "pooledTypical": 6.5,
+    "planKept": 59.8,
+    "planSpareKept": 77.4
+  },
+  "pairsRight": 40.6,
+  "pairsFound": 96.9,
+  "forecastError": 16.7,
+  "naiveError": 15.1,
+  "forecastBeatsNaive": 27.3,
+  "hotSquares": 5,
+  "hotRaised": 79.5,
+  "hotAny": 80.3
+}

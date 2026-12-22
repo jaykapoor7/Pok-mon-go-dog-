@@ -52,7 +52,7 @@ export function DataSection() {
         </ol>
       </Block>
 
-      <Block title="Take the data out" note="One row per area with its estimates and intervals. Every row says it is simulated.">
+      <Block title="Take the data out" note="One row per area. Every row says it is simulated, and every column name starts with recorded or estimated.">
         <div className="lb-acts">
           <Save onClick={() => save("junewell-simulated-areas.csv", "text/csv", toCsv(areaTable(areaRows(d))))}>Areas, CSV</Save>
           <Save onClick={() => { const rows = areaTable(areaRows(d)); save("junewell-simulated-areas.geojson", "application/geo+json", JSON.stringify({ type: "FeatureCollection", features: d.areas.map((a, i) => ({ type: "Feature", id: a.code, geometry: a.geometry, properties: rows[i] })) })); }}>Areas, GeoJSON</Save>
@@ -65,7 +65,7 @@ export function DataSection() {
         {sets.map((s) => <div key={s.slug} className="lb-prov"><h3 className="lb-h3">{s.title}</h3><dl className="lb-dl"><div><dt>Kind</dt><dd>{s.kind === "simulated" ? "Simulated" : s.kind === "published" ? "Published by others" : "Partner"}</dd></div><div><dt>Version</dt><dd>{s.version}</dd></div>{Object.entries(s.provenance).map(([k, v]) => <div key={k}><dt>{k.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase())}</dt><dd>{v}</dd></div>)}</dl></div>)}
       </Block>
       <Block title="What the simulated dataset holds"><Figures items={[
-        { label: "Animals", value: num(d.animals.length) }, { label: "Vaccinations", value: num(d.vaccinations.length) }, { label: "Sterilisations", value: num(d.sterilisations.length) }, { label: "Sighting surveys", value: num(d.surveys.length) }, { label: "Bites", value: num(d.bites.length) }, { label: "Suspect animals", value: num(d.cases.length) },
+        { label: "Animals", kind: "record", value: num(d.animals.length) }, { label: "Vaccinations", kind: "record", value: num(d.vaccinations.length) }, { label: "Sterilisations", kind: "record", value: num(d.sterilisations.length) }, { label: "Sighting surveys", kind: "record", value: num(d.surveys.length) }, { label: "Bites", kind: "record", value: num(d.bites.length) }, { label: "Suspect animals", kind: "record", value: num(d.cases.length) },
       ]} /><p className="lb-note">{nice(d.from)} to {nice(d.asOf)}.</p></Block>
     </Page>
   );

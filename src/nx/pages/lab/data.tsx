@@ -20,7 +20,7 @@ type State = { status: "loading" } | { status: "signed-out" } | { status: "ended
 
 export type Lab = Loaded & {
   area: string | null; from: string; to: string; kinds: Set<RecordKind>; filtered: boolean;
-  setArea: (a: string | null) => void; setDates: (from: string, to: string) => void; toggle: (k: RecordKind) => void; reset: () => void;
+  setArea: (a: string | null) => void; setDates: (from: string, to: string) => void; toggle: (k: RecordKind) => void; show: (k: RecordKind[]) => void; reset: () => void;
   /** What the person decided about possible duplicates. Kept in this tab only; nothing is written anywhere. */
   decisions: Record<string, Decision>; decide: (pair: string, d: Decision | null) => void;
   /** The filter as the analysis functions take it. */
@@ -83,17 +83,23 @@ export function LabProvider({ children }: { children: ReactNode }) {
     setDatesState(a <= b ? { from: a, to: b } : { from: b, to: a });
   }, [d]);
   const toggle = useCallback((k: RecordKind) => setKinds((s) => { const n = new Set(s); if (!n.delete(k)) n.add(k); return n; }), []);
+  const show = useCallback((k: RecordKind[]) => setKinds(new Set(k)), []);
   const [decisions, setDecisions] = useState<Record<string, Decision>>({});
   const decide = useCallback((pair: string, v: Decision | null) => setDecisions((all) => { const next = { ...all }; if (v) next[pair] = v; else delete next[pair]; return next; }), []);
   const reset = useCallback(() => { setArea(null); setDatesState(null); }, []);
 
+  /* Kept apart from the chosen area, so choosing one does not work every area out again. */
+  const span = useMemo(() => {
+    if (!d) return null;
+    const base = everything(d), from = dates?.from ?? base.from, to = dates?.to ?? base.to;
+    return { from, to, all: areaRows(d, { areas: null, from, to }) };
+  }, [d, dates]);
   const lab = useMemo<Lab | null>(() => {
-    if (state.status !== "ready") return null;
-    const base = everything(state.d), from = dates?.from ?? base.from, to = dates?.to ?? base.to;
-    const all = areaRows(state.d, { areas: null, from, to });
-    return { d: state.d, published: state.published, sets: state.sets, area, from, to, kinds, filtered: !!area || !!dates, setArea, setDates, toggle, reset, decisions, decide,
+    if (state.status !== "ready" || !span) return null;
+    const { from, to, all } = span;
+    return { d: state.d, published: state.published, sets: state.sets, area, from, to, kinds, filtered: !!area || !!dates, setArea, setDates, toggle, show, reset, decisions, decide,
       filter: { areas: area ? [area] : null, from, to }, all, rows: area ? all.filter((r) => r.code === area) : all };
-  }, [state, area, dates, kinds, setDates, toggle, reset, decisions, decide]);
+  }, [state, span, area, dates, kinds, setDates, toggle, show, reset, decisions, decide]);
   const value = useMemo(() => ({ state, retry: () => setAttempt((n) => n + 1), lab }), [state, lab]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

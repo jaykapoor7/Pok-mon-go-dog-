@@ -1,6 +1,6 @@
 /* The research workspace is tested against a real local PostgreSQL, PostgREST and Supabase Auth, never a hosted project.
    RESEARCH_API is the local gateway and RESEARCH_SERVICE_KEY its server key; without them these tests are skipped. */
-import { randomInt } from "node:crypto";
+import { randomInt, randomUUID } from "node:crypto";
 import { expect, type Page } from "@playwright/test";
 
 export const API = process.env.RESEARCH_API ?? "", KEY = process.env.RESEARCH_SERVICE_KEY ?? "", ORG = "e7a10000-0000-4000-8000-000000000001";
@@ -14,18 +14,27 @@ async function db(path: string, method: string, body?: object) {
 }
 const ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 export type Person = { email: string; name: string; code: string };
-export async function issue(name: string, days = 30, email = `${name.toLowerCase().replace(/\W+/g, "-")}-${randomInt(1e9)}@example.invalid`): Promise<Person> {
+export async function issue(name: string, days = 30, email = `${name.toLowerCase().replace(/\W+/g, "-")}-${randomInt(1e9)}@example.invalid`, org = ORG): Promise<Person> {
   const code = Array.from({ length: 6 }, () => ALPHABET[randomInt(ALPHABET.length)]).join("");
-  await db("rpc/research_access_issue", "POST", { p_org: ORG, p_email: email, p_name: name, p_code: code, p_days: days });
+  await db("rpc/research_access_issue", "POST", { p_org: org, p_email: email, p_name: name, p_code: code, p_days: days });
   return { email, name, code };
 }
 export const revoke = (p: Person) => db("rpc/research_access_revoke", "POST", { p_email: p.email });
 export const expire = (p: Person) => db(`personal_access_codes?code=eq.${p.code}`, "PATCH", { expires_at: new Date(Date.now() - 1000).toISOString() });
 export const codeRow = async (p: Person) => ((await db(`personal_access_codes?email=eq.${encodeURIComponent(p.email)}&select=uses,active,claimed_by`, "GET")) as { uses: number; active: boolean; claimed_by: string | null }[])[0];
 
+export const clearLimits = () => db("rate_limits?id=gt.0", "DELETE");
+/** A second research organisation with a dataset of its own, to show that neither side sees the other. */
+export async function otherWorkspace() {
+  const org = randomUUID();
+  await db("oh_organisations", "POST", { id: org, kind: "research", name: "Another research group", short_name: "Another", illustrative: true, listed_publicly: false });
+  await db("research_datasets", "POST", { organisation_id: org, slug: "private-field", title: "Another group's dataset", kind: "simulated", payload: { secret: "OTHER-ORG" } });
+  return org;
+}
+
 /** Every test signs in from one address, so the sign-in limiter is cleared first. */
 export async function enter(page: Page, email: string, code: string) {
-  await db("rate_limits?id=gt.0", "DELETE");
+  await clearLimits();
   await page.goto("/sign-in?code=1");
   await page.getByLabel("Email", { exact: true }).fill(email);
   await page.keyboard.press("Enter");

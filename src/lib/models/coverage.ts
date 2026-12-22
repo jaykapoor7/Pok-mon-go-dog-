@@ -47,7 +47,7 @@ function validate(i: CoverageIn): Issue[] {
 export const COVERAGE: ModelSpec<CoverageIn, CoverageOut> = {
   id: "vaccination-coverage",
   name: "Vaccination coverage",
-  question: "Has each area reached the coverage that stops rabies spreading?",
+  question: "Has each area reached its vaccination target?",
   summary: "Turns a post-vaccination sighting survey into coverage per area, with an interval, the chance the target was reached and the dogs still to vaccinate.",
   kind: "statistical",
   family: "estimation",
