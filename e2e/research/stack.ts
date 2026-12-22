@@ -16,7 +16,6 @@ const ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 export type Person = { email: string; name: string; code: string };
 export async function issue(name: string, days = 30, email = `${name.toLowerCase().replace(/\W+/g, "-")}-${randomInt(1e9)}@example.invalid`): Promise<Person> {
   const code = Array.from({ length: 6 }, () => ALPHABET[randomInt(ALPHABET.length)]).join("");
-  await db("rate_limits?id=gt.0", "DELETE");
   await db("rpc/research_access_issue", "POST", { p_org: ORG, p_email: email, p_name: name, p_code: code, p_days: days });
   return { email, name, code };
 }
@@ -24,7 +23,9 @@ export const revoke = (p: Person) => db("rpc/research_access_revoke", "POST", { 
 export const expire = (p: Person) => db(`personal_access_codes?code=eq.${p.code}`, "PATCH", { expires_at: new Date(Date.now() - 1000).toISOString() });
 export const codeRow = async (p: Person) => ((await db(`personal_access_codes?email=eq.${encodeURIComponent(p.email)}&select=uses,active,claimed_by`, "GET")) as { uses: number; active: boolean; claimed_by: string | null }[])[0];
 
+/** Every test signs in from one address, so the sign-in limiter is cleared first. */
 export async function enter(page: Page, email: string, code: string) {
+  await db("rate_limits?id=gt.0", "DELETE");
   await page.goto("/sign-in?code=1");
   await page.getByLabel("Email", { exact: true }).fill(email);
   await page.keyboard.press("Enter");
