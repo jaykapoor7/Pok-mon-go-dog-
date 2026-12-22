@@ -25,7 +25,7 @@ infrastructure, show methods and uncertainty openly, and claim no partnership (n
    learning, whatever the registry's `kind` says. Photo matching (AnimalID) has no measured accuracy. All evaluations are
    on simulated data; nothing is validated in the field.
 
-## Done (type-checks; not yet run end to end)
+## Data, analysis and access
 
 | File | What it is |
 |---|---|
@@ -43,49 +43,32 @@ Figures to expect from `areaRows` and `totals` with no filter: 20 areas, 15 surv
 3,048 (2,922 to 3,300); coverage 49.4% (479 of 970 seen); 1,261 bites; 22 confirmed, 19 negative, 46 suspected.
 Simulated truth: 12 of 15 population intervals contain it; usable surveys average 5.4% low.
 
-## To build
+## Built
 
-Routes `/research/workspace` and `/research/workspace/[section]`, with a client layout that reads the datasets once
-(`unpackField`) and holds the filters, so they survive moving between sections. Components in `src/nx/pages/lab/`.
-Use only functions from `src/research/analysis.ts` for figures. Follow DESIGN.md 4.0 (type and 8-point scales, calm surfaces).
+`/research/workspace` and seven sections (`population`, `vaccination`, `surveillance`, `scenarios`, `methods`, `data`, `studies`),
+in `src/nx/pages/lab/`. `Frame.tsx` reads the datasets once, holds the filters and says why nothing is shown when access is
+closed. Figures come only from `src/research/analysis.ts`; methods, studies and suggested questions from the files of those names
+in `src/research/`. A research organisation that holds a dataset sees only these sections.
 
-1. **Overview.** Map first: MapLibre with `underlay` from `src/components/map/basemap.ts` and the ground used in
-   `src/nx/AnimalMap.tsx`. Area shading by a chosen measure, hatching for unknown, layers per record type, click an area to
-   filter, a permanent "Simulated data" mark. Filters for area, dates and record type. Totals, monthly trend, completeness,
-   attention list with reasons, area table, suggested questions.
-2. **Population.** Recorded against estimated, intervals per area, density, clusters, survey coverage, unsurveyed areas,
-   possible duplicates side by side (decisions stay in the tab), check against simulated truth, published surveys.
-   The total's interval is sampling error only and misses shared bias: say so.
-3. **Vaccination.** Coverage only where a survey exists, otherwise "No valid denominator". Rounds, recency, repeat doses,
-   the share of doses linked to an animal, underserved areas.
-4. **Surveillance.** Bites over time, Gi* hotspots, suspected, confirmed and negative kept apart, return matrix (missing is
-   unknown, not zero), testing gaps, coverage against bite rate with "no causal claim", forecast shown beside its naive
-   comparison, which it does not beat.
-5. **Scenarios.** Teams, days, rate, target and population bound; three strategies; sensitivity grid; areas excluded and why.
-6. **Models and methods.** For every method: input data, methodology, parameters, assumptions, outputs, limits, validation
-   status, provenance. Separate deterministic rules, statistical models, optimisation, AI agent and simulation. State plainly
-   what does not exist. Accept `?model=<id>`.
-7. **Data and integration.** The ingestion steps run live on the example file or a file the person picks (it stays in the
-   browser), editable mapping, held rows with reasons, quality, provenance, downloads, API. Label it "Demonstration, not a
-   live integration". `h3-js` supplies `cellOf`.
-8. **Proposed studies.** Six, labelled proposed: ward population estimation, coverage assessment, surveillance completeness,
-   spatial prioritisation, identity resolution, comparative epidemiological modelling. Each with question, data, method, outputs.
+Changed on the way, and why:
+- **Simulator 1.1.0.** The search for a dog's position started at the grid corner, so one area's dogs were stacked there. Positions
+  moved; every count and estimate is unchanged. Suggested duplicate pairs are now 119 (52 right of 55 real), animal groups 2.
+- **Expiry follows the account**, not only its email address (`claimed_by`), and a replacement code ends the old membership.
+- **`research_access()`** tells the app whether the signed-in person's access is open and until when, never the code.
+- **The API uses the limiter's `file-export` action** (20 in ten minutes). The limiter refuses names it does not know, so
+  `research-areas` would always have been refused.
+- **Ear notch is no longer guessed from a "sterilised" column** when a file is imported.
 
-Shell work: a research organisation that holds a dataset gets this section list as its sidebar and phone tabs, opens at
-`/research/workspace`, and is sent there from `/home` and the other `/research/*` pages. Hide places that would be empty for it
-(platform switcher, channels, global search, settings, full Kaju page, voice). Add `QUESTIONS` to `startersFor` in
-`src/nx/kaju/here.ts`. Signed out, show sign-in; when access has ended, say so.
+## Verified, and how to repeat it
 
-## To verify, before calling it finished
+- `npm run test:db`: members read; outsiders, anonymous callers, expired and revoked members do not; nobody writes; clients cannot
+  issue, claim or revoke; changing the account's email does not outlive expiry.
+- `npm run test:research`: headline figures, Chapman and Wilson worked by hand, filters, plans, import, every suggested question.
+- `e2e/research/`: both sign-ins, wrong code, another person's code, expiry, revocation, return with a new code, every filter,
+  layer, link and control, axe in both themes, Pixel 7 and 1440 px. They need a local PostgreSQL 16, PostgREST v13.0.4 and Supabase
+  Auth v2.177.0 behind one address, given as `RESEARCH_API` and `RESEARCH_SERVICE_KEY`, and are skipped without them.
 
-- Add the migration to `scripts/db-tests/run.mjs` and test as different people: a member reads; a non-member, an anonymous
-  caller, an expired and a revoked member do not; nobody can insert, update or delete; clients cannot call issue, claim or revoke.
-- Add tests for the figures above, for `ingest`, and for every `QUESTIONS` answer.
-- Run both sign-ins separately in a browser against a real local stack, not mocks: PostgreSQL 16, PostgREST (v13.0.4) and
-  Supabase Auth (v2.177.0) publish Linux binaries on GitHub. Test the landing page, wrong code, another person's code, expiry and revocation.
-- Playwright on desktop and Pixel 7: every filter, layer, link and control; axe; dark theme; no dead controls.
-- Existing sign-in, `/api/access/*` and Kaju on other pages still work. `tsc`, eslint, `test:db`, `test:models`, `test:routes`, build.
-- Check that `check_own_rate_limit` accepts the action name `research-areas`.
+Not verified: any method against field data; production itself, until release; Safari and Firefox.
 
 ## Release: ask the owner first
 

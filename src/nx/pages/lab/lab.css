@@ -192,6 +192,7 @@
   .lb-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; } .lb-figs b { font-size: 20px; line-height: 28px; }
   .lb-block { margin-top: 40px; } .lb-block-h > .lb-method, .lb-block-h > .lb-acts { margin-left: 0; }
   :is(.lb-absent, .lb-dl, .lb-card, .lb-study) dl > div, .lb-dl > div { grid-template-columns: minmax(0, 1fr); }
+  .lb-table :is(td, th) { white-space: nowrap; } .lb-wide { white-space: normal; }
   .lb-pair, .lb-study { padding: 16px; } .lb-map { height: 360px; } .lb-map-sim { max-width: 224px; }
   .lb-steps > li { padding-left: 0; } .lb-steps > li::before { position: static; margin-bottom: 8px; }
   .lb-card summary { align-items: flex-start; flex-direction: column; gap: 8px; } .lb-card em { text-align: left; }
