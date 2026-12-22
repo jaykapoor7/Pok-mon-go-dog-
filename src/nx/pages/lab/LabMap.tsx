@@ -10,7 +10,7 @@ import type { Kind } from "@/research/kinds";
 import { Choice, Tag } from "./ui";
 import { nice, num, useLab, type RecordKind } from "./data";
 
-/* The programme on the ground: areas shaded by one measure, hatched where that measure is not known, and the records
+/* The programme on the ground: areas shaded by one measure, hatched where that measure is not known or its survey is too small to use, and the records
    chosen in the filters on top. The mark that the data is simulated is part of the map, so a picture of it says so. */
 
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -20,8 +20,8 @@ const RAMP = ["#dbe5fa", "#b3c8f3", "#82a3e8", "#4f79db", "#2457ce"];
 type Measure = "coverage" | "density" | "bites" | "registered";
 type Scale = { label: string; kind: Kind; unit: string; of: (r: AreaRow) => number | null; steps: number[]; show: (v: number) => string; none: string };
 const MEASURES: Record<Measure, Scale> = {
-  coverage: { label: "Coverage", kind: "estimate", unit: "Share of dogs seen that were marked in Round 2", of: (r) => r.coverage?.share ?? null, steps: [.3, .4, .5, .6], show: (v) => pct(v), none: "no survey" },
-  density: { label: "Dogs per km²", kind: "estimate", unit: "Estimated dogs per km²", of: (r) => r.density?.estimate ?? null, steps: [20, 30, 40, 50], show: num, none: "no survey" },
+  coverage: { label: "Coverage", kind: "estimate", unit: "Share of dogs seen that were marked in Round 2", of: (r) => r.coverage?.share ?? null, steps: [.3, .4, .5, .6], show: (v) => pct(v), none: "no usable survey" },
+  density: { label: "Dogs per km²", kind: "estimate", unit: "Estimated dogs per km²", of: (r) => r.density?.estimate ?? null, steps: [20, 30, 40, 50], show: num, none: "no usable survey" },
   bites: { label: "Bites", kind: "record", unit: "Bites recorded in the chosen dates; missing returns make these a minimum", of: (r) => (r.returnsIn ? r.bites : null), steps: [30, 50, 70, 90], show: num, none: "no returns" },
   registered: { label: "Register", kind: "record", unit: "Animals on the register", of: (r) => r.registered, steps: [40, 60, 80, 100], show: num, none: "" },
 };
@@ -41,9 +41,9 @@ export function LabMap() {
   const el = useRef<HTMLDivElement>(null), map = useRef<MLMap | null>(null), s = MEASURES[measure];
 
   const areas = useMemo<GeoJSON.FeatureCollection>(() => ({ type: "FeatureCollection", features: d.areas.map((a) => {
-    const r = all.find((q) => q.code === a.code)!, v = s.of(r);
-    return { type: "Feature", geometry: a.geometry as GeoJSON.MultiPolygon, properties: { code: a.code, step: v === null ? -1 : bucket(s, v), text: `${a.code}: ${v === null ? s.none : `${s.show(v)}${r.survey?.unstable && measure !== "bites" && measure !== "registered" ? ", small survey" : ""}`}` } };
-  }) }), [d, all, s, measure]);
+    const r = all.find((q) => q.code === a.code)!, v = s.of(r), weak = s.kind === "estimate" && !!r.survey?.unstable; // too small to use: hatched, as the totals leave it out
+    return { type: "Feature", geometry: a.geometry as GeoJSON.MultiPolygon, properties: { code: a.code, step: v === null || weak ? -1 : bucket(s, v), text: `${a.code}: ${v === null ? s.none : `${s.show(v)}${weak ? ", survey too small to use" : ""}`}` } };
+  }) }), [d, all, s]);
   const labels = useMemo<GeoJSON.FeatureCollection>(() => ({ type: "FeatureCollection", features: d.areas.map((a) => ({ type: "Feature", geometry: { type: "Point", coordinates: [a.lng, a.lat] }, properties: { code: a.code } })) }), [d]);
   const points = useMemo<GeoJSON.FeatureCollection>(() => {
     const x = applied(d, filter), out: GeoJSON.Feature[] = [];
