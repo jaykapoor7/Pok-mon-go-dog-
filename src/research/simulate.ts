@@ -23,7 +23,9 @@ const COATS = [["tan"], ["tan", "white"], ["black"], ["black", "white"], ["white
 type Dog = { area: string; x: number; y: number; sex: Sex; size: Size; colours: string[]; easy: number; notch: boolean; collar: boolean; reg?: string };
 
 export function simulate(seed = 20261216): FieldData {
-  const r = rng(seed);
+  /* `spot` places dogs in the area that holds the grid's own corner, which version 1.0.0 left stacked on that corner. It is
+     a stream of its own so that mending it moved those dogs and changed no count, survey or estimate. */
+  const r = rng(seed), spot = rng(seed + 1);
   const pick = <T,>(xs: T[]) => xs[Math.floor(r() * xs.length)];
   const day = (from: string, to: string) => plus(from, Math.floor(r() * ((Date.parse(to) - Date.parse(from)) / 864e5 + 1)));
 
@@ -55,11 +57,12 @@ export function simulate(seed = 20261216): FieldData {
     const n = poisson(a.km2 * Math.exp(3.62 + 0.42 * gaussian(r)), r);
     truth.dogs[a.code] = n;
     const near = hubs.filter((h) => a.cells.some(([c, q]) => h.x >= c * KM && h.x < (c + 1) * KM && h.y >= q * KM && h.y < (q + 1) * KM));
+    const corner = a.cells.some(([c, q]) => c === 0 && q === 0);
     for (let i = 0; i < n; i++) {
-      let x = 0, y = 0;
+      let x = -1, y = -1;
       const inside = () => a.cells.some(([c, q]) => x >= c * KM && x < (c + 1) * KM && y >= q * KM && y < (q + 1) * KM);
       if (near.length && r() < 0.45) { const h = pick(near); let t = 0; do { x = h.x + h.s * gaussian(r); y = h.y + h.s * gaussian(r); } while (!inside() && ++t < 40); }
-      if (!inside()) { const [c, q] = pick(a.cells); x = (c + r()) * KM; y = (q + r()) * KM; }
+      if (!inside()) { const g = corner ? spot : r, [c, q] = a.cells[Math.floor(g() * a.cells.length)]; x = (c + g()) * KM; y = (q + g()) * KM; }
       dogs.push({ area: a.code, x: Math.round(x), y: Math.round(y), sex: r() < 0.53 ? "male" : "female", size: r() < 0.2 ? "small" : r() < 0.8 ? "medium" : "large", colours: COATS[Math.min(9, Math.floor(r() * r() * 13))], easy: Math.exp(0.35 * gaussian(r)), notch: false, collar: r() < 0.09 });
     }
   }

@@ -7,6 +7,7 @@
 --                              issued and withdrawn by Junewell: the public forms neither email, change nor revive it.
 --   research_access_issue      server only: issue or replace a person's code for a research organisation.
 --   research_access_revoke     server only: withdraw it, and their membership, at once.
+--   research_access            what the signed-in person's own research access is, so the app can say when it has ended.
 
 create table if not exists public.research_datasets (
   id uuid primary key default gen_random_uuid(),
@@ -27,6 +28,8 @@ alter table public.personal_access_codes add column if not exists organisation_i
 alter table public.personal_access_codes add column if not exists expires_at timestamptz;
 alter table public.personal_access_codes add column if not exists landing text;
 alter table public.personal_access_codes add column if not exists managed boolean not null default false;
+/* Who signed in with it. The end date follows the account, so changing its email address does not outlive the code. */
+alter table public.personal_access_codes add column if not exists claimed_by uuid references auth.users(id) on delete set null;
 do $$ begin
   alter table public.personal_access_codes drop constraint if exists personal_access_codes_role_check;
   alter table public.personal_access_codes add constraint personal_access_codes_role_check check (role in ('individual', 'feeder', 'researcher'));
@@ -45,11 +48,25 @@ language sql stable security definer set search_path = pg_catalog, public as $$
   select auth.uid() is not null
     and exists (select 1 from public.oh_members m where m.organisation_id = p_org and m.user_id = auth.uid())
     and not exists (
-      select 1 from public.personal_access_codes c join auth.users u on lower(u.email) = lower(c.email)
+      select 1 from public.personal_access_codes c join auth.users u on u.id = c.claimed_by or lower(u.email) = lower(c.email)
        where u.id = auth.uid() and c.managed and c.organisation_id = p_org and (not c.active or c.expires_at <= now()))
 $$;
 revoke all on function public.research_can_read(uuid) from public, anon;
 grant execute on function public.research_can_read(uuid) to authenticated, service_role;
+
+/* One row per research organisation that holds a dataset and that the person belongs to, or was given a code for. The
+   code itself is never returned. */
+create or replace function public.research_access() returns table (organisation_id uuid, open boolean, until timestamptz)
+language sql stable security definer set search_path = pg_catalog, public as $$
+  select o.id, public.research_can_read(o.id),
+    (select max(c.expires_at) from public.personal_access_codes c join auth.users u on u.id = c.claimed_by or lower(u.email) = lower(c.email) where u.id = auth.uid() and c.managed and c.organisation_id = o.id)
+  from public.oh_organisations o
+  where auth.uid() is not null and exists (select 1 from public.research_datasets d where d.organisation_id = o.id)
+    and (exists (select 1 from public.oh_members m where m.organisation_id = o.id and m.user_id = auth.uid())
+      or exists (select 1 from public.personal_access_codes c where c.claimed_by = auth.uid() and c.managed and c.organisation_id = o.id))
+$$;
+revoke all on function public.research_access() from public, anon;
+grant execute on function public.research_access() to authenticated, service_role;
 
 alter table public.research_datasets enable row level security;
 revoke all on public.research_datasets from public, anon, authenticated;
@@ -70,18 +87,18 @@ begin
   if exists (select 1 from org_email_invites where upper(code) = p_code) or exists (select 1 from org_invite_codes where upper(code) = p_code) then raise exception 'Code in use; generate another'; end if;
   insert into personal_access_codes (email, name, role, code, active, managed, organisation_id, expires_at, landing)
   values (v_email, btrim(p_name), 'researcher', p_code, true, true, p_org, v_until, p_landing)
-  on conflict (email) do update set name = excluded.name, code = excluded.code, active = true, managed = true, uses = 0,
+  on conflict (email) do update set name = excluded.name, code = excluded.code, active = true, managed = true, uses = 0, claimed_by = null,
     organisation_id = excluded.organisation_id, expires_at = excluded.expires_at, landing = excluded.landing;
   return v_until;
 end $$;
 
 create or replace function public.research_access_revoke(p_email text) returns boolean
 language plpgsql security definer set search_path = pg_catalog, public as $$
-declare v_org uuid;
+declare v_org uuid; v_user uuid;
 begin
-  update personal_access_codes set active = false where lower(email) = lower(btrim(p_email)) and managed returning organisation_id into v_org;
+  update personal_access_codes set active = false where lower(email) = lower(btrim(p_email)) and managed returning organisation_id, claimed_by into v_org, v_user;
   if v_org is null then return false; end if;
-  delete from oh_members m using auth.users u where u.id = m.user_id and lower(u.email) = lower(btrim(p_email)) and m.organisation_id = v_org;
+  delete from oh_members m using auth.users u where u.id = m.user_id and (u.id = v_user or lower(u.email) = lower(btrim(p_email))) and m.organisation_id = v_org;
   return true;
 end $$;
 
@@ -95,7 +112,7 @@ begin
   if not found then return false; end if;
   insert into oh_members (organisation_id, user_id, role, display_name) values (c.organisation_id, p_user, 'analyst', left(c.name, 80))
   on conflict (organisation_id, user_id) do nothing;
-  update personal_access_codes set uses = uses + 1, last_used_at = now() where id = c.id;
+  update personal_access_codes set uses = uses + 1, last_used_at = now(), claimed_by = p_user where id = c.id;
   return true;
 end $$;
 

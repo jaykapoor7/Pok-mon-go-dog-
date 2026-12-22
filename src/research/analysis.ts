@@ -76,9 +76,13 @@ export function areaRows(d: FieldData, f: Filter = everything(d), level = 0.95):
   });
 }
 
-/* A verdict from a survey too small to use is not counted as an area that reached, or missed, the target. */
 /* ── the whole programme ───────────────────────────────────────────── */
-export type Totals = { areas: number; surveyed: number; registered: number; vaccinations: number; sterilised: number; bites: number; suspected: number; confirmed: number; negative: number; returnsDue: number; returnsIn: number; estimate: number; estLower: number; estUpper: number; registeredInSurveyed: number; coverage: { share: number; lower: number; upper: number; seen: number; marked: number } | null; reached: number; notReached: number; uncertain: number };
+export type Totals = { areas: number; surveyed: number; registered: number; vaccinations: number; sterilised: number; bites: number; suspected: number; confirmed: number; negative: number; returnsDue: number; returnsIn: number; estimate: number; estLower: number; estUpper: number; registeredInSurveyed: number; /** Share of all dogs seen that were marked, surveys pooled. Its interval treats every sighting as independent. */
+  coverage: { share: number; lower: number; upper: number; seen: number; marked: number } | null;
+  /** The other defensible total: dogs marked over dogs estimated, in the same areas. The two differ because effort does. */
+  coverageByEstimate: number | null;
+  /* A survey too small to use counts in none of these three. */
+  reached: number; notReached: number; uncertain: number };
 export function totals(rows: AreaRow[]): Totals {
   const sum = (g: (r: AreaRow) => number) => rows.reduce((s, r) => s + g(r), 0);
   const est = rows.filter((r) => r.population), seen = sum((r) => r.survey?.seen ?? 0), marked = sum((r) => r.survey?.marked ?? 0);
@@ -89,7 +93,8 @@ export function totals(rows: AreaRow[]): Totals {
   const v = (k: CoverageVerdict) => rows.filter((r) => r.coverage?.verdict === k && !r.survey!.unstable).length;
   return { areas: rows.length, surveyed: est.length, registered: sum((r) => r.registered), vaccinations: sum((r) => r.vaccinations), sterilised: sum((r) => r.sterilised), bites: sum((r) => r.bites), suspected: sum((r) => r.suspected), confirmed: sum((r) => r.confirmed), negative: sum((r) => r.negative), returnsDue: sum((r) => r.returnsDue), returnsIn: sum((r) => r.returnsIn),
     estimate: E, estLower: round(E - half((r) => r.population!.estimate - r.population!.lower)), estUpper: round(E + half((r) => r.population!.upper - r.population!.estimate)), registeredInSurveyed: est.reduce((s, r) => s + r.registered, 0),
-    coverage: w ? { share: round(w.p, 3), lower: round(w.lower, 3), upper: round(w.upper, 3), seen, marked } : null, reached: v("reached"), notReached: v("not-reached"), uncertain: v("uncertain") };
+    coverage: w ? { share: round(w.p, 3), lower: round(w.lower, 3), upper: round(w.upper, 3), seen, marked } : null,
+    coverageByEstimate: E ? round(est.reduce((s, r) => s + r.roundMarked, 0) / E, 3) : null, reached: v("reached"), notReached: v("not-reached"), uncertain: v("uncertain") };
 }
 
 /* ── what needs attention: written rules, each with its reason ─────── */
@@ -145,7 +150,8 @@ export function recency(d: FieldData, f: Filter = everything(d)) {
 }
 
 /* ── space ─────────────────────────────────────────────────────────── */
-/** Bites per 1 km cell with Getis-Ord Gi* (the library model). The study area is a full rectangle, so no cell is a false zero. */
+/** Recorded bites per 1 km cell with Getis-Ord Gi* (the library model). Counts, not rates, and not corrected for returns
+    that never arrived: a cell in an area that reports poorly can look quieter than it is. */
 export function biteHotspots(d: FieldData, f: Filter = everything(d), fdr = true): HotspotOut {
   const g = Array.from({ length: d.grid.rows }, () => Array(d.grid.cols).fill(0) as number[]);
   for (const b of applied(d, { ...f, areas: null }).bites) g[Math.min(d.grid.rows - 1, Math.floor(b.y / 1000))][Math.min(d.grid.cols - 1, Math.floor(b.x / 1000))]++;

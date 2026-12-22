@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { BarChart3, Camera, ChevronLeft, ClipboardList, FileCheck2, FlaskConical, FolderKanban, Hash, Home, LayoutGrid, Menu as MenuIcon, MessageSquare, Moon, PawPrint, Plus, Radar, Route, Scissors, Settings, ShieldCheck, Sparkles, Stethoscope, Sun, Syringe, X } from "lucide-react";
 import type { NavItem } from "./nav";
-import { KAJU } from "./nav";
+import { KAJU, RESEARCH_LAB } from "./nav";
 import { useReducedMotion } from "framer-motion";
 import "./css/phone.css";
 
@@ -12,7 +12,7 @@ import "./css/phone.css";
    records the role makes, and a Menu sheet that holds everything else the sidebar has. Nothing here renders on a
    desktop: the bar and both sheets are phone-only in phone.css. */
 
-export type PhoneKind = "ngo" | "clinic" | "lab" | "vet" | "gov" | "office" | "research";
+export type PhoneKind = "ngo" | "clinic" | "lab" | "vet" | "gov" | "office" | "research" | "lab-research";
 type Tab = { href: string; label: string; icon: typeof Home };
 
 /** The role's daily places, in the order a thumb reaches them. Never a page from another workspace. */
@@ -24,6 +24,7 @@ export function phoneTabs(kind: PhoneKind, home: string): Tab[] {
     case "vet": return [{ href: home, label: "Today", icon: Home }, { href: "/health/patients", label: "Patients", icon: PawPrint }, { href: "/health/procedures", label: "Procedures", icon: Scissors }];
     case "office": return [{ href: home, label: "Overview", icon: BarChart3 }, { href: "/gov/verification", label: "Verify", icon: ShieldCheck }, { href: "/gov/programmes", label: "Programmes", icon: FolderKanban }];
     case "gov": return [{ href: home, label: "Overview", icon: BarChart3 }, { href: "/gov/programmes", label: "Programmes", icon: FolderKanban }, { href: "/gov/surveillance", label: "Surveillance", icon: Radar }];
+    case "lab-research": return RESEARCH_LAB.filter((i) => /workspace$|population|vaccination|methods/.test(i.href)).map((i) => ({ ...i, label: i.label.replace("Models and methods", "Methods") }));
     case "research": return [{ href: home, label: "Datasets", icon: LayoutGrid }, { href: "/research/explore", label: "Explore", icon: BarChart3 }, { href: "/research/studies", label: "Studies", icon: FolderKanban }];
   }
 }
@@ -95,9 +96,9 @@ export function PlusSheet({ open, onClose, kind, onKaju }: { open: boolean; onCl
 
 type Conv = { href: string; name: string; n: number; dm?: boolean };
 /** Menu: everything the sidebar has, as large rows, so nothing is out of reach on a phone. */
-export function PhoneMenu({ open, onClose, org, nav, more, on, convs, newConv, theme, flip, settings, kajuHome }: {
+export function PhoneMenu({ open, onClose, org, nav, more, on, convs, newConv, theme, flip, settings, kajuHome, bare }: {
   open: boolean; onClose: () => void; org: ReactNode; nav: NavItem[]; more: NavItem[]; on: (href: string) => boolean;
-  convs: Conv[] | null; newConv: () => void; theme: "light" | "dark"; flip: () => void; settings: string; kajuHome: boolean;
+  convs: Conv[] | null; newConv: () => void; theme: "light" | "dark"; flip: () => void; settings: string; kajuHome: boolean; /** Only this workspace's own places: no messages, Kaju pages or settings. */ bare?: boolean;
 }) {
   const row = (i: { href: string; label: string; icon: typeof Home }, n?: number) => (
     <li key={i.href}><Link href={i.href} className={`ph-row ${on(i.href) ? "is-on" : ""}`} aria-current={on(i.href) ? "page" : undefined} onClick={onClose}><i.icon size={20} aria-hidden /><span>{i.label}</span>{n ? <i className="ph-n">{n}</i> : null}</Link></li>
@@ -107,15 +108,15 @@ export function PhoneMenu({ open, onClose, org, nav, more, on, convs, newConv, t
       <div className="ph-org">{org}</div>
       <ul className="ph-rows">{nav.map((i) => row(i))}</ul>
       {more.length ? <><h3 className="ph-h">Your organisation</h3><ul className="ph-rows">{more.map((i) => row(i))}</ul></> : null}
-      <h3 className="ph-h">Messages</h3>
+      {bare ? null : <><h3 className="ph-h">Messages</h3>
       <ul className="ph-rows">
         {(convs ?? []).slice(0, 12).map((c) => <li key={c.href}><Link href={c.href} className={`ph-row ${on(c.href) ? "is-on" : ""} ${c.n ? "is-unread" : ""}`} onClick={onClose}>{c.dm ? <MessageSquare size={20} aria-hidden /> : <Hash size={20} aria-hidden />}<span>{c.name}</span>{c.n ? <i className="ph-n">{c.n}</i> : null}</Link></li>)}
         <li><button type="button" className="ph-row is-quiet" onClick={() => { onClose(); newConv(); }}><Plus size={20} aria-hidden /><span>New message</span></button></li>
       </ul>
       <h3 className="ph-h">Kaju</h3>
-      <ul className="ph-rows">{KAJU.filter((k) => kajuHome || k.href === "/kaju" || k.href === "/kaju/missions").map((i) => row(i))}</ul>
+      <ul className="ph-rows">{KAJU.filter((k) => kajuHome || k.href === "/kaju" || k.href === "/kaju/missions").map((i) => row(i))}</ul></>}
       <ul className="ph-rows is-end">
-        <li><Link href={settings} className="ph-row" onClick={onClose}><Settings size={20} aria-hidden /><span>Settings</span></Link></li>
+        {bare ? null : <li><Link href={settings} className="ph-row" onClick={onClose}><Settings size={20} aria-hidden /><span>Settings</span></Link></li>}
         <li><button type="button" className="ph-row" onClick={flip}>{theme === "dark" ? <Sun size={20} aria-hidden /> : <Moon size={20} aria-hidden />}<span>{theme === "dark" ? "Light theme" : "Dark theme"}</span></button></li>
       </ul>
     </Sheet>

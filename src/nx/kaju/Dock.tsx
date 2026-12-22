@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useDragControls, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, History as Clock, Keyboard, Maximize2, Mic, Plus, X } from "lucide-react";
 import { KajuHistory, KeepingNote } from "./History";
-import { startersFor } from "./here";
+import { inLab, startersFor } from "./here";
 import { KajuFace } from "@/kaju/Kaju";
 import { useLive } from "../live";
 import { toast } from "../kit";
@@ -63,7 +63,7 @@ export function KajuDock({ crumb }: { crumb: string }) {
       window.setTimeout(() => (back && back !== document.body && back.isConnected ? back : document.getElementById("nx-main"))?.focus?.({ preventScroll: true }), 60);
     }
   }, [k.open]);
-  const close = () => k.setOpen(false);
+  const close = () => k.setOpen(false), lab = inLab(k.page.path);
   return (
     <AnimatePresence>
       {k.open && phone ? <motion.div key="scrim" className="kj-scrim" aria-hidden initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .2 }} onClick={close} /> : null}
@@ -79,11 +79,11 @@ export function KajuDock({ crumb }: { crumb: string }) {
             <span className="kj-dock-face"><KajuFace size={22} /></span><b>Kaju</b>
             {crumb ? <span className="nx-dockk-ctx" title="Kaju knows which page you opened it on">On {crumb}</span> : null}
             <span style={{ marginLeft: "auto" }} />
-            {k.keeping === "on" ? <button type="button" className={`nx-ib kj-dock-b${past ? " is-on" : ""}`} aria-pressed={past} aria-label="Your conversations" title="Your conversations" onClick={() => { setVoice(false); setPast((v) => !v); }}><Clock size={15} /></button> : null}
-            {VOICE_OFFERED ? <button type="button" className={`nx-ib kj-vtoggle${voice ? " is-on" : ""}`} aria-pressed={voice} aria-label={voice ? "Back to typing" : "Talk to Kaju"} title={voice ? "Back to typing" : "Talk to Kaju"} onClick={() => setVoice((v) => !v)}>
+            {k.keeping === "on" && !lab ? <button type="button" className={`nx-ib kj-dock-b${past ? " is-on" : ""}`} aria-pressed={past} aria-label="Your conversations" title="Your conversations" onClick={() => { setVoice(false); setPast((v) => !v); }}><Clock size={15} /></button> : null}
+            {VOICE_OFFERED && !lab ? <button type="button" className={`nx-ib kj-vtoggle${voice ? " is-on" : ""}`} aria-pressed={voice} aria-label={voice ? "Back to typing" : "Talk to Kaju"} title={voice ? "Back to typing" : "Talk to Kaju"} onClick={() => setVoice((v) => !v)}>
               {voice ? <Keyboard size={15} /> : <Mic size={15} />}
             </button> : null}
-            <button type="button" className="nx-ib kj-dock-b" aria-label="Open full Kaju" title="Open full Kaju" onClick={() => { close(); router.push("/kaju"); }}><Maximize2 size={15} /></button>
+            {lab ? null : <button type="button" className="nx-ib kj-dock-b" aria-label="Open full Kaju" title="Open full Kaju" onClick={() => { close(); router.push("/kaju"); }}><Maximize2 size={15} /></button>}
             <button type="button" className="nx-ib kj-dock-b" aria-label="Close Kaju" onClick={close}><X size={phone ? 22 : 16} /></button>
           </div>
           {voice ? <div className="nx-dockk-b is-voice"><KajuVoice compact /></div>
@@ -92,7 +92,7 @@ export function KajuDock({ crumb }: { crumb: string }) {
                 <KajuHistory title={null} onOpened={() => setPast(false)} />
                 {k.history && !k.history.length ? <p className="kj-quiet">No saved conversations yet. What you ask here is kept for you.</p> : null}
               </div>
-            : <DockBody planned={planned} setPlanned={setPlanned} startedId={startedId} setStartedId={setStartedId} onVoice={VOICE_OFFERED ? () => setVoice(true) : undefined} phone={phone} />}
+            : <DockBody planned={planned} setPlanned={setPlanned} startedId={startedId} setStartedId={setStartedId} onVoice={VOICE_OFFERED && !lab ? () => setVoice(true) : undefined} phone={phone} />}
         </motion.div>
       ) : null}
     </AnimatePresence>
@@ -121,7 +121,7 @@ function DockBody({ planned, setPlanned, startedId, setStartedId, onVoice, phone
     else toast({ text: r.error ?? "Not started.", tone: "bad" });
   };
   const empty = !k.turns.length && !planned && !startedId;
-  const here = org ? startersFor(k.page.path) : [];
+  const here = org ? startersFor(k.page.path) : [], lab = inLab(k.page.path);
   /* On a phone the newest words stay in view above the composer as the conversation grows, as in any messenger. */
   const body = useRef<HTMLDivElement>(null);
   const last = k.turns[k.turns.length - 1];
@@ -129,7 +129,7 @@ function DockBody({ planned, setPlanned, startedId, setStartedId, onVoice, phone
   return (
     <>
       <div className="nx-dockk-b" ref={body}>
-        {empty ? <p className="kj-dock-intro">{org ? `Ask about ${org.name}'s records, or say what you want done. Kaju shows the plan, and who does each step, before anything starts.` : <>Sign in to ask about your organisation. <Link href="/try">Try the live demo</Link>.</>}</p> : null}
+        {empty ? <p className="kj-dock-intro">{lab && org ? "Ask about this dataset. Kaju answers here by written rules run on the same analysis as the pages, with no language model, and says what it cannot show." : org ? `Ask about ${org.name}'s records, or say what you want done. Kaju shows the plan, and who does each step, before anything starts.` : <>Sign in to ask about your organisation. <Link href="/try">Try the live demo</Link>.</>}</p> : null}
         {here.length && !k.turns.length ? <div className="kj-here" role="group" aria-label={`For ${k.page.label ?? "this record"}`}>
           <span className="kj-here-l">For {k.page.label ?? "this record"}</span>
           {here.map((h) => <button key={h.label} type="button" className="nx-chipbtn" disabled={k.busy || k.expired}
@@ -148,7 +148,7 @@ function DockBody({ planned, setPlanned, startedId, setStartedId, onVoice, phone
           </motion.div>
         ) : null}
       </div>
-      <Composer compact placeholder={phone ? "Ask or say what to do" : "Ask, or say what you want done"} predictive={prefs.predictive} vocab={vocab} busy={busy || k.busy} disabled={k.expired} canPlan={!!org} modelPlanning={!!caps?.planning}
+      <Composer compact placeholder={phone ? "Ask or say what to do" : "Ask, or say what you want done"} predictive={prefs.predictive} vocab={vocab} busy={busy || k.busy} disabled={k.expired} canPlan={!!org && !lab} modelPlanning={!!caps?.planning}
         onAsk={(t) => { setNoModel(null); void k.ask(t); }} onPlan={(t, i) => void plan(t, i)} onVoice={onVoice} />
     </>
   );

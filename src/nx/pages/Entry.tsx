@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, Building2, FlaskConical, HeartPulse, KeyRound, Landmark, Loader2, PawPrint, Search, Stethoscope, Users } from "lucide-react";
 import { call } from "@/oh/data";
-import { homeOf } from "../nav";
+import { LAB_HOME, homeOf } from "../nav";
+import { useResearchAccess } from "./lab/access";
 import { Shell } from "../Shell";
 import { useLive } from "../live";
 
@@ -15,14 +16,17 @@ import { useLive } from "../live";
    reviewing office are set up with StrayPaw and are never self-selected. */
 
 export function NextHome() {
-  const live = useLive();
+  const live = useLive(), access = useResearchAccess();
   const router = useRouter();
   useEffect(() => {
     if (!live.ready) return;
     if (!live.signedIn) { router.replace("/ngo/today"); return; }
+    /* Someone whose only place was a research workspace that has closed is told so there, not asked to start again. */
+    if (!live.orgs.length && !access) return;
+    if (!live.orgs.length && access?.length) { router.replace(LAB_HOME); return; }
     const o = live.org ?? live.orgs[0];
     router.replace(o ? homeOf(o.workspace, o.org_id) : "/start");
-  }, [live.ready, live.signedIn, live.org, live.orgs, router]);
+  }, [live.ready, live.signedIn, live.org, live.orgs, access, router]);
   return <div style={{ display: "grid", placeItems: "center", minHeight: "60vh", color: "#667085", font: "14px system-ui" }} role="status"><span style={{ display: "inline-flex", gap: 8, alignItems: "center" }}><Loader2 size={16} className="nx-spin" />Opening your workspace…</span></div>;
 }
 

@@ -19,7 +19,7 @@ export const FIELDS = [
   { key: "sex", label: "Sex", need: false, like: ["sex", "gender"] },
   { key: "size", label: "Size", need: false, like: ["size", "build"] },
   { key: "colours", label: "Colours", need: false, like: ["colour", "color", "coat", "colours", "markings"] },
-  { key: "notch", label: "Ear notch", need: false, like: ["notch", "earnotch", "sterilised", "neutered", "abc"] },
+  { key: "notch", label: "Ear notch", need: false, like: ["notch", "earnotch", "eartip"] },
   { key: "team", label: "Team", need: false, like: ["team", "crew", "group"] },
 ] as const;
 export type FieldKey = (typeof FIELDS)[number]["key"];

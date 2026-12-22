@@ -13,7 +13,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GeoJSONSource, Map as MLMap, MapGeoJSONFeature } from "maplibre-gl";
 import { ArrowRight, X } from "lucide-react";
-import { supportsWebGL2, type Palette } from "@/components/map/basemap";
+import { supportsWebGL2 } from "@/components/map/basemap";
+import { ATTRIBUTION, GLYPHS, GROUND } from "./ground";
 import { Chip } from "./ui";
 import { day, errText, n } from "./kit";
 import { AnimalPhoto, AnimalCell, AnimalTitle } from "./AnimalPhoto";
@@ -22,15 +23,6 @@ import { placed, readMapAnimals, useAnimalPhotos, type MapAnimal, type MapQuery 
 import "./animals.css";
 
 const BLUE = "#2457ce", FLAME = "#f05b40", INK = "#0b1e3d";
-const GLYPHS = "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf";
-const ATTRIBUTION = "© OpenStreetMap contributors · OpenFreeMap";
-/* The app's ground: white roads on a quiet blue-grey, soft blue water, grey type. No paper, no sepia, no ornament. */
-const GROUND: Palette = {
-  name: "paper", bg: "#f1f4f9", water: "#d6e2f5", land: "#f1f4f9", park: "#e9eef4", building: "#e6eaf1",
-  road: "#ffffff", roadMajor: "#ffffff", roadCasing: "#dde3ec", rail: "rgba(11,30,61,0.10)", boundary: "rgba(11,30,61,0.18)",
-  label: "#6b7486", labelHalo: "#ffffff", labelOpacity: 0.95, labels: true, showRoadNames: true, minorRoads: true, buildings: true,
-  cellEdge: "#ffffff", ink: INK, dim: "rgba(11,30,61,0.55)", seq: [], att: [], arv: BLUE, hatch: "rgba(11,30,61,0.3)", feed: BLUE,
-};
 const calm = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const phone = () => typeof window !== "undefined" && window.matchMedia("(max-width: 720px)").matches;
 const factTone = (v: string | null) => (v === "sterilised" || v === "vaccinated" ? "ok" : v === "not_sterilised" || v === "not_vaccinated" ? "warn" : "plain") as "ok" | "warn" | "plain";

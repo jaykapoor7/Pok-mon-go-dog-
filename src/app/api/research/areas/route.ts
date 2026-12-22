@@ -19,7 +19,8 @@ export async function GET(req: Request) {
   if (!url || !key) return no("Not configured.", 503);
   const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false }, global: { headers: { Authorization: `Bearer ${token}` } } });
   if ((await db.auth.getUser(token)).error) return no("Your session has expired.", 401);
-  if (!(await allowUserRequest(db, "research-areas"))) return no("Too many requests. Wait a minute.", 429);
+  /* The limiter only knows a fixed list of actions and refuses any other; this is a file export. */
+  if (!(await allowUserRequest(db, "file-export"))) return no("Too many requests. Wait a minute.", 429);
   const d = await readField(db);
   if (!d) return no("No dataset you may read.", 403);
   const format = new URL(req.url).searchParams.get("format") ?? "json", rows = areaTable(areaRows(d));

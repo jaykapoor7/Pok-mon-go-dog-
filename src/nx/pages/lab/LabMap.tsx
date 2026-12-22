@@ -1,0 +1,127 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { GeoJSONSource, Map as MLMap } from "maplibre-gl";
+import { supportsWebGL2 } from "@/components/map/basemap";
+import { applied, pct, type AreaRow } from "@/research/analysis";
+import { toLngLat } from "@/research/simulate";
+import { ATTRIBUTION, GLYPHS, GROUND } from "../../ground";
+import { Choice } from "./ui";
+import { nice, num, useLab, type RecordKind } from "./data";
+
+/* The programme on the ground: areas shaded by one measure, hatched where that measure is not known, and the records
+   chosen in the filters on top. The mark that the data is simulated is part of the map, so a picture of it says so. */
+
+const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const DOT: Record<RecordKind, string> = { animals: "#0b1e3d", vaccinations: "#00918c", sterilisations: "#8a56c2", bites: "#f05b40", cases: "#d08a1d" };
+const RAMP = ["#dbe5fa", "#b3c8f3", "#82a3e8", "#4f79db", "#2457ce"];
+
+type Measure = "coverage" | "density" | "bites" | "registered";
+type Scale = { label: string; unit: string; of: (r: AreaRow) => number | null; steps: number[]; show: (v: number) => string; none: string };
+const MEASURES: Record<Measure, Scale> = {
+  coverage: { label: "Coverage", unit: "Share of dogs seen that were marked in Round 2", of: (r) => r.coverage?.share ?? null, steps: [.3, .4, .5, .6], show: (v) => pct(v), none: "no survey" },
+  density: { label: "Dogs per km²", unit: "Estimated dogs per km²", of: (r) => r.density?.estimate ?? null, steps: [20, 30, 40, 50], show: num, none: "no survey" },
+  bites: { label: "Bites", unit: "Bites recorded in the chosen dates; missing returns make these a minimum", of: (r) => (r.returnsIn ? r.bites : null), steps: [30, 50, 70, 90], show: num, none: "no returns" },
+  registered: { label: "Register", unit: "Animals on the register", of: (r) => r.registered, steps: [40, 60, 80, 100], show: num, none: "" },
+};
+const bucket = (s: Scale, v: number) => s.steps.filter((q) => v >= q).length;
+
+/** Diagonal lines on the ground colour, for areas where the measure is not known. */
+function hatch() {
+  const n = 16, c = document.createElement("canvas"); c.width = c.height = n;
+  const g = c.getContext("2d")!; g.strokeStyle = "rgba(11,30,61,.45)"; g.lineWidth = 2;
+  for (const o of [-n, 0, n]) { g.beginPath(); g.moveTo(o, n); g.lineTo(o + n, 0); g.stroke(); }
+  return g.getImageData(0, 0, n, n);
+}
+
+export function LabMap() {
+  const { d, all, filter, kinds, area, setArea } = useLab();
+  const [measure, setMeasure] = useState<Measure>("coverage"), [tip, setTip] = useState<{ x: number; y: number; text: string } | null>(null), [state, setState] = useState<"loading" | "ready" | "none">("loading");
+  const el = useRef<HTMLDivElement>(null), map = useRef<MLMap | null>(null), s = MEASURES[measure];
+
+  const areas = useMemo<GeoJSON.FeatureCollection>(() => ({ type: "FeatureCollection", features: d.areas.map((a) => {
+    const r = all.find((q) => q.code === a.code)!, v = s.of(r);
+    return { type: "Feature", geometry: a.geometry as GeoJSON.MultiPolygon, properties: { code: a.code, step: v === null ? -1 : bucket(s, v), text: `${a.code}: ${v === null ? s.none : `${s.show(v)}${r.survey?.unstable && measure !== "bites" && measure !== "registered" ? ", small survey" : ""}`}` } };
+  }) }), [d, all, s, measure]);
+  const labels = useMemo<GeoJSON.FeatureCollection>(() => ({ type: "FeatureCollection", features: d.areas.map((a) => ({ type: "Feature", geometry: { type: "Point", coordinates: [a.lng, a.lat] }, properties: { code: a.code } })) }), [d]);
+  const points = useMemo<GeoJSON.FeatureCollection>(() => {
+    const x = applied(d, filter), out: GeoJSON.Feature[] = [];
+    const put = (kind: RecordKind, rows: { x: number; y: number; area: string }[], text: (i: number) => string) => { if (kinds.has(kind)) rows.forEach((r, i) => out.push({ type: "Feature", geometry: { type: "Point", coordinates: toLngLat(r.x, r.y, d.origin) }, properties: { kind, text: `${text(i)}, ${r.area}` } })); };
+    put("animals", x.animals, (i) => `Animal ${x.animals[i].id}`);
+    put("vaccinations", x.vaccinations, (i) => `Vaccination, ${nice(x.vaccinations[i].date)}`);
+    put("sterilisations", x.sterilisations, (i) => `Sterilisation, ${nice(x.sterilisations[i].date)}`);
+    put("bites", x.bites, (i) => `Bite, category ${x.bites[i].category}, ${nice(x.bites[i].date)}`);
+    put("cases", x.cases, (i) => { const c = x.cases[i]; return `Suspect animal, ${c.status === "confirmed" ? "laboratory confirmed" : c.status === "negative" ? "tested negative" : "not tested"}, ${nice(c.date)}`; });
+    return { type: "FeatureCollection", features: out };
+  }, [d, filter, kinds]);
+
+  const latest = useRef({ areas, labels, points, area, setArea }); latest.current = { areas, labels, points, area, setArea };
+  useEffect(() => {
+    if (!el.current) return;
+    if (!supportsWebGL2()) { setState("none"); return; }
+    let gone = false, made: MLMap | null = null;
+    void Promise.all([import("maplibre-gl"), import("@/components/map/basemap")]).then(([ml, base]) => {
+      if (gone || !el.current) return;
+      ml.setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
+      const [w, so] = toLngLat(0, 0, d.origin), [e, n] = toLngLat(d.grid.cols * 1000, d.grid.rows * 1000, d.origin);
+      const m = made = map.current = new ml.Map({ container: el.current, style: { version: 8, glyphs: GLYPHS, sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": GROUND.bg } }] },
+        bounds: [[w, so], [e, n]], fitBoundsOptions: { padding: 24 }, minZoom: 8, maxZoom: 17, dragRotate: false, pitchWithRotate: false, cooperativeGestures: window.matchMedia("(max-width: 640px)").matches, attributionControl: { compact: true, customAttribution: ATTRIBUTION } });
+      m.touchZoomRotate.disableRotation(); m.keyboard.disableRotation();
+      m.addControl(new ml.NavigationControl({ showCompass: false }), "top-right");
+      const fold = () => m.getContainer().querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
+      m.once("load", fold); m.once("idle", fold);
+      const draw = () => {
+        if (m.getSource("areas")) return;
+        const now = latest.current;
+        m.addImage("lb-hatch", hatch(), { pixelRatio: 2 });
+        m.addSource("areas", { type: "geojson", data: now.areas }); m.addSource("labels", { type: "geojson", data: now.labels }); m.addSource("points", { type: "geojson", data: now.points });
+        m.addLayer({ id: "lb-fill", type: "fill", source: "areas", filter: [">=", ["get", "step"], 0], paint: { "fill-color": ["match", ["get", "step"], 0, RAMP[0], 1, RAMP[1], 2, RAMP[2], 3, RAMP[3], RAMP[4]], "fill-opacity": .72 } });
+        m.addLayer({ id: "lb-hatch", type: "fill", source: "areas", filter: ["<", ["get", "step"], 0], paint: { "fill-pattern": "lb-hatch" } });
+        /* The whole area takes a click, hatched or not. */
+        m.addLayer({ id: "lb-hit", type: "fill", source: "areas", paint: { "fill-opacity": 0 } });
+        m.addLayer({ id: "lb-edge", type: "line", source: "areas", paint: { "line-color": "#ffffff", "line-width": 2 } });
+        m.addLayer({ id: "lb-sel", type: "line", source: "areas", filter: ["==", ["get", "code"], now.area ?? ""], paint: { "line-color": "#0b1e3d", "line-width": 3 } });
+        m.addLayer({ id: "lb-points", type: "circle", source: "points", paint: { "circle-color": ["match", ["get", "kind"], ...Object.entries(DOT).flat(), "#0b1e3d"] as never, "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 2.5, 14, 6], "circle-stroke-color": "#ffffff", "circle-stroke-width": 1 } });
+        m.addLayer({ id: "lb-label", type: "symbol", source: "labels", layout: { "text-field": ["get", "code"], "text-font": ["Noto Sans Bold"], "text-size": 12 }, paint: { "text-color": "#0b1e3d", "text-halo-color": "#ffffff", "text-halo-width": 2 } });
+        void base.underlay(m, GROUND).catch(() => false);
+        setState("ready");
+      };
+      const tryDraw = () => { try { draw(); } catch { /* the style is not parsed yet: the next styledata tries again */ } };
+      m.on("styledata", tryDraw); m.once("load", tryDraw); tryDraw();
+      m.on("error", () => { /* a tile that fails leaves the ground plain; the areas stay */ });
+      const at = (p: { x: number; y: number }) => {
+        if (!m.getLayer("lb-points")) return null;
+        const dot = m.queryRenderedFeatures([[p.x - 5, p.y - 5], [p.x + 5, p.y + 5]], { layers: ["lb-points"] })[0], a = m.queryRenderedFeatures([p.x, p.y], { layers: ["lb-hit"] })[0];
+        return { dot, a };
+      };
+      m.on("mousemove", (ev) => { const h = at(ev.point), f = h?.dot ?? h?.a; m.getCanvas().style.cursor = h?.a ? "pointer" : ""; setTip(f ? { x: ev.point.x, y: ev.point.y, text: String(f.properties.text) } : null); });
+      m.on("mouseout", () => setTip(null));
+      m.on("click", (ev) => { const h = at(ev.point), code = h?.a ? String(h.a.properties.code) : null, l = latest.current; if (code) l.setArea(l.area === code ? null : code); const f = h?.dot ?? h?.a; setTip(f ? { x: ev.point.x, y: ev.point.y, text: String(f.properties.text) } : null); });
+    }).catch(() => { if (!gone) setState("none"); });
+    return () => { gone = true; made?.remove(); map.current = null; };
+  }, [d]);
+
+  useEffect(() => { (map.current?.getSource("areas") as GeoJSONSource | undefined)?.setData(areas); }, [areas, state]);
+  useEffect(() => { (map.current?.getSource("points") as GeoJSONSource | undefined)?.setData(points); }, [points, state]);
+  useEffect(() => { if (map.current?.getLayer("lb-sel")) map.current.setFilter("lb-sel", ["==", ["get", "code"], area ?? ""]); }, [area, state]);
+  useEffect(() => {
+    const m = map.current, a = d.areas.find((q) => q.code === area); if (!m || state !== "ready") return;
+    const pts = a ? a.geometry.coordinates.flat(2) : [toLngLat(0, 0, d.origin), toLngLat(d.grid.cols * 1000, d.grid.rows * 1000, d.origin)];
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    m.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: a ? 96 : 24, duration: calm() ? 0 : 260 });
+  }, [area, d, state]);
+
+  const legend = [...s.steps.map((v, i) => (i ? `${s.show(s.steps[i - 1])} to ${s.show(v)}` : `Under ${s.show(v)}`)), `${s.show(s.steps[3])} or more`];
+  return (
+    <div className="lb-map-w">
+      <div className="lb-map-t"><Choice label="Shade areas by" value={measure} onChange={setMeasure} options={(Object.keys(MEASURES) as Measure[]).map((k) => [k, MEASURES[k].label] as const)} /></div>
+      <div className="lb-map" data-state={state}>
+        <div ref={el} className="lb-map-c" role="region" aria-label={`Map of the simulated areas shaded by ${s.label.toLowerCase()}. The area table below holds the same figures.`} />
+        {state === "none" ? <p className="lb-map-no">This browser cannot draw the map. The area table below holds the same figures.</p> : null}
+        <span className="lb-map-sim">Simulated data. Invented areas, not municipal wards.</span>
+        {tip ? <span className="lb-tip" style={{ left: Math.min(tip.x + 12, (el.current?.clientWidth ?? 400) - 200), top: Math.max(8, tip.y - 32) }}>{tip.text}</span> : null}
+      </div>
+      <div className="lb-legend"><span>{s.unit}</span><span className="lb-ramp">{legend.map((t, i) => <span key={t} className="lb-key"><i style={{ background: RAMP[i] }} aria-hidden />{t}</span>)}</span>{s.none ? <span className="lb-key"><i className="is-hatch" aria-hidden />Not known: {s.none}</span> : null}</div>
+    </div>
+  );
+}

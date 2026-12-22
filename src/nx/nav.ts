@@ -1,5 +1,5 @@
 import { SANGAM_NAV, DRISHTI_NAV, PLATFORMS_ON } from "./platforms";
-import { GraduationCap, Settings2, Upload, Users, SlidersHorizontal, Activity, BarChart3, Building2, CalendarDays, ClipboardCheck, ClipboardList, FileCheck2, FlaskConical, FolderKanban, Handshake, History, Home, Inbox, LayoutGrid, ListChecks, Microscope, PawPrint, Radar, Route, Scissors, ShieldCheck, Sparkles, Stethoscope, Syringe, Zap } from "lucide-react";
+import { GraduationCap, Settings2, Upload, Users, SlidersHorizontal, Activity, BarChart3, Building2, CalendarDays, ClipboardCheck, ClipboardList, FileCheck2, FlaskConical, FolderKanban, Handshake, History, Home, Inbox, LayoutGrid, ListChecks, Map as MapIcon, Microscope, PawPrint, Radar, Route, Scissors, ShieldCheck, Sparkles, Stethoscope, Syringe, Zap } from "lucide-react";
 
 /* Every page of the rebuilt app, by workspace. The sidebar, the phone bar and the command bar all read this. */
 export type NavItem = { href: string; label: string; icon: typeof Home; n?: number; office?: boolean };
@@ -64,6 +64,18 @@ export const RESEARCH: NavItem[] = [
   { href: "/research/maps", label: "Maps & Analysis", icon: Radar },
   { href: "/research/studies", label: "Studies", icon: FolderKanban },
   { href: "/research/reports", label: "Reports", icon: FileCheck2 },
+];
+/* A research organisation that holds its own dataset (/research/workspace). */
+export const LAB_HOME = "/research/workspace";
+export const RESEARCH_LAB: NavItem[] = [
+  { href: LAB_HOME, label: "Overview", icon: MapIcon },
+  { href: `${LAB_HOME}/population`, label: "Population", icon: PawPrint },
+  { href: `${LAB_HOME}/vaccination`, label: "Vaccination", icon: Syringe },
+  { href: `${LAB_HOME}/surveillance`, label: "Surveillance", icon: Activity },
+  { href: `${LAB_HOME}/scenarios`, label: "Scenarios", icon: SlidersHorizontal },
+  { href: `${LAB_HOME}/methods`, label: "Models and methods", icon: Microscope },
+  { href: `${LAB_HOME}/data`, label: "Data and integration", icon: LayoutGrid },
+  { href: `${LAB_HOME}/studies`, label: "Proposed studies", icon: FolderKanban },
 ];
 export const KAJU: NavItem[] = [
   { href: "/kaju", label: "Ask Kaju", icon: Sparkles },

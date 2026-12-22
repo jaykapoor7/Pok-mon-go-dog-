@@ -1,29 +1,22 @@
 import type { AiReply, Citation, ToolRun } from "@/sp3/ai/types";
 import type { Block } from "@/sp3/ai/blocks";
 import { getModel, evaluationsFor } from "@/lib/models/registry";
-import { againstTruth, areaRows, attention, biteForecast, biteHotspots, completeness, duplicatePairs, pct, planFor, recency, spearman, totals, type PlanInput } from "./analysis";
+import { againstTruth, areaRows, attention, biteForecast, biteHotspots, completeness, duplicatePairs, pct, planFor, recency, spearman, totals } from "./analysis";
+import { DEFAULT_PLAN } from "./plan";
+import { QUESTIONS } from "./questions";
 import type { FieldData } from "./types";
 
 /* Kaju in a research workspace. Each question is matched to an analysis by written rules; the answer is composed from
    that analysis run on the dataset the person may read. No language model is involved, so nothing can be invented, and a
    question outside these is declined with what can be asked instead. Every answer says what it cannot show. */
 
-export const QUESTIONS = [
-  "Which areas should we prioritise for vaccination?",
-  "Which areas have inadequate population survey coverage?",
-  "How reliable are the population estimates?",
-  "Where are the biggest surveillance gaps?",
-  "What additional data would improve confidence?",
-  "Explain the methodology behind the vaccination plan",
-  "Generate a research summary of this dataset",
-];
+export { QUESTIONS };
 const W = "/research/workspace";
 const page = (id: string, label: string, href: string): Citation => ({ id, label, href, kind: "page" });
 const n = (v: number) => Math.round(v).toLocaleString("en-GB");
 const NOTE = "Simulated demonstration data. Written rules over this workspace's dataset; no language model was used.";
 type Out = { text: string; blocks?: Block[]; citations: Citation[]; tools: ToolRun[]; suggestions?: string[]; navigate?: AiReply["navigate"] };
 const ran = (name: string, summary: string): ToolRun => ({ name, summary, ok: true });
-export const DEFAULT_PLAN: PlanInput = { teams: 3, days: 6, perTeamDay: 30, target: 0.7, population: "estimate" };
 
 export function answerResearch(question: string, d: FieldData): AiReply {
   const q = question.toLowerCase(), rows = areaRows(d), t = totals(rows), has = (...w: RegExp[]) => w.every((x) => x.test(q));
@@ -42,6 +35,9 @@ export function answerResearch(question: string, d: FieldData): AiReply {
     const h = biteHotspots(d);
     return say({ text: `Research summary, ${d.from} to ${d.asOf}.\n\nPopulation. ${n(t.registered)} animals are registered across ${t.areas} areas. In the ${t.surveyed} surveyed areas the estimate is ${n(t.estimate)} dogs (${n(t.estLower)} to ${n(t.estUpper)}, sampling error only), of which ${n(t.registeredInSurveyed)} are on the register.\n\nVaccination. Of ${n(t.coverage!.seen)} dogs seen after Round 2, ${n(t.coverage!.marked)} were marked: ${pct(t.coverage!.share)} (${pct(t.coverage!.lower)} to ${pct(t.coverage!.upper)}). Among the ${usable.length} areas with a usable survey, ${t.reached} reached 70% across the whole interval, ${t.notReached} fell short and ${t.uncertain} are too close to call.\n\nSurveillance. ${n(t.bites)} bites from ${t.returnsIn} of ${t.returnsDue} monthly returns, with ${h.hot} cells of the 1 km grid higher than chance would give. ${t.confirmed} laboratory-confirmed cases, ${t.negative} negative, and ${t.suspected} suspects never tested.\n\nLimits. ${rows.length - usable.length} of ${rows.length} areas have no usable survey. Estimates assume marked and unmarked dogs are equally easy to see, which is unlikely to hold exactly.`, blocks: [{ kind: "stats", items: [{ label: "Registered", value: n(t.registered) }, { label: "Estimated, surveyed areas", value: n(t.estimate), note: `${n(t.estLower)} to ${n(t.estUpper)}` }, { label: "Coverage, surveyed areas", value: pct(t.coverage!.share), note: `${pct(t.coverage!.lower)} to ${pct(t.coverage!.upper)}` }, { label: "Confirmed cases", value: String(t.confirmed), note: `${t.suspected} untested suspects` }] }], citations: [page("ov", "Overview", W), page("mo", "Methods", `${W}/methods`)], tools: [ran("totals", "Computed programme totals"), ran("hotspots", "Ran Gi* on bites")] });
   }
+  if (has(/transmission|agent.based|seir|\bmodels?\b.*(?:run|underneath|exist|use|behind)|(?:which|what) (?:ai|models?|algorithms?)\b/)) return say({ text: `No transmission model exists yet, deterministic or agent-based, so nothing here predicts how rabies would spread or what a campaign would prevent.\n\nWhat does run: a Chapman mark-resight estimate for dog numbers; Wilson intervals for coverage; Gi* for bite hotspots; DBSCAN for groups of records; Holt's method for a bite forecast, which does not beat repeating last month; a two-pass allocation for team-days; and written rules for data quality, attention and possible duplicates.\n\nNone of it is trained machine learning, and I answer by written rules: no language model is used. Everything has been checked on simulated data only, not in the field.`, citations: [page("mo", "Models and methods", `${W}/methods`)], tools: [ran("model_library", "Read the methods list")] });
+  if (has(/coimbatore|\breal\b|simulated|invented|made.up|provenance|where .*data (?:come|from)|municipal ward/)) return say({ text: `No. The field programme here is simulated: ${rows.length} invented areas laid on a map of Coimbatore, not municipal wards, and no row describes a real animal, person or bite. It was built so the true numbers are known and every estimate can be checked.\n\nReal figures appear in two places, both already public and both kept apart from the simulation: published survey results from Panchkula, Guwahati, Bengaluru and Chennai, and three programme totals from a partner NGO in Coimbatore. No animal-level partner records are in this workspace.`, citations: [page("pb", "Published surveys", `${W}/population#published`), page("pr", "Provenance", `${W}/data#provenance`)], tools: [ran("provenance", "Read dataset provenance")] });
+  if (has(/how many dogs|dogs (?:are )?(?:there )?(?:in|per) (?:each|every|an?|the)? ?(?:area|ward)|(?:per|by|each|every) (?:area|ward)/) && !/bite|vaccinat/.test(q)) return say({ text: `${usable.length} of ${rows.length} areas have a usable estimate. Across the ${t.surveyed} surveyed areas the total is ${n(t.estimate)} dogs (${n(t.estLower)} to ${n(t.estUpper)}). That interval covers sampling error only: it misses any bias the areas share, and here the simulated truth, ${n(rows.filter((r) => r.population).reduce((s, r) => s + d.truth.dogs[r.code], 0))}, lies outside it. The other ${unsurveyed.length} areas have no survey, so I give no number for them. These are invented areas, not municipal wards.`, blocks: [{ kind: "table", title: "Estimated dogs by area", columns: ["Area", "Estimate", "95% interval", "Per km²", "Registered"], rows: rows.map((r) => ({ cells: [r.code, r.population ? `${n(r.population.estimate)}${r.survey?.unstable ? " (small survey)" : ""}` : "No survey", r.population ? `${n(r.population.lower)} to ${n(r.population.upper)}` : "Not known", r.density ? n(r.density.estimate) : "Not known", n(r.registered)] })) }], citations: [page("po", "Population", `${W}/population`)], tools: [ran("estimate_population", "Ran Chapman in surveyed areas")] });
   if (has(/additional|what (?:more )?data|improve|need to collect|missing data/)) {
     const c = completeness(d).map((x) => ({ ...x, s: x.of ? x.have / x.of : 0 })).sort((a, b) => a.s - b.s);
     return say({ text: `Three things would add most, in this order. 1. A sighting survey in ${list([...unsurveyed, ...thin])}: without a usable one there is no population or coverage figure at all. 2. A second survey pass on a different day in a few areas: it would let the assumption that all dogs are equally easy to see be tested, which one pass cannot. 3. Samples from suspect animals: ${t.suspected} of ${t.suspected + t.confirmed + t.negative} have no laboratory result, so the true number of cases cannot be bounded.`, blocks: [{ kind: "table", title: "Completeness, weakest first", columns: ["Measure", "Have", "Of", "Share"], rows: c.map((x) => ({ cells: [x.label, n(x.have), n(x.of), pct(x.s)] })) }], citations: [page("da", "Data quality", `${W}/data`)], tools: [ran("completeness", "Measured record completeness")] });

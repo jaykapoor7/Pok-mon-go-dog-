@@ -1,0 +1,57 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { attention, completeness, monthly, pct, totals } from "@/research/analysis";
+import { QUESTIONS } from "@/research/questions";
+import { useKaju } from "../../kaju/state";
+import { LAB_HOME } from "../../nav";
+import { LabMap } from "./LabMap";
+import { AreaTable } from "./AreaTable";
+import { Columns, Key } from "./charts";
+import { Block, Choice, Figures, Method, Page } from "./ui";
+import { monthName, num, useLab } from "./data";
+
+type Series = "vaccinations" | "bites" | "sterilised";
+const SERIES: Record<Series, string> = { vaccinations: "Vaccinations", bites: "Bites", sterilised: "Sterilisations" };
+
+export function Overview() {
+  const l = useLab(), k = useKaju(), t = useMemo(() => totals(l.rows), [l.rows]);
+  const [series, setSeries] = useState<Series>("vaccinations"), [all, setAll] = useState(false);
+  const due = useMemo(() => attention(l.rows), [l.rows]), full = useMemo(() => completeness(l.d, l.filter), [l.d, l.filter]), months = useMemo(() => monthly(l.d, l.filter), [l.d, l.filter]);
+  const missing = t.returnsDue - t.returnsIn;
+  return (
+    <Page title="Overview" lead={<>A vaccination programme across {l.d.areas.length} invented areas laid on a map of Coimbatore. They are not municipal wards. <Link href={`${LAB_HOME}/data#provenance`}>Where the data comes from</Link></>}>
+      <LabMap />
+      <Figures items={[
+        t.surveyed ? { label: "Estimated dogs", value: num(t.estimate), range: `${num(t.estLower)} to ${num(t.estUpper)}`, sub: `In ${t.surveyed} of ${t.areas} area${t.areas === 1 ? "" : "s"}, after Round 2. Sampling error only.` } : { label: "Estimated dogs", value: "Not known", sub: "No sighting survey here." },
+        t.coverage ? { label: "Coverage of dogs seen", value: pct(t.coverage.share), range: `${pct(t.coverage.lower)} to ${pct(t.coverage.upper)}`, sub: `${t.coverage.marked} of ${t.coverage.seen} dogs seen were marked. Target ${pct(l.d.target)}.` } : { label: "Coverage of dogs seen", value: "Not known", sub: "No valid denominator without a survey." },
+        { label: "Bites recorded", value: num(t.bites), sub: missing ? `${missing} of ${t.returnsDue} monthly returns are missing, so this is a minimum.` : "Every monthly return arrived." },
+        { label: "Rabies confirmed by laboratory", value: num(t.confirmed), sub: `${t.confirmed + t.negative} suspect animals tested, ${t.suspected} not tested.` },
+      ]} />
+      <p className="lb-tools"><Method id="population-mark-resight">How dogs are estimated</Method><Method id="vaccination-coverage">How coverage is worked out</Method><Method id="absent">What is not modelled</Method></p>
+
+      <div className="lb-two">
+        <Block title="Needs attention" method="attention" methodLabel="Rules">
+          {due.length ? <><ul className="lb-list">{(all ? due : due.slice(0, 6)).map((a) => <li key={a.area + a.rule}><button type="button" onClick={() => l.setArea(a.area)} aria-label={`${a.area}: ${a.rule}. Show this area`}><b>{a.area}</b><span><strong>{a.rule}</strong><small>{a.reason}</small></span></button></li>)}</ul>
+            {due.length > 6 ? <button type="button" className="lb-more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${due.length}`}</button> : null}</> : <p className="lb-note">None of the rules applies to this area in these dates.</p>}
+        </Block>
+        <Block title="How complete the records are" method="completeness" methodLabel="Rules">
+          <ul className="lb-meters">{full.map((c) => <li key={c.label}><span>{c.label}</span><b className="num">{c.of ? pct(c.have / c.of) : "None due"}</b><i aria-hidden><i style={{ width: c.of ? pct(c.have / c.of, 1) : 0 }} /></i><small>{num(c.have)} of {num(c.of)}. {c.why}</small></li>)}</ul>
+        </Block>
+      </div>
+
+      <Block title="By month" action={<Choice label="Show" value={series} onChange={setSeries} options={(Object.keys(SERIES) as Series[]).map((s) => [s, SERIES[s]] as const)} />}>
+        <Columns label={`${SERIES[series]} by month`} classes={["c-main"]} legend={series === "bites" ? <><Key className="c-main">All returns in</Key><Key className="c-main is-partial">Some returns missing, so a minimum</Key></> : undefined}
+          bars={months.map((m) => { const some = series === "bites" && m.received < m.due; return { label: monthName(m.month), parts: [m[series]], partial: some, read: `${monthName(m.month)}: ${num(m[series])} ${SERIES[series].toLowerCase()}${some ? `, ${m.due - m.received} of ${m.due} returns missing` : ""}` }; })}
+          table={{ head: ["Month", "Vaccinations", "Bites", "Sterilisations", "Returns in"], rows: months.map((m) => [monthName(m.month), num(m.vaccinations), num(m.bites), num(m.sterilised), `${m.received} of ${m.due}`]) }} />
+      </Block>
+
+      <Block title="Areas" note="Choose an area to filter every section by it. Click a heading to sort."><AreaTable /></Block>
+
+      <Block title="Ask Kaju" note="Answers come from this dataset by written rules, with the method and limits. No language model is used here.">
+        <div className="lb-asks">{QUESTIONS.slice(0, 6).map((q) => <button key={q} type="button" disabled={k.busy} onClick={() => { k.setOpen(true); void k.ask(q); }}>{q}</button>)}</div>
+      </Block>
+    </Page>
+  );
+}
