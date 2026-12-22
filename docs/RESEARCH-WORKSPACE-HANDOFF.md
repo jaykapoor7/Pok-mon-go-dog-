@@ -62,6 +62,10 @@ Changed on the way, and why:
   `research-areas` would always have been refused.
 - **Ear notch is no longer guessed from a "sterilised" column** when a file is imported.
 
+### How the pages are laid out
+
+One idea on screen at a time. Each section opens on a short view and the rest sit behind a selector (`Views` in `ui.tsx`), kept in the address as `?view=`; old `#part` links still land on the right view. A finding shows its claim, its picture and what to do; why, and how sure, fold underneath (`Reasons`). Longer tables fold in `More`. What is never folded: the kind of every number, "Simulated data" beside each title, the absence of a transmission model, and the line at the foot of every page about field testing. Motion only explains a choice (the selector glides, a view enters from the side it was chosen from) and stops under reduced motion.
+
 ## Verified, and how to repeat it
 
 - `npm run test:db`: members read; outsiders, anonymous callers, expired and revoked members do not; nobody writes; clients cannot
