@@ -1,6 +1,6 @@
 /* Who gets in, what opens, and when it closes, through the real sign-in page and a real Auth server. */
 import { expect, test, type Page } from "@playwright/test";
-import { API, codeRow, enter, expire, issue, KEY, LAB, ready, revoke, signIn, type Person } from "./stack";
+import { API, clearLimits, codeRow, enter, expire, issue, KEY, LAB, otherWorkspace, ready, revoke, signIn, type Person } from "./stack";
 test.skip(!ready, "needs the local stack: RESEARCH_API and RESEARCH_SERVICE_KEY");
 test.describe.configure({ mode: "serial" }); // the join limit is per address, so attempts are kept in order
 
@@ -76,4 +76,38 @@ test("an ordinary account still signs in and sees no research workspace", async 
   await enter(page, email, code); await page.waitForURL((u) => !u.pathname.startsWith("/sign-in"), { timeout: 20_000 });
   expect(new URL(page.url()).pathname.startsWith("/research")).toBe(false);
   await page.goto(LAB); await expect(page.getByRole("heading", { name: "This workspace is open by invitation" })).toBeVisible({ timeout: 20_000 });
+});
+
+test("guessing is stopped: from one address, and against one person from many addresses", async ({ request }) => {
+  const guess = (email: string, i: number, ip: string) => request.post("/api/join", { data: { email, code: `GUE${String(i).padStart(3, "2").replace(/[01]/g, "7")}` }, headers: { "CF-Connecting-IP": ip } }).then((r) => r.status());
+  await clearLimits(); const one: number[] = []; for (let i = 0; i < 16; i++) one.push(await guess(`nobody-${i}@example.invalid`, i, "192.0.2.1"));
+  expect(one.slice(0, 12).every((s) => s === 404)).toBe(true); expect(one.slice(12).every((s) => s === 429)).toBe(true);
+  /* Anyone who reaches the server without passing Cloudflare can write that header, so the person is protected as well as the address. */
+  await clearLimits(); const many: number[] = []; for (let i = 0; i < 34; i++) many.push(await guess(b.email, i, `198.51.100.${i}`));
+  expect(many.filter((s) => s === 404)).toHaveLength(30); expect(many.slice(30).every((s) => s === 429)).toBe(true);
+  /* Once stopped, even the right code waits; the other person is not affected. */
+  expect((await request.post("/api/join", { data: { email: b.email, code: b.code }, headers: { "CF-Connecting-IP": "203.0.113.9" } })).status()).toBe(429);
+  const c = await issue("Unaffected Researcher"); expect((await request.post("/api/join", { data: { email: c.email, code: c.code }, headers: { "CF-Connecting-IP": "203.0.113.10" } })).status()).toBe(200);
+  await clearLimits();
+});
+test("the data API stops at twenty requests in ten minutes", async ({ page }) => {
+  await signIn(page, b); const t = await token(page), got: number[] = []; for (let i = 0; i < 22; i++) got.push((await areas(page, t)).status);
+  expect(got.filter((s) => s === 200)).toHaveLength(20); expect(got.slice(20)).toEqual([429, 429]); await clearLimits();
+});
+test("each organisation sees only its own data, and no one can read or change an access code", async ({ page, browser }) => {
+  const org = await otherWorkspace(), c = await issue("Other Researcher", 30, undefined, org);
+  const read = async (t: string, path: string, init: RequestInit = {}) => { const r = await fetch(`${API}/rest/v1/${path}`, { ...init, headers: { apikey: t, Authorization: `Bearer ${t}`, "Content-Type": "application/json" } }); return { status: r.status, body: await r.text() }; };
+  await signIn(page, b); const mine = (await token(page))!;
+  const ctx = await browser.newContext(), other = await ctx.newPage(); await enter(other, c.email, c.code); await other.waitForURL(`**${LAB}`, { timeout: 20_000 }); await expect.poll(() => token(other)).toBeTruthy(); const theirs = (await token(other))!;
+  await expect.poll(async () => (await read(theirs, "research_datasets?select=slug")).body).toBe('[{"slug":"private-field"}]');
+  const own = await read(mine, "research_datasets?select=slug,payload"); expect(own.body).toContain("field-demo"); expect(own.body).not.toContain("OTHER-ORG");
+  expect((await read(mine, `research_datasets?organisation_id=eq.${org}&select=slug`)).body).toBe("[]");
+  expect((await areas(other, theirs)).status).toBe(403);
+  for (const t of [mine, theirs]) {
+    const codes = await read(t, "personal_access_codes?select=email,code"); expect(codes.status >= 400 || codes.body === "[]", codes.body.slice(0, 80)).toBe(true); expect(codes.body).not.toContain(b.code);
+    await read(t, `personal_access_codes?code=eq.${b.code}`, { method: "PATCH", body: JSON.stringify({ expires_at: "2099-01-01T00:00:00Z" }) });
+    expect((await read(t, "rpc/research_access_revoke", { method: "POST", body: JSON.stringify({ p_email: b.email }) })).status).toBeGreaterThanOrEqual(401);
+  }
+  const members = await read(theirs, "oh_members?select=organisation_id"); expect(members.body).not.toContain("e7a10000-0000-4000-8000-000000000001");
+  expect((await codeRow(b)).active).toBe(true); await ctx.close();
 });

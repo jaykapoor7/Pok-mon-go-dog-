@@ -77,36 +77,39 @@ export function areaRows(d: FieldData, f: Filter = everything(d), level = 0.95):
 }
 
 /* ── the whole programme ───────────────────────────────────────────── */
-export type Totals = { areas: number; surveyed: number; registered: number; vaccinations: number; sterilised: number; bites: number; suspected: number; confirmed: number; negative: number; returnsDue: number; returnsIn: number; estimate: number; estLower: number; estUpper: number; registeredInSurveyed: number; /** Share of all dogs seen that were marked, surveys pooled. Its interval treats every sighting as independent. */
+export type Totals = { areas: number; /** Areas with a survey large enough to use. The estimates below cover these and no others. */ usable: number; surveyed: number; registered: number; vaccinations: number; sterilised: number; bites: number; suspected: number; confirmed: number; negative: number; returnsDue: number; returnsIn: number; estimate: number; estLower: number; estUpper: number; registeredInUsable: number;
+  /** Area coverages averaged by the dogs estimated in each. Pooling every sighting instead would weigh an area by how hard it was
+      surveyed, which says nothing about how many dogs live there. */
   coverage: { share: number; lower: number; upper: number; seen: number; marked: number } | null;
-  /** The other defensible total: dogs marked over dogs estimated, in the same areas. The two differ because effort does. */
-  coverageByEstimate: number | null;
+  /** Dogs still to vaccinate for each usable area to reach the target. */
+  toTarget: number;
   /* A survey too small to use counts in none of these three. */
   reached: number; notReached: number; uncertain: number };
 export function totals(rows: AreaRow[]): Totals {
   const sum = (g: (r: AreaRow) => number) => rows.reduce((s, r) => s + g(r), 0);
-  const est = rows.filter((r) => r.population), seen = sum((r) => r.survey?.seen ?? 0), marked = sum((r) => r.survey?.marked ?? 0);
+  const est = rows.filter((r) => r.population && !r.survey!.unstable);
   /* Areas were surveyed independently, so the variance of the total is the sum of the area variances. Each area's
      variance is read back from its interval half-widths, kept separate above and below because the intervals are skewed. */
   const E = est.reduce((s, r) => s + r.population!.estimate, 0), half = (g: (r: AreaRow) => number) => Math.sqrt(est.reduce((s, r) => s + g(r) ** 2, 0));
-  const w = seen ? wilson(marked, seen) : null;
+  const cov = (g: (c: NonNullable<AreaRow["coverage"]>) => number) => est.reduce((s, r) => s + r.population!.estimate * g(r.coverage!), 0) / E, share = cov((c) => c.share);
+  const spread = (g: (c: NonNullable<AreaRow["coverage"]>) => number) => half((r) => (r.population!.estimate / E) * g(r.coverage!));
   const v = (k: CoverageVerdict) => rows.filter((r) => r.coverage?.verdict === k && !r.survey!.unstable).length;
-  return { areas: rows.length, surveyed: est.length, registered: sum((r) => r.registered), vaccinations: sum((r) => r.vaccinations), sterilised: sum((r) => r.sterilised), bites: sum((r) => r.bites), suspected: sum((r) => r.suspected), confirmed: sum((r) => r.confirmed), negative: sum((r) => r.negative), returnsDue: sum((r) => r.returnsDue), returnsIn: sum((r) => r.returnsIn),
-    estimate: E, estLower: round(E - half((r) => r.population!.estimate - r.population!.lower)), estUpper: round(E + half((r) => r.population!.upper - r.population!.estimate)), registeredInSurveyed: est.reduce((s, r) => s + r.registered, 0),
-    coverage: w ? { share: round(w.p, 3), lower: round(w.lower, 3), upper: round(w.upper, 3), seen, marked } : null,
-    coverageByEstimate: E ? round(est.reduce((s, r) => s + r.roundMarked, 0) / E, 3) : null, reached: v("reached"), notReached: v("not-reached"), uncertain: v("uncertain") };
+  return { areas: rows.length, usable: est.length, surveyed: rows.filter((r) => r.survey).length, registered: sum((r) => r.registered), vaccinations: sum((r) => r.vaccinations), sterilised: sum((r) => r.sterilised), bites: sum((r) => r.bites), suspected: sum((r) => r.suspected), confirmed: sum((r) => r.confirmed), negative: sum((r) => r.negative), returnsDue: sum((r) => r.returnsDue), returnsIn: sum((r) => r.returnsIn),
+    estimate: E, estLower: round(E - half((r) => r.population!.estimate - r.population!.lower)), estUpper: round(E + half((r) => r.population!.upper - r.population!.estimate)), registeredInUsable: est.reduce((s, r) => s + r.registered, 0),
+    coverage: E ? { share: round(share, 3), lower: round(share - spread((c) => c.share - c.lower), 3), upper: round(share + spread((c) => c.upper - c.share), 3), seen: est.reduce((s, r) => s + r.survey!.seen, 0), marked: est.reduce((s, r) => s + r.survey!.marked, 0) } : null,
+    toTarget: est.reduce((s, r) => s + (r.coverage!.toTarget ?? 0), 0), reached: v("reached"), notReached: v("not-reached"), uncertain: v("uncertain") };
 }
 
 /* ── what needs attention: written rules, each with its reason ─────── */
 export type Attention = { area: string; name: string; rule: string; reason: string; tone: "bad" | "warn" | "plain" };
-export function attention(rows: AreaRow[]): Attention[] {
-  const out: Attention[] = [];
+export function attention(rows: AreaRow[], d: Pick<FieldData, "rounds" | "target">): Attention[] {
+  const out: Attention[] = [], round = d.rounds[d.rounds.length - 1].label;
   for (const r of rows) {
     const add = (tone: Attention["tone"], rule: string, reason: string) => out.push({ area: r.code, name: r.name, tone, rule, reason });
-    if (!r.survey && !r.roundMarked) add("bad", "Not reached in the latest round", "No vaccinations recorded in Round 2 and no sighting survey, so neither coverage nor population is known.");
-    else if (!r.survey) add("warn", "Vaccinated but not surveyed", `${r.roundMarked} dogs vaccinated in Round 2, with no sighting survey to say what share that is.`);
+    if (!r.survey && !r.roundMarked) add("bad", "Not reached in the latest round", `No vaccinations recorded in ${round} and no sighting survey, so neither coverage nor population is known.`);
+    else if (!r.survey) add("warn", "Vaccinated but not surveyed", `${r.roundMarked} dogs vaccinated in ${round}, with no sighting survey to say what share that is.`);
     else if (r.survey.unstable) add("warn", "Survey too small to use", `${r.survey.seen} dogs seen, ${r.survey.marked} of them marked. The interval is too wide to act on.`);
-    else if (r.coverage!.verdict === "not-reached") add("bad", "Below the coverage target", `Coverage ${pct(r.coverage!.share)} (${pct(r.coverage!.lower)} to ${pct(r.coverage!.upper)}), below 70% across the whole interval.`);
+    else if (r.coverage!.verdict === "not-reached") add("bad", "Below the coverage target", `Coverage ${pct(r.coverage!.share)} (${pct(r.coverage!.lower)} to ${pct(r.coverage!.upper)}), below ${pct(d.target)} across the whole interval.`);
     if (r.returnsDue && r.returnsIn / r.returnsDue < 0.75) add("warn", "Bite returns missing", `${r.returnsDue - r.returnsIn} of ${r.returnsDue} monthly returns did not arrive. Recorded bites understate the area.`);
     if (r.suspected >= 3 && r.suspected > r.confirmed + r.negative) add("warn", "Suspected cases not tested", `${r.suspected} suspected with no laboratory result, against ${r.confirmed + r.negative} tested.`);
   }
@@ -196,10 +199,13 @@ export function planFor(rows: AreaRow[], p: PlanInput): PlanResult | { error: st
   const usable = rows.filter((r) => r.population && r.coverage && !r.survey!.unstable), excluded = rows.filter((r) => !usable.includes(r));
   if (!usable.length) return { error: "None of these areas has a survey large enough to plan on." };
   const size = (r: AreaRow) => Math.max(1, Math.round(r.population![p.population]));
-  const r = runModel(getModel("intervention-planning")!, { areas: usable.map((a) => ({ area: a.code, population: size(a), coverage: a.coverage!.share })), teams: p.teams, days: p.days, perTeamDay: p.perTeamDay, target: p.target });
+  /* The dogs vaccinated are counted, not estimated. If there are more dogs than estimated, the same count is a smaller share of
+     them, so coverage moves with the assumed number instead of staying where the survey put it. */
+  const now = (r: AreaRow) => Math.min(1, (r.coverage!.share * r.population!.estimate) / size(r));
+  const r = runModel(getModel("intervention-planning")!, { areas: usable.map((a) => ({ area: a.code, population: size(a), coverage: now(a) })), teams: p.teams, days: p.days, perTeamDay: p.perTeamDay, target: p.target });
   if (!r.ok) return { error: r.reason };
   const plan = r.output as PlanOut, budget = p.teams * p.days;
-  const spend = (days: Map<string, number>) => usable.map((a) => { const n = size(a), before = a.coverage!.share, t = days.get(a.code) ?? 0, dogs = Math.min(t * p.perTeamDay, Math.round((1 - before) * n)); const after = Math.min(1, before + dogs / n); return { area: a.code, teamDays: t, dogs, before, after: round(after, 3), reaches: after >= p.target - 1e-9 }; });
+  const spend = (days: Map<string, number>) => usable.map((a) => { const n = size(a), before = now(a), t = days.get(a.code) ?? 0, dogs = Math.min(t * p.perTeamDay, Math.round((1 - before) * n)); const after = Math.min(1, before + dogs / n); return { area: a.code, teamDays: t, dogs, before, after: round(after, 3), reaches: after >= p.target - 1e-9 }; });
   const total = usable.reduce((s, a) => s + size(a), 0);
   /* Largest remainders, so the shares add up to the budget exactly. */
   const quota = usable.map((a) => ({ a, q: (budget * size(a)) / total })), share = new Map(quota.map(({ a, q }) => [a.code, Math.floor(q)]));
@@ -207,7 +213,7 @@ export function planFor(rows: AreaRow[], p: PlanInput): PlanResult | { error: st
   for (const { a } of [...quota].sort((x, y) => (y.q % 1) - (x.q % 1))) if (rest-- > 0) share.set(a.code, share.get(a.code)! + 1);
   /* Where bites are most frequent first, each brought to the target before moving on. */
   const led = new Map<string, number>(); let left = budget;
-  for (const a of [...usable].sort((x, y) => (y.biteRate ?? 0) - (x.biteRate ?? 0))) { const need = Math.max(0, Math.ceil(((p.target - a.coverage!.share) * size(a)) / p.perTeamDay - 1e-9)), t = Math.min(need, left); led.set(a.code, t); left -= t; }
+  for (const a of [...usable].sort((x, y) => (y.biteRate ?? 0) - (x.biteRate ?? 0))) { const need = Math.max(0, Math.ceil(((p.target - now(a)) * size(a)) / p.perTeamDay - 1e-9)), t = Math.min(need, left); led.set(a.code, t); left -= t; }
   const pack = (id: Strategy["id"], name: string, rule: string, rs: ReturnType<typeof spend>): Strategy => ({ id, name, rule, rows: rs, reaching: rs.filter((q) => q.reaches).length, dogs: rs.reduce((s, q) => s + q.dogs, 0), left: rs.reduce((s, q) => s + Math.round((1 - q.after) * size(usable.find((u) => u.code === q.area)!)), 0) });
   return { usable, excluded, plan, strategies: [
     pack("complete", "Complete the most areas", "Library model: cheapest areas to finish first, then the largest gaps.", plan.rows.map((q) => ({ area: q.area, teamDays: q.teamDays, dogs: q.dogs, before: q.before, after: q.after, reaches: q.reaches }))),
@@ -233,6 +239,14 @@ export function againstTruth(d: FieldData, rows: AreaRow[] = areaRows(d)) {
   const usable = est.filter((e) => !e.unstable), mean = (g: (e: (typeof est)[number]) => number) => usable.reduce((s, e) => s + g(e), 0) / (usable.length || 1);
   const pairs = duplicatePairs(d), real = new Set(d.truth.duplicates.map((p) => [...p].sort().join())), hit = pairs.filter((p) => real.has([p.a.id, p.b.id].sort().join())).length;
   return { rows: est, popIn: est.filter((e) => e.popIn).length, covIn: est.filter((e) => e.covIn).length, popBias: mean((e) => e.pop.estimate / e.dogs - 1), covBias: mean((e) => e.coverage.share - e.cov), usable: usable.length, pairs: pairs.length, pairsRight: hit, pairsReal: real.size };
+}
+/** How many dogs a survey would have to see, at the coverage it found, for the whole interval to fall on one side of the
+    target. Null when that is more dogs than the area is estimated to hold: no survey there can settle it. */
+export function sightingsToSettle(r: AreaRow, target: number): number | null {
+  if (!r.coverage || !r.survey || !r.population) return null;
+  const p = r.survey.marked / r.survey.seen;
+  for (let n = r.survey.seen; n <= r.population.estimate; n++) { const w = wilson(p * n, n); if (w.lower >= target || w.upper < target) return n; }
+  return null;
 }
 /** Spearman rank correlation. */
 export function spearman(xs: number[], ys: number[]) {

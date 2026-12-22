@@ -39,9 +39,12 @@ infrastructure, show methods and uncertainty openly, and claim no partnership (n
 | `scripts/research/build-seed.ts`, `supabase/seed/research_workspace_demo.sql` | The organisation and both datasets |
 | `src/app/api/{join,access/start,access/request,ai}/route.ts`, `AuthProvider.tsx`, `Enter.tsx` | Managed codes, landing page and the research branch of Kaju |
 
-Figures to expect from `areaRows` and `totals` with no filter: 20 areas, 15 surveyed, 11 of them usable; 1,335 registered; estimate
-3,048 (2,922 to 3,300); coverage 49.4% (479 of 970 seen); 1,261 bites; 22 confirmed, 19 negative, 46 suspected.
-Simulated truth: 12 of 15 population intervals contain it; usable surveys average 5.4% low.
+Figures to expect with no filter: 20 areas, 15 surveyed, 11 of them usable; 1,335 registered. Estimates cover the 11 usable areas
+only: 2,563 dogs (2,452 to 2,750), coverage 50.5% (47.4% to 53.5%), 513 dogs short of the target; 1,261 bites; 22 confirmed, 19 negative,
+46 suspected. Simulated truth for those areas: 2,782 dogs and 46.9%, both just outside. Why: `docs/RESEARCH-METHODS-AUDIT.md`.
+
+`findings.ts` turns the figures into findings (what, why, how sure, what to do), `kinds.ts` holds the four labels every number carries,
+and `evaluation.json` is written by `scripts/research-evaluate.ts`. Rerun that script after any change to an estimator or the simulator.
 
 ## Built
 
@@ -63,8 +66,8 @@ Changed on the way, and why:
 
 - `npm run test:db`: members read; outsiders, anonymous callers, expired and revoked members do not; nobody writes; clients cannot
   issue, claim or revoke; changing the account's email does not outlive expiry.
-- `npm run test:research`: headline figures, Chapman and Wilson worked by hand, filters, plans, import, every suggested question.
-- `e2e/research/`: both sign-ins, wrong code, another person's code, expiry, revocation, return with a new code, every filter,
+- `npm run test:research`: headline figures, Chapman and Wilson worked by hand, programme intervals over 60 simulated programmes, findings, labels on exports, filters, plans, import, every suggested question.
+- `e2e/research/`: sign-in limits per address and per person, the API limit, isolation between two organisations, both sign-ins, wrong code, another person's code, expiry, revocation, return with a new code, every filter,
   layer, link and control, axe in both themes, Pixel 7 and 1440 px. They need a local PostgreSQL 16, PostgREST v13.0.4 and Supabase
   Auth v2.177.0 behind one address, given as `RESEARCH_API` and `RESEARCH_SERVICE_KEY`, and are skipped without them.
 

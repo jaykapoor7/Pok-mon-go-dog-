@@ -28,5 +28,5 @@ export async function GET(req: Request) {
   if (format === "csv") return new Response(toCsv(rows), { headers: head("text/csv; charset=utf-8", "csv") });
   if (format === "geojson") return new Response(JSON.stringify({ type: "FeatureCollection", features: d.areas.map((a, i) => ({ type: "Feature", id: a.code, geometry: a.geometry, properties: rows[i] })) }), { headers: head("application/geo+json", "geojson") });
   if (format !== "json") return no("Format is json, csv or geojson.", 400);
-  return NextResponse.json({ simulated: true, as_of: d.asOf, areas: rows }, { headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json({ simulated: true, columns: "recorded_ is counted from simulated records; estimated_ is a model estimate.", as_of: d.asOf, areas: rows }, { headers: { "Cache-Control": "no-store" } });
 }

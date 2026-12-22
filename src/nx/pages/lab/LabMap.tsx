@@ -6,7 +6,8 @@ import { supportsWebGL2 } from "@/components/map/basemap";
 import { applied, pct, type AreaRow } from "@/research/analysis";
 import { toLngLat } from "@/research/simulate";
 import { ATTRIBUTION, GLYPHS, GROUND } from "../../ground";
-import { Choice } from "./ui";
+import type { Kind } from "@/research/kinds";
+import { Choice, Tag } from "./ui";
 import { nice, num, useLab, type RecordKind } from "./data";
 
 /* The programme on the ground: areas shaded by one measure, hatched where that measure is not known, and the records
@@ -17,12 +18,12 @@ export const DOT: Record<RecordKind, string> = { animals: "#0b1e3d", vaccination
 const RAMP = ["#dbe5fa", "#b3c8f3", "#82a3e8", "#4f79db", "#2457ce"];
 
 type Measure = "coverage" | "density" | "bites" | "registered";
-type Scale = { label: string; unit: string; of: (r: AreaRow) => number | null; steps: number[]; show: (v: number) => string; none: string };
+type Scale = { label: string; kind: Kind; unit: string; of: (r: AreaRow) => number | null; steps: number[]; show: (v: number) => string; none: string };
 const MEASURES: Record<Measure, Scale> = {
-  coverage: { label: "Coverage", unit: "Share of dogs seen that were marked in Round 2", of: (r) => r.coverage?.share ?? null, steps: [.3, .4, .5, .6], show: (v) => pct(v), none: "no survey" },
-  density: { label: "Dogs per km²", unit: "Estimated dogs per km²", of: (r) => r.density?.estimate ?? null, steps: [20, 30, 40, 50], show: num, none: "no survey" },
-  bites: { label: "Bites", unit: "Bites recorded in the chosen dates; missing returns make these a minimum", of: (r) => (r.returnsIn ? r.bites : null), steps: [30, 50, 70, 90], show: num, none: "no returns" },
-  registered: { label: "Register", unit: "Animals on the register", of: (r) => r.registered, steps: [40, 60, 80, 100], show: num, none: "" },
+  coverage: { label: "Coverage", kind: "estimate", unit: "Share of dogs seen that were marked in Round 2", of: (r) => r.coverage?.share ?? null, steps: [.3, .4, .5, .6], show: (v) => pct(v), none: "no survey" },
+  density: { label: "Dogs per km²", kind: "estimate", unit: "Estimated dogs per km²", of: (r) => r.density?.estimate ?? null, steps: [20, 30, 40, 50], show: num, none: "no survey" },
+  bites: { label: "Bites", kind: "record", unit: "Bites recorded in the chosen dates; missing returns make these a minimum", of: (r) => (r.returnsIn ? r.bites : null), steps: [30, 50, 70, 90], show: num, none: "no returns" },
+  registered: { label: "Register", kind: "record", unit: "Animals on the register", of: (r) => r.registered, steps: [40, 60, 80, 100], show: num, none: "" },
 };
 const bucket = (s: Scale, v: number) => s.steps.filter((q) => v >= q).length;
 
@@ -121,7 +122,7 @@ export function LabMap() {
         <span className="lb-map-sim">Simulated data. Invented areas, not municipal wards.</span>
         {tip ? <span className="lb-tip" style={{ left: Math.min(tip.x + 12, (el.current?.clientWidth ?? 400) - 200), top: Math.max(8, tip.y - 32) }}>{tip.text}</span> : null}
       </div>
-      <div className="lb-legend"><span>{s.unit}</span><span className="lb-ramp">{legend.map((t, i) => <span key={t} className="lb-key"><i style={{ background: RAMP[i] }} aria-hidden />{t}</span>)}</span>{s.none ? <span className="lb-key"><i className="is-hatch" aria-hidden />Not known: {s.none}</span> : null}</div>
+      <div className="lb-legend"><Tag kind={s.kind} /><span>{s.unit}</span><span className="lb-ramp">{legend.map((t, i) => <span key={t} className="lb-key"><i style={{ background: RAMP[i] }} aria-hidden />{t}</span>)}</span>{s.none ? <span className="lb-key"><i className="is-hatch" aria-hidden />Not known: {s.none}</span> : null}</div>
     </div>
   );
 }

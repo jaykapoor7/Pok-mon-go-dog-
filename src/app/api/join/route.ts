@@ -83,12 +83,17 @@ export async function POST(req: Request) {
     );
   }
 
-  /* Two limits, deliberately. The address one stops one machine working
-     through the keyspace; the code one stops a spread of machines
-     hammering a single code they half know. */
+  /* Three limits, deliberately. The address one stops one machine working
+     through the keyspace. The code one stops a spread of machines hammering
+     a single code they half know. The email one is the one that holds when
+     the address cannot be trusted: a request that reaches the server without
+     passing Cloudflare can claim any address it likes, and a different guess
+     each time never fills the code limit. Thirty tries an hour against one
+     person leaves about one chance in 41,000 over a 30-day code. */
   const ip = clientIp(req);
   const ok =
     (await allowRequest(ip, "join", 12, 600)) &&
+    (body.action === "claim" || (await allowRequest(`email:${email}`, "join_email", 30, 3600))) &&
     (await allowRequest(`code:${code}:${email || "claim"}`, "join_code", 8, 3600));
   if (!ok) {
     return NextResponse.json(
