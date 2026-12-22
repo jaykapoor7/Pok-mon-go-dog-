@@ -16,9 +16,9 @@ export function Surveillance() {
   const tested = t.confirmed + t.negative, suspects = tested + t.suspected, b = fc.result?.backtest, worse = b && b.naiveMae !== null && b.mae >= b.naiveMae;
   const next = useMemo(() => { const last = fc.months.at(-1); return (fc.result?.forecast ?? []).map((p, i) => { const d = new Date(`${last}-01T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() + i + 1); return { label: monthName(d.toISOString().slice(0, 7)), mean: p.mean, lower: p.lower, upper: p.upper }; }); }, [fc]);
   const spots = hot.cells.filter((c) => c.band === "hot");
-  const found = useMemo(() => findings("surveillance", { d: l.d, rows: l.all, filter: { ...l.filter, areas: null } }), [l.d, l.all, l.filter]);
+  const found = useMemo(() => findings("surveillance", { d: l.d, rows: l.all, filter: { areas: null, from: l.from, to: l.to } }), [l.d, l.all, l.from, l.to]);
   return (
-    <Page kinds title="Surveillance" lead="What was reported, what was tested, and where silence may be hiding something. Only a positive laboratory result counts as confirmed.">
+    <Page kinds filters title="Surveillance" lead="What was reported, what was tested, and where silence may be hiding something. Only a positive laboratory result counts as confirmed.">
       <Figures items={[
         { label: "Bites recorded", kind: "record", value: num(t.bites), sub: "A minimum wherever returns are missing." },
         { label: "Monthly returns received", kind: "record", value: t.returnsDue ? pct(t.returnsIn / t.returnsDue) : "None due", sub: `${t.returnsIn} of ${t.returnsDue}.` },

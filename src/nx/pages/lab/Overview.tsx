@@ -7,10 +7,10 @@ import { findings } from "@/research/findings";
 import { QUESTIONS } from "@/research/questions";
 import { useKaju } from "../../kaju/state";
 import { LAB_HOME } from "../../nav";
-import { LabMap } from "./LabMap";
+import { Briefing } from "./Briefing";
 import { AreaTable } from "./AreaTable";
 import { Columns, Key } from "./charts";
-import { Block, Choice, Figures, Findings, Method, Page } from "./ui";
+import { Block, Choice, Figures, Method, Page } from "./ui";
 import { monthName, num, useLab } from "./data";
 
 type Series = "vaccinations" | "bites" | "sterilised";
@@ -20,20 +20,18 @@ export function Overview() {
   const l = useLab(), k = useKaju(), t = useMemo(() => totals(l.rows), [l.rows]);
   const [series, setSeries] = useState<Series>("vaccinations"), [all, setAll] = useState(false);
   const due = useMemo(() => attention(l.rows, l.d), [l.rows, l.d]), full = useMemo(() => completeness(l.d, l.filter), [l.d, l.filter]), months = useMemo(() => monthly(l.d, l.filter), [l.d, l.filter]);
-  const found = useMemo(() => findings("overview", { d: l.d, rows: l.all, filter: { ...l.filter, areas: null } }), [l.d, l.all, l.filter]);
-  const missing = t.returnsDue - t.returnsIn;
+  const found = useMemo(() => findings("overview", { d: l.d, rows: l.all, filter: { areas: null, from: l.from, to: l.to } }), [l.d, l.all, l.from, l.to]);
+  const missing = t.returnsDue - t.returnsIn, tested = t.confirmed + t.negative;
   return (
-    <Page kinds title="Overview" lead={<>A vaccination programme across {l.d.areas.length} invented areas laid on a map of Coimbatore. They are not municipal wards. <Link href={`${LAB_HOME}/data#provenance`}>Where the data comes from</Link></>}>
-      <LabMap />
+    <Page kinds filters title="Overview" lead={<>A vaccination programme across {l.d.areas.length} invented areas laid on a map of Coimbatore. They are not municipal wards. <Link href={`${LAB_HOME}/data#provenance`}>Where the data comes from</Link></>}>
+      <Briefing items={found} />
       <Figures items={[
-        t.usable ? { label: "Estimated dogs", kind: "estimate", value: num(t.estimate), range: `${num(t.estLower)} to ${num(t.estUpper)}`, sub: `In ${t.usable} of ${t.areas} area${t.areas === 1 ? "" : "s"} with a usable survey. The range is sampling error only.` } : { label: "Estimated dogs", kind: "estimate", value: "Not known", sub: "No usable sighting survey here." },
-        t.coverage ? { label: "Vaccination coverage", kind: "estimate", value: pct(t.coverage.share), range: `${pct(t.coverage.lower)} to ${pct(t.coverage.upper)}`, sub: `Same areas, weighted by their dogs. Target ${pct(l.d.target)}.` } : { label: "Vaccination coverage", kind: "estimate", value: "Not known", sub: "No valid denominator without a survey." },
-        { label: "Bites recorded", kind: "record", value: num(t.bites), sub: missing ? `${missing} of ${t.returnsDue} monthly returns are missing, so this is a minimum.` : "Every monthly return arrived." },
-        { label: "Rabies confirmed by laboratory", kind: "record", value: num(t.confirmed), sub: `${t.confirmed + t.negative} suspect animals tested, ${t.suspected} not tested.` },
+        t.usable ? { label: "Estimated dogs", kind: "estimate", value: num(t.estimate), range: `${num(t.estLower)} to ${num(t.estUpper)}`, gauge: { at: t.usable / t.areas }, sub: `In ${t.usable} of ${t.areas} area${t.areas === 1 ? "" : "s"} with a usable survey. The range is sampling error only.` } : { label: "Estimated dogs", kind: "estimate", value: "Not known", sub: "No usable sighting survey here." },
+        t.coverage ? { label: "Vaccination coverage", kind: "estimate", value: pct(t.coverage.share), range: `${pct(t.coverage.lower)} to ${pct(t.coverage.upper)}`, gauge: { at: t.coverage.share, low: t.coverage.lower, high: t.coverage.upper, mark: l.d.target }, sub: `Same areas, weighted by their dogs. Target ${pct(l.d.target)}.` } : { label: "Vaccination coverage", kind: "estimate", value: "Not known", sub: "No valid denominator without a survey." },
+        { label: "Bites recorded", kind: "record", value: num(t.bites), gauge: { at: t.returnsDue ? t.returnsIn / t.returnsDue : 0 }, sub: missing ? `${missing} of ${t.returnsDue} monthly returns are missing, so this is a minimum.` : "Every monthly return arrived." },
+        { label: "Rabies confirmed by laboratory", kind: "record", value: num(t.confirmed), gauge: { at: tested / Math.max(1, tested + t.suspected) }, sub: `${tested} suspect animals tested, ${t.suspected} not tested.` },
       ]} />
       <div className="lb-tools"><Method id="population-mark-resight">How dogs are estimated</Method><Method id="vaccination-coverage">How coverage is worked out</Method><Link href={`${LAB_HOME}/methods#validation`} className="lb-method">How far each method can be trusted</Link><Method id="absent">What is not modelled</Method></div>
-
-      <Findings items={found} note={l.area ? "Findings compare areas, so they always read all of them." : undefined} />
 
       <div className="lb-two">
         <Block title="Needs attention" kind={["record", "estimate"]} method="attention" methodLabel="Rules">

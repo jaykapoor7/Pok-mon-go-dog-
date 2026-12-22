@@ -22,10 +22,10 @@ const SURVEY: Column<AreaRow>[] = [
 export function Population() {
   const l = useLab(), t = useMemo(() => totals(l.rows), [l.rows]), truth = useMemo(() => againstTruth(l.d), [l.d]);
   const whole = useMemo(() => totals(areaRows(l.d)), [l.d]), real = truth.rows.filter((r) => !r.unstable).reduce((s, r) => s + r.dogs, 0), clusters = useMemo(() => animalClusters(l.d, l.filter), [l.d, l.filter]);
-  const found = useMemo(() => findings("population", { d: l.d, rows: l.all, filter: { ...l.filter, areas: null } }), [l.d, l.all, l.filter]);
+  const found = useMemo(() => findings("population", { d: l.d, rows: l.all, filter: { areas: null, from: l.from, to: l.to } }), [l.d, l.all, l.from, l.to]);
   const inside = real >= whole.estLower && real <= whole.estUpper, km2 = l.rows.filter((r) => r.population && !r.survey!.unstable).reduce((s, r) => s + r.km2, 0);
   return (
-    <Page kinds title="Population" lead="How many dogs are recorded, how many there probably are, and how far to trust that. Estimates always use Round 2 and the survey that followed it, whatever dates are chosen.">
+    <Page kinds filters title="Population" lead="How many dogs are recorded, how many there probably are, and how far to trust that. Estimates always use Round 2 and the survey that followed it, whatever dates are chosen.">
       <Figures items={[
         { label: "On the register", kind: "record", value: num(t.registered), sub: "Animals recorded one by one. Not a count of dogs." },
         t.usable ? { label: "Estimated dogs", kind: "estimate", value: num(t.estimate), range: `${num(t.estLower)} to ${num(t.estUpper)}`, sub: `In ${t.usable} area${t.usable === 1 ? "" : "s"} with a usable survey.` } : { label: "Estimated dogs", kind: "estimate", value: "Not known", sub: "No usable sighting survey here." },

@@ -13,9 +13,9 @@ export function Vaccination() {
   const l = useLab(), t = useMemo(() => totals(l.rows), [l.rows]), rec = useMemo(() => recency(l.d, l.filter), [l.d, l.filter]), x = useMemo(() => applied(l.d, l.filter), [l.d, l.filter]);
   const rounds = l.d.rounds.map((r) => { const v = x.vaccinations.filter((q) => q.round === r.id); return { ...r, doses: v.length, areas: new Set(v.map((q) => q.area)).size, linked: v.filter((q) => q.animal).length }; });
   const due = useMemo(() => attention(l.rows, l.d).filter((a) => /Not reached|not surveyed|Below/.test(a.rule)), [l.rows, l.d]), top = Math.max(1, ...rec.bands.map((b) => b.n));
-  const found = useMemo(() => findings("vaccination", { d: l.d, rows: l.all, filter: { ...l.filter, areas: null } }), [l.d, l.all, l.filter]);
+  const found = useMemo(() => findings("vaccination", { d: l.d, rows: l.all, filter: { areas: null, from: l.from, to: l.to } }), [l.d, l.all, l.from, l.to]);
   return (
-    <Page kinds title="Vaccination" lead="Coverage is given only where a sighting survey followed the round. Doses alone cannot say what share of dogs was reached.">
+    <Page kinds filters title="Vaccination" lead="Coverage is given only where a sighting survey followed the round. Doses alone cannot say what share of dogs was reached.">
       <Figures items={[
         { label: "Vaccinations recorded", kind: "record", value: num(t.vaccinations), sub: "Doses in the chosen dates, not dogs." },
         t.coverage ? { label: "Vaccination coverage", kind: "estimate", value: pct(t.coverage.share), range: `${pct(t.coverage.lower)} to ${pct(t.coverage.upper)}`, sub: `In ${t.usable} area${t.usable === 1 ? "" : "s"} with a usable survey, weighted by their dogs. Sampling error only.` } : { label: "Vaccination coverage", kind: "estimate", value: "No valid denominator", sub: "No usable survey followed Round 2 here." },

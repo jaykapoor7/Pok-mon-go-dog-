@@ -60,6 +60,18 @@ test("the map draws, shades by each measure, shows each record type and picks an
   await expect(areaOf(page)).not.toHaveValue(""); await expect(page.getByRole("button", { name: "Clear filters" })).toBeVisible();
 });
 
+test("opening a finding takes the map to its evidence, and an area picked on top of it stays picked", async ({ page }) => {
+  const map = page.locator(".lb-map"); await expect(map).toHaveAttribute("data-state", "ready", { timeout: 30_000 }); await page.waitForTimeout(1500);
+  const box = page.getByRole("region", { name: "What this shows" }), kind = (k: string) => page.getByRole("group", { name: "Records on the map" }).getByRole("button", { name: k }), shade = (k: string) => page.getByRole("group", { name: "Shade areas by" }).getByRole("button", { name: k });
+  const snap = async () => (await map.screenshot()).toString("base64"), before = await snap();
+  await expect(box.locator(".lb-proof:visible")).toHaveCount(1); await expect(box.locator(".lb-proof:visible")).toContainText("D20 47%");
+  await box.getByRole("button", { name: /D13 looks quiet/ }).click(); await page.waitForTimeout(1200);
+  await expect(box.locator('h3 button[aria-expanded="true"]')).toHaveCount(1); await expect(shade("Bites")).toHaveAttribute("aria-pressed", "true"); await expect(kind("Bites")).toHaveAttribute("aria-pressed", "true"); await expect(kind("Suspect animals")).toHaveAttribute("aria-pressed", "false"); expect(await snap()).not.toBe(before);
+  await shade("Register").click(); await areaOf(page).selectOption("D04"); await expect(shade("Register")).toHaveAttribute("aria-pressed", "true"); // choosing an area does not undo the shading
+  await box.getByRole("button", { name: /Round 2 missed/ }).click(); await expect(areaOf(page)).toHaveValue(""); await expect(shade("Coverage")).toHaveAttribute("aria-pressed", "true");
+  await box.getByRole("button", { name: /Round 2 missed/ }).click(); await expect(box.locator(".lb-proof:visible")).toHaveCount(0);
+});
+
 test("no control is dead: each one changes the page, moves, or downloads", async ({ page }) => {
   for (const p of PAGES) {
     await open(page, p); if (!p) await page.waitForTimeout(2500);
