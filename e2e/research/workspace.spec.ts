@@ -147,4 +147,5 @@ test("every number is labelled, and every section says what it shows, how sure i
   }
   await open(page, "population"); await expect(page.locator("#published .lb-block-h")).toContainText("Real, published");
   await open(page, "methods"); const t = page.getByRole("region", { name: "Validation status of each method" }); await expect(t.getByRole("row")).toHaveCount(12); await expect(t.getByRole("row", { name: /Holt|forecast/i })).toContainText("Do not rely on it"); await expect(page.getByText("No method here has been validated in the field.").first()).toBeVisible();
+  const cell = await t.getByRole("row").nth(1).getByRole("cell").last().boundingBox(); expect(cell!.x + cell!.width).toBeLessThanOrEqual(page.viewportSize()!.width); // the advice is on screen on a phone too
 });

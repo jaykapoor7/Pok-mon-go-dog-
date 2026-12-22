@@ -207,6 +207,9 @@
   .lb-block { margin-top: 40px; } .lb-block-h > .lb-method, .lb-block-h > .lb-acts { margin-left: 0; }
   :is(.lb-absent, .lb-dl, .lb-card, .lb-study) dl > div, .lb-dl > div { grid-template-columns: minmax(0, 1fr); }
   .lb-table :is(td, th) { white-space: nowrap; } .lb-wide { white-space: normal; }
+  #validation :is(table, tbody, tr, th, td) { display: block; } #validation thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #validation tr { padding: 12px; border-radius: 8px; } #validation tbody tr:nth-child(odd) { background: var(--lb-quiet); }
+  #validation :is(th, td) { padding: 0 0 8px; white-space: normal; } #validation tr > :last-child { padding-bottom: 0; } #validation tbody tr > * { background: none; }
+  #validation td:nth-child(n + 3)::before { display: block; color: var(--ink-3); font-size: 12px; line-height: 16px; } #validation td:nth-child(3)::before { content: "What the check found"; } #validation td:nth-child(4)::before { content: "What to use it for"; } #validation .lb-wide { min-width: 0; }
   .lb-pair, .lb-study { padding: 16px; } .lb-map { height: 360px; } .lb-map-sim { max-width: 224px; }
   .lb-steps > li { padding-left: 0; } .lb-steps > li::before { position: static; margin-bottom: 8px; }
   .lb-card summary { align-items: flex-start; flex-direction: column; gap: 8px; } .lb-card em { text-align: left; }
