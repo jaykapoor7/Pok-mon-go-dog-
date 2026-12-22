@@ -73,7 +73,7 @@ export function LabMap() {
       const draw = () => {
         if (m.getSource("areas")) return;
         const now = latest.current;
-        m.addImage("lb-hatch", hatch(), { pixelRatio: 2 });
+        if (!m.hasImage("lb-hatch")) m.addImage("lb-hatch", hatch(), { pixelRatio: 2 });
         m.addSource("areas", { type: "geojson", data: now.areas }); m.addSource("labels", { type: "geojson", data: now.labels }); m.addSource("points", { type: "geojson", data: now.points });
         m.addLayer({ id: "lb-fill", type: "fill", source: "areas", filter: [">=", ["get", "step"], 0], paint: { "fill-color": ["match", ["get", "step"], 0, RAMP[0], 1, RAMP[1], 2, RAMP[2], 3, RAMP[3], RAMP[4]], "fill-opacity": .72 } });
         m.addLayer({ id: "lb-hatch", type: "fill", source: "areas", filter: ["<", ["get", "step"], 0], paint: { "fill-pattern": "lb-hatch" } });

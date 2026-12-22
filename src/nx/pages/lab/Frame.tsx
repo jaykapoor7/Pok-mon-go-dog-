@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, type ReactNode } from "react";
+import { Suspense, useEffect, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { Failed, Skeleton } from "../../kit";
 import { LAB_HOME, RESEARCH_LAB } from "../../nav";
@@ -24,7 +24,10 @@ export function LabFrame({ children }: { children: ReactNode }) {
 function Inside({ children }: { children: ReactNode }) {
   const { state, retry } = useLabState(), path = usePathname(), access = useResearchAccess();
   const slug = path.slice(LAB_HOME.length + 1), until = access?.find((a) => a.open)?.until;
-  if (state.status === "ready") return (
+  const ready = state.status === "ready";
+  /* A link to one part of a page is followed before the data has arrived, so it is followed again once it has. */
+  useEffect(() => { if (ready && window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView(); }, [ready]);
+  if (ready) return (
     <div className="nx-page lb">
       <nav className="lb-secs" aria-label="Sections">{RESEARCH_LAB.map((i) => <Link key={i.href} href={i.href} aria-current={path === i.href ? "page" : undefined}>{i.label}</Link>)}</nav>
       {FILTERED.has(slug) ? <Filters records={slug === ""} /> : null}
@@ -38,9 +41,9 @@ function Inside({ children }: { children: ReactNode }) {
         {state.status === "loading" ? <Skeleton rows={8} label="Reading the dataset" />
           : state.status === "failed" ? <Failed error="The dataset could not be read. Check your connection and try again." retry={retry} />
           : state.status === "signed-out" ? <Gate title="Sign in to open the research workspace" text="It is open by invitation. Use the email address and access code you were given."><Link href="/sign-in?code=1" className="nx-btn">Sign in with a code</Link></Gate>
-          : state.member || access?.length ? <Gate title="Your access to this workspace has ended" text="Your code has expired or was withdrawn, so the data is closed to you. Nothing you decided here was stored. To continue, ask the person at Junewell who invited you for a new code."><Link href="/sign-in?code=1" className="nx-btn">I have a new code</Link></Gate>
+          : state.member || access?.length ? <Gate title="Your access to this workspace has ended" text="Your code has expired or was withdrawn, so the data is closed to you. Nothing you decided here was stored. To continue, ask the person at Junewell who invited you for a new code."><Link href="/sign-in?code=1&switch=1" className="nx-btn">I have a new code</Link></Gate>
           : access === undefined ? <Skeleton rows={8} label="Checking your access" />
-          : <Gate title="This workspace is open by invitation" text="Your account is not a member of a research workspace. If you were given an access code, sign in with it."><Link href="/sign-in?code=1" className="nx-btn">Sign in with a code</Link></Gate>}
+          : <Gate title="This workspace is open by invitation" text="Your account is not a member of a research workspace. If you were given an access code, sign in with it."><Link href="/sign-in?code=1&switch=1" className="nx-btn">Sign in with a code</Link></Gate>}
       </div>
     </Shell>
   );

@@ -85,6 +85,8 @@ begin
   /* Never take over an address that already has its own account code. */
   if exists (select 1 from personal_access_codes where lower(email) = v_email and not managed) then raise exception 'This address already has a personal code'; end if;
   if exists (select 1 from org_email_invites where upper(code) = p_code) or exists (select 1 from org_invite_codes where upper(code) = p_code) then raise exception 'Code in use; generate another'; end if;
+  /* A new code replaces the old one outright: whoever signed in with that one leaves, and returns by using this one. */
+  delete from oh_members m using personal_access_codes c where lower(c.email) = v_email and c.managed and m.user_id = c.claimed_by and m.organisation_id = c.organisation_id;
   insert into personal_access_codes (email, name, role, code, active, managed, organisation_id, expires_at, landing)
   values (v_email, btrim(p_name), 'researcher', p_code, true, true, p_org, v_until, p_landing)
   on conflict (email) do update set name = excluded.name, code = excluded.code, active = true, managed = true, uses = 0, claimed_by = null,

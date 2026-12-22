@@ -73,7 +73,7 @@ export function LabProvider({ children }: { children: ReactNode }) {
   const d = state.status === "ready" ? state.d : null;
   const [area, setArea] = useState<string | null>(null);
   const [dates, setDatesState] = useState<{ from: string; to: string } | null>(null);
-  const [kinds, setKinds] = useState<Set<RecordKind>>(new Set(["bites", "cases"]));
+  const [kinds, setKinds] = useState<Set<RecordKind>>(new Set(["cases"]));
   /* A link from Kaju may name an area. */
   const asked = query.get("area");
   useEffect(() => { if (asked && d?.areas.some((a) => a.code === asked)) setArea(asked); }, [asked, d]);

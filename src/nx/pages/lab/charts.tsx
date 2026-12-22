@@ -63,7 +63,7 @@ export function Columns({ label, bars, classes, legend, table, height = 200 }: {
             <g key={b.label} className={at === i ? "is-on" : undefined}>
               {b.parts.map((v, j) => { const from = base; base += v; return v ? <rect key={j} x={x} width={bw} y={y(base)} height={Math.max(1, y(from) - y(base) - (j ? 2 : 0))} rx={bw > 8 ? 2 : 1} className={`${classes[j]}${b.partial ? " is-partial" : ""}`} /> : null; })}
               <rect x={L + i * step} width={step} y={T} height={ih} fill="transparent" onMouseEnter={() => setAt(i)} onClick={() => setAt(i)} />
-              {i % every === 0 ? <text x={L + i * step + step / 2} y={height - 6} textAnchor="middle">{b.label}</text> : null}
+              {i % every === 0 ? <text x={Math.min(L + i * step + step / 2, w - 28)} y={height - 6} textAnchor="middle">{b.label}</text> : null}
             </g>); })}
         </svg> : <div style={{ height }} />}
         <p className="lb-read" role="status">{at === null ? "Point at a column to read it." : bars[at].read}</p>
@@ -128,6 +128,8 @@ export function Forecast({ label, past, next, table }: { label: string; past: { 
 export function Scatter({ label, points, xLabel, yLabel, table }: { label: string; points: { id: string; x: number; y: number }[]; xLabel: string; yLabel: string; table: Tab }) {
   const [ref, w] = useWidth(), [at, setAt] = useState<string | null>(null), height = 280, L = 36, B = 40, T = 24, iw = Math.max(0, w - L - 16), ih = height - T - B;
   const ys = ticks(Math.max(...points.map((p) => p.y))), top = ys.at(-1)!, x = (v: number) => L + v * iw, y = (v: number) => T + ih - (v / top) * ih, on = points.find((p) => p.id === at);
+  /* A name that would sit on another is moved down a line. */
+  const placed: { x: number; y: number }[] = [], names = [...points].sort((a, b) => b.y - a.y).map((p) => { const at_ = { x: x(p.x) + 8, y: y(p.y) + 4 }; while (placed.some((q) => Math.abs(q.x - at_.x) < 28 && Math.abs(q.y - at_.y) < 13)) at_.y += 2; placed.push(at_); return { id: p.id, ...at_ }; });
   return (
     <Figure label={label} table={table}>
       <div ref={ref} className="lb-plot">
@@ -136,7 +138,8 @@ export function Scatter({ label, points, xLabel, yLabel, table }: { label: strin
           {ys.map((v) => <g key={v}><line x1={L} x2={w} y1={y(v)} y2={y(v)} className="lb-grid" /><text x={L - 8} y={y(v) + 4} textAnchor="end">{v}</text></g>)}
           {[0, .25, .5, .75, 1].map((v) => <text key={v} x={x(v)} y={height - 22} textAnchor={v === 1 ? "end" : "middle"}>{Math.round(v * 100)}%</text>)}
           <text x={L + iw / 2} y={height - 4} textAnchor="middle">{xLabel}</text>
-          {points.map((p) => <g key={p.id} onMouseEnter={() => setAt(p.id)} onClick={() => setAt(p.id)}><circle cx={x(p.x)} cy={y(p.y)} r={14} fill="transparent" /><circle cx={x(p.x)} cy={y(p.y)} r={5} className="lb-dot" /><text x={x(p.x) + 8} y={y(p.y) + 4}>{p.id}</text></g>)}
+          {points.map((p) => <g key={p.id} onMouseEnter={() => setAt(p.id)} onClick={() => setAt(p.id)}><circle cx={x(p.x)} cy={y(p.y)} r={14} fill="transparent" /><circle cx={x(p.x)} cy={y(p.y)} r={5} className="lb-dot" /></g>)}
+          {names.map((n) => <text key={n.id} x={n.x} y={n.y} pointerEvents="none">{n.id}</text>)}
         </svg> : <div style={{ height }} />}
         <p className="lb-read">{on ? `${on.id}: coverage ${Math.round(on.x * 100)}%, ${on.y} bites a year per 1,000 dogs.` : "Point at an area to read it."}</p>
       </div>
@@ -166,7 +169,7 @@ export function GridPlan({ label, cols, rows, cells, points = [], marks = [], ta
         <svg viewBox={`0 0 ${cols * S} ${rows * S}`} className="lb-plan" aria-hidden onMouseLeave={() => setAt(null)}>
           {cells.map((c) => <g key={`${c.col},${c.row}`} onMouseEnter={() => setAt(c.title)} onClick={() => setAt(c.title)}><rect x={c.col * S + 1} y={(rows - 1 - c.row) * S + 1} width={S - 2} height={S - 2} rx={2} className={`lb-cell ${c.className ?? ""}`} />{c.text ? <text x={c.col * S + S / 2} y={(rows - 1 - c.row) * S + S / 2 + 4} textAnchor="middle" className={c.className}>{c.text}</text> : null}</g>)}
           {points.map((p, i) => <circle key={i} cx={(p.x / 1000) * S} cy={(rows - p.y / 1000) * S} r={2} className={p.className} />)}
-          {marks.map((m) => <g key={m.label}><circle cx={(m.x / 1000) * S} cy={(rows - m.y / 1000) * S} r={16} className="lb-ring" /><text x={(m.x / 1000) * S} y={(rows - m.y / 1000) * S - 20} textAnchor="middle" className="is-strong">{m.label}</text></g>)}
+          {marks.map((m) => <g key={m.label}><circle cx={(m.x / 1000) * S} cy={(rows - m.y / 1000) * S} r={16} className="lb-ring" /><text x={Math.max(28, Math.min(cols * S - 28, (m.x / 1000) * S))} y={(rows - m.y / 1000) * S - 20} textAnchor="middle" className="is-strong">{m.label}</text></g>)}
         </svg>
         <p className="lb-read">{at ?? "North is up. Each square is 1 km across."}</p>
       </div>

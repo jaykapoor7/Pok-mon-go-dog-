@@ -22,7 +22,7 @@ const MIGRATIONS = [
   "20261116170000_rebuild_automation_rule_fixes.sql", "20261116180000_rebuild_automation_followup.sql",
   "20261117120000_rebuild_pep_reminder_validity.sql", "20261117130000_rebuild_quick_arv_operation.sql",
   "20261117140000_rebuild_automation_ack_carry.sql", "20261118100000_rebuild_automation_rule_counts.sql", "20261118110000_kaju_action_log.sql",
-  "20261119090000_kaju_intelligence_layer.sql",
+  "20261119090000_kaju_intelligence_layer.sql", "20261222100000_research_workspaces.sql",
 ];
 
 process.on("unhandledRejection", (e) => { console.error(`Test run stopped: ${e?.message ?? e}`); process.exit(1); });
@@ -897,6 +897,74 @@ section("Kaju intelligence layer: the rollback removes only what the migration a
   await db.exec(readFileSync(join(MIG, "20261119090000_kaju_intelligence_layer.sql"), "utf8"));
   const back = (await as(A, "select kaju_ai_eligibility($1) as e", [N1]))[0].e;
   ok(back.live === false && back.user_grant === null, "applied again, the switch is off and there are no grants");
+}
+
+section("Research workspaces: who may read a dataset, and when that ends");
+{
+  await db.exec(readFileSync(join(here, "../../supabase/seed/research_workspace_demo.sql"), "utf8"));
+  await db.exec(readFileSync(join(here, "../../supabase/seed/research_workspace_demo.sql"), "utf8"));
+  const LAB = "e7a10000-0000-4000-8000-000000000001", one_ = uuid(), two = uuid(), out = uuid();
+  for (const [id, mail] of [[one_, "first@example.invalid"], [two, "second@example.invalid"], [out, "outside@example.invalid"]]) await db.query("insert into auth.users (id, email) values ($1, $2)", [id, mail]);
+  const read = async (u) => (await as(u, "select slug, kind from research_datasets order by slug")).map((r) => r.slug).join();
+  const issue = (mail, code, days = 30) => asService("select research_access_issue($1, $2, 'Test Person', $3, $4) as until", [LAB, mail, code, days]);
+  const claim = async (code, u) => (await asService("select research_access_claim($1, $2) as ok", [code, u]))[0].ok;
+  const mine = (u) => as(u, "select * from research_access()");
+  const fails = async (f) => { try { await f(); return null; } catch (e) { return e.message; } };
+  const BOTH = "field-demo,published-evidence";
+
+  ok((await one("select count(*)::int n from research_datasets")).n === 2, "loading the seed twice leaves two datasets");
+  ok((await one("select count(*)::int n from research_datasets where kind = 'partner'")).n === 0, "no partner dataset is loaded");
+  await issue("First@Example.invalid ", "ABC234"); await issue("second@example.invalid", "XYZ789");
+  ok(await read(one_) === "", "a code that has not been used opens nothing");
+  ok(await claim("ABC234", two) === false, "one person cannot claim the other's code");
+  ok(await claim("abc234", one_) === true && await claim("XYZ789", two) === true, "each person claims their own");
+  ok(await read(one_) === BOTH && await read(two) === BOTH, "both members read both datasets");
+  ok((await one("select role from oh_members where user_id = $1", [one_])).role === "analyst", "the membership is analyst");
+  ok(await read(out) === "" && (await mine(out)).length === 0, "someone outside the organisation reads nothing");
+  const m = (await mine(one_))[0];
+  ok(m.open === true && m.until > new Date() && !("code" in m), "a member sees that access is open and until when, never the code");
+
+  await db.exec("set role anon");
+  const anon = [];
+  for (const q of ["select * from research_datasets", "select * from research_access()", `select research_can_read('${LAB}')`, `select research_access_issue('${LAB}', 'a@example.invalid', 'A', 'ABC235', 30)`, "select code from personal_access_codes"]) { try { const r = await db.query(q); anon.push(r.rows.length); } catch { anon.push("refused"); } }
+  await db.exec("reset role");
+  ok(anon.slice(0, 4).every((x) => x === "refused") && [0, "refused"].includes(anon[4]), "without signing in nothing can be read or called");
+  for (const [q, name] of [
+    ["insert into research_datasets (organisation_id, slug, title, kind, payload) values ($1, 'mine-too', 'Mine', 'simulated', '{}')", "insert"],
+    ["update research_datasets set title = 'Changed' where organisation_id = $1", "update"], ["delete from research_datasets where organisation_id = $1", "delete"],
+  ]) ok(await refused(one_, q, [LAB]), `a member cannot ${name} a dataset`);
+  ok(await refused(one_, "select research_access_issue($1, 'x@example.invalid', 'X', 'ABC235', 30)", [LAB]), "a member cannot issue a code");
+  ok(await refused(one_, "select research_access_claim('XYZ789', $1)", [one_]), "a member cannot claim directly");
+  ok(await refused(one_, "select research_access_revoke('second@example.invalid')"), "a member cannot revoke");
+  let codes; try { codes = (await as(one_, "select code from personal_access_codes")).length; } catch { codes = 0; }
+  ok(codes === 0, "a member cannot read any code");
+  await fails(() => as(one_, "update personal_access_codes set expires_at = now() + interval '9 years'"));
+  ok((await one("select count(*)::int n from personal_access_codes where expires_at > now() + interval '31 days'")).n === 0, "a member cannot extend a code");
+
+  await db.query("update personal_access_codes set expires_at = now() - interval '1 second' where code = 'ABC234'");
+  ok(await read(one_) === "", "an expired code closes a session that is already open");
+  ok((await mine(one_))[0].open === false, "and the app can say it has ended");
+  ok(await claim("ABC234", one_) === false, "an expired code cannot be claimed again");
+  await db.query("update auth.users set email = 'renamed@example.invalid' where id = $1", [one_]);
+  ok(await read(one_) === "" && (await mine(one_))[0].open === false, "changing the account's email address does not outlive the expiry");
+  await issue("first@example.invalid", "DEF567");
+  ok(await read(one_) === "", "nor does issuing a new code to the old address");
+  await db.query("update auth.users set email = 'first@example.invalid' where id = $1", [one_]);
+  ok(await claim("ABC234", one_) === false && await claim("DEF567", one_) === true && await read(one_) === BOTH, "the replacement works and the old code does not");
+  ok(await read(two) === BOTH, "none of that touched the other person");
+
+  ok((await asService("select research_access_revoke('SECOND@example.invalid') as ok"))[0].ok === true && await read(two) === "", "revoking closes an open session at once");
+  ok((await mine(two))[0].open === false && await claim("XYZ789", two) === false, "a revoked code is reported ended and cannot be reused");
+  ok((await one("select count(*)::int n from oh_members where user_id = $1", [two])).n === 0, "revoking removes the membership");
+  ok(await read(one_) === BOTH, "revoking one person leaves the other");
+  ok((await asService("select research_access_revoke('nobody@example.invalid') as ok"))[0].ok === false, "revoking an unknown address says so");
+
+  ok(await fails(() => issue("third@example.invalid", "ABC10I")), "a code outside the reading alphabet is refused");
+  ok(await fails(() => issue("third@example.invalid", "GHJ234", 0)) && await fails(() => issue("third@example.invalid", "GHJ234", 181)), "access lasts from 1 to 180 days");
+  ok(await fails(() => issue("third@example.invalid", "DEF567")), "a code already in use is refused");
+  await db.query("insert into personal_access_codes (email, name, role, code) values ('own@example.invalid', 'Own', 'individual', 'OWN234')");
+  ok(await fails(() => issue("own@example.invalid", "GHJ345")), "an address with its own account code is not taken over");
+  ok(await fails(() => asService("select research_access_issue($1, 'third@example.invalid', 'T', 'GHJ234', 30)", [uuid()])), "only a research organisation can be opened this way");
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

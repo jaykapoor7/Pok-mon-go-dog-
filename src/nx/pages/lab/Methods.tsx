@@ -12,8 +12,8 @@ export function Methods() {
   return (
     <Page title="Models and methods" lead="Every calculation in this workspace: what goes in, how it works, what it assumes and how far it has been checked.">
       <div ref={box}>
-        <div data-model="absent" className="lb-absent"><Block title="What does not exist yet"><p className="lb-strong">There is no rabies transmission model here, deterministic or agent-based.</p>
-          <dl>{ABSENT.map((a) => <div key={a.id}><dt>{a.name}</dt><dd>{a.why}</dd></div>)}</dl></Block></div>
+        <div data-model="absent" className="lb-absent"><Block title="What does not exist yet"><p className="lb-strong">There is no rabies transmission model here, deterministic or agent-based.</p><p className="lb-note">{ABSENT[0].why.replace(/^[^.]*\. /, "")}</p>
+          <dl>{ABSENT.slice(1).map((a) => <div key={a.id}><dt>{a.name}</dt><dd>{a.why}</dd></div>)}</dl></Block></div>
         {GROUPS.map((g) => <Block key={g.id} title={g.name} note={g.means}>{METHODS.filter((m) => m.group === g.id).map((m) => <Card key={`${m.id}${asked === m.id}`} m={m} open={asked === m.id} />)}</Block>)}
       </div>
     </Page>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Trash2 } from "lucide-react";
 import { toast } from "../kit";
+import { inLab } from "./here";
 import { useKaju } from "./state";
 
 /* Saved conversations, newest first. Only the person sees their own, and only while they still belong to the
@@ -46,7 +47,7 @@ export function KajuHistory({ limit = 20, onOpened, title = "Your conversations"
 
 /** One line under a conversation saying, truthfully, whether it is kept and who can see it. */
 export function KeepingNote() {
-  const { keeping, turns } = useKaju();
+  const { keeping, turns, page } = useKaju();
   if (!turns.length) return null;
-  return <span className="kj-keeping">{keeping === "on" ? "Saved to your conversations. Only you can see them." : keeping === "health" ? "Not saved: conversations about patients and clinics stay in this browser tab only." : "Not saved: sign in to keep conversations."}</span>;
+  return <span className="kj-keeping">{keeping === "on" ? "Saved to your conversations. Only you can see them." : keeping === "health" ? inLab(page.path) ? "Not saved: this conversation stays in this browser tab only." : "Not saved: conversations about patients and clinics stay in this browser tab only." : "Not saved: sign in to keep conversations."}</span>;
 }

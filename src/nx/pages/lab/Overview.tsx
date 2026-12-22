@@ -29,7 +29,7 @@ export function Overview() {
         { label: "Bites recorded", value: num(t.bites), sub: missing ? `${missing} of ${t.returnsDue} monthly returns are missing, so this is a minimum.` : "Every monthly return arrived." },
         { label: "Rabies confirmed by laboratory", value: num(t.confirmed), sub: `${t.confirmed + t.negative} suspect animals tested, ${t.suspected} not tested.` },
       ]} />
-      <p className="lb-tools"><Method id="population-mark-resight">How dogs are estimated</Method><Method id="vaccination-coverage">How coverage is worked out</Method><Method id="absent">What is not modelled</Method></p>
+      <div className="lb-tools"><Method id="population-mark-resight">How dogs are estimated</Method><Method id="vaccination-coverage">How coverage is worked out</Method><Method id="absent">What is not modelled</Method></div>
 
       <div className="lb-two">
         <Block title="Needs attention" method="attention" methodLabel="Rules">

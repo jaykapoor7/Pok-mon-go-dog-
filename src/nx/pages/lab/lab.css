@@ -41,6 +41,7 @@
 .lb-map-c { position: absolute; inset: 0; }
 .lb-map-sim { position: absolute; left: 12px; top: 12px; padding: 4px 8px; border-radius: 4px; background: rgba(255, 255, 255, .92); font-size: 12px; line-height: 16px; font-weight: 500; pointer-events: none; }
 .lb-map-no { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px !important; text-align: center; }
+.lb-map .maplibregl-ctrl-attrib a { text-decoration: underline; }
 .lb-tip { position: absolute; max-width: 200px; padding: 4px 8px; border-radius: 4px; background: #0b1e3d; color: #fff; font-size: 12px; line-height: 16px; pointer-events: none; }
 .lb-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 12px 0; font-size: 12px; line-height: 16px; color: var(--ink-2); }
 .lb-ramp { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; }
@@ -90,6 +91,7 @@
 .lb-meters li > i { grid-column: 1 / -1; height: 4px; border-radius: 4px; background: var(--lb-quiet); overflow: hidden; }
 .lb-meters li > i > i { display: block; height: 100%; border-radius: 4px; background: var(--lb-data); }
 .lb-meters li > small { grid-column: 1 / -1; } .lb-meters b { font-weight: 600; }
+:is(.lb-figs, .lb-meters) + .lb-note { margin-top: 16px !important; }
 .lb-points { display: grid; gap: 12px; max-width: 720px; color: var(--ink-2); margin-top: 8px !important; }
 .lb-points b { color: var(--ink); font-weight: 600; }
 .lb-asks { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -109,6 +111,7 @@
 .lb-table tr.is-on > * { background: var(--accent-soft) !important; }
 .lb-table tr.is-diff > td { font-weight: 600; }
 .lb-table .is-num { text-align: right; } .lb-table thead .is-num button { justify-content: end; }
+.lb-table .is-num + :not(.is-num) { padding-left: 24px; }
 .lb-table .is-now { box-shadow: inset 0 0 0 2px var(--lb-data); border-radius: 4px; font-weight: 600; }
 .lb-range { display: block; white-space: nowrap; }
 .lb-wide { display: block; min-width: 240px; max-width: 480px; }

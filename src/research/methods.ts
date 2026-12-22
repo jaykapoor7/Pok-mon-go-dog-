@@ -26,12 +26,12 @@ const W = "/research/workspace";
 const LEVEL = "95%";
 
 /** A library model as used here: its card, plus this workspace's inputs, settings and extra limits. */
-function library(id: string, group: Group, here: { input: string; how: string; settings: [string, string][]; gives: string; limits?: string[]; also?: string; see: Method["see"] }): Method {
+function library(id: string, group: Group, here: { question?: string; input: string; how: string; settings: [string, string][]; gives: string; limits?: string[]; also?: string; see: Method["see"] }): Method {
   const m = getModel(id);
   if (!m) throw new Error(`No model ${id}`);
   const ev = evaluationsFor(id), more = here.also ? evaluationsFor(here.also) : null, v = m.versions.at(-1);
   return {
-    id, group, name: m.name, question: m.question, input: here.input, how: `${m.method.name}. ${here.how}`, reference: m.method.reference, settings: here.settings,
+    id, group, name: m.name, question: here.question ?? m.question, input: here.input, how: `${m.method.name}. ${here.how}`, reference: m.method.reference, settings: here.settings,
     assumes: m.assumptions, gives: here.gives, limits: [...m.limits, ...(here.limits ?? [])],
     checked: ev ? { status: "Checked on simulated data", how: [ev.how, more?.how].filter(Boolean).join(" "), metrics: [...ev.metrics.slice(0, 4), ...(more?.metrics.filter((x) => /unequal/.test(x.name)) ?? [])] } : { status: "Not evaluated", how: "No evaluation has been run.", metrics: [] },
     from: `Junewell model library, ${id} version ${v?.version ?? "unversioned"} (${v?.date ?? "undated"}), written in TypeScript and run in your browser.`, see: here.see,
@@ -49,6 +49,7 @@ export const METHODS: Method[] = [
     see: { href: `${W}/population`, label: "Population" },
   }),
   library("vaccination-coverage", "statistical", {
+    question: "What share of dogs did the round reach in each area, and is that shown to be 70% or not?",
     input: "The same sighting survey: dogs seen, and how many carried the Round 2 mark.",
     how: "Coverage is the marked share of dogs seen. An area is called reached or not reached only when the whole interval lies on one side of the target.",
     settings: [["Target", "70%"], ["Confidence level", LEVEL], ["No survey", "No coverage is given: doses alone have no valid denominator"]],

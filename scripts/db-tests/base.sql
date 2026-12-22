@@ -50,3 +50,9 @@ create or replace function public.add_case_note(p_case_id uuid, p_actor_id uuid,
 create or replace function public.add_case_followup(p_case_id uuid, p_dog_id uuid, p_due date, p_notes text) returns uuid language sql security definer set search_path = public as $$ select null::uuid $$;
 create table public.report_packages (id uuid primary key default gen_random_uuid(), ngo_id uuid, office_id uuid, status text default 'draft', case_ids uuid[] default '{}', submitted_at timestamptz);
 grant select on public.medical_events, public.operational_audit_log to authenticated;
+
+-- The sign-in codes, as supabase/personal-access-codes.sql and the two organisation code tables define what the research migration reads.
+create table public.personal_access_codes (id uuid primary key default gen_random_uuid(), email text not null unique, name text not null, role text not null check (role in ('individual', 'feeder')), code text not null unique, active boolean not null default true, uses int not null default 0, last_used_at timestamptz, created_at timestamptz not null default now());
+alter table public.personal_access_codes enable row level security;
+create table public.org_email_invites (id uuid primary key default gen_random_uuid(), email text, code text);
+create table public.org_invite_codes (id uuid primary key default gen_random_uuid(), code text);
