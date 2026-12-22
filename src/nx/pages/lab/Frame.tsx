@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, type ReactNode } from "react";
 import { Failed, Skeleton } from "../../kit";
-import { RESEARCH_LAB } from "../../nav";
+import { LAB_HOME, RESEARCH_LAB } from "../../nav";
 import { Shell } from "../../Shell";
 import { useResearchAccess } from "./access";
 import { LabProvider, nice, useLabState } from "./data";
@@ -26,7 +26,7 @@ function Inside({ children }: { children: ReactNode }) {
     <div className="nx-page lb">
       <nav className="lb-secs" aria-label="Sections">{RESEARCH_LAB.map((i) => <Link key={i.href} href={i.href} aria-current={path === i.href ? "page" : undefined}>{i.label}</Link>)}</nav>
       {children}
-      <p className="lb-foot">Read-only demonstration on simulated and published data.{until ? ` Your access ends on ${nice(until.slice(0, 10))}.` : ""}</p>
+      <p className="lb-foot">Simulated and published data only. No method here has been tested in the field, and no transmission model exists. <Link href={`${LAB_HOME}/methods?view=trust`}>How far to trust each method</Link>.{until ? ` Your access ends on ${nice(until.slice(0, 10))}.` : ""}</p>
     </div>
   );
   return (

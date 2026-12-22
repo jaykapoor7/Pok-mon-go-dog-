@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
 
 /* The workspace's charts, drawn as SVG at the width they are given, so type stays at its real size on a phone. Each has
    one axis, a readout that follows the pointer or the arrow keys, and the same figures as a table underneath. Unknown is
@@ -28,7 +29,7 @@ function Figure({ label, legend, table, children }: { label: string; legend?: Re
     <figure className="lb-fig" aria-label={label}>
       {legend ? <div className="lb-legend">{legend}</div> : null}
       {children}
-      <details className="lb-details"><summary>Show as a table</summary>
+      <details className="lb-details"><summary>Show as a table<ChevronDown size={16} aria-hidden /></summary>
         <div className="lb-scroll" tabIndex={0} role="region" aria-label={`${label}, table`}><table className="lb-table"><thead><tr>{table.head.map((h, i) => <th key={h} scope="col" className={i ? "is-num" : undefined}>{h}</th>)}</tr></thead>
           <tbody>{table.rows.map((r, i) => <tr key={i}>{r.map((c, j) => j ? <td key={j} className="is-num num">{c}</td> : <th key={j} scope="row">{c}</th>)}</tr>)}</tbody></table></div>
       </details>

@@ -127,8 +127,8 @@ export function LabMap({ look, travel }: { look: Look | null; travel: boolean })
     <div className="lb-map-w" id="map">
       <div className="lb-map-t"><Choice label="Shade areas by" value={measure} onChange={setMeasure} options={(Object.keys(MEASURES) as Measure[]).map((k) => [k, MEASURES[k].label] as const)} /></div>
       <div className="lb-map" data-state={state}>
-        <div ref={el} className="lb-map-c" role="region" aria-label={`Map of the simulated areas shaded by ${s.label.toLowerCase()}. The area table below holds the same figures.`} />
-        {state === "none" ? <p className="lb-map-no">This browser cannot draw the map. The area table below holds the same figures.</p> : null}
+        <div ref={el} className="lb-map-c" role="region" aria-label={`Map of the simulated areas shaded by ${s.label.toLowerCase()}. The Areas view holds the same figures.`} />
+        {state === "none" ? <p className="lb-map-no">This browser cannot draw the map. The Areas view holds the same figures.</p> : null}
         <span className="lb-map-sim">Simulated data. Invented areas, not municipal wards.</span>
         {tip ? <span className="lb-tip" style={{ left: Math.min(tip.x + 12, (el.current?.clientWidth ?? 400) - 200), top: Math.max(8, tip.y - 32) }}>{tip.text}</span> : null}
       </div>

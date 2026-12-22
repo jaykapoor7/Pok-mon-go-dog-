@@ -4,23 +4,27 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { ABSENT, CHECKED, FIELD, GROUPS, LEVELS, METHODS, type Method } from "@/research/methods";
-import { Block, DataTable, Page } from "./ui";
+import { LAB_HOME } from "../../nav";
+import { Block, DataTable, More, Page, Views } from "./ui";
 
 export function Methods() {
   const asked = useSearchParams().get("model"), absent = asked === "absent" || ABSENT.some((a) => a.id === asked), box = useRef<HTMLDivElement>(null);
   useEffect(() => { if (asked) box.current?.querySelector(`[data-model="${absent ? "absent" : CSS.escape(asked)}"]`)?.scrollIntoView({ block: "start" }); }, [asked, absent]);
   return (
-    <Page title="Models and methods" lead="Every calculation in this workspace: what goes in, how it works, what it assumes and how far it has been checked.">
+    <Page title="Models and methods" lead="Every calculation used here, and how far it has been checked.">
       <div ref={box}>
-        <div data-model="absent" className="lb-absent"><Block title="What does not exist yet"><p className="lb-strong">There is no rabies transmission model here, deterministic or agent-based.</p><p className="lb-note">{ABSENT[0].why.replace(/^[^.]*\. /, "")}</p>
-          <dl>{ABSENT.slice(1).map((a) => <div key={a.id}><dt>{a.name}</dt><dd>{a.why}</dd></div>)}</dl></Block></div>
-        <Block id="validation" title="How far each method can be trusted" note={<><b>No method here has been validated in the field.</b> {CHECKED}</>}>
+        <div data-model="absent" className="lb-absent"><p className="lb-strong">There is no rabies transmission model here, deterministic or agent-based.</p>
+          <More title="What else does not exist yet"><p className="lb-note">{ABSENT[0].why.replace(/^[^.]*\. /, "")}</p><dl>{ABSENT.slice(1).map((a) => <div key={a.id}><dt>{a.name}</dt><dd>{a.why}</dd></div>)}</dl></More></div>
+        <Views label="Models and methods" start={asked && !absent ? "each" : undefined} items={[
+          { id: "trust", label: "How far to trust them", node: <Block id="validation" title="How far each method can be trusted" note={<b>No method here has been validated in the field.</b>}>
           <DataTable caption="Validation status of each method" rows={METHODS.filter((m) => m.group !== "simulation")} id={(m) => m.id} cap={12} columns={[
-            { key: "m", label: "Method", cell: (m) => m.name }, { key: "v", label: "Status", cell: (m) => <span className={`lb-level is-${m.verdict.level}`}>{LEVELS[m.verdict.level]}</span> },
+            { key: "m", label: "Method", cell: (m) => <Link href={`${LAB_HOME}/methods?model=${m.id}`} className="lb-method">{m.name}</Link> }, { key: "v", label: "Status", cell: (m) => <span className={`lb-level is-${m.verdict.level}`}>{LEVELS[m.verdict.level]}</span> },
             { key: "f", label: "What the check found", cell: (m) => <span className="lb-wide">{m.verdict.found}</span> }, { key: "u", label: "What to use it for", cell: (m) => <span className="lb-wide">{m.verdict.use}</span> },
           ]} />
-        </Block>
-        {GROUPS.map((g) => <Block key={g.id} title={g.name} note={g.means}>{METHODS.filter((m) => m.group === g.id).map((m) => <Card key={`${m.id}${asked === m.id}`} m={m} open={asked === m.id} />)}</Block>)}
+          <More title="How they were checked"><p>{CHECKED}</p></More>
+        </Block> },
+          { id: "each", label: "How each one works", node: <>{GROUPS.map((g) => <Block key={g.id} title={g.name} note={g.means}>{METHODS.filter((m) => m.group === g.id).map((m) => <Card key={`${m.id}${asked === m.id}`} m={m} open={asked === m.id} />)}</Block>)}</> },
+        ]} />
       </div>
     </Page>
   );

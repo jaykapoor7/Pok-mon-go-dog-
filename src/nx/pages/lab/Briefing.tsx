@@ -7,7 +7,7 @@ import type { Finding } from "@/research/findings";
 import { LAB_HOME } from "../../nav";
 import { LabMap } from "./LabMap";
 import { Proof } from "./Proof";
-import { Block } from "./ui";
+import { Block, Reasons } from "./ui";
 import { useLab } from "./data";
 
 /* The findings beside the map. Opening one takes the map to the areas it is about, shades them by what it measures and turns
@@ -31,8 +31,7 @@ export function Briefing({ items }: { items: Finding[] }) {
             <h3><button type="button" aria-expanded={on} aria-controls={`${id}${f.id}`} onClick={() => pick(f)}>{f.say}<ChevronDown size={16} aria-hidden /></button></h3>
             <div id={`${id}${f.id}`} hidden={!on}>
               <Proof p={f.proof} />
-              <p>{f.why}</p>
-              <dl><div><dt>How sure</dt><dd>{f.sure}</dd></div><div><dt>What to do</dt><dd>{f.act}</dd></div></dl>
+              <Reasons f={f} />
               {f.look ? <a href="#map" className="lb-method lb-map-go"><MapIcon size={14} aria-hidden />See it on the map</a> : null}
               {f.look ? <Link href={`${LAB_HOME}/${f.look.see}`} className="lb-method">More in {SECTION[f.look.see]}<ArrowRight size={14} aria-hidden /></Link> : null}
             </div>
